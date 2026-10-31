@@ -1,0 +1,84 @@
+import { useRef, type PointerEvent as ReactPointerEvent } from "react";
+import type { PlayerInput } from "./input";
+
+const JOYSTICK_RADIUS = 56;
+
+const knobStyle = {
+  position: "fixed",
+  width: 56,
+  height: 56,
+  marginLeft: -28,
+  marginTop: -28,
+  borderRadius: "50%",
+  background: "rgba(233, 185, 73, 0.55)",
+  border: "2px solid #e9b949",
+  display: "none",
+  pointerEvents: "none",
+} as const;
+
+/** Left half of the screen is a floating joystick, right half is look. */
+export function TouchControls({ input }: { input: PlayerInput }) {
+  const stick = useRef<{ id: number; x: number; y: number } | null>(null);
+  const look = useRef<{ id: number; x: number; y: number } | null>(null);
+  const knob = useRef<HTMLDivElement>(null);
+
+  const moveKnob = (x: number, y: number, visible: boolean) => {
+    if (!knob.current) return;
+    knob.current.style.display = visible ? "block" : "none";
+    knob.current.style.left = `${x}px`;
+    knob.current.style.top = `${y}px`;
+  };
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const { pointerId: id, clientX: x, clientY: y } = event;
+    event.currentTarget.setPointerCapture(id);
+    if (x < window.innerWidth / 2) {
+      if (stick.current) return;
+      stick.current = { id, x, y };
+      moveKnob(x, y, true);
+    } else if (!look.current) {
+      look.current = { id, x, y };
+    }
+  };
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const { pointerId: id, clientX: x, clientY: y } = event;
+    if (stick.current?.id === id) {
+      const dx = x - stick.current.x;
+      const dy = y - stick.current.y;
+      const distance = Math.hypot(dx, dy);
+      const scale = distance > JOYSTICK_RADIUS ? JOYSTICK_RADIUS / distance : 1;
+      input.strafe = (dx * scale) / JOYSTICK_RADIUS;
+      input.forward = (-dy * scale) / JOYSTICK_RADIUS;
+      moveKnob(stick.current.x + dx * scale, stick.current.y + dy * scale, true);
+    } else if (look.current?.id === id) {
+      input.lookX += x - look.current.x;
+      input.lookY += y - look.current.y;
+      look.current.x = x;
+      look.current.y = y;
+    }
+  };
+
+  const onPointerEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (stick.current?.id === event.pointerId) {
+      stick.current = null;
+      input.strafe = 0;
+      input.forward = 0;
+      moveKnob(0, 0, false);
+    } else if (look.current?.id === event.pointerId) {
+      look.current = null;
+    }
+  };
+
+  return (
+    <div
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerEnd}
+      onPointerCancel={onPointerEnd}
+      style={{ position: "fixed", inset: 0, touchAction: "none" }}
+    >
+      <div ref={knob} style={knobStyle} />
+    </div>
+  );
+}

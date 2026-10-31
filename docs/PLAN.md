@@ -1,0 +1,205 @@
+# Champions: Project Plan
+
+## Context
+
+Champions is a brand-new web app: a social-style platform that showcases the trophies and achievements of famous sports people and teams, across all sports. Its signature feature is a 3D trophy cabinet for each player and team that users can walk around in.
+
+The starting point is `the project overview`. Nothing has been built, and the code will live in the current working directory (empty, not yet a git repo). The aim of this plan is to turn the overview into a long-lived roadmap for a real public product that one person can build part-time.
+
+### Decisions made
+
+| Area | Decision |
+|---|---|
+| Ambition | Real public site that starts small and may grow into a business |
+| Profiles | Curated professional players and teams only; users follow and idolise |
+| 3D experience | Free-walk first person, on desktop and mobile |
+| Trophy models | "Inspired originals": our own designs evoking each trophy, no logos, labelled factually. Swappable if licences are secured later |
+| Modelling | AI generation plus scripts, run by Claude. No Blender skill required |
+| Imagery | No photos on the homepage (3D-led hero). Wikimedia Commons portraits on profiles, each verified and attributed |
+| Stack | TypeScript, Next.js, React Three Fiber, PostgreSQL, object storage |
+| Capacity | Solo, part-time. Timings assume about 10 hours a week |
+
+### Changes from the overview
+
+- **Match updates are deferred.** Followers get trophy updates at launch. Match updates need a licensed fixture feed, so they wait for a gated later phase.
+- **Launch covers 5 of the 8 sports.** The starting list has no rugby, darts or chess entities. The data model handles all 8 from day one, and the content comes in Phase 7.
+- **Celebration photos are replaced for now.** The homepage uses cinematic 3D trophies, because standard editorial licences don't suit a permanent homepage.
+- **Retired players get "On this day" items.** Jordan, Brady, Rice and Federer will never win again, so following them would otherwise be silent.
+- **"Champions" is treated as a working title** until the checks below are done. It stays in one config value so a rename is cheap.
+
+## Blender MCP: how it fits
+
+Yes, it helps, but as a workshop rather than the production line.
+
+- **Scripts do the repeatable work.** `pnpm asset <slug>` runs headless Blender, so every trophy gets the same treatment and you never need to open the Blender interface.
+- **Blender MCP is for experiments and one-off fixes.** Claude can look at a model from several angles and adjust it, and anything that works gets captured into the scripts.
+- **Guardrails:** keep it on localhost, because its socket has no authentication and can run arbitrary Python. Start it only when needed, save work first and disable telemetry. Avoid its Sketchfab and `generate_3d` routes, which bypass our rights log.
+
+Blender needs installing. The MCP's docs don't confirm built-in decimation or glTF export, so Phase 2 uses Blender Python directly.
+
+## Architecture
+
+### Repo layout
+
+pnpm workspace in the current working directory:
+
+```text
+apps/web                   Next.js App Router site
+packages/db                Drizzle schema and migrations
+packages/content-schema    Zod validation for curated content
+packages/cabinet-layout    Deterministic room generator
+packages/cabinet-viewer    React Three Fiber viewer
+content/                   Curated YAML (entities, honours, wins, sources)
+tools/asset-pipeline       Trophy generation and conform scripts
+docs/                      This plan, decisions, legal notes
+```
+
+Raw 3D binaries live in object storage, not git.
+
+### Stack
+
+| Concern | Choice |
+|---|---|
+| Web | Next.js App Router, TypeScript |
+| Rendering | ISR for profiles with `revalidateTag` on publish, plus structured data for SEO |
+| 3D | React Three Fiber on WebGLRenderer. Nothing here needs WebGPU |
+| Scroll | GSAP ScrollTrigger |
+| Database | PostgreSQL on Neon (EU region), Drizzle ORM |
+| Auth | Better Auth with magic link and Google, Turnstile for bots |
+| Hosting | Vercel Pro (Hobby is non-commercial), with a spend cap |
+| Assets | Cloudflare R2 and CDN (no egress fees) |
+| Email | Resend |
+
+Estimated cost is £40-70 a month at launch, plus Meshy in active months. Confirm prices when subscribing.
+
+### Data model
+
+The core idea is to separate five things: the honour (identity), the design (physical object), the edition (occurrence), the win (fact) and the participant.
+
+- **Entities:** `sport`, `entity` (person or team, with `is_featured`), `person`, `team`, `team_name_period`, `team_manager_period`, `membership`. Context teams such as PSG or Argentina exist without being featured.
+- **Honours:** `honour`, `honour_name_period` (European Cup to Champions League), `honour_lineage` (rename, merge, split, and what counts toward totals), `edition`.
+- **Objects:** `trophy_design` with recipient kind, object kind and valid dates. One Super Bowl gives a team a Lombardi and a person a ring. The green jacket is an object kind. A redesign is a new dated row.
+- **Facts:** `win` (edition, recipient, status of valid, vacated, disputed or shared, plus `representing_team` for individual awards), `win_participant` (how players inherit team trophies), `win_status_event` (append-only). Vacated wins leave the shelf and the counts but stay listed in neutral wording. Real Madrid's 15 European Cups are 15 `win` rows with one instanced design.
+- **Provenance:** every fact links through `fact_source` to a `source`. Publishing needs one primary source plus one independent source.
+- **Rights:** `asset` (draft, approved, retired, takedown), `asset_rights` (origin, tool, plan, terms snapshot, prompt, licence, attribution, expiry), `design_asset` (priority, so licensed models outrank inspired ones and a takedown falls back to a generic archetype), `entity_image`.
+- **Users:** `idol_choice` (one per user), `idol_change_log`, `follow`, `domain_event`, `notification`, `notification_pref`, and `external_ref` for future data providers.
+
+### Content workflow
+
+- YAML in git is the source of truth, validated by Zod. Merging triggers an upsert with stable IDs, and git history is the audit trail.
+- Sync never touches user tables, and it tombstones removed entities rather than deleting them.
+- Wikidata (CC0) supplies candidates and official sources confirm them. TheSportsDB and SportsDataIO are skipped for now: the first has unverified commercial terms and the second is costly.
+- An admin UI waits until there is a second editor.
+
+### Walkable cabinet
+
+Federer has about 103 titles and Real Madrid has well over 100 trophies, so room size can't scale with raw win counts.
+
+- **Procedural rooms:** a deterministic function turns data into `cabinet/<slug>.<hash>.json` (rooms, transforms, per-tier URLs, collision segments), built from a modular kit. There are no bespoke rooms.
+- **Scaling:** rooms scale with distinct designs. A spine corridor has wings by tier or era, and only the current and adjacent wings load. Repeats use instancing, up to 20 and then a "×N" plaque with years. Each sport gets a cabinet inclusion tier. Sparse cabinets get a compact room.
+- **Collision:** 2D circle against wall segments at a fixed eye height, with no physics engine.
+- **Lighting:** lightmaps are baked per kit module. Gold relies on a high-contrast studio environment map and baked contact shadows, with no realtime shadows or transmission glass.
+- **Controls:** Pointer Lock and WASD on desktop, with a drag-look fallback. Left joystick and right-side look on touch. A "next trophy" teleport for keyboard users. No head bob.
+- **Fallback:** the honours list is canonical HTML on every profile, and 3D is an enhancement.
+- **Bundles:** three.js loads only on `/cabinet/[slug]`, and profiles show a prerendered poster. On the homepage an AVIF poster is the LCP element, the canvas loads after idle on capable devices, and low-tier devices get video.
+
+Starting budgets, to be tuned in Phase 0:
+
+| Tier | FPS | Triangles | Draw calls | Texture memory | DPR |
+|---|---|---|---|---|---|
+| Low phone | 30 | 100k | 80 | 96 MB | 1.25 |
+| Mid phone | 30-60 | 250k | 120 | 192 MB | 1.5 |
+| Desktop | 60 | 1M | 300 | 512 MB | 2, with bloom |
+
+Assets are GLB with meshopt and KTX2. Hero models are at most 1.5 MB, standard models at most 400 KB, and the first room at most 10 MB.
+
+### Asset pipeline
+
+Glossy gold exposes lumpy AI meshes, and most trophies are lathe shapes, so AI generation is used only where it's needed.
+
+1. **Define:** `design.yaml` holds method, archetype, real height and prompt.
+2. **Generate:** cups and plates come from headless Blender Python. Figurative shapes come from the Meshy API using text prompts only, never real trophy photos.
+3. **Conform:** headless Blender handles cleanup, decimation, LODs, scale and origin.
+4. **Unify:** discard AI albedo and apply shared gold, silver and enamel materials. This is the main source of visual consistency.
+5. **Optimise:** glTF Transform.
+6. **Gate:** glTF Validator plus triangle, texture, material, height, origin and size checks.
+7. **Review:** turntable contact sheet in a fixed HDRI, plus a human no-logos check.
+8. **Publish:** content-hashed R2 key and a manifest linked to `trophy_design`.
+
+### Notifications
+
+Publishing a win writes a `domain_event` in the same transaction. A cron job fans it out idempotently to followers, who get an in-app inbox and a daily digest. Historical imports set `suppress_notifications`. Updates depend on curation and may lag by days, so the product calls them "trophy updates".
+
+## Roadmap
+
+Each phase ends in something usable. Phase 0 tests the riskiest assumption first.
+
+| Phase | Time | Outcome | Done when |
+|---|---|---|---|
+| **0 Spike** | 3 wks | One room, three trophies (lathe, Meshy, ring), joystick, on a preview URL | 30fps for 5 minutes with no crash on a real mid-range Android and an iPhone; first load under 10s on 4G; 4 of 5 outsiders call it premium |
+| **1 Data** | 3 wks | Schema, YAML sync, Messi and Real Madrid profiles behind a password | Fixtures pass for the awkward cases plus one rugby, darts and chess case; Lighthouse mobile 90+; hours per entity measured |
+| **2 Pipeline** | 3 wks | 10 trophies through one command | Gates enforced; contact sheet looks like one family |
+| **3 Cabinet** | 4 wks | Generator, wings, fallback | Federer-scale and 100+ win cabinets meet budgets; keyboard path works |
+| **4 Launch** | 5 wks | Homepage, all 17 entities, public read-only site | Name cleared; legal review done; every fact and asset gated; error-report link live |
+| **5 Idols** | 2 wks | Accounts, Sporting Idol, rankings | Export and delete work; anti-abuse live |
+| **6 Follows** | 2 wks | Inbox, digest, "On this day" | A test win notifies once; backfill notifies nobody |
+| **7 Growth** | Gated | Rugby, darts and chess, then fixtures | Fixtures only with 1,000+ weekly actives and a licensed feed |
+
+That is about 22 weeks to the end of Phase 6, or about 5 months at 10 hours a week. Expect slippage, since curation hours are unmeasured until Phase 1.
+
+**Deferred beyond this plan:** comments, user-made content, a native app, an admin UI, bespoke rooms and live data.
+
+## Risks
+
+### Could change the plan
+
+- **Phase 0 fails on phones or looks cheap.** Stop and review together. Cut density first, and keep free-walk unless you decide otherwise.
+- **Legal advice rejects "inspired originals".** Evoking a distinctive sculptural trophy can still count as copying, and the World Cup and Ballon d'Or are the most exposed. Get a solicitor's review before Phase 4. Generic archetypes are the fallback.
+- **Curation doesn't scale.** If Phase 1 shows too many hours per entity, cut to tier-1 honours.
+- **Meshy's terms disqualify it.** Paid plans are described as customer-owned, but a review reports a clause allowing training on generated models, which conflicts with the FAQ. Read and archive the current terms before Phase 0 generates anything. Purely AI-made models may also get thin copyright protection.
+
+### Must be managed
+
+- **Name:** "Champions" is descriptive and sits close to UEFA's marks. No on-point dispute was found. Search UKIPO, EUIPO and USPTO and check domains during Phases 0-1.
+- **Personality rights:** Commons licences clear copyright, not likeness. Michael Jordan has won damages over a supermarket ad. Imply no endorsement, keep portraits out of ads and sponsorship, and use no crests or "official" wording.
+- **Privacy (assumes a UK operator):** minimal data, EU hosting, DPIA, privacy notice, ICO fee, self-serve export and delete, PECR-compliant cookies and email. Consider a limited company before launch.
+- **Children:** require 13+ at signup, keep private defaults and run no behavioural ads. Check the Children's Code at the time.
+- **Online Safety Act:** stay read-only with no public usernames. Adding comments likely brings the site into scope.
+- **Accuracy and defamation:** neutral wording on vacated titles, visible sources, an error link and a correction log. No bulk scraping, because of database rights.
+- **Idol manipulation:** count verified accounts older than 24 hours, allow one change every 30 days, update tallies hourly, rank by sport and hide rankings until 500 votes.
+- **Cost:** set the Vercel spend cap, and keep manifests static.
+
+This plan flags legal issues but is not legal advice. Sports title counts and the budgets above are estimates to confirm as work proceeds.
+
+## First steps after approval
+
+Phase 0 starts with these:
+
+1. Run `git init`, scaffold the pnpm workspace and copy this plan to `docs/PLAN.md`.
+2. Read and archive Meshy's current terms.
+3. Install Blender and set up the Blender MCP with the guardrails above.
+4. Build the spike room: three trophies, gold material, joystick and tier detection.
+5. Deploy to a preview URL for testing on real phones.
+
+Subscribing to Meshy or Vercel Pro, and buying a domain, are your calls, so I'll check with you before anything that costs money.
+
+## Verification
+
+- **Phase 0:** on real devices (mid-range Android and iPhone), confirm 30fps for 5 minutes with no tab crash, record first load on throttled 4G, and collect verdicts from 5 outsiders. Desktop and mobile emulation alone doesn't count.
+- **Ongoing:** CI runs type checks, unit tests, content schema validation, migrations and asset gates. Fixtures cover the awkward cases: green jacket, rings, renamed tournaments, vacated titles, a transfer and 15 wins of one trophy.
+- **Each phase:** run its "done when" row end to end before moving on, and use the browser pane to check real pages.
+- **Before launch:** Lighthouse mobile 90+, a keyboard-only pass through the cabinet, a report that every published fact and asset has provenance and rights, and a tested takedown that falls back to an archetype.
+
+## Sources
+
+- [Blender MCP](https://github.com/ahujasid/blender-mcp)
+- [Meshy pricing](https://www.meshy.ai/pricing)
+- [TheSportsDB documentation](https://www.thesportsdb.com/documentation)
+- [Getty Images content licence](https://www.gettyimages.com/eula) and [collection restrictions](https://www.gettyimages.com/collection-restrictions)
+- [IP behind the FIFA World Cup trophy, Marks & Clerk](https://www.marks-clerk.com/insights/latest-insights/102ncro-from-designs-and-trademarks-to-lego-bricks-the-ip-behind-the-fifa-world-cup-trophy/)
+- [three.js WebGPURenderer docs](https://threejs.org/docs/pages/WebGPURenderer.html)
+- [Vercel Hobby plan](https://vercel.com/docs/plans/hobby-plan)
+- [Wikidata licensing](https://www.wikidata.org/wiki/Wikidata:Licensing)
+- [Auth.js joins Better Auth](https://github.com/nextauthjs/next-auth/discussions/13252)
+- [Meshy FAQ](https://docs.meshy.ai/faq)
+- [ICO Children's Code](https://cy.ico.org.uk/for-the-public/the-children-s-code-what-is-it)

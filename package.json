@@ -1,0 +1,11 @@
+{
+  "name": "champions",
+  "private": true,
+  "packageManager": "pnpm@10.12.3",
+  "scripts": {
+    "dev": "pnpm --filter @champions/web dev",
+    "build": "pnpm --filter @champions/web build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

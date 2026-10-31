@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+.env
+.env.*
+!.env.example
+
+# Vendor terms kept for reference, not for redistribution
+docs/legal/archive/
+
+# Raw 3D sources live in object storage
+*.blend
+*.blend1
