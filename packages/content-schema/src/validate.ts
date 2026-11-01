@@ -1,0 +1,165 @@
+import type { Content, Win } from "./load";
+import type { Design, Honour } from "./schema";
+
+export type Issue = { severity: "error" | "warning"; where: string; message: string };
+
+function duplicates(ids: string[]): string[] {
+  const seen = new Set<string>();
+  const repeated = new Set<string>();
+  for (const id of ids) {
+    if (seen.has(id)) repeated.add(id);
+    seen.add(id);
+  }
+  return [...repeated];
+}
+
+/** The design a recipient receives for a given year. Redesigns are separate dated rows. */
+export function designFor(
+  honour: Honour,
+  recipientKind: Design["recipientKind"],
+  year: number,
+): Design | undefined {
+  return honour.designs.find(
+    (design) =>
+      design.recipientKind === recipientKind &&
+      (design.validFrom === undefined || design.validFrom <= year) &&
+      (design.validTo === undefined || year <= design.validTo),
+  );
+}
+
+/** A fact is ready to show publicly once two separate kinds of source back it. */
+export function isFullySourced(sources: Win["sources"]): boolean {
+  return (
+    sources.some((s) => s.role === "primary") && sources.some((s) => s.role === "independent")
+  );
+}
+
+export function validateContent(content: Content): Issue[] {
+  const issues: Issue[] = [];
+  const error = (where: string, message: string) => issues.push({ severity: "error", where, message });
+  const warn = (where: string, message: string) => issues.push({ severity: "warning", where, message });
+
+  const sports = new Set(content.sports.map((s) => s.id));
+  const sources = new Set(content.sources.map((s) => s.id));
+  const people = new Map(content.people.map((p) => [p.id, p]));
+  const teams = new Map(content.teams.map((t) => [t.id, t]));
+  const honours = new Map(content.honours.map((h) => [h.id, h]));
+  const wins = new Set(content.wins.map((w) => w.id));
+
+  const entityIds = [...people.keys(), ...teams.keys()];
+  for (const [label, ids] of [
+    ["sport", content.sports.map((s) => s.id)],
+    ["source", content.sources.map((s) => s.id)],
+    ["honour", content.honours.map((h) => h.id)],
+    ["person", content.people.map((p) => p.id)],
+    ["team", content.teams.map((t) => t.id)],
+    ["entity", entityIds],
+    ["design", content.honours.flatMap((h) => h.designs.map((d) => d.id))],
+  ] as const) {
+    for (const id of duplicates([...ids])) error(id, `duplicate ${label} id`);
+  }
+
+  const checkSources = (where: string, refs: { source: string }[]) => {
+    for (const ref of refs) {
+      if (!sources.has(ref.source)) error(where, `unknown source "${ref.source}"`);
+    }
+  };
+
+  for (const sport of content.sports) {
+    if (sport.parent && !sports.has(sport.parent)) error(sport.id, `unknown parent "${sport.parent}"`);
+  }
+
+  for (const honour of content.honours) {
+    if (!sports.has(honour.sport)) error(honour.id, `unknown sport "${honour.sport}"`);
+    for (const link of honour.lineage) {
+      if (!honours.has(link.to)) error(honour.id, `lineage points to unknown honour "${link.to}"`);
+    }
+    if (honour.designs.length === 0) warn(honour.id, "has no trophy design");
+  }
+
+  for (const person of content.people) {
+    if (!sports.has(person.sport)) error(person.id, `unknown sport "${person.sport}"`);
+    checkSources(person.id, person.sources);
+    for (const membership of person.memberships) {
+      if (!teams.has(membership.team)) error(person.id, `unknown team "${membership.team}"`);
+    }
+    if (person.featured && !isFullySourced(person.sources)) {
+      warn(person.id, "featured person lacks a primary and an independent source");
+    }
+  }
+
+  for (const team of content.teams) {
+    if (!sports.has(team.sport)) error(team.id, `unknown sport "${team.sport}"`);
+    checkSources(team.id, team.sources);
+    if (team.featured && !isFullySourced(team.sources)) {
+      warn(team.id, "featured team lacks a primary and an independent source");
+    }
+  }
+
+  for (const win of content.wins) {
+    const honour = honours.get(win.honour);
+    if (!honour) {
+      error(win.id, `unknown honour "${win.honour}"`);
+      continue;
+    }
+
+    const recipientKind = people.has(win.recipient)
+      ? "person"
+      : teams.has(win.recipient)
+        ? "team"
+        : undefined;
+    if (!recipientKind) {
+      error(win.id, `unknown recipient "${win.recipient}"`);
+      continue;
+    }
+
+    if (honour.category === "team" && recipientKind === "person") {
+      // Sports like tennis and golf award their main titles to individuals.
+      const individualSport = honour.designs.some((d) => d.recipientKind === "person");
+      if (!individualSport) error(win.id, "team honour awarded directly to a person");
+    }
+    if (honour.category === "individual" && recipientKind === "team") {
+      error(win.id, "individual honour awarded to a team");
+    }
+
+    if (!designFor(honour, recipientKind, win.year)) {
+      warn(win.id, `no ${recipientKind} design covers ${win.year}`);
+    }
+
+    if (win.representing && !teams.has(win.representing)) {
+      error(win.id, `representing unknown team "${win.representing}"`);
+    }
+    if (win.supersededBy && !wins.has(win.supersededBy)) {
+      error(win.id, `superseded by unknown win "${win.supersededBy}"`);
+    }
+    if (win.status === "vacated" && win.statusEvents.length === 0) {
+      error(win.id, "a vacated win needs a status event explaining it");
+    }
+
+    for (const participant of win.participants) {
+      const person = people.get(participant.person);
+      if (!person) {
+        error(win.id, `unknown participant "${participant.person}"`);
+        continue;
+      }
+      if (recipientKind === "team") {
+        const atClub = person.memberships.some(
+          (m) =>
+            m.team === win.recipient &&
+            m.fromYear <= win.year &&
+            (m.toYear === undefined || win.year <= m.toYear),
+        );
+        if (!atClub) warn(win.id, `${person.id} has no membership of ${win.recipient} in ${win.year}`);
+      }
+    }
+
+    checkSources(win.id, win.sources);
+    if (win.sources.length === 0) {
+      error(win.id, "has no source");
+    } else if (!isFullySourced(win.sources)) {
+      warn(win.id, "lacks a primary and an independent source");
+    }
+  }
+
+  return issues;
+}

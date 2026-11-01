@@ -1,0 +1,3 @@
+sources:
+  - { id: fixture-primary, publisher: Fixture Board, title: Official records, url: "https://example.com/official", retrievedOn: 2026-11-01 }
+  - { id: fixture-independent, publisher: Fixture Press, title: Independent records, url: "https://example.com/press", retrievedOn: 2026-11-01 }

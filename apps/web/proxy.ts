@@ -1,0 +1,25 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { ACCESS_COOKIE, accessToken, safeEqual } from "./lib/access";
+
+export async function proxy(request: NextRequest) {
+  const password = process.env.SITE_PASSWORD;
+
+  if (!password) {
+    if (process.env.NODE_ENV !== "production") return NextResponse.next();
+    // A private site must not open up because a setting went missing.
+    return new NextResponse("Site is not configured.", { status: 503 });
+  }
+
+  const cookie = request.cookies.get(ACCESS_COOKIE)?.value;
+  if (cookie && safeEqual(cookie, await accessToken(password))) return NextResponse.next();
+
+  const unlock = request.nextUrl.clone();
+  unlock.pathname = "/unlock";
+  unlock.search = "";
+  unlock.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
+  return NextResponse.redirect(unlock);
+}
+
+export const config = {
+  matcher: ["/((?!unlock|_next/static|_next/image|favicon.ico|icon.svg).*)"],
+};

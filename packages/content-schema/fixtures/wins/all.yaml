@@ -1,0 +1,72 @@
+wins:
+  - honour: fixture-masters
+    recipient: fixture-golfer
+    editions: ["2019"]
+    sources: &sources
+      - { source: fixture-primary, role: primary }
+      - { source: fixture-independent, role: independent }
+
+  - honour: fixture-bowl
+    recipient: fixture-gridiron
+    participants: [{ person: fixture-quarterback, medalStatus: ring }]
+    editions: ["2005", "2007"]
+    sources: *sources
+
+  # 15 wins of one trophy, spanning the rename and the redesign.
+  - honour: fixture-continental
+    recipient: fixture-club
+    editions: [1955-56, 1956-57, 1957-58, 1958-59, 1959-60, 1965-66, 1997-98, 1999-00, 2001-02, 2013-14, 2015-16, 2016-17, 2017-18, 2021-22, 2023-24]
+    sources: *sources
+
+  # Titles either side of a rename, which should read as one honour.
+  - honour: fixture-first-division
+    recipient: fixture-club
+    editions: [1989-90, 1991-92]
+    sources: *sources
+  - honour: fixture-premier-league
+    recipient: fixture-club
+    participants: [{ person: fixture-transfer }]
+    editions: [2012-13]
+    sources: *sources
+
+  # The same player winning with a second club.
+  - honour: fixture-premier-league
+    recipient: fixture-rivals
+    participants: [{ person: fixture-transfer }]
+    editions: [2017-18]
+    sources: *sources
+
+  # Stripped, so it stays listed but leaves the totals.
+  - honour: fixture-award
+    recipient: fixture-transfer
+    representing: fixture-club
+    editions:
+      - "2014"
+      - label: "2016"
+        status: vacated
+        note: Title withdrawn.
+        statusEvents:
+          - { status: vacated, on: 2018-03-01, reason: Fixture ruling withdrew the award. }
+    sources: *sources
+
+  - honour: fixture-rugby-world-cup
+    recipient: fixture-nation
+    editions: ["2019"]
+    sources: *sources
+
+  - honour: fixture-darts-world
+    recipient: fixture-darts
+    editions: ["2020", "2021"]
+    sources: *sources
+
+  # Two rival champions for one year.
+  - honour: fixture-chess-world
+    recipient: fixture-chess
+    editions:
+      - { label: "2000", status: disputed, note: Rival bodies crowned different champions. }
+    sources: *sources
+  - honour: fixture-chess-world
+    recipient: fixture-chess-rival
+    editions:
+      - { label: "2000", status: disputed, note: Rival bodies crowned different champions. }
+    sources: *sources

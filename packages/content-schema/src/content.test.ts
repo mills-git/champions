@@ -1,0 +1,155 @@
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { countsTowardTotal, honourNameAt, resolveHonourFamily } from "./honours";
+import { editionYear, expandWins, loadContent } from "./load";
+import type { WinGroup } from "./schema";
+import { designFor, isFullySourced, validateContent } from "./validate";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const fixtures = loadContent(resolve(here, "../fixtures"));
+const real = loadContent(resolve(here, "../../../content"));
+
+const errors = (content: typeof fixtures) =>
+  validateContent(content).filter((issue) => issue.severity === "error");
+
+describe("editionYear", () => {
+  it.each([
+    ["2004-05", 2005],
+    ["1999-00", 2000],
+    ["1905", 1905],
+    ["2024", 2024],
+  ])("reads %s as %i", (label, year) => {
+    expect(editionYear(label)).toBe(year);
+  });
+
+  it("refuses a label it can't read", () => {
+    expect(() => editionYear("Spring 2020")).toThrow();
+  });
+});
+
+describe("expandWins", () => {
+  const base: WinGroup = { honour: "cup", recipient: "club", participants: [], editions: ["2020"], sources: [] };
+  const source = { source: "press", role: "independent" as const };
+
+  it("merges a club's row and a player's row for the same win", () => {
+    const wins = expandWins([
+      { ...base, sources: [source] },
+      { ...base, participants: [{ person: "ada", role: "player" }], sources: [source] },
+      { ...base, participants: [{ person: "ben", role: "player" }] },
+    ]);
+    expect(wins).toHaveLength(1);
+    expect(wins[0]?.participants.map((p) => p.person)).toEqual(["ada", "ben"]);
+    expect(wins[0]?.sources).toHaveLength(1);
+  });
+});
+
+describe("awkward fixtures", () => {
+  const win = (id: string) => fixtures.wins.find((w) => w.id === id);
+  const honour = (id: string) => fixtures.honours.find((h) => h.id === id)!;
+
+  it("has no content errors or warnings", () => {
+    expect(validateContent(fixtures)).toEqual([]);
+  });
+
+  it("gives a green jacket rather than a cup", () => {
+    expect(designFor(honour("fixture-masters"), "person", 2019)?.objectKind).toBe("jacket");
+  });
+
+  it("gives the team a trophy and the player a ring from one win", () => {
+    const bowl = honour("fixture-bowl");
+    expect(designFor(bowl, "team", 2005)?.objectKind).toBe("figurative");
+    expect(designFor(bowl, "person", 2005)?.objectKind).toBe("ring");
+    expect(win("fixture-gridiron:fixture-bowl:2005")?.participants[0]?.person).toBe("fixture-quarterback");
+  });
+
+  it("uses the name and design from the year of the win", () => {
+    const continental = honour("fixture-continental");
+    expect(honourNameAt(continental.names, 1956)).toBe("Fixture European Cup");
+    expect(honourNameAt(continental.names, 2024)).toBe("Fixture Champions League");
+    expect(designFor(continental, "team", 1956)?.id).toBe("fixture-continental-old");
+    expect(designFor(continental, "team", 2024)?.id).toBe("fixture-continental-new");
+  });
+
+  it("keeps 15 wins of one trophy as 15 rows", () => {
+    const wins = fixtures.wins.filter((w) => w.honour === "fixture-continental");
+    expect(wins).toHaveLength(15);
+    expect(new Set(wins.map((w) => w.id)).size).toBe(15);
+  });
+
+  it("counts old league titles toward the league that replaced them", () => {
+    const lineage = fixtures.honours.flatMap((h) =>
+      h.lineage.map((l) => ({ from: h.id, to: l.to, countsToward: l.countsToward })),
+    );
+    expect(resolveHonourFamily("fixture-first-division", lineage)).toBe("fixture-premier-league");
+    expect(resolveHonourFamily("fixture-award", lineage)).toBe("fixture-award");
+  });
+
+  it("removes vacated wins from totals but keeps them listed", () => {
+    const vacated = win("fixture-transfer:fixture-award:2016");
+    expect(vacated?.status).toBe("vacated");
+    expect(vacated && countsTowardTotal(vacated)).toBe(false);
+    expect(vacated?.statusEvents).toHaveLength(1);
+  });
+
+  it("gives a transferred player wins with both clubs", () => {
+    const recipients = fixtures.wins
+      .filter((w) => w.participants.some((p) => p.person === "fixture-transfer"))
+      .map((w) => w.recipient);
+    expect(new Set(recipients)).toEqual(new Set(["fixture-club", "fixture-rivals"]));
+  });
+
+  it("handles rugby, darts and disputed chess titles", () => {
+    expect(win("fixture-nation:fixture-rugby-world-cup:2019")).toBeDefined();
+    expect(win("fixture-darts:fixture-darts-world:2021")).toBeDefined();
+    expect(win("fixture-chess:fixture-chess-world:2000")?.status).toBe("disputed");
+    expect(win("fixture-chess-rival:fixture-chess-world:2000")?.status).toBe("disputed");
+  });
+});
+
+describe("validateContent", () => {
+  const withWin = (change: Partial<(typeof fixtures.wins)[number]>) => ({
+    ...fixtures,
+    wins: [{ ...fixtures.wins[0]!, ...change }],
+  });
+
+  it.each([
+    ["an unknown honour", { honour: "nope" }, "unknown honour"],
+    ["an unknown recipient", { recipient: "nope" }, "unknown recipient"],
+    ["no sources", { sources: [] }, "has no source"],
+    ["an unknown source", { sources: [{ source: "nope", role: "primary" as const }] }, "unknown source"],
+    ["a vacated win with no explanation", { status: "vacated" as const, statusEvents: [] }, "status event"],
+  ])("rejects %s", (_, change, message) => {
+    expect(errors(withWin(change)).map((e) => e.message).join()).toContain(message);
+  });
+
+  it("rejects a duplicate entity id", () => {
+    const content = { ...fixtures, people: [...fixtures.people, fixtures.people[0]!] };
+    expect(errors(content).some((e) => e.message.includes("duplicate"))).toBe(true);
+  });
+
+  it("warns when a fact has only one kind of source", () => {
+    expect(isFullySourced([{ source: "a", role: "independent" }])).toBe(false);
+    expect(isFullySourced([{ source: "a", role: "independent" }, { source: "b", role: "primary" }])).toBe(true);
+  });
+});
+
+describe("real content", () => {
+  const winsOf = (recipient: string) => real.wins.filter((w) => w.recipient === recipient);
+  const messiTeamWins = real.wins.filter((w) => w.participants.some((p) => p.person === "messi"));
+
+  it("has no content errors", () => {
+    expect(errors(real)).toEqual([]);
+  });
+
+  it("matches the totals stated by the sources", () => {
+    expect(winsOf("real-madrid")).toHaveLength(106);
+    expect(messiTeamWins).toHaveLength(47);
+    expect(winsOf("real-madrid").filter((w) => w.honour === "european-cup")).toHaveLength(15);
+    expect(winsOf("messi").filter((w) => w.honour === "ballon-dor")).toHaveLength(8);
+  });
+
+  it("gives every win a source", () => {
+    expect(real.wins.filter((w) => w.sources.length === 0)).toEqual([]);
+  });
+});

@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getEntityProfile } from "@champions/db";
+import { Profile } from "@/components/Profile";
+import { getDb } from "@/lib/db";
+import { SITE_NAME } from "@/lib/site";
+
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return [];
+}
+
+type Params = { params: Promise<{ slug: string }> };
+
+function ageOn(today: Date, bornOn: string) {
+  const born = new Date(bornOn);
+  const hadBirthday =
+    today.getMonth() > born.getMonth() ||
+    (today.getMonth() === born.getMonth() && today.getDate() >= born.getDate());
+  return today.getFullYear() - born.getFullYear() - (hadBirthday ? 0 : 1);
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params;
+  const profile = await getEntityProfile(getDb(), slug, "person");
+  return { title: profile ? `${profile.displayName} | ${SITE_NAME}` : SITE_NAME };
+}
+
+export default async function PlayerPage({ params }: Params) {
+  const { slug } = await params;
+  const profile = await getEntityProfile(getDb(), slug, "person");
+  if (!profile || profile.kind !== "person") notFound();
+
+  const { person, memberships } = profile;
+  const clubs = memberships
+    .map((m) => {
+      const years = m.fromYear === m.toYear ? `${m.fromYear}` : `${m.fromYear}–${m.toYear ?? "present"}`;
+      return `${m.team} (${years})`;
+    })
+    .join(", ");
+
+  return (
+    <Profile
+      name={profile.displayName}
+      sport={profile.sportName}
+      summary={profile.summary}
+      total={profile.total}
+      honours={profile.honours}
+      sources={profile.sources}
+      facts={[
+        { label: "Age", value: person.diedOn ? "Deceased" : ageOn(new Date(), person.bornOn) },
+        { label: "Nationality", value: person.nationality },
+        ...(person.position ? [{ label: "Position", value: person.position }] : []),
+        { label: "Teams", value: clubs },
+      ]}
+    />
+  );
+}

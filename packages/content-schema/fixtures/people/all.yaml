@@ -1,0 +1,28 @@
+people:
+  # Changes clubs, so one person's wins span two recipients.
+  - id: fixture-transfer
+    displayName: Tess Transfer
+    fullName: Tess Fixture Transfer
+    sport: football
+    bornOn: 1990-01-01
+    nationality: Fictional
+    featured: true
+    memberships:
+      - { team: fixture-club, fromYear: 2010, toYear: 2015 }
+      - { team: fixture-rivals, fromYear: 2015 }
+    sources: &sources
+      - { source: fixture-primary, role: primary }
+      - { source: fixture-independent, role: independent }
+  - { id: fixture-golfer, displayName: Gil Golfer, fullName: Gil Fixture Golfer, sport: golf, bornOn: 1985-01-01, nationality: Fictional, featured: true, sources: *sources }
+  - id: fixture-quarterback
+    displayName: Quinn Quarterback
+    fullName: Quinn Fixture Quarterback
+    sport: american-football
+    bornOn: 1980-01-01
+    nationality: Fictional
+    retired: true
+    memberships: [{ team: fixture-gridiron, fromYear: 2000, toYear: 2010 }]
+    sources: *sources
+  - { id: fixture-darts, displayName: Dee Darts, fullName: Dee Fixture Darts, sport: darts, bornOn: 1975-01-01, nationality: Fictional, sources: *sources }
+  - { id: fixture-chess, displayName: Cal Chess, fullName: Cal Fixture Chess, sport: chess, bornOn: 1970-01-01, nationality: Fictional, sources: *sources }
+  - { id: fixture-chess-rival, displayName: Rae Chess, fullName: Rae Fixture Chess, sport: chess, bornOn: 1971-01-01, nationality: Fictional, sources: *sources }

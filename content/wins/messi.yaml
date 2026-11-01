@@ -1,0 +1,118 @@
+# The 47 team wins here match the total stated by the source.
+wins:
+  - honour: la-liga
+    recipient: barcelona
+    participants: &messi [{ person: messi }]
+    editions: [2004-05, 2005-06, 2008-09, 2009-10, 2010-11, 2012-13, 2014-15, 2015-16, 2017-18, 2018-19]
+    sources: &achievements
+      - { source: wikipedia-messi-achievements, role: independent, locator: Club honours }
+  - honour: copa-del-rey
+    recipient: barcelona
+    participants: *messi
+    editions: [2008-09, 2011-12, 2014-15, 2015-16, 2016-17, 2017-18, 2020-21]
+    sources: *achievements
+  - honour: european-cup
+    recipient: barcelona
+    participants: *messi
+    editions: [2005-06, 2008-09, 2010-11, 2014-15]
+    sources: *achievements
+  - honour: supercopa-de-espana
+    recipient: barcelona
+    participants: *messi
+    editions: ["2006", "2009", "2010", "2011", "2013", "2016", "2018"]
+    sources: *achievements
+  - honour: uefa-super-cup
+    recipient: barcelona
+    participants: *messi
+    editions: ["2009", "2011", "2015"]
+    sources: *achievements
+  - honour: fifa-club-world-cup
+    recipient: barcelona
+    participants: *messi
+    editions: ["2009", "2011", "2015"]
+    sources: *achievements
+
+  - honour: ligue-1
+    recipient: paris-saint-germain
+    participants: *messi
+    editions: [2021-22, 2022-23]
+    sources: *achievements
+  - honour: trophee-des-champions
+    recipient: paris-saint-germain
+    participants: *messi
+    editions: ["2022"]
+    sources: *achievements
+
+  - honour: leagues-cup
+    recipient: inter-miami
+    participants: *messi
+    editions: ["2023"]
+    sources: *achievements
+  - honour: supporters-shield
+    recipient: inter-miami
+    participants: *messi
+    editions: ["2024"]
+    sources: *achievements
+  - honour: mls-cup
+    recipient: inter-miami
+    participants: *messi
+    editions: ["2025"]
+    sources: *achievements
+  - honour: campeones-cup
+    recipient: inter-miami
+    participants: *messi
+    editions: ["2026"]
+    sources: *achievements
+
+  - honour: fifa-world-cup
+    recipient: argentina
+    participants: *messi
+    editions: ["2022"]
+    sources: *achievements
+  - honour: copa-america
+    recipient: argentina
+    participants: *messi
+    editions: ["2021", "2024"]
+    sources: *achievements
+  - honour: finalissima
+    recipient: argentina
+    participants: *messi
+    editions: ["2022"]
+    sources: *achievements
+  - honour: olympic-football
+    recipient: argentina-u23
+    participants: *messi
+    editions: ["2008"]
+    sources: *achievements
+  - honour: fifa-u20-world-cup
+    recipient: argentina-u20
+    participants: *messi
+    editions: ["2005"]
+    sources: *achievements
+
+  - honour: ballon-dor
+    recipient: messi
+    editions: ["2009", "2010", "2011", "2012", "2015", "2019", "2021", "2023"]
+    sources: &individual
+      - { source: wikipedia-messi, role: independent, locator: Individual honours }
+  - honour: fifa-world-player
+    recipient: messi
+    editions: ["2009"]
+    sources: *individual
+  - honour: the-best-fifa-player
+    recipient: messi
+    editions: ["2019", "2022", "2023"]
+    sources: *individual
+  - honour: world-cup-golden-ball
+    recipient: messi
+    editions: ["2014", "2022"]
+    sources: *individual
+  - honour: european-golden-shoe
+    recipient: messi
+    editions: [2009-10, 2011-12, 2012-13, 2016-17, 2017-18, 2018-19]
+    sources: *individual
+  - honour: golden-boy
+    recipient: messi
+    editions: ["2005"]
+    sources:
+      - { source: wikipedia-messi-achievements, role: independent, locator: Individual awards }

@@ -11,10 +11,22 @@ pnpm install
 ```
 
 ```bash
+pnpm db:up
+```
+
+```bash
+pnpm db:migrate
+```
+
+```bash
+pnpm content:sync
+```
+
+```bash
 pnpm dev
 ```
 
-Then open <http://localhost:3000/spike> for the Phase 0 cabinet spike.
+Then open <http://localhost:3100>. Copy `apps/web/.env.example` to `apps/web/.env.local` first if you want the password gate on locally.
 
 ```bash
 pnpm test

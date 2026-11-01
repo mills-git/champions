@@ -4,28 +4,49 @@
 
 Champions is a brand-new web app: a social-style platform that showcases the trophies and achievements of famous sports people and teams, across all sports. Its signature feature is a 3D trophy cabinet for each player and team that users can walk around in.
 
-The starting point is `the project overview`. Nothing has been built, and the code will live in the current working directory (empty, not yet a git repo). The aim of this plan is to turn the overview into a long-lived roadmap for a real public product that one person can build part-time.
+The starting point is `the project overview`. Nothing has been built, and the code will live in the current working directory (empty, not yet a git repo). The aim of this plan is to turn the overview into a long-lived roadmap that one person can build part-time.
+
+**Updated 2026-11-01:** the app is now built privately first, to see how far the features and functionality can go. Going public is a later, deliberate decision rather than a phase on the way. See [Building privately](#building-privately).
 
 ### Decisions made
 
 | Area | Decision |
 |---|---|
-| Ambition | Real public site that starts small and may grow into a business |
+| Ambition | Private build first, focused on features and functionality. Going public stays possible but undecided |
 | Profiles | Curated professional players and teams only; users follow and idolise |
 | 3D experience | Free-walk first person, on desktop and mobile |
 | Trophy models | "Inspired originals": our own designs evoking each trophy, no logos, labelled factually. Swappable if licences are secured later |
 | Modelling | AI generation plus scripts, run by Claude. No Blender skill required |
+| 3D generator | Meshy, on a paid plan once a figurative model is needed. Tripo was reviewed and is the fallback |
 | Imagery | No photos on the homepage (3D-led hero). Wikimedia Commons portraits on profiles, each verified and attributed |
 | Stack | TypeScript, Next.js, React Three Fiber, PostgreSQL, object storage |
 | Capacity | Solo, part-time. Timings assume about 10 hours a week |
 
 ### Changes from the overview
 
-- **Match updates are deferred.** Followers get trophy updates at launch. Match updates need a licensed fixture feed, so they wait for a gated later phase.
-- **Launch covers 5 of the 8 sports.** The starting list has no rugby, darts or chess entities. The data model handles all 8 from day one, and the content comes in Phase 7.
+- **Match updates are deferred.** Followers get trophy updates first. Match updates need a fixture feed, so they come in Phase 7.
+- **The first build covers 5 of the 8 sports.** The starting list has no rugby, darts or chess entities. The data model handles all 8 from day one, and the content comes in Phase 7.
 - **Celebration photos are replaced for now.** The homepage uses cinematic 3D trophies, because standard editorial licences don't suit a permanent homepage.
 - **Retired players get "On this day" items.** Jordan, Brady, Rice and Federer will never win again, so following them would otherwise be silent.
 - **"Champions" is treated as a working title** until the checks below are done. It stays in one config value so a rename is cheap.
+
+## Building privately
+
+Private means the site sits behind a password, stays out of search engines and is shared only with people you choose.
+
+**What this removes for now:**
+- Legal review, name clearance and domain purchase
+- Privacy and compliance paperwork, such as the DPIA, ICO fee and Children's Code work
+- Vercel Pro, because the free Hobby plan suits a non-commercial private build
+- Hosted services we don't need yet, because PostgreSQL can run locally in Docker
+- Anti-abuse rules for idol rankings, which can be tested with seeded users
+
+**What stays, because adding it later would be expensive:**
+- Sources on every fact, and rights records on every model and image. Retrofitting these across 17 entities would be the costliest job if you later go public.
+- Inspired-original trophies, so that no 3D work has to be thrown away.
+- The fair use of names and portraits: no endorsement implied, and no crests or "official" wording.
+
+Being private lowers the legal risk but doesn't remove it. Anyone with access is still a real viewer, so keep the list small.
 
 ## Blender MCP: how it fits
 
@@ -35,7 +56,7 @@ Yes, it helps, but as a workshop rather than the production line.
 - **Blender MCP is for experiments and one-off fixes.** Claude can look at a model from several angles and adjust it, and anything that works gets captured into the scripts.
 - **Guardrails:** keep it on localhost, because its socket has no authentication and can run arbitrary Python. Start it only when needed, save work first and disable telemetry. Avoid its Sketchfab and `generate_3d` routes, which bypass our rights log.
 
-Blender needs installing. The MCP's docs don't confirm built-in decimation or glTF export, so Phase 2 uses Blender Python directly.
+Blender 5.2.3 is installed. The MCP is optional, because the scripts don't depend on it. Its docs don't confirm built-in decimation or glTF export, so Phase 2 uses Blender Python directly.
 
 ## Architecture
 
@@ -64,13 +85,13 @@ Raw 3D binaries live in object storage, not git.
 | Rendering | ISR for profiles with `revalidateTag` on publish, plus structured data for SEO |
 | 3D | React Three Fiber on WebGLRenderer. Nothing here needs WebGPU |
 | Scroll | GSAP ScrollTrigger |
-| Database | PostgreSQL on Neon (EU region), Drizzle ORM |
+| Database | PostgreSQL in Docker locally, Drizzle ORM. Neon (EU region) once it's hosted |
 | Auth | Better Auth with magic link and Google, Turnstile for bots |
-| Hosting | Vercel Pro (Hobby is non-commercial), with a spend cap |
+| Hosting | Local, then Vercel Hobby behind a password. Vercel Pro only if it goes public or commercial |
 | Assets | Cloudflare R2 and CDN (no egress fees) |
 | Email | Resend |
 
-Estimated cost is £40-70 a month at launch, plus Meshy in active months. Confirm prices when subscribing.
+The private build can run at close to zero cost, plus Meshy in active months. A public launch was estimated at £40-70 a month. Confirm prices when subscribing.
 
 ### Data model
 
@@ -136,16 +157,18 @@ Each phase ends in something usable. Phase 0 tests the riskiest assumption first
 
 | Phase | Time | Outcome | Done when |
 |---|---|---|---|
-| **0 Spike** | 3 wks | One room, three trophies (lathe, Meshy, ring), joystick, on a preview URL | 30fps for 5 minutes with no crash on a real mid-range Android and an iPhone; first load under 10s on 4G; 4 of 5 outsiders call it premium |
+| **0 Spike** | 3 wks | One room, three trophies, joystick, testable over home Wi-Fi | 30fps for 5 minutes with no crash on a real phone. No longer blocks Phase 1, but do it early, because a failure would reshape Phase 3 |
 | **1 Data** | 3 wks | Schema, YAML sync, Messi and Real Madrid profiles behind a password | Fixtures pass for the awkward cases plus one rugby, darts and chess case; Lighthouse mobile 90+; hours per entity measured |
 | **2 Pipeline** | 3 wks | 10 trophies through one command | Gates enforced; contact sheet looks like one family |
 | **3 Cabinet** | 4 wks | Generator, wings, fallback | Federer-scale and 100+ win cabinets meet budgets; keyboard path works |
-| **4 Launch** | 5 wks | Homepage, all 17 entities, public read-only site | Name cleared; legal review done; every fact and asset gated; error-report link live |
-| **5 Idols** | 2 wks | Accounts, Sporting Idol, rankings | Export and delete work; anti-abuse live |
+| **4 Full app** | 5 wks | Homepage, discovery and all 17 entities, behind the password | Every entity has a working profile and cabinet; every fact has a source |
+| **5 Idols** | 2 wks | Accounts, Sporting Idol, rankings | Rankings work correctly with seeded test users |
 | **6 Follows** | 2 wks | Inbox, digest, "On this day" | A test win notifies once; backfill notifies nobody |
-| **7 Growth** | Gated | Rugby, darts and chess, then fixtures | Fixtures only with 1,000+ weekly actives and a licensed feed |
+| **7 Expansion** | Open | Rugby, darts, chess, match updates and any new ideas | Picked by what proves most interesting; each idea gets its own small phase |
 
 That is about 22 weeks to the end of Phase 6, or about 5 months at 10 hours a week. Expect slippage, since curation hours are unmeasured until Phase 1.
+
+Going public isn't a phase. If you ever choose to, the [before going public](#before-going-public) list is the gate.
 
 **Deferred beyond this plan:** comments, user-made content, a native app, an admin UI, bespoke rooms and live data.
 
@@ -153,21 +176,28 @@ That is about 22 weeks to the end of Phase 6, or about 5 months at 10 hours a we
 
 ### Could change the plan
 
-- **Phase 0 fails on phones or looks cheap.** Stop and review together. Cut density first, and keep free-walk unless you decide otherwise.
-- **Legal advice rejects "inspired originals".** Evoking a distinctive sculptural trophy can still count as copying, and the World Cup and Ballon d'Or are the most exposed. Get a solicitor's review before Phase 4. Generic archetypes are the fallback.
+- **Phone performance fails.** Stop and review together. Cut density first, and keep free-walk unless you decide otherwise.
 - **Curation doesn't scale.** If Phase 1 shows too many hours per entity, cut to tier-1 honours.
-- **Meshy's terms disqualify it.** Paid plans are described as customer-owned, but a review reports a clause allowing training on generated models, which conflicts with the FAQ. Read and archive the current terms before Phase 0 generates anything. Purely AI-made models may also get thin copyright protection.
+- **Meshy doesn't suit.** Follow the checklist in `docs/legal/meshy-terms.md` before generating anything. If its quality or terms don't work out, Tripo is the fallback. Purely AI-made models may also get thin copyright protection.
 
-### Must be managed
+### While building privately
 
-- **Name:** "Champions" is descriptive and sits close to UEFA's marks. No on-point dispute was found. Search UKIPO, EUIPO and USPTO and check domains during Phases 0-1.
 - **Personality rights:** Commons licences clear copyright, not likeness. Michael Jordan has won damages over a supermarket ad. Imply no endorsement, keep portraits out of ads and sponsorship, and use no crests or "official" wording.
-- **Privacy (assumes a UK operator):** minimal data, EU hosting, DPIA, privacy notice, ICO fee, self-serve export and delete, PECR-compliant cookies and email. Consider a limited company before launch.
+- **Accuracy:** neutral wording on vacated titles and visible sources. No bulk scraping, because of database rights.
+- **Access:** keep the password on, keep search indexing off and don't hand the link around.
+
+### Before going public
+
+- **Legal review:** evoking a distinctive sculptural trophy can still count as copying, and the World Cup and Ballon d'Or are the most exposed. Get a solicitor's review. Generic archetypes are the fallback.
+- **Name:** "Champions" is descriptive and sits close to UEFA's marks. No on-point dispute was found. Search UKIPO, EUIPO and USPTO, then check domains.
+- **Privacy (assumes a UK operator):** minimal data, EU hosting, DPIA, privacy notice, ICO fee, self-serve export and delete, PECR-compliant cookies and email. Consider a limited company.
 - **Children:** require 13+ at signup, keep private defaults and run no behavioural ads. Check the Children's Code at the time.
 - **Online Safety Act:** stay read-only with no public usernames. Adding comments likely brings the site into scope.
-- **Accuracy and defamation:** neutral wording on vacated titles, visible sources, an error link and a correction log. No bulk scraping, because of database rights.
+- **Corrections:** add an error-report link and a correction log.
 - **Idol manipulation:** count verified accounts older than 24 hours, allow one change every 30 days, update tallies hourly, rank by sport and hide rankings until 500 votes.
-- **Cost:** set the Vercel spend cap, and keep manifests static.
+- **Cost:** move to Vercel Pro if needed, set a spend cap and keep manifests static.
+- **Licensed data:** check the licences on anything added in Phase 7, such as a fixture feed.
+- **Outsider test:** 4 of 5 people outside the project call the cabinet premium, and first load is under 10s on 4G.
 
 This plan flags legal issues but is not legal advice. Sports title counts and the budgets above are estimates to confirm as work proceeds.
 
@@ -181,14 +211,14 @@ Phase 0 starts with these:
 4. Build the spike room: three trophies, gold material, joystick and tier detection.
 5. Deploy to a preview URL for testing on real phones.
 
-Subscribing to Meshy or Vercel Pro, and buying a domain, are your calls, so I'll check with you before anything that costs money.
+Subscribing to Meshy, and any other spending, is your call, so I'll check with you before anything that costs money.
 
 ## Verification
 
-- **Phase 0:** on real devices (mid-range Android and iPhone), confirm 30fps for 5 minutes with no tab crash, record first load on throttled 4G, and collect verdicts from 5 outsiders. Desktop and mobile emulation alone doesn't count.
+- **Phase 0:** on a real phone, confirm 30fps for 5 minutes with no tab crash. Test on an iPhone and a mid-range Android if you can get hold of both. Desktop and mobile emulation alone doesn't count.
 - **Ongoing:** CI runs type checks, unit tests, content schema validation, migrations and asset gates. Fixtures cover the awkward cases: green jacket, rings, renamed tournaments, vacated titles, a transfer and 15 wins of one trophy.
 - **Each phase:** run its "done when" row end to end before moving on, and use the browser pane to check real pages.
-- **Before launch:** Lighthouse mobile 90+, a keyboard-only pass through the cabinet, a report that every published fact and asset has provenance and rights, and a tested takedown that falls back to an archetype.
+- **Before going public:** Lighthouse mobile 90+, a keyboard-only pass through the cabinet, a report that every published fact and asset has provenance and rights, and a tested takedown that falls back to an archetype.
 
 ## Sources
 

@@ -1,0 +1,255 @@
+import {
+  boolean,
+  date,
+  index,
+  integer,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  serial,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
+
+// IDs are stable slugs from the content files, so a re-sync always lands on the same row.
+// `removedAt` marks content taken out of git. Rows stay, because users will follow them later.
+
+export const entityKind = pgEnum("entity_kind", ["person", "team"]);
+export const teamKind = pgEnum("team_kind", ["club", "national", "franchise", "composite"]);
+export const honourCategory = pgEnum("honour_category", ["team", "individual"]);
+export const lineageKind = pgEnum("lineage_kind", ["rename", "merge", "split"]);
+export const objectKind = pgEnum("object_kind", [
+  "cup", "plate", "shield", "figurative", "ball", "ring", "jacket", "medal", "belt", "plaque",
+]);
+export const winStatus = pgEnum("win_status", ["valid", "vacated", "disputed", "shared"]);
+export const sourceRole = pgEnum("source_role", ["primary", "independent"]);
+export const factType = pgEnum("fact_type", ["person", "team", "win"]);
+export const assetStatus = pgEnum("asset_status", ["draft", "approved", "retired", "takedown"]);
+
+export const sport = pgTable("sport", {
+  id: text().primaryKey(),
+  name: text().notNull(),
+  parentId: text(),
+});
+
+export const entity = pgTable(
+  "entity",
+  {
+    id: text().primaryKey(),
+    kind: entityKind().notNull(),
+    sportId: text().notNull().references(() => sport.id),
+    displayName: text().notNull(),
+    isFeatured: boolean().notNull().default(false),
+    summary: text(),
+    removedAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [index("entity_featured_idx").on(t.isFeatured)],
+);
+
+export const person = pgTable("person", {
+  entityId: text().primaryKey().references(() => entity.id),
+  fullName: text().notNull(),
+  bornOn: date().notNull(),
+  diedOn: date(),
+  nationality: text().notNull(),
+  position: text(),
+  retired: boolean().notNull().default(false),
+});
+
+export const team = pgTable("team", {
+  entityId: text().primaryKey().references(() => entity.id),
+  teamKind: teamKind().notNull(),
+  country: text(),
+  city: text(),
+  foundedOn: date(),
+});
+
+export const teamNamePeriod = pgTable("team_name_period", {
+  id: serial().primaryKey(),
+  teamId: text().notNull().references(() => entity.id),
+  name: text().notNull(),
+  fromYear: integer(),
+  toYear: integer(),
+});
+
+export const teamManagerPeriod = pgTable("team_manager_period", {
+  id: serial().primaryKey(),
+  teamId: text().notNull().references(() => entity.id),
+  name: text().notNull(),
+  role: text().notNull(),
+  fromYear: integer().notNull(),
+  toYear: integer(),
+});
+
+export const membership = pgTable(
+  "membership",
+  {
+    id: serial().primaryKey(),
+    personId: text().notNull().references(() => entity.id),
+    teamId: text().notNull().references(() => entity.id),
+    fromYear: integer().notNull(),
+    toYear: integer(),
+  },
+  (t) => [index("membership_person_idx").on(t.personId)],
+);
+
+export const honour = pgTable("honour", {
+  id: text().primaryKey(),
+  sportId: text().notNull().references(() => sport.id),
+  category: honourCategory().notNull(),
+  tier: integer().notNull(),
+  removedAt: timestamp({ withTimezone: true }),
+});
+
+export const honourNamePeriod = pgTable("honour_name_period", {
+  id: serial().primaryKey(),
+  honourId: text().notNull().references(() => honour.id),
+  name: text().notNull(),
+  fromYear: integer(),
+  toYear: integer(),
+});
+
+export const honourLineage = pgTable(
+  "honour_lineage",
+  {
+    fromHonourId: text().notNull().references(() => honour.id),
+    toHonourId: text().notNull().references(() => honour.id),
+    kind: lineageKind().notNull(),
+    countsToward: boolean().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.fromHonourId, t.toHonourId] })],
+);
+
+export const edition = pgTable(
+  "edition",
+  {
+    id: text().primaryKey(),
+    honourId: text().notNull().references(() => honour.id),
+    label: text().notNull(),
+    year: integer().notNull(),
+    startOn: date(),
+    endOn: date(),
+  },
+  (t) => [index("edition_honour_idx").on(t.honourId)],
+);
+
+export const trophyDesign = pgTable("trophy_design", {
+  id: text().primaryKey(),
+  honourId: text().notNull().references(() => honour.id),
+  name: text().notNull(),
+  recipientKind: entityKind().notNull(),
+  objectKind: objectKind().notNull(),
+  placement: text().notNull(),
+  validFrom: integer(),
+  validTo: integer(),
+  removedAt: timestamp({ withTimezone: true }),
+});
+
+export const win = pgTable(
+  "win",
+  {
+    id: text().primaryKey(),
+    editionId: text().notNull().references(() => edition.id),
+    recipientEntityId: text().notNull().references(() => entity.id),
+    representingTeamId: text().references(() => entity.id),
+    result: text().notNull(),
+    status: winStatus().notNull(),
+    supersededByWinId: text(),
+    note: text(),
+    removedAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [index("win_recipient_idx").on(t.recipientEntityId)],
+);
+
+export const winParticipant = pgTable(
+  "win_participant",
+  {
+    winId: text().notNull().references(() => win.id),
+    personId: text().notNull().references(() => entity.id),
+    role: text().notNull(),
+    medalStatus: text(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.winId, t.personId] }),
+    index("win_participant_person_idx").on(t.personId),
+  ],
+);
+
+/** Append-only history. Sync adds new rows and never edits or deletes old ones. */
+export const winStatusEvent = pgTable("win_status_event", {
+  id: text().primaryKey(),
+  winId: text().notNull().references(() => win.id),
+  status: winStatus().notNull(),
+  occurredOn: date().notNull(),
+  reason: text().notNull(),
+});
+
+export const source = pgTable("source", {
+  id: text().primaryKey(),
+  publisher: text().notNull(),
+  title: text().notNull(),
+  url: text().notNull(),
+  retrievedOn: date().notNull(),
+  licence: text(),
+});
+
+export const factSource = pgTable(
+  "fact_source",
+  {
+    factType: factType().notNull(),
+    factId: text().notNull(),
+    sourceId: text().notNull().references(() => source.id),
+    role: sourceRole().notNull(),
+    locator: text(),
+    verifiedBy: text(),
+    verifiedOn: date(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.factType, t.factId, t.sourceId, t.role] }),
+    index("fact_source_fact_idx").on(t.factType, t.factId),
+  ],
+);
+
+export const asset = pgTable("asset", {
+  id: text().primaryKey(),
+  storageKey: text().notNull(),
+  sha256: text().notNull(),
+  triangles: integer(),
+  bytes: integer(),
+  status: assetStatus().notNull().default("draft"),
+});
+
+export const assetRights = pgTable("asset_rights", {
+  assetId: text().primaryKey().references(() => asset.id),
+  origin: text().notNull(),
+  tool: text(),
+  plan: text(),
+  termsSnapshot: text(),
+  prompt: text(),
+  licence: text(),
+  attribution: text(),
+  commercialOk: boolean().notNull().default(false),
+  expiresOn: date(),
+  reviewedBy: text(),
+});
+
+export const designAsset = pgTable(
+  "design_asset",
+  {
+    designId: text().notNull().references(() => trophyDesign.id),
+    assetId: text().notNull().references(() => asset.id),
+    /** Lower wins, so a licensed model can outrank an inspired one. */
+    priority: integer().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.designId, t.assetId] })],
+);
+
+export const entityImage = pgTable(
+  "entity_image",
+  {
+    entityId: text().notNull().references(() => entity.id),
+    assetId: text().notNull().references(() => asset.id),
+    role: text().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.entityId, t.assetId] })],
+);

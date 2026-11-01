@@ -1,0 +1,41 @@
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+
+.page h1 {
+  margin: 0 0 24px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 48px;
+  color: var(--gold-400);
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--navy-900);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.list a:hover,
+.list a:focus-visible {
+  border-color: var(--gold-400);
+}
+
+.list span {
+  color: var(--muted);
+}

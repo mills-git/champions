@@ -1,0 +1,131 @@
+import { and, getTableColumns, inArray, isNull, notInArray, sql } from "drizzle-orm";
+import type { PgColumn, PgTable } from "drizzle-orm/pg-core";
+import type { Content, FactSource } from "@champions/content-schema";
+import type { Db } from "./client";
+import * as t from "./schema";
+
+type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+
+const CHUNK = 500;
+
+function chunks<T>(rows: T[]): T[][] {
+  const batches: T[][] = [];
+  for (let i = 0; i < rows.length; i += CHUNK) batches.push(rows.slice(i, i + CHUNK));
+  return batches;
+}
+
+function snakeCase(key: string): string {
+  return key.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
+}
+
+/** Inserts or overwrites by primary key. A row that returns to the content files loses its tombstone. */
+async function upsert<T extends PgTable>(tx: Tx, table: T, rows: T["$inferInsert"][]) {
+  const columns = getTableColumns(table);
+  const primary = Object.values(columns).find((column) => column.primary);
+  if (!primary) throw new Error("upsert needs a single-column primary key");
+
+  const set: Record<string, unknown> = {};
+  for (const [key, column] of Object.entries(columns)) {
+    if (!column.primary) set[key] = sql.raw(`excluded."${snakeCase(key)}"`);
+  }
+  for (const batch of chunks(rows)) {
+    await tx.insert(table).values(batch).onConflictDoUpdate({ target: primary, set: set as never });
+  }
+}
+
+async function insertAll<T extends PgTable>(tx: Tx, table: T, rows: T["$inferInsert"][]) {
+  for (const batch of chunks(rows)) await tx.insert(table).values(batch);
+}
+
+async function tombstoneMissing(tx: Tx, table: PgTable, id: PgColumn, removedAt: PgColumn, keep: string[]) {
+  const live = isNull(removedAt);
+  await tx
+    .update(table)
+    .set({ removedAt: new Date() } as never)
+    .where(keep.length > 0 ? and(live, notInArray(id, keep)) : live);
+}
+
+function factSourceRow(source: FactSource) {
+  return {
+    sourceId: source.source,
+    role: source.role,
+    locator: source.locator ?? null,
+    verifiedBy: source.verifiedBy ?? null,
+    verifiedOn: source.verifiedOn ?? null,
+  };
+}
+
+/**
+ * Makes the content tables match the content files, in one transaction.
+ * It only touches content tables, so user data is never at risk.
+ */
+export async function syncContent(db: Db, content: Content) {
+  const { sports, sources, honours, people, teams, wins } = content;
+
+  const entities = [
+    ...people.map((p) => ({ id: p.id, kind: "person" as const, sportId: p.sport, displayName: p.displayName, isFeatured: p.featured, summary: p.summary ?? null, removedAt: null })),
+    ...teams.map((x) => ({ id: x.id, kind: "team" as const, sportId: x.sport, displayName: x.displayName, isFeatured: x.featured, summary: x.summary ?? null, removedAt: null })),
+  ];
+  const designs = honours.flatMap((h) =>
+    h.designs.map((d) => ({ id: d.id, honourId: h.id, name: d.name, recipientKind: d.recipientKind, objectKind: d.objectKind, placement: d.placement, validFrom: d.validFrom ?? null, validTo: d.validTo ?? null, removedAt: null })),
+  );
+  const editions = new Map(
+    wins.map((w) => [w.editionId, { id: w.editionId, honourId: w.honour, label: w.label, year: w.year, startOn: w.startOn ?? null, endOn: w.endOn ?? null }]),
+  );
+  const winRows = wins.map((w) => ({ id: w.id, editionId: w.editionId, recipientEntityId: w.recipient, representingTeamId: w.representing ?? null, result: w.result, status: w.status, supersededByWinId: w.supersededBy ?? null, note: w.note ?? null, removedAt: null }));
+
+  const entityIds = entities.map((e) => e.id);
+  const honourIds = honours.map((h) => h.id);
+  const winIds = winRows.map((w) => w.id);
+
+  await db.transaction(async (tx) => {
+    await upsert(tx, t.sport, sports.map((s) => ({ id: s.id, name: s.name, parentId: s.parent ?? null })));
+    await upsert(tx, t.source, sources.map((s) => ({ ...s, licence: s.licence ?? null })));
+
+    await upsert(tx, t.entity, entities);
+    await tombstoneMissing(tx, t.entity, t.entity.id, t.entity.removedAt, entityIds);
+    await upsert(tx, t.person, people.map((p) => ({ entityId: p.id, fullName: p.fullName, bornOn: p.bornOn, diedOn: p.diedOn ?? null, nationality: p.nationality, position: p.position ?? null, retired: p.retired })));
+    await upsert(tx, t.team, teams.map((x) => ({ entityId: x.id, teamKind: x.teamKind, country: x.country ?? null, city: x.city ?? null, foundedOn: x.foundedOn ?? null })));
+
+    await upsert(tx, t.honour, honours.map((h) => ({ id: h.id, sportId: h.sport, category: h.category, tier: h.tier, removedAt: null })));
+    await tombstoneMissing(tx, t.honour, t.honour.id, t.honour.removedAt, honourIds);
+    await upsert(tx, t.trophyDesign, designs);
+    await tombstoneMissing(tx, t.trophyDesign, t.trophyDesign.id, t.trophyDesign.removedAt, designs.map((d) => d.id));
+
+    await upsert(tx, t.edition, [...editions.values()]);
+    await upsert(tx, t.win, winRows);
+    await tombstoneMissing(tx, t.win, t.win.id, t.win.removedAt, winIds);
+
+    // Child rows mean nothing on their own and nothing refers to them, so rebuild them.
+    if (entityIds.length > 0) {
+      await tx.delete(t.teamNamePeriod).where(inArray(t.teamNamePeriod.teamId, entityIds));
+      await tx.delete(t.teamManagerPeriod).where(inArray(t.teamManagerPeriod.teamId, entityIds));
+      await tx.delete(t.membership).where(inArray(t.membership.personId, entityIds));
+    }
+    if (honourIds.length > 0) {
+      await tx.delete(t.honourNamePeriod).where(inArray(t.honourNamePeriod.honourId, honourIds));
+      await tx.delete(t.honourLineage).where(inArray(t.honourLineage.fromHonourId, honourIds));
+    }
+    if (winIds.length > 0) {
+      await tx.delete(t.winParticipant).where(inArray(t.winParticipant.winId, winIds));
+    }
+    await tx.delete(t.factSource);
+
+    await insertAll(tx, t.teamNamePeriod, teams.flatMap((x) => x.names.map((n) => ({ teamId: x.id, name: n.name, fromYear: n.fromYear ?? null, toYear: n.toYear ?? null }))));
+    await insertAll(tx, t.teamManagerPeriod, teams.flatMap((x) => x.managers.map((m) => ({ teamId: x.id, name: m.name, role: m.role, fromYear: m.fromYear, toYear: m.toYear ?? null }))));
+    await insertAll(tx, t.membership, people.flatMap((p) => p.memberships.map((m) => ({ personId: p.id, teamId: m.team, fromYear: m.fromYear, toYear: m.toYear ?? null }))));
+    await insertAll(tx, t.honourNamePeriod, honours.flatMap((h) => h.names.map((n) => ({ honourId: h.id, name: n.name, fromYear: n.fromYear ?? null, toYear: n.toYear ?? null }))));
+    await insertAll(tx, t.honourLineage, honours.flatMap((h) => h.lineage.map((l) => ({ fromHonourId: h.id, toHonourId: l.to, kind: l.kind, countsToward: l.countsToward }))));
+    await insertAll(tx, t.winParticipant, wins.flatMap((w) => w.participants.map((p) => ({ winId: w.id, personId: p.person, role: p.role, medalStatus: p.medalStatus ?? null }))));
+    await insertAll(tx, t.factSource, [
+      ...people.flatMap((p) => p.sources.map((s) => ({ factType: "person" as const, factId: p.id, ...factSourceRow(s) }))),
+      ...teams.flatMap((x) => x.sources.map((s) => ({ factType: "team" as const, factId: x.id, ...factSourceRow(s) }))),
+      ...wins.flatMap((w) => w.sources.map((s) => ({ factType: "win" as const, factId: w.id, ...factSourceRow(s) }))),
+    ]);
+
+    const events = wins.flatMap((w) =>
+      w.statusEvents.map((e) => ({ id: `${w.id}:${e.on}:${e.status}`, winId: w.id, status: e.status, occurredOn: e.on, reason: e.reason })),
+    );
+    if (events.length > 0) await tx.insert(t.winStatusEvent).values(events).onConflictDoNothing();
+  });
+}

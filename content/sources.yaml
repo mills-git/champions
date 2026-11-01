@@ -1,0 +1,24 @@
+sources:
+  - id: wikipedia-real-madrid
+    publisher: Wikipedia
+    title: Real Madrid CF
+    url: https://en.wikipedia.org/wiki/Real_Madrid_CF
+    retrievedOn: 2026-11-01
+    licence: CC BY-SA 4.0
+  - id: wikipedia-messi
+    publisher: Wikipedia
+    title: Lionel Messi
+    url: https://en.wikipedia.org/wiki/Lionel_Messi
+    retrievedOn: 2026-11-01
+    licence: CC BY-SA 4.0
+  - id: wikipedia-messi-achievements
+    publisher: Wikipedia
+    title: List of career achievements by Lionel Messi
+    url: https://en.wikipedia.org/wiki/List_of_career_achievements_by_Lionel_Messi
+    retrievedOn: 2026-11-01
+    licence: CC BY-SA 4.0
+  - id: arab-news-mourinho-2026
+    publisher: Arab News
+    title: Mourinho named Real Madrid coach on three-year deal
+    url: https://www.arabnews.com/node/2646821/amp
+    retrievedOn: 2026-11-01

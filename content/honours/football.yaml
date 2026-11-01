@@ -1,0 +1,252 @@
+# Design names describe our own inspired originals, not the real trophies.
+honours:
+  - id: fifa-world-cup
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: FIFA World Cup }]
+    designs:
+      - { id: fifa-world-cup-team, name: Gilded globe figure, recipientKind: team, objectKind: figurative }
+
+  - id: european-cup
+    sport: football
+    category: team
+    tier: 1
+    names:
+      - { name: European Cup, toYear: 1992 }
+      - { name: UEFA Champions League, fromYear: 1993 }
+    designs:
+      - { id: european-cup-team, name: Tall silver two-handled cup, recipientKind: team, objectKind: cup }
+
+  - id: copa-america
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: Copa América }]
+    designs:
+      - { id: copa-america-team, name: Tiered silver cup, recipientKind: team, objectKind: cup }
+
+  - id: olympic-football
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: Olympic Games football tournament }]
+    designs:
+      - { id: olympic-football-team, name: Gold medal, recipientKind: team, objectKind: medal }
+
+  - id: fifa-club-world-cup
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: FIFA Club World Cup }]
+    designs:
+      - { id: fifa-club-world-cup-team, name: Gold spiral figure, recipientKind: team, objectKind: figurative }
+
+  - id: intercontinental-cup
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: Intercontinental Cup }]
+    designs:
+      - { id: intercontinental-cup-team, name: Silver club cup, recipientKind: team, objectKind: cup }
+
+  - id: fifa-intercontinental-cup
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: FIFA Intercontinental Cup }]
+    designs:
+      - { id: fifa-intercontinental-cup-team, name: Gold club cup, recipientKind: team, objectKind: cup }
+
+  - id: la-liga
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: La Liga }]
+    designs:
+      - { id: la-liga-team, name: Silver league cup, recipientKind: team, objectKind: cup }
+
+  - id: ligue-1
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: Ligue 1 }]
+    designs:
+      - { id: ligue-1-team, name: Silver hexagon trophy, recipientKind: team, objectKind: shield }
+
+  - id: mls-cup
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: MLS Cup }]
+    designs:
+      - { id: mls-cup-team, name: Gold league cup, recipientKind: team, objectKind: cup }
+
+  - id: uefa-cup
+    sport: football
+    category: team
+    tier: 2
+    names:
+      - { name: UEFA Cup, toYear: 2009 }
+      - { name: UEFA Europa League, fromYear: 2010 }
+    designs:
+      - { id: uefa-cup-team, name: Silver flared cup, recipientKind: team, objectKind: cup }
+
+  - id: uefa-super-cup
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: UEFA Super Cup }]
+    designs:
+      - { id: uefa-super-cup-team, name: Silver tapered cup, recipientKind: team, objectKind: cup }
+
+  - id: copa-del-rey
+    sport: football
+    category: team
+    tier: 2
+    names:
+      - { name: Copa del Rey, toYear: 1931 }
+      - { name: Copa del Presidente de la República, fromYear: 1932, toYear: 1936 }
+      - { name: Copa del Generalísimo, fromYear: 1939, toYear: 1976 }
+      - { name: Copa del Rey, fromYear: 1977 }
+    designs:
+      - { id: copa-del-rey-team, name: Domed silver cup, recipientKind: team, objectKind: cup }
+
+  - id: finalissima
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: Finalissima }]
+    designs:
+      - { id: finalissima-team, name: Gold-and-silver winners' cup, recipientKind: team, objectKind: cup }
+
+  - id: fifa-u20-world-cup
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: FIFA U-20 World Cup }]
+    designs:
+      - { id: fifa-u20-world-cup-team, name: Gold youth figure, recipientKind: team, objectKind: figurative }
+
+  - id: supporters-shield
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: Supporters' Shield }]
+    designs:
+      - { id: supporters-shield-team, name: Silver shield, recipientKind: team, objectKind: shield }
+
+  - id: leagues-cup
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: Leagues Cup }]
+    designs:
+      - { id: leagues-cup-team, name: Gold continental cup, recipientKind: team, objectKind: cup }
+
+  - id: latin-cup
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: Latin Cup }]
+    designs:
+      - { id: latin-cup-team, name: Slim silver cup, recipientKind: team, objectKind: cup }
+
+  - id: ibero-american-cup
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: Ibero-American Cup }]
+    designs:
+      - { id: ibero-american-cup-team, name: Silver bowl, recipientKind: team, objectKind: cup }
+
+  - id: supercopa-de-espana
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Supercopa de España }]
+    designs:
+      - { id: supercopa-de-espana-team, name: Slim gold cup, recipientKind: team, objectKind: cup }
+
+  - id: copa-de-la-liga
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Copa de la Liga }]
+    designs:
+      - { id: copa-de-la-liga-team, name: Small silver cup, recipientKind: team, objectKind: cup }
+
+  - id: copa-eva-duarte
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Copa Eva Duarte }]
+    designs:
+      - { id: copa-eva-duarte-team, name: Small silver urn, recipientKind: team, objectKind: cup }
+
+  - id: trophee-des-champions
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Trophée des Champions }]
+    designs:
+      - { id: trophee-des-champions-team, name: Gold star trophy, recipientKind: team, objectKind: plate }
+
+  - id: campeones-cup
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Campeones Cup }]
+    designs:
+      - { id: campeones-cup-team, name: Gold rimmed cup, recipientKind: team, objectKind: cup }
+
+  - id: ballon-dor
+    sport: football
+    category: individual
+    tier: 1
+    names:
+      - { name: Ballon d'Or, toYear: 2009 }
+      - { name: FIFA Ballon d'Or, fromYear: 2010, toYear: 2015 }
+      - { name: Ballon d'Or, fromYear: 2016 }
+    designs:
+      - { id: ballon-dor-person, name: Golden ball, recipientKind: person, objectKind: ball }
+
+  - id: fifa-world-player
+    sport: football
+    category: individual
+    tier: 1
+    names: [{ name: FIFA World Player of the Year }]
+    designs:
+      - { id: fifa-world-player-person, name: Gold world figure, recipientKind: person, objectKind: figurative }
+
+  - id: the-best-fifa-player
+    sport: football
+    category: individual
+    tier: 1
+    names: [{ name: The Best FIFA Men's Player }]
+    designs:
+      - { id: the-best-fifa-player-person, name: Gold football figure, recipientKind: person, objectKind: figurative }
+
+  - id: world-cup-golden-ball
+    sport: football
+    category: individual
+    tier: 2
+    names: [{ name: FIFA World Cup Golden Ball }]
+    designs:
+      - { id: world-cup-golden-ball-person, name: Small golden ball, recipientKind: person, objectKind: ball }
+
+  - id: european-golden-shoe
+    sport: football
+    category: individual
+    tier: 2
+    names: [{ name: European Golden Shoe }]
+    designs:
+      - { id: european-golden-shoe-person, name: Golden boot, recipientKind: person, objectKind: figurative }
+
+  - id: golden-boy
+    sport: football
+    category: individual
+    tier: 3
+    names: [{ name: Golden Boy }]
+    designs:
+      - { id: golden-boy-person, name: Gold plaque, recipientKind: person, objectKind: plaque }

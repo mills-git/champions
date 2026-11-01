@@ -1,0 +1,19 @@
+people:
+  - id: messi
+    displayName: Lionel Messi
+    fullName: Lionel Andrés Messi
+    sport: football
+    bornOn: 1987-06-24
+    nationality: Argentine
+    position: Forward
+    featured: true
+    summary: Eight-time Ballon d'Or winner and 2022 World Cup champion, now captain of Inter Miami.
+    memberships:
+      - { team: barcelona, fromYear: 2004, toYear: 2021 }
+      - { team: paris-saint-germain, fromYear: 2021, toYear: 2023 }
+      - { team: inter-miami, fromYear: 2023 }
+      - { team: argentina-u20, fromYear: 2004, toYear: 2005 }
+      - { team: argentina-u23, fromYear: 2008, toYear: 2008 }
+      - { team: argentina, fromYear: 2005 }
+    sources:
+      - { source: wikipedia-messi, role: independent, locator: Lead and infobox }

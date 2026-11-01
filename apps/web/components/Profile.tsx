@@ -1,0 +1,58 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import type { HonourGroup } from "@champions/db";
+import { Honours } from "./Honours";
+import styles from "./Profile.module.css";
+
+type Props = {
+  name: string;
+  sport: string;
+  summary: string | null;
+  facts: { label: string; value: ReactNode }[];
+  total: number;
+  honours: HonourGroup[];
+  sources: { publisher: string; title: string; url: string }[];
+};
+
+export function Profile({ name, sport, summary, facts, total, honours, sources }: Props) {
+  return (
+    <main className={styles.page}>
+      <nav className={styles.nav}>
+        <Link href="/">All champions</Link>
+      </nav>
+      <header className={styles.header}>
+        <p className={styles.sport}>{sport}</p>
+        <h1>{name}</h1>
+        {summary && <p className={styles.summary}>{summary}</p>}
+        <div className={styles.total}>
+          <strong>{total}</strong>
+          <span>honours</span>
+        </div>
+        <Link className={styles.cabinet} href="/spike">
+          Walk the cabinet prototype
+        </Link>
+      </header>
+      <dl className={styles.facts}>
+        {facts.map((fact) => (
+          <div key={fact.label}>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <Honours honours={honours} />
+      <footer className={styles.sources}>
+        <h2>Sources</h2>
+        <ul>
+          {sources.map((source) => (
+            <li key={source.url}>
+              <a href={source.url} rel="noreferrer">
+                {source.publisher}: {source.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </footer>
+    </main>
+  );
+}

@@ -3,13 +3,14 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --hostname 0.0.0.0",
+    "dev": "next dev --hostname 0.0.0.0 --port 3100",
     "build": "next build",
-    "start": "next start",
+    "start": "next start --port 3100",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@champions/cabinet-viewer": "workspace:*",
+    "@champions/db": "workspace:*",
     "next": "16.4.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

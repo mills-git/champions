@@ -1,0 +1,18 @@
+teams:
+  - id: fixture-club
+    displayName: Fixture Club
+    sport: football
+    teamKind: club
+    featured: true
+    names:
+      - { name: Fixture Town, toYear: 1959 }
+      - { name: Fixture Club, fromYear: 1960 }
+    managers:
+      - { name: Past Manager, fromYear: 2010, toYear: 2020 }
+      - { name: Current Manager, role: Head coach, fromYear: 2021 }
+    sources: &sources
+      - { source: fixture-primary, role: primary }
+      - { source: fixture-independent, role: independent }
+  - { id: fixture-rivals, displayName: Fixture Rivals, sport: football, teamKind: club }
+  - { id: fixture-gridiron, displayName: Fixture Gridiron, sport: american-football, teamKind: franchise }
+  - { id: fixture-nation, displayName: Fixture Nation, sport: rugby-union, teamKind: national, sources: *sources }

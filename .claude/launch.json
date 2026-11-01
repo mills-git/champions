@@ -5,13 +5,13 @@
       "name": "web",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["dev"],
-      "port": 3000
+      "port": 3100
     },
     {
       "name": "web-prod",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "@champions/web", "start"],
-      "port": 3000
+      "port": 3100
     }
   ]
 }

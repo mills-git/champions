@@ -1,0 +1,203 @@
+import { and, asc, desc, eq, inArray, isNull, or, sql } from "drizzle-orm";
+import { countsTowardTotal, honourNameAt, resolveHonourFamily } from "@champions/content-schema";
+import type { Db } from "./client";
+import * as t from "./schema";
+
+export type HonourEdition = {
+  winId: string;
+  label: string;
+  year: number;
+  /** The name at the time, such as "European Cup" for a 1956 win. */
+  nameAtTime: string;
+  status: (typeof t.winStatus.enumValues)[number];
+  note: string | null;
+  counted: boolean;
+  /** A player's club when the trophy was won by a team. */
+  through: string | null;
+};
+
+export type HonourGroup = {
+  honourId: string;
+  name: string;
+  tier: number;
+  category: (typeof t.honourCategory.enumValues)[number];
+  objectKinds: string[];
+  count: number;
+  editions: HonourEdition[];
+};
+
+export type WinRow = {
+  winId: string;
+  honourId: string;
+  tier: number;
+  category: HonourGroup["category"];
+  label: string;
+  year: number;
+  status: HonourEdition["status"];
+  note: string | null;
+  supersededByWinId: string | null;
+  through: string | null;
+};
+
+type HonourMeta = {
+  names: Map<string, { name: string; fromYear: number | null; toYear: number | null }[]>;
+  lineage: { from: string; to: string; countsToward: boolean }[];
+  designKinds: Map<string, string[]>;
+};
+
+/** Groups wins into one row per honour family, so a renamed competition reads as one line. */
+export function groupHonours(rows: WinRow[], meta: HonourMeta): HonourGroup[] {
+  const groups = new Map<string, HonourGroup>();
+
+  for (const row of rows) {
+    const family = resolveHonourFamily(row.honourId, meta.lineage);
+    const familyNames = meta.names.get(family) ?? [];
+    const ownNames = meta.names.get(row.honourId) ?? familyNames;
+    const group = groups.get(family) ?? {
+      honourId: family,
+      name: honourNameAt(familyNames, new Date().getFullYear()),
+      tier: row.tier,
+      category: row.category,
+      objectKinds: meta.designKinds.get(family) ?? [],
+      count: 0,
+      editions: [],
+    };
+    const counted = countsTowardTotal({
+      status: row.status,
+      supersededBy: row.supersededByWinId ?? undefined,
+    });
+    group.editions.push({
+      winId: row.winId,
+      label: row.label,
+      year: row.year,
+      nameAtTime: honourNameAt(ownNames, row.year),
+      status: row.status,
+      note: row.note,
+      counted,
+      through: row.through,
+    });
+    if (counted) group.count += 1;
+    groups.set(family, group);
+  }
+
+  for (const group of groups.values()) group.editions.sort((a, b) => b.year - a.year);
+  return [...groups.values()].sort(
+    (a, b) => a.tier - b.tier || b.count - a.count || a.name.localeCompare(b.name),
+  );
+}
+
+async function loadHonourMeta(db: Db): Promise<HonourMeta> {
+  const [lineage, namePeriods, designs] = await Promise.all([
+    db.select().from(t.honourLineage),
+    db.select().from(t.honourNamePeriod),
+    db
+      .selectDistinct({ honourId: t.trophyDesign.honourId, objectKind: t.trophyDesign.objectKind })
+      .from(t.trophyDesign)
+      .where(isNull(t.trophyDesign.removedAt)),
+  ]);
+
+  const names: HonourMeta["names"] = new Map();
+  for (const period of namePeriods) {
+    names.set(period.honourId, [...(names.get(period.honourId) ?? []), period]);
+  }
+  const designKinds: HonourMeta["designKinds"] = new Map();
+  for (const design of designs) {
+    designKinds.set(design.honourId, [...(designKinds.get(design.honourId) ?? []), design.objectKind]);
+  }
+  return {
+    names,
+    designKinds,
+    lineage: lineage.map((l) => ({ from: l.fromHonourId, to: l.toHonourId, countsToward: l.countsToward })),
+  };
+}
+
+export async function getFeaturedEntities(db: Db) {
+  return db
+    .select({
+      id: t.entity.id,
+      kind: t.entity.kind,
+      displayName: t.entity.displayName,
+      sportName: t.sport.name,
+    })
+    .from(t.entity)
+    .innerJoin(t.sport, eq(t.sport.id, t.entity.sportId))
+    .where(and(eq(t.entity.isFeatured, true), isNull(t.entity.removedAt)))
+    .orderBy(asc(t.entity.displayName));
+}
+
+export async function getEntityProfile(db: Db, id: string, kind: "person" | "team") {
+  const [base] = await db
+    .select({
+      id: t.entity.id,
+      kind: t.entity.kind,
+      displayName: t.entity.displayName,
+      summary: t.entity.summary,
+      sportName: t.sport.name,
+    })
+    .from(t.entity)
+    .innerJoin(t.sport, eq(t.sport.id, t.entity.sportId))
+    .where(and(eq(t.entity.id, id), eq(t.entity.kind, kind), eq(t.entity.isFeatured, true), isNull(t.entity.removedAt)));
+  if (!base) return null;
+
+  const rows = await db
+    .select({
+      winId: t.win.id,
+      honourId: t.honour.id,
+      tier: t.honour.tier,
+      category: t.honour.category,
+      label: t.edition.label,
+      year: t.edition.year,
+      status: t.win.status,
+      note: t.win.note,
+      supersededByWinId: t.win.supersededByWinId,
+      recipientId: t.win.recipientEntityId,
+      recipientName: t.entity.displayName,
+    })
+    .from(t.win)
+    .innerJoin(t.edition, eq(t.edition.id, t.win.editionId))
+    .innerJoin(t.honour, eq(t.honour.id, t.edition.honourId))
+    .innerJoin(t.entity, eq(t.entity.id, t.win.recipientEntityId))
+    .leftJoin(t.winParticipant, and(eq(t.winParticipant.winId, t.win.id), eq(t.winParticipant.personId, id)))
+    .where(and(isNull(t.win.removedAt), or(eq(t.win.recipientEntityId, id), sql`${t.winParticipant.personId} is not null`)))
+    .orderBy(desc(t.edition.year));
+
+  const winRows: WinRow[] = rows.map((row) => ({
+    ...row,
+    through: row.recipientId === id ? null : row.recipientName,
+  }));
+  const honours = groupHonours(winRows, await loadHonourMeta(db));
+
+  const sourceRows = await db
+    .selectDistinct({ publisher: t.source.publisher, title: t.source.title, url: t.source.url })
+    .from(t.factSource)
+    .innerJoin(t.source, eq(t.source.id, t.factSource.sourceId))
+    .where(
+      or(
+        and(eq(t.factSource.factType, kind), eq(t.factSource.factId, id)),
+        winRows.length > 0
+          ? and(eq(t.factSource.factType, "win"), inArray(t.factSource.factId, winRows.map((row) => row.winId)))
+          : undefined,
+      ),
+    );
+
+  const total = honours.reduce((sum, group) => sum + group.count, 0);
+
+  if (kind === "person") {
+    const [person] = await db.select().from(t.person).where(eq(t.person.entityId, id));
+    const memberships = await db
+      .select({ team: t.entity.displayName, fromYear: t.membership.fromYear, toYear: t.membership.toYear })
+      .from(t.membership)
+      .innerJoin(t.entity, eq(t.entity.id, t.membership.teamId))
+      .where(eq(t.membership.personId, id))
+      .orderBy(asc(t.membership.fromYear));
+    return { ...base, kind: "person" as const, person: person!, memberships, honours, total, sources: sourceRows };
+  }
+
+  const [team] = await db.select().from(t.team).where(eq(t.team.entityId, id));
+  const managers = await db
+    .select()
+    .from(t.teamManagerPeriod)
+    .where(eq(t.teamManagerPeriod.teamId, id))
+    .orderBy(desc(t.teamManagerPeriod.fromYear));
+  return { ...base, kind: "team" as const, team: team!, managers, honours, total, sources: sourceRows };
+}

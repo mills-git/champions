@@ -1,0 +1,26 @@
+teams:
+  - id: real-madrid
+    displayName: Real Madrid
+    sport: football
+    teamKind: club
+    country: Spain
+    city: Madrid
+    foundedOn: 1902-03-06
+    featured: true
+    summary: Founded in 1902, Real Madrid have won more European Cups than any other club, with 15.
+    names:
+      - { name: Madrid Football Club, fromYear: 1902, toYear: 1920 }
+      - { name: Real Madrid, fromYear: 1920 }
+    managers:
+      - { name: José Mourinho, role: Head coach, fromYear: 2026 }
+    sources:
+      - { source: wikipedia-real-madrid, role: independent, locator: Lead and infobox }
+      - { source: arab-news-mourinho-2026, role: independent, locator: Head coach appointment }
+
+  # Context teams give a player's wins somewhere to belong, without a profile of their own.
+  - { id: barcelona, displayName: Barcelona, sport: football, teamKind: club, country: Spain, city: Barcelona }
+  - { id: paris-saint-germain, displayName: Paris Saint-Germain, sport: football, teamKind: club, country: France, city: Paris }
+  - { id: inter-miami, displayName: Inter Miami, sport: football, teamKind: club, country: United States, city: Miami }
+  - { id: argentina, displayName: Argentina, sport: football, teamKind: national, country: Argentina }
+  - { id: argentina-u23, displayName: Argentina U23, sport: football, teamKind: national, country: Argentina }
+  - { id: argentina-u20, displayName: Argentina U20, sport: football, teamKind: national, country: Argentina }

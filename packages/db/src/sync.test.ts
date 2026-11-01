@@ -1,0 +1,146 @@
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { count, eq, isNotNull } from "drizzle-orm";
+import type { PgTable } from "drizzle-orm/pg-core";
+import postgres from "postgres";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { loadContent, type Content } from "@champions/content-schema";
+import { createDb, databaseUrl } from "./client";
+import { runMigrations } from "./migrate";
+import { getEntityProfile, getFeaturedEntities } from "./queries";
+import * as t from "./schema";
+import { syncContent } from "./sync";
+
+const TEST_DATABASE = "champions_test";
+const here = dirname(fileURLToPath(import.meta.url));
+const fixtures = loadContent(resolve(here, "../../content-schema/fixtures"));
+
+const adminUrl = databaseUrl();
+const testUrl = adminUrl.replace(/\/[^/]+$/, `/${TEST_DATABASE}`);
+
+let handle: ReturnType<typeof createDb>;
+
+beforeAll(async () => {
+  const admin = postgres(adminUrl, { max: 1, onnotice: () => {} });
+  await admin.unsafe(`drop database if exists ${TEST_DATABASE} with (force)`);
+  await admin.unsafe(`create database ${TEST_DATABASE}`);
+  await admin.end();
+
+  handle = createDb(testUrl);
+  await runMigrations(handle.db);
+  await syncContent(handle.db, fixtures);
+});
+
+afterAll(async () => {
+  await handle.sql.end();
+});
+
+async function rowCount(table: PgTable) {
+  const [row] = await handle.db.select({ value: count() }).from(table);
+  return row!.value;
+}
+
+describe("syncContent", () => {
+  it("writes every win", async () => {
+    expect(await rowCount(t.win)).toBe(fixtures.wins.length);
+  });
+
+  it("changes nothing when run twice", async () => {
+    const before = {
+      wins: await rowCount(t.win),
+      memberships: await rowCount(t.membership),
+      facts: await rowCount(t.factSource),
+      events: await rowCount(t.winStatusEvent),
+    };
+    await syncContent(handle.db, fixtures);
+    expect({
+      wins: await rowCount(t.win),
+      memberships: await rowCount(t.membership),
+      facts: await rowCount(t.factSource),
+      events: await rowCount(t.winStatusEvent),
+    }).toEqual(before);
+  });
+
+  it("tombstones removed content, then revives it when it returns", async () => {
+    const removedWin = "fixture-darts:fixture-darts-world:2021";
+    const smaller: Content = { ...fixtures, wins: fixtures.wins.filter((w) => w.id !== removedWin) };
+
+    await syncContent(handle.db, smaller);
+    const removed = await handle.db.select().from(t.win).where(isNotNull(t.win.removedAt));
+    expect(removed.map((w) => w.id)).toEqual([removedWin]);
+
+    await syncContent(handle.db, fixtures);
+    const [restored] = await handle.db.select().from(t.win).where(eq(t.win.id, removedWin));
+    expect(restored?.removedAt).toBeNull();
+  });
+
+  it("keeps the status history when a status event leaves the files", async () => {
+    const withoutEvents: Content = {
+      ...fixtures,
+      wins: fixtures.wins.map((w) => ({ ...w, statusEvents: [] })),
+    };
+    await syncContent(handle.db, withoutEvents);
+    expect(await rowCount(t.winStatusEvent)).toBe(1);
+    await syncContent(handle.db, fixtures);
+  });
+});
+
+describe("getEntityProfile", () => {
+  it("returns only featured entities of the right kind", async () => {
+    expect(await getEntityProfile(handle.db, "fixture-darts", "person")).toBeNull();
+    expect(await getEntityProfile(handle.db, "fixture-club", "person")).toBeNull();
+    expect(await getEntityProfile(handle.db, "does-not-exist", "team")).toBeNull();
+  });
+
+  it("merges a renamed league into one row and keeps period names", async () => {
+    const club = await getEntityProfile(handle.db, "fixture-club", "team");
+    const league = club?.honours.find((h) => h.honourId === "fixture-premier-league");
+    expect(league?.count).toBe(3);
+    expect(league?.name).toBe("Fixture Premier League");
+    expect(league?.editions.map((e) => e.nameAtTime)).toEqual([
+      "Fixture Premier League",
+      "Fixture First Division",
+      "Fixture First Division",
+    ]);
+  });
+
+  it("shows 15 wins of a renamed trophy as one honour with period names", async () => {
+    const club = await getEntityProfile(handle.db, "fixture-club", "team");
+    const continental = club?.honours.find((h) => h.honourId === "fixture-continental");
+    expect(continental?.count).toBe(15);
+    expect(continental?.name).toBe("Fixture Champions League");
+    expect(continental?.editions.at(-1)?.nameAtTime).toBe("Fixture European Cup");
+    expect(club?.total).toBe(18);
+  });
+
+  it("credits a player with team wins at both clubs, naming the club", async () => {
+    const player = await getEntityProfile(handle.db, "fixture-transfer", "person");
+    const league = player?.honours.find((h) => h.honourId === "fixture-premier-league");
+    expect(league?.editions.map((e) => e.through)).toEqual(["Fixture Rivals", "Fixture Club"]);
+  });
+
+  it("lists a vacated win but leaves it out of the totals", async () => {
+    const player = await getEntityProfile(handle.db, "fixture-transfer", "person");
+    const award = player?.honours.find((h) => h.honourId === "fixture-award");
+    expect(award?.editions).toHaveLength(2);
+    expect(award?.count).toBe(1);
+    expect(award?.editions.find((e) => e.label === "2016")?.counted).toBe(false);
+    expect(player?.total).toBe(3);
+  });
+
+  it("returns object kinds beyond cups", async () => {
+    const golfer = await getEntityProfile(handle.db, "fixture-golfer", "person");
+    expect(golfer?.honours[0]?.objectKinds).toEqual(["jacket"]);
+  });
+
+  it("returns the sources behind a profile", async () => {
+    const golfer = await getEntityProfile(handle.db, "fixture-golfer", "person");
+    expect(golfer?.sources.map((s) => s.publisher).sort()).toEqual(["Fixture Board", "Fixture Press"]);
+  });
+
+  it("lists featured entities with their sport", async () => {
+    const featured = await getFeaturedEntities(handle.db);
+    expect(featured.map((e) => e.id)).toContain("fixture-club");
+    expect(featured.map((e) => e.id)).not.toContain("fixture-darts");
+  });
+});

@@ -6,6 +6,11 @@
     "dev": "pnpm --filter @champions/web dev",
     "build": "pnpm --filter @champions/web build",
     "test": "pnpm -r test",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "db:up": "docker compose up -d --wait db",
+    "db:generate": "pnpm --filter @champions/db generate",
+    "db:migrate": "pnpm --filter @champions/db migrate",
+    "content:check": "pnpm --filter @champions/content-schema check",
+    "content:sync": "pnpm --filter @champions/db sync"
   }
 }

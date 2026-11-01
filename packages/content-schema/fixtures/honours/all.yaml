@@ -1,0 +1,81 @@
+# Invented honours and people, so the awkward cases never make claims about real ones.
+honours:
+  # A jacket, not a trophy.
+  - id: fixture-masters
+    sport: golf
+    category: individual
+    tier: 1
+    names: [{ name: Fixture Masters }]
+    designs:
+      - { id: fixture-masters-jacket, name: Green jacket, recipientKind: person, objectKind: jacket }
+
+  # One win gives the team a trophy and each player a ring.
+  - id: fixture-bowl
+    sport: american-football
+    category: team
+    tier: 1
+    names: [{ name: Fixture Bowl }]
+    designs:
+      - { id: fixture-bowl-team, name: Silver football trophy, recipientKind: team, objectKind: figurative }
+      - { id: fixture-bowl-ring, name: Championship ring, recipientKind: person, objectKind: ring }
+
+  # Renamed mid-history, and redesigned once.
+  - id: fixture-continental
+    sport: football
+    category: team
+    tier: 1
+    names:
+      - { name: Fixture European Cup, toYear: 1992 }
+      - { name: Fixture Champions League, fromYear: 1993 }
+    designs:
+      - { id: fixture-continental-old, name: Old cup, recipientKind: team, objectKind: cup, validTo: 1966 }
+      - { id: fixture-continental-new, name: New cup, recipientKind: team, objectKind: cup, validFrom: 1967 }
+
+  # An old league whose titles count toward the league that replaced it.
+  - id: fixture-first-division
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: Fixture First Division }]
+    lineage: [{ to: fixture-premier-league, kind: rename, countsToward: true }]
+    designs:
+      - { id: fixture-first-division-team, name: Old league trophy, recipientKind: team, objectKind: cup }
+  - id: fixture-premier-league
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: Fixture Premier League }]
+    designs:
+      - { id: fixture-premier-league-team, name: League trophy, recipientKind: team, objectKind: cup }
+
+  - id: fixture-award
+    sport: football
+    category: individual
+    tier: 1
+    names: [{ name: Fixture Player of the Year }]
+    designs:
+      - { id: fixture-award-person, name: Golden ball, recipientKind: person, objectKind: ball }
+
+  - id: fixture-rugby-world-cup
+    sport: rugby-union
+    category: team
+    tier: 1
+    names: [{ name: Fixture Rugby World Cup }]
+    designs:
+      - { id: fixture-rugby-world-cup-team, name: Gilded rugby cup, recipientKind: team, objectKind: cup }
+
+  - id: fixture-darts-world
+    sport: darts
+    category: individual
+    tier: 1
+    names: [{ name: Fixture Darts World Championship }]
+    designs:
+      - { id: fixture-darts-world-person, name: Tall silver cup, recipientKind: person, objectKind: cup }
+
+  - id: fixture-chess-world
+    sport: chess
+    category: individual
+    tier: 1
+    names: [{ name: Fixture World Chess Championship }]
+    designs:
+      - { id: fixture-chess-world-person, name: Laurel plaque, recipientKind: person, objectKind: plaque }

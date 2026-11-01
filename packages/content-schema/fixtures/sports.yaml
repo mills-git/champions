@@ -1,0 +1,8 @@
+sports:
+  - { id: football, name: Football }
+  - { id: golf, name: Golf }
+  - { id: american-football, name: American Football }
+  - { id: rugby, name: Rugby }
+  - { id: rugby-union, name: Rugby Union, parent: rugby }
+  - { id: darts, name: Darts }
+  - { id: chess, name: Chess }

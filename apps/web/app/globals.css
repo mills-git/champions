@@ -1,8 +1,12 @@
 :root {
   --navy-950: #050b1c;
   --navy-900: #0a1630;
+  --navy-800: #122247;
+  --line: #2a3a63;
   --gold-400: #e8b84a;
+  --gold-200: #f5dfa8;
   --text: #f3efe3;
+  --muted: #b4b9c9;
 }
 
 * {
@@ -16,6 +20,7 @@ body {
   background: var(--navy-950);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
 }
 
 a {
