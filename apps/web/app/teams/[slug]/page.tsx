@@ -36,6 +36,7 @@ export default async function TeamPage({ params }: Params) {
       total={profile.total}
       honours={profile.honours}
       sources={profile.sources}
+      cabinetHref={`/teams/${slug}/cabinet`}
       facts={[
         ...(founded ? [{ label: "Founded", value: founded }] : []),
         ...(team.city ? [{ label: "City", value: `${team.city}${team.country ? `, ${team.country}` : ""}` }] : []),

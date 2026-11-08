@@ -76,7 +76,7 @@ export function TouchControls({ input }: { input: PlayerInput }) {
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
-      style={{ position: "fixed", inset: 0, touchAction: "none" }}
+      style={{ position: "fixed", inset: 0, zIndex: 1, touchAction: "none" }}
     >
       <div ref={knob} style={knobStyle} />
     </div>

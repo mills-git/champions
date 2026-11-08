@@ -1,0 +1,85 @@
+.stage {
+  position: fixed;
+  inset: 0;
+}
+
+/* Above the touch overlay, so taps on these reach the buttons. */
+.hud,
+.nav,
+.announce,
+.stats {
+  position: fixed;
+  z-index: 2;
+  color: #f3efe3;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.hud {
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  pointer-events: none;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: rgba(5, 11, 28, 0.75);
+  color: #e8b84a;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.room {
+  margin: 8px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  text-shadow: 0 1px 4px #000;
+}
+
+.nav {
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.nav button {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid #e8b84a;
+  border-radius: 6px;
+  background: rgba(5, 11, 28, 0.8);
+  color: #f3efe3;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.nav button:focus-visible {
+  outline: 3px solid #e8b84a;
+  outline-offset: 2px;
+}
+
+.announce {
+  left: 16px;
+  right: 16px;
+  bottom: 76px;
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  text-shadow: 0 1px 4px #000;
+  pointer-events: none;
+}
+
+.stats {
+  top: 104px;
+  left: 16px;
+  margin: 0;
+  padding: 6px 8px;
+  font: 12px/1.4 ui-monospace, monospace;
+  background: rgba(5, 11, 28, 0.7);
+  pointer-events: none;
+}

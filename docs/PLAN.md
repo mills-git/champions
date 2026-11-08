@@ -117,7 +117,7 @@ The core idea is to separate five things: the honour (identity), the design (phy
 Federer has about 103 titles and Real Madrid has well over 100 trophies, so room size can't scale with raw win counts.
 
 - **Procedural rooms:** a deterministic function turns data into `cabinet/<slug>.<hash>.json` (rooms, transforms, per-tier URLs, collision segments), built from a modular kit. There are no bespoke rooms.
-- **Scaling:** rooms scale with distinct designs. A spine corridor has wings by tier or era, and only the current and adjacent wings load. Repeats use instancing, up to 20 and then a "×N" plaque with years. Each sport gets a cabinet inclusion tier. Sparse cabinets get a compact room.
+- **Scaling:** rooms scale with distinct designs. Rooms run in a line, grouped by tier, at most six stands each. Only the current and neighbouring rooms draw, and neighbours show one low-detail copy per trophy. Repeats use instancing, with up to 15 copies on desktop, 10 on mid-range phones and 5 on low-end ones. The plaque always gives the full count and years. Each sport gets a cabinet inclusion tier. Sparse cabinets get a compact room.
 - **Collision:** 2D circle against wall segments at a fixed eye height, with no physics engine.
 - **Lighting:** lightmaps are baked per kit module. Gold relies on a high-contrast studio environment map and baked contact shadows, with no realtime shadows or transmission glass.
 - **Controls:** Pointer Lock and WASD on desktop, with a drag-look fallback. Left joystick and right-side look on touch. A "next trophy" teleport for keyboard users. No head bob.

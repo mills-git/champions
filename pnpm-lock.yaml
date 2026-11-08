@@ -10,6 +10,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@champions/cabinet-layout':
+        specifier: workspace:*
+        version: link:../../packages/cabinet-layout
       '@champions/cabinet-viewer':
         specifier: workspace:*
         version: link:../../packages/cabinet-viewer
@@ -39,8 +42,20 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  packages/cabinet-layout:
+    devDependencies:
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: 5.0.5
+        version: 5.0.5(@types/node@26.6.6)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+
   packages/cabinet-viewer:
     dependencies:
+      '@champions/cabinet-layout':
+        specifier: workspace:*
+        version: link:../cabinet-layout
       '@react-three/drei':
         specifier: 10.7.9
         version: 10.7.9(@react-three/fiber@9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0))(@types/react@19.3.0)(@types/three@0.187.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0)
@@ -97,6 +112,9 @@ importers:
 
   packages/db:
     dependencies:
+      '@champions/cabinet-layout':
+        specifier: workspace:*
+        version: link:../cabinet-layout
       '@champions/content-schema':
         specifier: workspace:*
         version: link:../content-schema
@@ -125,6 +143,9 @@ importers:
 
   tools/asset-pipeline:
     dependencies:
+      '@champions/cabinet-layout':
+        specifier: workspace:*
+        version: link:../../packages/cabinet-layout
       '@champions/content-schema':
         specifier: workspace:*
         version: link:../../packages/content-schema

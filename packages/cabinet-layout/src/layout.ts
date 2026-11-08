@@ -1,0 +1,189 @@
+import { rectSegments, type Segment } from "./collision";
+
+export type ModelRef = { url: string; triangles: number };
+
+export type ExhibitInput = {
+  /** One exhibit per trophy design, so a redesigned trophy gets its own stand. */
+  designId: string;
+  honourName: string;
+  designName: string;
+  tier: number;
+  objectKind: string;
+  /** Edition labels, oldest first, such as "1955-56". */
+  labels: string[];
+  model?: { lod0: ModelRef; lod1: ModelRef };
+};
+
+export type Transform = { x: number; y: number; z: number; yaw: number; scale: number };
+
+export type PlacedExhibit = ExhibitInput & {
+  roomIndex: number;
+  count: number;
+  base: { x: number; z: number; yaw: number };
+  hero: Transform;
+  /** Ordered front to back, so a smaller device can drop copies from the end. */
+  repeats: Transform[];
+  plaque: Transform;
+  waypoint: Waypoint;
+};
+
+export type Room = { index: number; title: string; zFrom: number; zTo: number };
+export type Waypoint = { x: number; z: number; yaw: number };
+
+export type Layout = {
+  width: number;
+  height: number;
+  rooms: Room[];
+  exhibits: PlacedExhibit[];
+  segments: Segment[];
+  spawn: Waypoint;
+};
+
+export const ROOM_WIDTH = 12;
+export const ROOM_HEIGHT = 3.6;
+export const DOOR_HALF_WIDTH = 1.4;
+export const DOOR_HEIGHT = 2.7;
+export const BASE = { width: 2.6, depth: 1.3, height: 0.85 } as const;
+
+const PER_SIDE = 3;
+const PER_ROOM = PER_SIDE * 2;
+const SLOT_SPACING = 3.4;
+const ENTRY_MARGIN = 3;
+const EXIT_MARGIN = 2;
+const WALL_GAP = 0.1;
+const VIEWING_DISTANCE = 2.4;
+const REPEAT_SCALE = 0.5;
+
+const TIER_TITLES: Record<number, string> = {
+  1: "Major honours",
+  2: "Other honours",
+  3: "Minor honours",
+};
+
+/** Positions on the stand, in the stand's own frame: f towards the aisle, s along the wall. */
+const HERO_SLOT = { f: 0.3, s: 0, y: BASE.height, scale: 1 };
+const REPEAT_SLOTS = [
+  ...[-0.68, 0.68, -1.06, 1.06].map((s) => ({ f: 0.3, s, y: BASE.height })),
+  ...[-0.9, -0.45, 0, 0.45, 0.9].map((s) => ({ f: -0.15, s, y: BASE.height + 0.14 })),
+  ...[-0.9, -0.45, 0, 0.45, 0.9].map((s) => ({ f: -0.48, s, y: BASE.height + 0.28 })),
+];
+export const MAX_SHOWN = REPEAT_SLOTS.length + 1;
+
+function sortExhibits(exhibits: ExhibitInput[]): ExhibitInput[] {
+  return [...exhibits].sort(
+    (a, b) =>
+      a.tier - b.tier ||
+      b.labels.length - a.labels.length ||
+      a.honourName.localeCompare(b.honourName) ||
+      a.designId.localeCompare(b.designId),
+  );
+}
+
+/** Groups exhibits into rooms by tier, with at most six to a room. */
+function planRooms(exhibits: ExhibitInput[]): { title: string; exhibits: ExhibitInput[] }[] {
+  const rooms: { title: string; exhibits: ExhibitInput[] }[] = [];
+  for (const tier of [...new Set(exhibits.map((e) => e.tier))]) {
+    const inTier = exhibits.filter((e) => e.tier === tier);
+    for (let i = 0; i < inTier.length; i += PER_ROOM) {
+      const title = TIER_TITLES[tier] ?? "Honours";
+      rooms.push({ title: i === 0 ? title : `${title} (continued)`, exhibits: inTier.slice(i, i + PER_ROOM) });
+    }
+  }
+  return rooms.length > 0 ? rooms : [{ title: "Honours", exhibits: [] }];
+}
+
+function endWall(z: number, withDoor: boolean): Segment[] {
+  const left = -ROOM_WIDTH / 2;
+  const right = ROOM_WIDTH / 2;
+  if (!withDoor) return [{ a: { x: left, z }, b: { x: right, z } }];
+  return [
+    { a: { x: left, z }, b: { x: -DOOR_HALF_WIDTH, z } },
+    { a: { x: DOOR_HALF_WIDTH, z }, b: { x: right, z } },
+  ];
+}
+
+/**
+ * Turns honours into a walkable cabinet. The same input always gives the same layout,
+ * so a cabinet only changes when its honours do.
+ */
+export function buildLayout(input: ExhibitInput[]): Layout {
+  const planned = planRooms(sortExhibits(input));
+  const rooms: Room[] = [];
+  const exhibits: PlacedExhibit[] = [];
+  const segments: Segment[] = [];
+
+  let zFrom = 0;
+  planned.forEach((plan, index) => {
+    const rows = Math.max(1, Math.ceil(plan.exhibits.length / 2));
+    const zTo = zFrom - (ENTRY_MARGIN + rows * SLOT_SPACING + EXIT_MARGIN);
+    rooms.push({ index, title: plan.title, zFrom, zTo });
+
+    segments.push(
+      { a: { x: -ROOM_WIDTH / 2, z: zFrom }, b: { x: -ROOM_WIDTH / 2, z: zTo } },
+      { a: { x: ROOM_WIDTH / 2, z: zFrom }, b: { x: ROOM_WIDTH / 2, z: zTo } },
+      ...endWall(zTo, index < planned.length - 1),
+    );
+    if (index === 0) segments.push(...endWall(zFrom, false));
+
+    plan.exhibits.forEach((exhibit, slot) => {
+      const onLeft = slot % 2 === 0;
+      const front = { x: onLeft ? 1 : -1, z: 0 };
+      const along = { x: -front.z, z: front.x };
+      const centre = {
+        x: (onLeft ? -1 : 1) * (ROOM_WIDTH / 2 - WALL_GAP - BASE.depth / 2),
+        z: zFrom - ENTRY_MARGIN - SLOT_SPACING / 2 - Math.floor(slot / 2) * SLOT_SPACING,
+      };
+      const yaw = Math.atan2(front.x, front.z);
+      const place = (f: number, s: number, y: number, scale: number): Transform => ({
+        x: centre.x + front.x * f + along.x * s,
+        y,
+        z: centre.z + front.z * f + along.z * s,
+        yaw,
+        scale,
+      });
+
+      segments.push(...rectSegments(centre.x, centre.z, BASE.depth, BASE.width));
+      const count = exhibit.labels.length;
+      exhibits.push({
+        ...exhibit,
+        roomIndex: index,
+        count,
+        base: { x: centre.x, z: centre.z, yaw },
+        hero: place(HERO_SLOT.f, HERO_SLOT.s, HERO_SLOT.y, HERO_SLOT.scale),
+        repeats: REPEAT_SLOTS.slice(0, Math.min(count, MAX_SHOWN) - 1).map((p) =>
+          place(p.f, p.s, p.y, REPEAT_SCALE),
+        ),
+        plaque: place(BASE.depth / 2 + 0.005, 0, 0.45, 1),
+        waypoint: {
+          x: centre.x + front.x * VIEWING_DISTANCE,
+          z: centre.z + front.z * VIEWING_DISTANCE,
+          yaw,
+        },
+      });
+    });
+
+    zFrom = zTo;
+  });
+
+  return {
+    width: ROOM_WIDTH,
+    height: ROOM_HEIGHT,
+    rooms,
+    exhibits,
+    segments,
+    spawn: { x: 0, z: -1.5, yaw: 0 },
+  };
+}
+
+export function roomAt(layout: Layout, z: number): number {
+  const index = layout.rooms.findIndex((room) => z <= room.zFrom && z > room.zTo);
+  if (index >= 0) return index;
+  return z > 0 ? 0 : layout.rooms.length - 1;
+}
+
+/** "2009, 2011, 2015" for a few, "1955–56 to 2023–24" for many. */
+export function describeLabels(labels: string[]): string {
+  const pretty = labels.map((label) => label.replace("-", "–"));
+  if (pretty.length <= 3) return pretty.join(", ");
+  return `${pretty[0]} to ${pretty[pretty.length - 1]}`;
+}

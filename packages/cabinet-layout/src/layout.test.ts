@@ -1,0 +1,131 @@
+import { describe, expect, it } from "vitest";
+import { MODEL_TRIANGLE_LIMITS, TIER_BUDGETS, type Tier } from "./budgets";
+import { moveWithCollision, resolveCircle } from "./collision";
+import { buildLayout, describeLabels, MAX_SHOWN, roomAt, type ExhibitInput, type Layout } from "./layout";
+import { estimateLoad, visibleRooms } from "./visibility";
+
+const PLAYER_RADIUS = 0.3;
+const TIERS: Tier[] = ["low", "mid", "desktop"];
+
+function exhibit(id: string, tier: number, count: number, model?: ExhibitInput["model"]): ExhibitInput {
+  return {
+    designId: id,
+    honourName: id,
+    designName: id,
+    tier,
+    objectKind: "cup",
+    labels: Array.from({ length: count }, (_, i) => `${1950 + i}`),
+    model,
+  };
+}
+
+const pipelineModel = { lod0: { url: "/a.glb", triangles: 6224 }, lod1: { url: "/b.glb", triangles: 1132 } };
+const maxModel = {
+  lod0: { url: "/max0.glb", triangles: MODEL_TRIANGLE_LIMITS.lod0 },
+  lod1: { url: "/max1.glb", triangles: MODEL_TRIANGLE_LIMITS.lod1 },
+};
+
+/** Real Madrid's real counts, one exhibit per trophy design. */
+const realMadrid = [
+  ["la-liga", 1, 36], ["european-cup", 1, 15], ["club-world-cup", 1, 5], ["intercontinental", 1, 3],
+  ["fifa-intercontinental", 1, 1], ["copa-del-rey", 2, 20], ["super-cup", 2, 6], ["latin-cup", 2, 2],
+  ["uefa-cup", 2, 2], ["ibero-american", 2, 1], ["supercopa", 3, 13], ["copa-de-la-liga", 3, 1],
+  ["copa-eva-duarte", 3, 1],
+].map(([id, tier, count]) => exhibit(id as string, tier as number, count as number, pipelineModel));
+
+/** Invented, but sized like a tennis career of about 103 titles across many events. */
+const federerScale = Array.from({ length: 26 }, (_, i) => exhibit(`event-${i}`, 1 + (i % 3), [10, 8, 6, 5, 4, 3, 2, 1][i % 8]!));
+
+/** Every exhibit as heavy as the asset gates allow, as many copies as the stand can hold. */
+const worstCase = Array.from({ length: 30 }, (_, i) => exhibit(`worst-${i}`, 1 + (i % 3), 50, maxModel));
+
+const cases: [string, Layout][] = [
+  ["Real Madrid", buildLayout(realMadrid)],
+  ["Federer scale", buildLayout(federerScale)],
+  ["worst case", buildLayout(worstCase)],
+];
+
+describe("buildLayout", () => {
+  it("gives the same layout whatever order the honours arrive in", () => {
+    expect(buildLayout([...realMadrid].reverse())).toEqual(buildLayout(realMadrid));
+  });
+
+  it("puts honours in tier order, at most six to a room", () => {
+    const layout = buildLayout(realMadrid);
+    expect(layout.rooms.map((r) => r.title)).toEqual(["Major honours", "Other honours", "Minor honours"]);
+    const federer = buildLayout(federerScale);
+    for (const room of federer.rooms) {
+      expect(federer.exhibits.filter((e) => e.roomIndex === room.index).length).toBeLessThanOrEqual(6);
+    }
+    expect(federer.rooms.some((r) => r.title.endsWith("(continued)"))).toBe(true);
+  });
+
+  it("keeps the full count even when the stand shows fewer copies", () => {
+    const laLiga = buildLayout(realMadrid).exhibits.find((e) => e.designId === "la-liga")!;
+    expect(laLiga.count).toBe(36);
+    expect(laLiga.repeats.length + 1).toBe(MAX_SHOWN);
+    const single = buildLayout(realMadrid).exhibits.find((e) => e.designId === "copa-eva-duarte")!;
+    expect(single.repeats).toEqual([]);
+  });
+
+  it("still builds a room for an empty cabinet", () => {
+    const layout = buildLayout([]);
+    expect(layout.rooms).toHaveLength(1);
+    expect(layout.exhibits).toEqual([]);
+  });
+
+  it.each(cases)("leaves the spawn point and every viewing spot clear in %s", (_, layout) => {
+    // Phones in portrait stand 1.6m further back, so that spot must be clear too.
+    const portrait = layout.exhibits.map(({ waypoint: w }) => ({ ...w, x: w.x + Math.sin(w.yaw) * 1.6, z: w.z + Math.cos(w.yaw) * 1.6 }));
+    for (const point of [layout.spawn, ...layout.exhibits.map((e) => e.waypoint), ...portrait]) {
+      expect(resolveCircle(point, PLAYER_RADIUS, layout.segments)).toEqual({ x: point.x, z: point.z });
+    }
+  });
+
+  it.each(cases)("lets you walk from the entrance to the last room in %s", (_, layout) => {
+    const last = layout.rooms[layout.rooms.length - 1]!;
+    let position = { x: layout.spawn.x, z: layout.spawn.z };
+    for (let step = 0; step < 2000 && roomAt(layout, position.z) < last.index; step++) {
+      position = moveWithCollision(position, { x: 0, z: -0.1 }, PLAYER_RADIUS, layout.segments);
+    }
+    expect(roomAt(layout, position.z)).toBe(last.index);
+  });
+
+  it.each(cases)("can't walk out of the building in %s", (_, layout) => {
+    let position = { x: layout.spawn.x, z: layout.spawn.z };
+    for (let step = 0; step < 400; step++) {
+      position = moveWithCollision(position, { x: 0, z: 0.1 }, PLAYER_RADIUS, layout.segments);
+    }
+    expect(position.z).toBeLessThan(0);
+  });
+
+  it.each(cases)("never overlaps two stands in %s", (_, layout) => {
+    const spots = layout.exhibits.map((e) => `${e.base.x.toFixed(2)},${e.base.z.toFixed(2)}`);
+    expect(new Set(spots).size).toBe(spots.length);
+  });
+});
+
+describe("estimateLoad", () => {
+  it.each(cases)("stays inside every device budget in every room of %s", (_, layout) => {
+    for (const tier of TIERS) {
+      for (const room of layout.rooms) {
+        const load = estimateLoad(layout, room.index, tier);
+        expect(load.drawCalls, `${tier} room ${room.index} draws`).toBeLessThanOrEqual(TIER_BUDGETS[tier].drawCalls);
+        expect(load.triangles, `${tier} room ${room.index} triangles`).toBeLessThanOrEqual(TIER_BUDGETS[tier].triangles);
+      }
+    }
+  });
+
+  it("only draws the current room's trophies on low-end phones", () => {
+    const layout = buildLayout(federerScale);
+    expect(visibleRooms(layout, 1, "low")).toEqual({ shells: [0, 1, 2], exhibitRooms: [1] });
+    expect(visibleRooms(layout, 0, "mid").exhibitRooms).toEqual([0, 1]);
+  });
+});
+
+describe("describeLabels", () => {
+  it("lists a few and spans many", () => {
+    expect(describeLabels(["2009", "2011", "2015"])).toBe("2009, 2011, 2015");
+    expect(describeLabels(["1955-56", "1956-57", "2021-22", "2023-24"])).toBe("1955–56 to 2023–24");
+  });
+});

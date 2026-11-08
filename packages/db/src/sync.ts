@@ -128,7 +128,7 @@ export async function syncContent(db: Db, content: Content) {
       .update(t.asset)
       .set({ status: "retired" })
       .where(assets.length > 0 ? notInArray(t.asset.id, assets.map((a) => a.id)) : undefined);
-    await upsert(tx, t.asset, assets.map((a) => ({ id: a.id, storageKey: a.lod0.key, lodStorageKey: a.lod1.key, sha256: a.sha256, triangles: a.lod0.triangles, bytes: a.lod0.bytes, status: a.status })));
+    await upsert(tx, t.asset, assets.map((a) => ({ id: a.id, storageKey: a.lod0.key, lodStorageKey: a.lod1.key, sha256: a.sha256, triangles: a.lod0.triangles, lodTriangles: a.lod1.triangles, bytes: a.lod0.bytes, status: a.status })));
     await upsert(tx, t.assetRights, assets.map((a) => ({ assetId: a.id, origin: a.rights.origin, tool: a.rights.tool, plan: a.rights.plan ?? null, termsSnapshot: a.rights.termsSnapshot ?? null, prompt: a.rights.prompt ?? null, licence: a.rights.licence, attribution: a.rights.attribution ?? null, commercialOk: a.rights.commercialOk })));
     await tx.delete(t.designAsset);
     await insertAll(tx, t.designAsset, assets.map((a) => ({ designId: a.design, assetId: a.id, priority: a.rights.origin === "licensed" ? 0 : 10 })));

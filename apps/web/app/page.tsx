@@ -22,9 +22,6 @@ export default async function HomePage() {
           </li>
         ))}
       </ul>
-      <p>
-        <Link href="/spike">Walk the cabinet prototype</Link>
-      </p>
     </main>
   );
 }

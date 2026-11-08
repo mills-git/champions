@@ -1,4 +1,4 @@
-import { MeshStandardMaterial } from "three";
+import { MeshStandardMaterial, type Material } from "three";
 
 // The shared library every trophy uses, so that different sources look like one family.
 export const gold = new MeshStandardMaterial({
@@ -18,3 +18,12 @@ export const enamel = new MeshStandardMaterial({
   metalness: 0.2,
   roughness: 0.08,
 });
+
+export const plinth = new MeshStandardMaterial({
+  color: "#0b1a3d",
+  metalness: 0.3,
+  roughness: 0.35,
+});
+
+/** Pipeline files name their materials, and the viewer swaps in these by name. */
+export const LIBRARY: Record<string, Material> = { gold, silver, enamel };

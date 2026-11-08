@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@champions/cabinet-layout": "workspace:*",
     "@champions/cabinet-viewer": "workspace:*",
     "@champions/db": "workspace:*",
     "next": "16.4.3",

@@ -1,6 +1,7 @@
 import type { Document, Scene } from "@gltf-transform/core";
 import { getBounds } from "@gltf-transform/functions";
 import { validateBytes } from "gltf-validator";
+import { MODEL_TRIANGLE_LIMITS } from "@champions/cabinet-layout";
 
 export const ALLOWED_MATERIALS = ["gold", "silver", "enamel"];
 const MAX_TEXTURE_SIZE = 1024;
@@ -9,8 +10,8 @@ const HEIGHT_TOLERANCE = 0.01;
 const CENTRE_TOLERANCE = 0.01;
 
 export const BUDGETS = {
-  lod0: { triangles: 8000, bytes: 400 * 1024 },
-  lod1: { triangles: 2000, bytes: 120 * 1024 },
+  lod0: { triangles: MODEL_TRIANGLE_LIMITS.lod0, bytes: 400 * 1024 },
+  lod1: { triangles: MODEL_TRIANGLE_LIMITS.lod1, bytes: 120 * 1024 },
 } as const;
 
 export type Lod = keyof typeof BUDGETS;

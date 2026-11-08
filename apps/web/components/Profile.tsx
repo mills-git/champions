@@ -12,9 +12,10 @@ type Props = {
   total: number;
   honours: HonourGroup[];
   sources: { publisher: string; title: string; url: string }[];
+  cabinetHref: string;
 };
 
-export function Profile({ name, sport, summary, facts, total, honours, sources }: Props) {
+export function Profile({ name, sport, summary, facts, total, honours, sources, cabinetHref }: Props) {
   return (
     <main className={styles.page}>
       <nav className={styles.nav}>
@@ -28,9 +29,11 @@ export function Profile({ name, sport, summary, facts, total, honours, sources }
           <strong>{total}</strong>
           <span>honours</span>
         </div>
-        <Link className={styles.cabinet} href="/spike">
-          Walk the cabinet prototype
-        </Link>
+        {total > 0 && (
+          <Link className={styles.cabinet} href={cabinetHref}>
+            Walk the trophy cabinet
+          </Link>
+        )}
       </header>
       <dl className={styles.facts}>
         {facts.map((fact) => (

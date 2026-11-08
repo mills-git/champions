@@ -1,18 +1,6 @@
-export type Tier = "low" | "mid" | "desktop";
+import type { Tier } from "@champions/cabinet-layout";
 
-export type TierBudget = {
-  fps: number;
-  triangles: number;
-  drawCalls: number;
-  textureMemoryMb: number;
-  dpr: number;
-};
-
-export const TIER_BUDGETS: Record<Tier, TierBudget> = {
-  low: { fps: 30, triangles: 100_000, drawCalls: 80, textureMemoryMb: 96, dpr: 1.25 },
-  mid: { fps: 30, triangles: 250_000, drawCalls: 120, textureMemoryMb: 192, dpr: 1.5 },
-  desktop: { fps: 60, triangles: 1_000_000, drawCalls: 300, textureMemoryMb: 512, dpr: 2 },
-};
+export { TIER_BUDGETS, type Tier, type TierBudget } from "@champions/cabinet-layout";
 
 export type DeviceSignals = {
   isTouch: boolean;

@@ -216,6 +216,7 @@ export const asset = pgTable("asset", {
   lodStorageKey: text(),
   sha256: text().notNull(),
   triangles: integer(),
+  lodTriangles: integer(),
   bytes: integer(),
   status: assetStatus().notNull().default("draft"),
 });

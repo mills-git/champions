@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { moveWithCollision, type Segment } from "./collision";
+import { moveWithCollision, type Segment, type Waypoint } from "@champions/cabinet-layout";
 import type { PlayerInput } from "./input";
 
 const WALK_SPEED = 2.4;
@@ -8,6 +8,8 @@ const MOUSE_SENSITIVITY = 0.0022;
 const TOUCH_SENSITIVITY = 0.005;
 const MAX_PITCH = 1.3;
 const MAX_FRAME_SECONDS = 0.05;
+/** Looking slightly down after a jump frames a trophy on its stand. */
+const VIEWING_PITCH = -0.18;
 
 const KEY_AXES: Record<string, { forward?: number; strafe?: number }> = {
   KeyW: { forward: 1 },
@@ -20,15 +22,20 @@ const KEY_AXES: Record<string, { forward?: number; strafe?: number }> = {
   ArrowRight: { strafe: 1 },
 };
 
+/** Set `teleport` and the next frame moves the player there. */
+export type PlayerCommands = { teleport: Waypoint | null };
+
 type Props = {
-  start: { x: number; z: number; yaw: number };
+  start: Waypoint;
   eyeHeight: number;
   radius: number;
   segments: readonly Segment[];
   input: PlayerInput;
+  commands: PlayerCommands;
+  onMove: (x: number, z: number) => void;
 };
 
-export function PlayerControls({ start, eyeHeight, radius, segments, input }: Props) {
+export function PlayerControls({ start, eyeHeight, radius, segments, input, commands, onMove }: Props) {
   const camera = useThree((state) => state.camera);
   const canvas = useThree((state) => state.gl.domElement);
   const position = useRef({ x: start.x, z: start.z });
@@ -83,6 +90,13 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input }: Pr
   useFrame((_, delta) => {
     const seconds = Math.min(delta, MAX_FRAME_SECONDS);
 
+    if (commands.teleport) {
+      position.current = { x: commands.teleport.x, z: commands.teleport.z };
+      yaw.current = commands.teleport.yaw;
+      pitch.current = VIEWING_PITCH;
+      commands.teleport = null;
+    }
+
     yaw.current -= input.lookX * TOUCH_SENSITIVITY;
     pitch.current -= input.lookY * TOUCH_SENSITIVITY;
     pitch.current = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pitch.current));
@@ -116,6 +130,7 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input }: Pr
 
     camera.position.set(position.current.x, eyeHeight, position.current.z);
     camera.rotation.set(pitch.current, yaw.current, 0);
+    onMove(position.current.x, position.current.z);
   });
 
   return null;

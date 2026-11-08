@@ -7,6 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadContent, type Content, type TrophyAsset } from "@champions/content-schema";
 import { createDb, databaseUrl } from "./client";
 import { runMigrations } from "./migrate";
+import { chooseDesign, getCabinet } from "./cabinet";
 import { getEntityProfile, getFeaturedEntities } from "./queries";
 import * as t from "./schema";
 import { syncContent } from "./sync";
@@ -165,5 +166,54 @@ describe("getEntityProfile", () => {
     const featured = await getFeaturedEntities(handle.db);
     expect(featured.map((e) => e.id)).toContain("fixture-club");
     expect(featured.map((e) => e.id)).not.toContain("fixture-darts");
+  });
+});
+
+describe("getCabinet", () => {
+  it("gives a redesigned trophy one stand per design", async () => {
+    const club = await getCabinet(handle.db, "fixture-club", "team");
+    const continental = club?.exhibits.filter((e) => e.honourName === "Fixture Champions League");
+    expect(continental?.map((e) => [e.designId, e.labels.length])).toEqual([
+      ["fixture-continental-old", 6],
+      ["fixture-continental-new", 9],
+    ]);
+  });
+
+  it("lets a player share their team's trophy design, from both clubs", async () => {
+    const player = await getCabinet(handle.db, "fixture-transfer", "person");
+    const league = player?.exhibits.find((e) => e.designId === "fixture-premier-league-team");
+    expect(league?.labels).toEqual(["2012-13", "2017-18"]);
+  });
+
+  it("keeps a vacated win off the shelf", async () => {
+    const player = await getCabinet(handle.db, "fixture-transfer", "person");
+    expect(player?.exhibits.find((e) => e.designId === "fixture-award-person")?.labels).toEqual(["2014"]);
+  });
+
+  it("uses the recorded model when a design has one", async () => {
+    const golfer = await getCabinet(handle.db, "fixture-golfer", "person");
+    expect(golfer?.exhibits[0]?.objectKind).toBe("jacket");
+    expect(golfer?.exhibits[0]?.model?.lod1).toEqual({ url: "/trophies/second.lod1.glb", triangles: 50 });
+  });
+
+  it("only builds cabinets for featured entities", async () => {
+    expect(await getCabinet(handle.db, "fixture-darts", "person")).toBeNull();
+  });
+});
+
+describe("chooseDesign", () => {
+  const design = (id: string, recipientKind: "person" | "team", validFrom: number | null = null, validTo: number | null = null) =>
+    ({ id, honourId: "h", name: id, recipientKind, objectKind: "cup", placement: "winner", validFrom, validTo, removedAt: null }) as const;
+
+  it("gives a player the ring and the team the trophy from the same win", () => {
+    const designs = [design("trophy", "team"), design("ring", "person")];
+    expect(chooseDesign([...designs], "person", 2005)?.id).toBe("ring");
+    expect(chooseDesign([...designs], "team", 2005)?.id).toBe("trophy");
+  });
+
+  it("picks the design in use that year", () => {
+    const designs = [design("old", "team", null, 1966), design("new", "team", 1967)];
+    expect(chooseDesign([...designs], "team", 1956)?.id).toBe("old");
+    expect(chooseDesign([...designs], "team", 2024)?.id).toBe("new");
   });
 });

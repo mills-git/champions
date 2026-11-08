@@ -48,6 +48,7 @@ export default async function PlayerPage({ params }: Params) {
       total={profile.total}
       honours={profile.honours}
       sources={profile.sources}
+      cabinetHref={`/players/${slug}/cabinet`}
       facts={[
         { label: "Age", value: person.diedOn ? "Deceased" : ageOn(new Date(), person.bornOn) },
         { label: "Nationality", value: person.nationality },

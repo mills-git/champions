@@ -20,3 +20,6 @@ docs/legal/archive/
 # Built by `pnpm asset --all`
 apps/web/public/trophies/
 tools/asset-pipeline/out/
+
+# Local terminal and notification hook logs
+notification_log.txt
