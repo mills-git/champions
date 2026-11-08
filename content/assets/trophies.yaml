@@ -1,0 +1,172 @@
+# Written by the asset pipeline. Only change a status by hand.
+assets:
+  - id: copa-america-team-38c6a8ba7790
+    design: copa-america-team
+    sha256: 38c6a8ba77903a6925dd6bde1e72109e24252dfdab2158c4aa9e1be99420b696
+    status: draft
+    lod0:
+      key: trophies/copa-america-team.38c6a8ba7790.lod0.glb
+      triangles: 6064
+      bytes: 40476
+    lod1:
+      key: trophies/copa-america-team.38c6a8ba7790.lod1.glb
+      triangles: 1132
+      bytes: 12120
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: copa-del-rey-team-a7ebf68c310c
+    design: copa-del-rey-team
+    sha256: a7ebf68c310cbc5ad34b3f223a7a37ae2fe61446bb2628c6379983635ba3e70f
+    status: draft
+    lod0:
+      key: trophies/copa-del-rey-team.a7ebf68c310c.lod0.glb
+      triangles: 4360
+      bytes: 28220
+    lod1:
+      key: trophies/copa-del-rey-team.a7ebf68c310c.lod1.glb
+      triangles: 1098
+      bytes: 11004
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: european-cup-team-2621060b44bc
+    design: european-cup-team
+    sha256: 2621060b44bc54226a76858d2c4bf18172aa4e86e665bb1af40b8a1594ec45f4
+    status: draft
+    lod0:
+      key: trophies/european-cup-team.2621060b44bc.lod0.glb
+      triangles: 6224
+      bytes: 40828
+    lod1:
+      key: trophies/european-cup-team.2621060b44bc.lod1.glb
+      triangles: 1132
+      bytes: 12076
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: fifa-intercontinental-cup-team-8bc997a8ed0c
+    design: fifa-intercontinental-cup-team
+    sha256: 8bc997a8ed0c5410dbb16c258d369c52b4ff09d2af0a3ec5497714098cdb6a2b
+    status: draft
+    lod0:
+      key: trophies/fifa-intercontinental-cup-team.8bc997a8ed0c.lod0.glb
+      triangles: 5824
+      bytes: 37780
+    lod1:
+      key: trophies/fifa-intercontinental-cup-team.8bc997a8ed0c.lod1.glb
+      triangles: 1024
+      bytes: 10324
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: la-liga-team-33f76b440760
+    design: la-liga-team
+    sha256: 33f76b440760999f95b5c773126d9d4253be56a5b6882e3e0a53d42dfc648b0b
+    status: draft
+    lod0:
+      key: trophies/la-liga-team.33f76b440760.lod0.glb
+      triangles: 5504
+      bytes: 36156
+    lod1:
+      key: trophies/la-liga-team.33f76b440760.lod1.glb
+      triangles: 952
+      bytes: 9848
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: leagues-cup-team-6d529a71f43e
+    design: leagues-cup-team
+    sha256: 6d529a71f43e8fa25e84a1f5e110db1df674d93e7bc93215f0e486f2b002424e
+    status: draft
+    lod0:
+      key: trophies/leagues-cup-team.6d529a71f43e.lod0.glb
+      triangles: 6816
+      bytes: 42964
+    lod1:
+      key: trophies/leagues-cup-team.6d529a71f43e.lod1.glb
+      triangles: 1032
+      bytes: 9092
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: mls-cup-team-babf25c41930
+    design: mls-cup-team
+    sha256: babf25c41930510811d63e5a14c3372ccc70d63d531d5bc01c091093d3ad867d
+    status: draft
+    lod0:
+      key: trophies/mls-cup-team.babf25c41930.lod0.glb
+      triangles: 3760
+      bytes: 23504
+    lod1:
+      key: trophies/mls-cup-team.babf25c41930.lod1.glb
+      triangles: 900
+      bytes: 8940
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: supercopa-de-espana-team-9a7e05405df8
+    design: supercopa-de-espana-team
+    sha256: 9a7e05405df8d400c0aa62e5fdf8f27b80988603259ed78605c5fedbb37112e2
+    status: draft
+    lod0:
+      key: trophies/supercopa-de-espana-team.9a7e05405df8.lod0.glb
+      triangles: 3520
+      bytes: 22772
+    lod1:
+      key: trophies/supercopa-de-espana-team.9a7e05405df8.lod1.glb
+      triangles: 864
+      bytes: 9048
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: uefa-cup-team-bfecc8fcc228
+    design: uefa-cup-team
+    sha256: bfecc8fcc228b0ba3d0f7f4ab1877e1c6f87eeac861adfd60056793b24be1932
+    status: draft
+    lod0:
+      key: trophies/uefa-cup-team.bfecc8fcc228.lod0.glb
+      triangles: 3440
+      bytes: 21912
+    lod1:
+      key: trophies/uefa-cup-team.bfecc8fcc228.lod1.glb
+      triangles: 828
+      bytes: 8480
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: uefa-super-cup-team-419833916c98
+    design: uefa-super-cup-team
+    sha256: 419833916c98dc0b356561e53259d6f98aa907dda815d3397e62515cf112d60f
+    status: draft
+    lod0:
+      key: trophies/uefa-super-cup-team.419833916c98.lod0.glb
+      triangles: 3280
+      bytes: 22016
+    lod1:
+      key: trophies/uefa-super-cup-team.419833916c98.lod1.glb
+      triangles: 828
+      bytes: 9148
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true

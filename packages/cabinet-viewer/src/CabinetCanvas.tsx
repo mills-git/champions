@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import { createPlayerInput } from "./input";
@@ -32,6 +32,17 @@ export function CabinetCanvas() {
   const stats = useRef<HTMLPreElement>(null);
   const maxDpr = TIER_BUDGETS[tier].dpr;
   const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, maxDpr));
+  const [trophyModels, setTrophyModels] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    // The room still works with code-built trophies if the pipeline hasn't been run.
+    fetch("/trophies/index.json")
+      .then((response) => (response.ok ? response.json() : {}))
+      .then((index: Record<string, string>) =>
+        setTrophyModels(Object.fromEntries(Object.entries(index).map(([design, key]) => [design, `/${key}`]))),
+      )
+      .catch(() => {});
+  }, []);
 
   return (
     <div style={{ position: "fixed", inset: 0 }}>
@@ -45,7 +56,7 @@ export function CabinetCanvas() {
         <PerformanceMonitor onDecline={() => setDpr((value) => Math.max(1, value - DPR_STEP))} />
         <StudioEnvironment />
         <ambientLight intensity={0.25} color="#8ea6e8" />
-        <Room />
+        <Room trophyModels={trophyModels} />
         <PlayerControls
           start={SPIKE_ROOM.start}
           eyeHeight={SPIKE_ROOM.eyeHeight}

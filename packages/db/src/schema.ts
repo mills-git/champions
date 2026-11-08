@@ -213,6 +213,7 @@ export const factSource = pgTable(
 export const asset = pgTable("asset", {
   id: text().primaryKey(),
   storageKey: text().notNull(),
+  lodStorageKey: text(),
   sha256: text().notNull(),
   triangles: integer(),
   bytes: integer(),

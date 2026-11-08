@@ -16,3 +16,7 @@ docs/legal/archive/
 # Raw 3D sources live in object storage
 *.blend
 *.blend1
+
+# Built by `pnpm asset --all`
+apps/web/public/trophies/
+tools/asset-pipeline/out/

@@ -96,6 +96,15 @@ export function validateContent(content: Content): Issue[] {
     }
   }
 
+  const designs = new Set(content.honours.flatMap((h) => h.designs.map((d) => d.id)));
+  for (const id of duplicates(content.assets.map((a) => a.id))) error(id, "duplicate asset id");
+  for (const asset of content.assets) {
+    if (!designs.has(asset.design)) error(asset.id, `unknown trophy design "${asset.design}"`);
+    if (asset.rights.origin === "generated" && !asset.rights.termsSnapshot) {
+      error(asset.id, "a generated asset needs the terms it was made under");
+    }
+  }
+
   for (const win of content.wins) {
     const honour = honours.get(win.honour);
     if (!honour) {

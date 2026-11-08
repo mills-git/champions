@@ -1,5 +1,6 @@
-import { useMemo } from "react";
+import { Suspense, useMemo } from "react";
 import { AdditiveBlending, CanvasTexture, Object3D, SRGBColorSpace } from "three";
+import { GlbTrophy } from "./GlbTrophy";
 import { gold } from "./materials";
 import { PLINTH_HEIGHT, PLINTH_SIZE, SPIKE_ROOM, type Plinth } from "./spikeRoom";
 import { Trophy } from "./Trophies";
@@ -60,7 +61,17 @@ function labelTexture(title: string, note: string) {
   return texture;
 }
 
-function PlinthWithTrophy({ plinth, glow, shadow }: { plinth: Plinth; glow: CanvasTexture; shadow: CanvasTexture }) {
+function PlinthWithTrophy({
+  plinth,
+  glow,
+  shadow,
+  modelUrl,
+}: {
+  plinth: Plinth;
+  glow: CanvasTexture;
+  shadow: CanvasTexture;
+  modelUrl?: string;
+}) {
   const label = useMemo(() => labelTexture(plinth.label, plinth.note), [plinth]);
   const lightTarget = useMemo(() => new Object3D(), []);
   return (
@@ -85,9 +96,17 @@ function PlinthWithTrophy({ plinth, glow, shadow }: { plinth: Plinth; glow: Canv
         <planeGeometry args={[0.62, 0.155]} />
         <meshBasicMaterial map={label} toneMapped={false} />
       </mesh>
-      <group position-y={PLINTH_HEIGHT + 0.02} scale={TROPHY_DISPLAY_SCALE}>
-        <Trophy kind={plinth.kind} />
-      </group>
+      {modelUrl ? (
+        <group position-y={PLINTH_HEIGHT + 0.02}>
+          <Suspense fallback={null}>
+            <GlbTrophy url={modelUrl} />
+          </Suspense>
+        </group>
+      ) : (
+        <group position-y={PLINTH_HEIGHT + 0.02} scale={TROPHY_DISPLAY_SCALE}>
+          <Trophy kind={plinth.kind} />
+        </group>
+      )}
       <primitive object={lightTarget} position={[0, PLINTH_HEIGHT, 0]} />
       <spotLight
         position={[0, SPIKE_ROOM.height - 0.1, 0.6]}
@@ -130,7 +149,7 @@ function Wall({
   );
 }
 
-export function Room() {
+export function Room({ trophyModels }: { trophyModels: Record<string, string> }) {
   const { width, depth, height, plinths } = SPIKE_ROOM;
   const glow = useMemo(() => radialTexture("rgba(120,90,40,0.55)", "rgba(0,0,0,0)"), []);
   const shadow = useMemo(() => radialTexture("rgba(2,4,12,0.85)", "rgba(2,4,12,0)"), []);
@@ -149,8 +168,14 @@ export function Room() {
       <Wall position={[0, 0, depth / 2]} rotationY={Math.PI} length={width} lightmap={lightmap} />
       <Wall position={[-width / 2, 0, 0]} rotationY={Math.PI / 2} length={depth} lightmap={lightmap} />
       <Wall position={[width / 2, 0, 0]} rotationY={-Math.PI / 2} length={depth} lightmap={lightmap} />
-      {plinths.map((plinth) => (
-        <PlinthWithTrophy key={plinth.kind} plinth={plinth} glow={glow} shadow={shadow} />
+      {(plinths as readonly Plinth[]).map((plinth) => (
+        <PlinthWithTrophy
+          key={plinth.kind}
+          plinth={plinth}
+          glow={glow}
+          shadow={shadow}
+          modelUrl={plinth.design ? trophyModels[plinth.design] : undefined}
+        />
       ))}
     </>
   );

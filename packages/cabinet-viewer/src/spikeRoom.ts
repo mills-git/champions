@@ -9,6 +9,8 @@ export type Plinth = {
   kind: TrophyKind;
   label: string;
   note: string;
+  /** A pipeline-built model to show instead of the code-built trophy. */
+  design?: string;
 };
 
 export const PLINTH_SIZE = 0.8;
@@ -22,7 +24,7 @@ export const SPIKE_ROOM = {
   playerRadius: 0.3,
   start: { x: 0, z: 1.2, yaw: 0 },
   plinths: [
-    { x: -3.6, z: -1.2, kind: "cup", label: "THE LATHE CUP", note: "Procedural, 2 handles" },
+    { x: -3.6, z: -1.2, kind: "cup", label: "THE TALL CUP", note: "Built by the asset pipeline", design: "european-cup-team" },
     { x: 0, z: -2.4, kind: "figurative", label: "THE FIGURATIVE", note: "Stand-in until Meshy model" },
     { x: 3.6, z: -1.2, kind: "ring", label: "THE RING", note: "Shown enlarged" },
   ] satisfies Plinth[],

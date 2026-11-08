@@ -4,7 +4,7 @@ import { count, eq, isNotNull } from "drizzle-orm";
 import type { PgTable } from "drizzle-orm/pg-core";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { loadContent, type Content } from "@champions/content-schema";
+import { loadContent, type Content, type TrophyAsset } from "@champions/content-schema";
 import { createDb, databaseUrl } from "./client";
 import { runMigrations } from "./migrate";
 import { getEntityProfile, getFeaturedEntities } from "./queries";
@@ -82,6 +82,29 @@ describe("syncContent", () => {
     await syncContent(handle.db, withoutEvents);
     expect(await rowCount(t.winStatusEvent)).toBe(1);
     await syncContent(handle.db, fixtures);
+  });
+
+  it("records asset rights, and keeps a replaced model on record as retired", async () => {
+    const asset = (id: string, sha: string): TrophyAsset => ({
+      id,
+      design: "fixture-masters-jacket",
+      sha256: sha.repeat(64),
+      status: "draft",
+      lod0: { key: `trophies/${id}.lod0.glb`, triangles: 100, bytes: 1000 },
+      lod1: { key: `trophies/${id}.lod1.glb`, triangles: 50, bytes: 500 },
+      rights: { origin: "procedural", tool: "Fixture", licence: "Original work", commercialOk: true },
+    });
+
+    await syncContent(handle.db, { ...fixtures, assets: [asset("first", "a")] });
+    await syncContent(handle.db, { ...fixtures, assets: [asset("second", "b")] });
+
+    const assets = await handle.db.select().from(t.asset).orderBy(t.asset.id);
+    expect(assets.map((a) => [a.id, a.status])).toEqual([["first", "retired"], ["second", "draft"]]);
+    expect(assets[1]?.lodStorageKey).toBe("trophies/second.lod1.glb");
+
+    const links = await handle.db.select().from(t.designAsset);
+    expect(links.map((l) => l.assetId)).toEqual(["second"]);
+    expect(await rowCount(t.assetRights)).toBe(2);
   });
 });
 

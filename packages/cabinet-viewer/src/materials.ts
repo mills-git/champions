@@ -14,7 +14,7 @@ export const silver = new MeshStandardMaterial({
 });
 
 export const enamel = new MeshStandardMaterial({
-  color: "#10307a",
+  color: "#0a1c4a",
   metalness: 0.2,
   roughness: 0.08,
 });

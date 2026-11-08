@@ -60,7 +60,7 @@ function factSourceRow(source: FactSource) {
  * It only touches content tables, so user data is never at risk.
  */
 export async function syncContent(db: Db, content: Content) {
-  const { sports, sources, honours, people, teams, wins } = content;
+  const { sports, sources, honours, people, teams, wins, assets } = content;
 
   const entities = [
     ...people.map((p) => ({ id: p.id, kind: "person" as const, sportId: p.sport, displayName: p.displayName, isFeatured: p.featured, summary: p.summary ?? null, removedAt: null })),
@@ -122,6 +122,16 @@ export async function syncContent(db: Db, content: Content) {
       ...teams.flatMap((x) => x.sources.map((s) => ({ factType: "team" as const, factId: x.id, ...factSourceRow(s) }))),
       ...wins.flatMap((w) => w.sources.map((s) => ({ factType: "win" as const, factId: w.id, ...factSourceRow(s) }))),
     ]);
+
+    // Old versions stay on record as retired, so a model's history is never lost.
+    await tx
+      .update(t.asset)
+      .set({ status: "retired" })
+      .where(assets.length > 0 ? notInArray(t.asset.id, assets.map((a) => a.id)) : undefined);
+    await upsert(tx, t.asset, assets.map((a) => ({ id: a.id, storageKey: a.lod0.key, lodStorageKey: a.lod1.key, sha256: a.sha256, triangles: a.lod0.triangles, bytes: a.lod0.bytes, status: a.status })));
+    await upsert(tx, t.assetRights, assets.map((a) => ({ assetId: a.id, origin: a.rights.origin, tool: a.rights.tool, plan: a.rights.plan ?? null, termsSnapshot: a.rights.termsSnapshot ?? null, prompt: a.rights.prompt ?? null, licence: a.rights.licence, attribution: a.rights.attribution ?? null, commercialOk: a.rights.commercialOk })));
+    await tx.delete(t.designAsset);
+    await insertAll(tx, t.designAsset, assets.map((a) => ({ designId: a.design, assetId: a.id, priority: a.rights.origin === "licensed" ? 0 : 10 })));
 
     const events = wins.flatMap((w) =>
       w.statusEvents.map((e) => ({ id: `${w.id}:${e.on}:${e.status}`, winId: w.id, status: e.status, occurredOn: e.on, reason: e.reason })),

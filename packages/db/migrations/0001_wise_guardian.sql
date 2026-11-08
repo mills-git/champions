@@ -1,0 +1,1 @@
+ALTER TABLE "asset" ADD COLUMN "lod_storage_key" text;

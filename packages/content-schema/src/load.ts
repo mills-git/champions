@@ -3,6 +3,7 @@ import { join, relative } from "node:path";
 import { parse } from "yaml";
 import type { z } from "zod";
 import {
+  assetsFileSchema,
   honoursFileSchema,
   peopleFileSchema,
   sourcesFileSchema,
@@ -16,6 +17,7 @@ import {
   type Source,
   type Sport,
   type Team,
+  type TrophyAsset,
   type WinGroup,
 } from "./schema";
 
@@ -48,6 +50,7 @@ export type Content = {
   people: Person[];
   teams: Team[];
   wins: Win[];
+  assets: TrophyAsset[];
 };
 
 /** "2004-05" finished in 2005, "1999-00" in 2000, and "2009" in 2009. */
@@ -149,5 +152,6 @@ export function loadContent(root: string): Content {
     people: readAll(root, "people", peopleFileSchema).flatMap((f) => f.people),
     teams: readAll(root, "teams", teamsFileSchema).flatMap((f) => f.teams),
     wins: expandWins(readAll(root, "wins", winsFileSchema).flatMap((f) => f.wins)),
+    assets: readAll(root, "assets", assetsFileSchema).flatMap((f) => f.assets),
   };
 }

@@ -141,6 +141,33 @@ export const winGroupSchema = z.strictObject({
   sources: z.array(factSourceSchema).default([]),
 });
 
+const assetFile = z.strictObject({
+  key: z.string().min(1),
+  triangles: z.number().int().positive(),
+  bytes: z.number().int().positive(),
+});
+
+/** One 3D model of a trophy design, with the record of where it came from. */
+export const trophyAssetSchema = z.strictObject({
+  id: z.string().min(1),
+  design: slug,
+  sha256: z.string().length(64),
+  status: z.enum(["draft", "approved", "retired", "takedown"]),
+  lod0: assetFile,
+  lod1: assetFile,
+  rights: z.strictObject({
+    origin: z.enum(["procedural", "generated", "licensed"]),
+    tool: z.string().min(1),
+    plan: z.string().optional(),
+    termsSnapshot: z.string().optional(),
+    prompt: z.string().optional(),
+    licence: z.string().min(1),
+    attribution: z.string().optional(),
+    commercialOk: z.boolean(),
+  }),
+});
+
+export const assetsFileSchema = z.strictObject({ assets: z.array(trophyAssetSchema) });
 export const sportsFileSchema = z.strictObject({ sports: z.array(sportSchema) });
 export const sourcesFileSchema = z.strictObject({ sources: z.array(sourceSchema) });
 export const honoursFileSchema = z.strictObject({ honours: z.array(honourSchema) });
@@ -156,3 +183,4 @@ export type Honour = z.output<typeof honourSchema>;
 export type Person = z.output<typeof personSchema>;
 export type Team = z.output<typeof teamSchema>;
 export type WinGroup = z.output<typeof winGroupSchema>;
+export type TrophyAsset = z.output<typeof trophyAssetSchema>;

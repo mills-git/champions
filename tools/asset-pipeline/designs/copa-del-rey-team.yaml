@@ -1,0 +1,15 @@
+# Inspired original: a domed lidded cup with a finial.
+id: copa-del-rey-team
+method: lathe
+height: 0.7
+material: silver
+sections:
+  - points: [[0, 0], [0.14, 0], [0.145, 0.02], [0.09, 0.05], [0.05, 0.1], [0.035, 0.18]]
+  - material: gold
+    points: [[0.035, 0.18], [0.07, 0.195], [0.035, 0.21]]
+  - points: [[0.035, 0.21], [0.1, 0.25], [0.17, 0.34], [0.19, 0.44], [0.17, 0.5]]
+  - material: gold
+    points: [[0, 0.5], [0.185, 0.5], [0.19, 0.52], [0, 0.52]]
+  - points: [[0, 0.52], [0.15, 0.53], [0.1, 0.6], [0.03, 0.64], [0.02, 0.66]]
+  - material: gold
+    points: [[0.02, 0.66], [0.05, 0.68], [0.04, 0.72], [0, 0.74]]
