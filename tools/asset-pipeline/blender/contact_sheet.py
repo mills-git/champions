@@ -12,7 +12,8 @@ import bpy
 COLUMNS = 5
 CELL = 1.0
 WIDTH = 1600
-HEIGHT_PER_ROW = 520
+# Square cells keep the width the longer side, so the camera always fits all five columns.
+HEIGHT_PER_ROW = WIDTH // COLUMNS
 
 
 def softbox(u, v, centre_u, centre_v, half_u, half_v):
@@ -65,9 +66,10 @@ def main():
         bpy.ops.import_scene.gltf(filepath=path)
         for obj in set(bpy.data.objects) - before:
             if obj.parent is None:
-                # Rows stack in height, so that none hides another from the camera.
-                obj.location.x = (index % COLUMNS) * CELL
-                obj.location.z = (index // COLUMNS) * -CELL
+                # Rows stack in height, so that none hides another from the camera. Add to the
+                # position rather than replace it, because compressed files keep an offset there.
+                obj.location.x += (index % COLUMNS) * CELL
+                obj.location.z += (index // COLUMNS) * -CELL
 
     rows = math.ceil(len(files) / COLUMNS)
     camera_data = bpy.data.cameras.new("camera")
@@ -75,10 +77,10 @@ def main():
     camera_data.ortho_scale = COLUMNS * CELL
     camera = bpy.data.objects.new("camera", camera_data)
     scene.collection.objects.link(camera)
-    camera.rotation_euler = (math.radians(86), 0, 0)
+    camera.rotation_euler = (math.radians(90), 0, 0)
     centre_x = (COLUMNS - 1) * CELL / 2
-    centre_z = 0.4 - (rows - 1) * CELL / 2
-    camera.location = (centre_x, -8, centre_z + 0.5)
+    centre_z = CELL / 2 - 0.1 - (rows - 1) * CELL / 2
+    camera.location = (centre_x, -8, centre_z)
     scene.camera = camera
 
     scene.render.engine = "BLENDER_EEVEE"

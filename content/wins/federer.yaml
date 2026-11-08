@@ -1,0 +1,59 @@
+# 20 Grand Slams, 6 ATP Finals and 28 Masters 1000 titles, matching the totals the source states.
+# ATP 500 and 250 titles are left out until each sport has cabinet inclusion rules.
+wins:
+  - honour: australian-open
+    recipient: federer
+    editions: ["2004", "2006", "2007", "2010", "2017", "2018"]
+    sources: &stats
+      - { source: wikipedia-federer-stats, role: independent, locator: Grand Slam and Masters performance tables }
+  - honour: french-open
+    recipient: federer
+    editions: ["2009"]
+    sources: *stats
+  - honour: wimbledon
+    recipient: federer
+    editions: ["2003", "2004", "2005", "2006", "2007", "2009", "2012", "2017"]
+    sources: *stats
+  - honour: us-open
+    recipient: federer
+    editions: ["2004", "2005", "2006", "2007", "2008"]
+    sources: *stats
+  - honour: atp-finals
+    recipient: federer
+    editions: ["2003", "2004", "2006", "2007", "2010", "2011"]
+    sources: *stats
+  - honour: atp-year-end-no1
+    recipient: federer
+    editions: ["2004", "2005", "2006", "2007", "2009"]
+    sources: *stats
+
+  - honour: olympic-tennis-singles
+    recipient: federer
+    editions:
+      - { label: "2012", result: silver }
+    sources: *stats
+  - honour: olympic-tennis-doubles
+    recipient: federer-wawrinka
+    participants: [{ person: federer, medalStatus: gold }]
+    editions: ["2008"]
+    sources: *stats
+  - honour: davis-cup
+    recipient: switzerland-tennis
+    participants: [{ person: federer }]
+    editions: ["2014"]
+    sources: *stats
+
+  - { honour: indian-wells, recipient: federer, editions: ["2004", "2005", "2006", "2012", "2017"], sources: *stats }
+  - { honour: miami-open, recipient: federer, editions: ["2005", "2006", "2017", "2019"], sources: *stats }
+  - { honour: hamburg-masters, recipient: federer, editions: ["2002", "2004", "2005", "2007"], sources: *stats }
+  - honour: madrid-open
+    recipient: federer
+    editions:
+      - { label: "2006", note: Indoor hard courts }
+      - "2009"
+      - "2012"
+    sources: *stats
+  - { honour: canadian-open, recipient: federer, editions: ["2004", "2006"], sources: *stats }
+  - { honour: cincinnati-open, recipient: federer, editions: ["2005", "2007", "2009", "2010", "2012", "2014", "2015"], sources: *stats }
+  - { honour: shanghai-masters, recipient: federer, editions: ["2014", "2017"], sources: *stats }
+  - { honour: paris-masters, recipient: federer, editions: ["2011"], sources: *stats }

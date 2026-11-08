@@ -53,7 +53,7 @@ export default async function PlayerPage({ params }: Params) {
         { label: "Age", value: person.diedOn ? "Deceased" : ageOn(new Date(), person.bornOn) },
         { label: "Nationality", value: person.nationality },
         ...(person.position ? [{ label: "Position", value: person.position }] : []),
-        { label: "Teams", value: clubs },
+        ...(clubs ? [{ label: "Teams", value: clubs }] : []),
       ]}
     />
   );

@@ -10,6 +10,8 @@ export type HonourEdition = {
   /** The name at the time, such as "European Cup" for a 1956 win. */
   nameAtTime: string;
   status: (typeof t.winStatus.enumValues)[number];
+  /** "winner" for most honours, or a placing such as "bronze" for a medal. */
+  result: string;
   note: string | null;
   counted: boolean;
   /** A player's club when the trophy was won by a team. */
@@ -34,6 +36,7 @@ export type WinRow = {
   label: string;
   year: number;
   status: HonourEdition["status"];
+  result: string;
   note: string | null;
   supersededByWinId: string | null;
   through: string | null;
@@ -72,6 +75,7 @@ export function groupHonours(rows: WinRow[], meta: HonourMeta): HonourGroup[] {
       year: row.year,
       nameAtTime: honourNameAt(ownNames, row.year),
       status: row.status,
+      result: row.result,
       note: row.note,
       counted,
       through: row.through,
@@ -148,6 +152,7 @@ export async function getEntityProfile(db: Db, id: string, kind: "person" | "tea
       label: t.edition.label,
       year: t.edition.year,
       status: t.win.status,
+      result: t.win.result,
       note: t.win.note,
       supersededByWinId: t.win.supersededByWinId,
       recipientId: t.win.recipientEntityId,

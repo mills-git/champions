@@ -7,18 +7,21 @@ import * as t from "./schema";
 type DesignRow = typeof t.trophyDesign.$inferSelect;
 
 /**
- * The design a recipient receives that year. A player shares their team's trophy when the
- * honour has no design of its own for people, such as a ring.
+ * The design a recipient receives that year for that result. A bronze medallist gets the bronze
+ * medal, and a player shares their team's trophy when the honour has no design for people.
  */
 export function chooseDesign(
   designs: DesignRow[],
   recipientKind: "person" | "team",
   year: number,
+  result = "winner",
 ): DesignRow | undefined {
   const inYear = designs.filter(
     (d) => (d.validFrom === null || d.validFrom <= year) && (d.validTo === null || year <= d.validTo),
   );
-  return inYear.find((d) => d.recipientKind === recipientKind) ?? inYear[0];
+  const forResult = inYear.filter((d) => d.placement === result);
+  const candidates = forResult.length > 0 ? forResult : inYear.filter((d) => d.placement === "winner");
+  return candidates.find((d) => d.recipientKind === recipientKind) ?? candidates[0] ?? inYear[0];
 }
 
 export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
@@ -35,6 +38,7 @@ export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
       label: t.edition.label,
       year: t.edition.year,
       status: t.win.status,
+      result: t.win.result,
       supersededByWinId: t.win.supersededByWinId,
     })
     .from(t.win)
@@ -69,7 +73,7 @@ export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
   const currentYear = new Date().getFullYear();
   const exhibits = new Map<string, ExhibitInput>();
   for (const win of shelf) {
-    const design = chooseDesign(designs.filter((d) => d.honourId === win.honourId), kind, win.year);
+    const design = chooseDesign(designs.filter((d) => d.honourId === win.honourId), kind, win.year, win.result);
     const key = design?.id ?? `${win.honourId}:no-design`;
     const existing = exhibits.get(key);
     if (existing) {
@@ -84,6 +88,7 @@ export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
       designName: design?.name ?? "Trophy",
       tier: win.tier,
       objectKind: design?.objectKind ?? "cup",
+      placement: design?.placement ?? "winner",
       labels: [win.label],
       model:
         model?.lod1 && model.triangles && model.lodTriangles

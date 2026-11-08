@@ -1,0 +1,170 @@
+# Men's singles unless stated. Design names describe our own inspired originals, not the real trophies.
+honours:
+  - id: australian-open
+    sport: tennis
+    category: individual
+    tier: 1
+    names: [{ name: Australian Open }]
+    designs:
+      - { id: australian-open-person, name: Broad two-handled silver cup, recipientKind: person, objectKind: cup }
+
+  - id: french-open
+    sport: tennis
+    category: individual
+    tier: 1
+    names: [{ name: French Open }]
+    designs:
+      - { id: french-open-person, name: Tall silver cup with scrolled handles, recipientKind: person, objectKind: cup }
+
+  - id: wimbledon
+    sport: tennis
+    category: individual
+    tier: 1
+    names: [{ name: Wimbledon }]
+    designs:
+      - { id: wimbledon-person, name: Gilt lidded cup, recipientKind: person, objectKind: cup }
+
+  - id: us-open
+    sport: tennis
+    category: individual
+    tier: 1
+    names: [{ name: US Open }]
+    designs:
+      - { id: us-open-person, name: Slender silver cup, recipientKind: person, objectKind: cup }
+
+  - id: atp-finals
+    sport: tennis
+    category: individual
+    tier: 1
+    names:
+      - { name: Tennis Masters Cup, toYear: 2008 }
+      - { name: ATP World Tour Finals, fromYear: 2009, toYear: 2016 }
+      - { name: ATP Finals, fromYear: 2017 }
+    designs:
+      - { id: atp-finals-person, name: Silver bowl on a column, recipientKind: person, objectKind: cup }
+
+  # Medals carry a placement, so a bronze medallist gets a bronze medal on the shelf.
+  - id: olympic-tennis-singles
+    sport: tennis
+    category: individual
+    tier: 1
+    names: [{ name: Olympic Games men's singles }]
+    designs:
+      - { id: olympic-tennis-singles-gold, name: Gold medal, recipientKind: person, objectKind: medal }
+      - { id: olympic-tennis-singles-silver, name: Silver medal, recipientKind: person, objectKind: medal, placement: silver }
+      - { id: olympic-tennis-singles-bronze, name: Bronze medal, recipientKind: person, objectKind: medal, placement: bronze }
+
+  # The pair wins the event, and each player gets a medal of their own.
+  - id: olympic-tennis-doubles
+    sport: tennis
+    category: team
+    tier: 1
+    names: [{ name: Olympic Games men's doubles }]
+    designs:
+      - { id: olympic-tennis-doubles-pair, name: Pair of gold medals, recipientKind: team, objectKind: medal }
+      - { id: olympic-tennis-doubles-gold, name: Gold medal, recipientKind: person, objectKind: medal }
+
+  - id: atp-year-end-no1
+    sport: tennis
+    category: individual
+    tier: 1
+    names: [{ name: ATP year-end No. 1 }]
+    designs:
+      - { id: atp-year-end-no1-person, name: Engraved number one plaque, recipientKind: person, objectKind: plaque }
+
+  - id: davis-cup
+    sport: tennis
+    category: team
+    tier: 2
+    names: [{ name: Davis Cup }]
+    designs:
+      - { id: davis-cup-team, name: Wide silver bowl on a tiered base, recipientKind: team, objectKind: cup }
+
+  - id: indian-wells
+    sport: tennis
+    category: individual
+    tier: 2
+    names: [{ name: Indian Wells Masters }]
+    designs:
+      - { id: indian-wells-person, name: Crystal-topped trophy, recipientKind: person, objectKind: figurative }
+
+  - id: miami-open
+    sport: tennis
+    category: individual
+    tier: 2
+    names: [{ name: Miami Open }]
+    designs:
+      - { id: miami-open-person, name: Silver goblet, recipientKind: person, objectKind: cup }
+
+  - id: monte-carlo-masters
+    sport: tennis
+    category: individual
+    tier: 2
+    names: [{ name: Monte-Carlo Masters }]
+    designs:
+      - { id: monte-carlo-masters-person, name: Silver salver, recipientKind: person, objectKind: plate }
+
+  # Hamburg was a Masters event until 2008, when Madrid took its clay slot.
+  - id: hamburg-masters
+    sport: tennis
+    category: individual
+    tier: 2
+    names: [{ name: Hamburg Masters }]
+    designs:
+      - { id: hamburg-masters-person, name: Silver bowl, recipientKind: person, objectKind: cup }
+
+  - id: madrid-open
+    sport: tennis
+    category: individual
+    tier: 2
+    names: [{ name: Madrid Open }]
+    designs:
+      - { id: madrid-open-person, name: Silver figurative trophy, recipientKind: person, objectKind: figurative }
+
+  - id: italian-open
+    sport: tennis
+    category: individual
+    tier: 2
+    names: [{ name: Italian Open }]
+    designs:
+      - { id: italian-open-person, name: Silver cup on a stone base, recipientKind: person, objectKind: cup }
+
+  - id: canadian-open
+    sport: tennis
+    category: individual
+    tier: 2
+    names: [{ name: Canadian Open }]
+    designs:
+      - { id: canadian-open-person, name: Silver cup, recipientKind: person, objectKind: cup }
+
+  - id: cincinnati-open
+    sport: tennis
+    category: individual
+    tier: 2
+    names: [{ name: Cincinnati Open }]
+    designs:
+      - { id: cincinnati-open-person, name: Silver bowl on a plinth, recipientKind: person, objectKind: cup }
+
+  - id: shanghai-masters
+    sport: tennis
+    category: individual
+    tier: 2
+    names: [{ name: Shanghai Masters }]
+    designs:
+      - { id: shanghai-masters-person, name: Silver vase, recipientKind: person, objectKind: cup }
+
+  - id: paris-masters
+    sport: tennis
+    category: individual
+    tier: 2
+    names: [{ name: Paris Masters }]
+    designs:
+      - { id: paris-masters-person, name: Silver plate, recipientKind: person, objectKind: plate }
+
+  - id: atp-cup
+    sport: tennis
+    category: team
+    tier: 3
+    names: [{ name: ATP Cup }]
+    designs:
+      - { id: atp-cup-team, name: Silver team trophy, recipientKind: team, objectKind: cup }

@@ -13,6 +13,7 @@ function displayLabel(label: string) {
 
 function Edition({ edition, honourName }: { edition: HonourEdition; honourName: string }) {
   const detail = [
+    edition.result !== "winner" ? edition.result.charAt(0).toUpperCase() + edition.result.slice(1) : null,
     edition.nameAtTime !== honourName ? edition.nameAtTime : null,
     edition.through,
     edition.note,

@@ -217,3 +217,19 @@ describe("chooseDesign", () => {
     expect(chooseDesign([...designs], "team", 2024)?.id).toBe("new");
   });
 });
+
+describe("chooseDesign placements", () => {
+  const medal = (id: string, placement: string) =>
+    ({ id, honourId: "h", name: id, recipientKind: "person", objectKind: "medal", placement, validFrom: null, validTo: null, removedAt: null }) as const;
+  const medals = [medal("gold", "winner"), medal("silver", "silver"), medal("bronze", "bronze")];
+
+  it("gives each placing its own medal", () => {
+    expect(chooseDesign([...medals], "person", 2008, "bronze")?.id).toBe("bronze");
+    expect(chooseDesign([...medals], "person", 2012, "silver")?.id).toBe("silver");
+    expect(chooseDesign([...medals], "person", 2024)?.id).toBe("gold");
+  });
+
+  it("falls back to the winner's design for a placing without its own", () => {
+    expect(chooseDesign([medal("trophy", "winner")], "person", 2010, "runner-up")?.id).toBe("trophy");
+  });
+});

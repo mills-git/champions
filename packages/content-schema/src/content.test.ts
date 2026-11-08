@@ -153,3 +153,28 @@ describe("real content", () => {
     expect(real.wins.filter((w) => w.sources.length === 0)).toEqual([]);
   });
 });
+
+describe("tennis content", () => {
+  const titles = (person: string, honours: string[]) =>
+    real.wins.filter((w) => w.recipient === person && honours.includes(w.honour)).length;
+  const slams = ["australian-open", "french-open", "wimbledon", "us-open"];
+  const masters = ["indian-wells", "miami-open", "monte-carlo-masters", "hamburg-masters", "madrid-open", "italian-open", "canadian-open", "cincinnati-open", "shanghai-masters", "paris-masters"];
+
+  it("matches the totals stated by the sources", () => {
+    expect(titles("federer", slams)).toBe(20);
+    expect(titles("federer", masters)).toBe(28);
+    expect(titles("federer", ["atp-finals"])).toBe(6);
+    expect(titles("djokovic", slams)).toBe(24);
+    expect(titles("djokovic", masters)).toBe(40);
+    expect(titles("djokovic", ["atp-finals"])).toBe(7);
+  });
+
+  it("records Olympic medals other than gold by their placing", () => {
+    const olympics = real.wins.filter((w) => w.honour === "olympic-tennis-singles");
+    expect(olympics.map((w) => `${w.recipient} ${w.label} ${w.result}`).sort()).toEqual([
+      "djokovic 2008 bronze",
+      "djokovic 2024 winner",
+      "federer 2012 silver",
+    ]);
+  });
+});

@@ -1,0 +1,5 @@
+teams:
+  - { id: switzerland-tennis, displayName: Switzerland, sport: tennis, teamKind: national, country: Switzerland }
+  - { id: serbia-tennis, displayName: Serbia, sport: tennis, teamKind: national, country: Serbia }
+  # A doubles pair is its own recipient, so each player can still get a medal of their own.
+  - { id: federer-wawrinka, displayName: Federer and Wawrinka, sport: tennis, teamKind: composite, country: Switzerland }

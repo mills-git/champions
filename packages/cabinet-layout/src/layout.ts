@@ -9,6 +9,8 @@ export type ExhibitInput = {
   designName: string;
   tier: number;
   objectKind: string;
+  /** "winner" for most designs, or a placing such as "bronze", which sets a medal's metal. */
+  placement?: string;
   /** Edition labels, oldest first, such as "1955-56". */
   labels: string[];
   model?: { lod0: ModelRef; lod1: ModelRef };

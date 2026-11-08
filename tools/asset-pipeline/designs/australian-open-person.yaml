@@ -1,0 +1,14 @@
+# Inspired original: a broad two-handled silver cup on a dark stepped base.
+id: australian-open-person
+method: lathe
+height: 0.68
+material: silver
+sections:
+  - material: enamel
+    points: [[0, 0], [0.19, 0], [0.19, 0.05], [0.15, 0.06]]
+  - points: [[0.15, 0.06], [0.15, 0.1], [0.11, 0.11]]
+  - points: [[0.11, 0.11], [0.07, 0.15], [0.045, 0.22], [0.05, 0.28], [0.11, 0.33], [0.2, 0.42], [0.25, 0.55], [0.27, 0.66], [0.25, 0.66], [0.23, 0.55], [0.17, 0.43], [0, 0.39]]
+handles:
+  count: 2
+  radius: 0.014
+  path: [[0.25, 0.6], [0.37, 0.64], [0.4, 0.52], [0.3, 0.44], [0.17, 0.42]]

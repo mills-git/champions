@@ -22,3 +22,27 @@ sources:
     title: Mourinho named Real Madrid coach on three-year deal
     url: https://www.arabnews.com/node/2646821/amp
     retrievedOn: 2026-11-01
+  - id: wikipedia-federer
+    publisher: Wikipedia
+    title: Roger Federer (revision 1384005766)
+    url: https://en.wikipedia.org/wiki/Roger_Federer
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-federer-stats
+    publisher: Wikipedia
+    title: Roger Federer career statistics (revision 1381952668)
+    url: https://en.wikipedia.org/wiki/Roger_Federer_career_statistics
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-djokovic
+    publisher: Wikipedia
+    title: Novak Djokovic
+    url: https://en.wikipedia.org/wiki/Novak_Djokovic
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-djokovic-stats
+    publisher: Wikipedia
+    title: Novak Djokovic career statistics
+    url: https://en.wikipedia.org/wiki/Novak_Djokovic_career_statistics
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0

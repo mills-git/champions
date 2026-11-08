@@ -58,7 +58,7 @@ function ModelInstances({ url, transforms }: { url: string; transforms: Transfor
 
 function Copies({ exhibit, lod, transforms }: { exhibit: PlacedExhibit; lod: Lod; transforms: Transform[] }) {
   const model = exhibit.model?.[lod === 0 ? "lod0" : "lod1"];
-  const standIn = <InstancedParts parts={standInParts(exhibit.objectKind, lod)} transforms={transforms} />;
+  const standIn = <InstancedParts parts={standInParts(exhibit.objectKind, lod, exhibit.placement)} transforms={transforms} />;
   if (!model) return standIn;
   // The stand-in shows while the model downloads, so a stand is never empty.
   return (

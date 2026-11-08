@@ -15,7 +15,7 @@ import {
   type Material,
 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { enamel, gold, silver } from "./materials";
+import { bronze, enamel, gold, silver } from "./materials";
 import type { Part } from "./parts";
 
 // Code-built placeholders for designs without a pipeline model yet, one shape per kind of object.
@@ -57,7 +57,9 @@ function at(geometry: BufferGeometry, x: number, y: number, z: number, rotateX =
   return geometry.applyMatrix4(new Matrix4().makeRotationX(rotateX).setPosition(x, y, z));
 }
 
-function pieces(kind: string, lod: Lod): Piece[] {
+const MEDAL_METALS: Record<string, Material> = { silver, bronze };
+
+function pieces(kind: string, lod: Lod, placement: string): Piece[] {
   const radial = DETAIL[lod].radial;
   switch (kind) {
     case "ball":
@@ -66,12 +68,21 @@ function pieces(kind: string, lod: Lod): Piece[] {
         { geometry: at(new SphereGeometry(0.11, radial, radial / 2), 0, 0.35, 0), material: gold },
       ];
     case "medal":
+      // Large and tilted back, so the face catches the overhead light rather than the dark room.
+      return [
+        { geometry: at(new BoxGeometry(0.3, 0.05, 0.16), 0, 0.025, 0), material: enamel },
+        { geometry: at(new BoxGeometry(0.04, 0.2, 0.04), 0, 0.15, -0.03), material: enamel },
+        {
+          geometry: at(new CylinderGeometry(0.16, 0.16, 0.025, radial), 0, 0.36, 0, Math.PI / 2 - 0.35),
+          material: MEDAL_METALS[placement] ?? gold,
+        },
+      ];
     case "plate":
     case "shield":
       return [
         { geometry: at(new BoxGeometry(0.24, 0.06, 0.12), 0, 0.03, 0), material: enamel },
         {
-          geometry: at(new CylinderGeometry(kind === "medal" ? 0.1 : 0.19, kind === "medal" ? 0.1 : 0.19, 0.02, kind === "shield" ? 6 : radial), 0, kind === "medal" ? 0.18 : 0.26, 0, Math.PI / 2),
+          geometry: at(new CylinderGeometry(0.19, 0.19, 0.02, kind === "shield" ? 6 : radial), 0, 0.26, 0, Math.PI / 2),
           material: kind === "plate" ? silver : gold,
         },
       ];
@@ -109,13 +120,13 @@ function pieces(kind: string, lod: Lod): Piece[] {
 const cache = new Map<string, Part[]>();
 
 /** One part per material, each geometry merged, so a stand-in costs at most three draws. */
-export function standInParts(kind: string, lod: Lod): Part[] {
-  const key = `${kind}:${lod}`;
+export function standInParts(kind: string, lod: Lod, placement = "winner"): Part[] {
+  const key = `${kind}:${lod}:${placement}`;
   const cached = cache.get(key);
   if (cached) return cached;
 
   const byMaterial = new Map<Material, BufferGeometry[]>();
-  for (const piece of pieces(kind, lod)) {
+  for (const piece of pieces(kind, lod, placement)) {
     const geometry = piece.geometry.index ? piece.geometry.toNonIndexed() : piece.geometry;
     byMaterial.set(piece.material, [...(byMaterial.get(piece.material) ?? []), geometry]);
   }

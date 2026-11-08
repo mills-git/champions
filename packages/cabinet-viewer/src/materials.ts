@@ -19,6 +19,13 @@ export const enamel = new MeshStandardMaterial({
   roughness: 0.08,
 });
 
+/** Only stand-ins use this. Pipeline models stay within gold, silver and enamel. */
+export const bronze = new MeshStandardMaterial({
+  color: "#d0945e",
+  metalness: 1,
+  roughness: 0.3,
+});
+
 export const plinth = new MeshStandardMaterial({
   color: "#0b1a3d",
   metalness: 0.3,

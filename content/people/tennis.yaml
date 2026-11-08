@@ -1,0 +1,27 @@
+# Neither source gives a full legal name beyond the one used here.
+# Davis Cup squad years aren't in the sources, so team memberships are left out for now.
+people:
+  - id: federer
+    displayName: Roger Federer
+    fullName: Roger Federer
+    sport: tennis
+    bornOn: 1981-08-08
+    nationality: Swiss
+    position: Right-handed, one-handed backhand
+    retired: true
+    featured: true
+    summary: Winner of 20 Grand Slam singles titles and 103 ATP titles, who retired in 2022.
+    sources:
+      - { source: wikipedia-federer, role: independent, locator: Infobox and lead }
+
+  - id: djokovic
+    displayName: Novak Djokovic
+    fullName: Novak Djokovic
+    sport: tennis
+    bornOn: 1987-05-22
+    nationality: Serbian
+    position: Right-handed, two-handed backhand
+    featured: true
+    summary: Record holder with 24 Grand Slam singles titles and 40 Masters 1000 titles, and Olympic champion in 2024.
+    sources:
+      - { source: wikipedia-djokovic, role: independent, locator: Infobox and lead }
