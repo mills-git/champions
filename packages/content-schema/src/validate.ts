@@ -91,6 +91,7 @@ export function validateContent(content: Content): Issue[] {
   for (const team of content.teams) {
     if (!sports.has(team.sport)) error(team.id, `unknown sport "${team.sport}"`);
     checkSources(team.id, team.sources);
+    if (team.foundedOn && team.foundedYear) error(team.id, "give foundedOn or foundedYear, not both");
     if (team.featured && !isFullySourced(team.sources)) {
       warn(team.id, "featured team lacks a primary and an independent source");
     }

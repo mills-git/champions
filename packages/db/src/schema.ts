@@ -62,6 +62,7 @@ export const team = pgTable("team", {
   country: text(),
   city: text(),
   foundedOn: date(),
+  foundedYear: integer(),
 });
 
 export const teamNamePeriod = pgTable("team_name_period", {

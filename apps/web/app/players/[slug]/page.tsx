@@ -33,12 +33,13 @@ export default async function PlayerPage({ params }: Params) {
   if (!profile || profile.kind !== "person") notFound();
 
   const { person, memberships } = profile;
-  const clubs = memberships
-    .map((m) => {
-      const years = m.fromYear === m.toYear ? `${m.fromYear}` : `${m.fromYear}–${m.toYear ?? "present"}`;
-      return `${m.team} (${years})`;
-    })
-    .join(", ");
+  // One entry per team, in order of first joining, so return spells sit together.
+  const spells = new Map<string, string[]>();
+  for (const m of memberships) {
+    const years = m.fromYear === m.toYear ? `${m.fromYear}` : `${m.fromYear}–${m.toYear ?? "present"}`;
+    spells.set(m.team, [...(spells.get(m.team) ?? []), years]);
+  }
+  const clubs = [...spells].map(([team, years]) => `${team} (${years.join(", ")})`).join(", ");
 
   return (
     <Profile

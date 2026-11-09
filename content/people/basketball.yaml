@@ -1,0 +1,41 @@
+people:
+  - id: michael-jordan
+    displayName: Michael Jordan
+    fullName: Michael Jeffrey Jordan
+    sport: basketball
+    bornOn: 1963-02-17
+    nationality: American
+    position: Shooting guard, small forward
+    retired: true
+    featured: true
+    summary: Six-time NBA champion and six-time Finals MVP, all with the Chicago Bulls.
+    memberships:
+      - { team: chicago-bulls, fromYear: 1984, toYear: 1993 }
+      - { team: chicago-bulls, fromYear: 1995, toYear: 1998 }
+      - { team: washington-wizards, fromYear: 2001, toYear: 2003 }
+      - { team: usa-basketball, fromYear: 1984, toYear: 1984 }
+      - { team: usa-basketball, fromYear: 1992, toYear: 1992 }
+    sources:
+      - { source: wikipedia-michael-jordan, role: independent, locator: Infobox and lead }
+
+  - id: lebron-james
+    displayName: LeBron James
+    fullName: LeBron Raymone James
+    sport: basketball
+    bornOn: 1984-12-30
+    nationality: American
+    position: Small forward, power forward
+    featured: true
+    summary: Four-time NBA champion with three different teams, and three-time Olympic champion. Joined the Philadelphia 76ers in 2026.
+    memberships:
+      - { team: cleveland-cavaliers, fromYear: 2003, toYear: 2010 }
+      - { team: miami-heat, fromYear: 2010, toYear: 2014 }
+      - { team: cleveland-cavaliers, fromYear: 2014, toYear: 2018 }
+      - { team: los-angeles-lakers, fromYear: 2018, toYear: 2026 }
+      - { team: philadelphia-76ers, fromYear: 2026 }
+      - { team: usa-basketball, fromYear: 2004, toYear: 2004 }
+      - { team: usa-basketball, fromYear: 2008, toYear: 2008 }
+      - { team: usa-basketball, fromYear: 2012, toYear: 2012 }
+      - { team: usa-basketball, fromYear: 2024, toYear: 2024 }
+    sources:
+      - { source: wikipedia-lebron-james, role: independent, locator: Infobox and lead }

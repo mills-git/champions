@@ -89,6 +89,8 @@ export const teamSchema = z.strictObject({
   country: z.string().optional(),
   city: z.string().optional(),
   foundedOn: isoDate.optional(),
+  /** For sources that only give a year. Never invent a day and month to fill foundedOn. */
+  foundedYear: year.optional(),
   featured: z.boolean().default(false),
   summary: z.string().optional(),
   names: z

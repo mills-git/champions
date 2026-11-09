@@ -26,7 +26,7 @@ export default async function TeamPage({ params }: Params) {
 
   const { team, managers } = profile;
   const current = managers.find((manager) => manager.toYear === null);
-  const founded = team.foundedOn ? new Date(team.foundedOn).getUTCFullYear() : null;
+  const founded = team.foundedOn ? new Date(team.foundedOn).getUTCFullYear() : team.foundedYear;
 
   return (
     <Profile

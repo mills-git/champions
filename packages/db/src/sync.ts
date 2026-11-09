@@ -85,7 +85,7 @@ export async function syncContent(db: Db, content: Content) {
     await upsert(tx, t.entity, entities);
     await tombstoneMissing(tx, t.entity, t.entity.id, t.entity.removedAt, entityIds);
     await upsert(tx, t.person, people.map((p) => ({ entityId: p.id, fullName: p.fullName, bornOn: p.bornOn, diedOn: p.diedOn ?? null, nationality: p.nationality, position: p.position ?? null, retired: p.retired })));
-    await upsert(tx, t.team, teams.map((x) => ({ entityId: x.id, teamKind: x.teamKind, country: x.country ?? null, city: x.city ?? null, foundedOn: x.foundedOn ?? null })));
+    await upsert(tx, t.team, teams.map((x) => ({ entityId: x.id, teamKind: x.teamKind, country: x.country ?? null, city: x.city ?? null, foundedOn: x.foundedOn ?? null, foundedYear: x.foundedYear ?? null })));
 
     await upsert(tx, t.honour, honours.map((h) => ({ id: h.id, sportId: h.sport, category: h.category, tier: h.tier, removedAt: null })));
     await tombstoneMissing(tx, t.honour, t.honour.id, t.honour.removedAt, honourIds);

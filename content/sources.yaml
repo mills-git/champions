@@ -46,3 +46,45 @@ sources:
     url: https://en.wikipedia.org/wiki/Novak_Djokovic_career_statistics
     retrievedOn: 2026-11-08
     licence: CC BY-SA 4.0
+  - id: wikipedia-michael-jordan
+    publisher: Wikipedia
+    title: Michael Jordan
+    url: https://en.wikipedia.org/wiki/Michael_Jordan
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-lebron-james
+    publisher: Wikipedia
+    title: LeBron James (revision 1384120181)
+    url: https://en.wikipedia.org/wiki/LeBron_James
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-lakers
+    publisher: Wikipedia
+    title: Los Angeles Lakers
+    url: https://en.wikipedia.org/wiki/Los_Angeles_Lakers
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-jj-redick
+    publisher: Wikipedia
+    title: JJ Redick
+    url: https://en.wikipedia.org/wiki/JJ_Redick
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-bulls
+    publisher: Wikipedia
+    title: Chicago Bulls
+    url: https://en.wikipedia.org/wiki/Chicago_Bulls
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-bulls-coaches
+    publisher: Wikipedia
+    title: List of Chicago Bulls head coaches
+    url: https://en.wikipedia.org/wiki/List_of_Chicago_Bulls_head_coaches
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-nba-trophy
+    publisher: Wikipedia
+    title: Larry O'Brien Championship Trophy
+    url: https://en.wikipedia.org/wiki/Larry_O%27Brien_Championship_Trophy
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0

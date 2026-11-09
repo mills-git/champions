@@ -178,3 +178,36 @@ describe("tennis content", () => {
     ]);
   });
 });
+
+describe("basketball content", () => {
+  const count = (recipient: string, honour: string) =>
+    real.wins.filter((w) => w.recipient === recipient && w.honour === honour).length;
+  const win = (id: string) => real.wins.find((w) => w.id === id);
+  const nba = real.honours.find((h) => h.id === "nba-championship")!;
+
+  it("matches the totals stated by the sources", () => {
+    expect(count("los-angeles-lakers", "nba-championship")).toBe(17);
+    expect(count("chicago-bulls", "nba-championship")).toBe(6);
+    expect(count("michael-jordan", "nba-finals-mvp")).toBe(6);
+    expect(count("michael-jordan", "nba-mvp")).toBe(5);
+    expect(count("lebron-james", "nba-finals-mvp")).toBe(4);
+    expect(count("lebron-james", "nba-mvp")).toBe(4);
+    const lebronTitles = real.wins.filter((w) => w.honour === "nba-championship" && w.participants.some((p) => p.person === "lebron-james"));
+    expect(lebronTitles.map((w) => w.recipient)).toEqual(["miami-heat", "miami-heat", "cleveland-cavaliers", "los-angeles-lakers"]);
+  });
+
+  it("merges a team's file and a player's file into one win with both sources", () => {
+    const bulls = win("chicago-bulls:nba-championship:1991");
+    expect(bulls?.participants.map((p) => p.person)).toEqual(["michael-jordan"]);
+    expect(bulls?.sources.map((s) => s.source).sort()).toEqual(["wikipedia-bulls", "wikipedia-michael-jordan"]);
+    expect(real.wins.filter((w) => w.id === "los-angeles-lakers:nba-championship:2020")).toHaveLength(1);
+  });
+
+  it("gives early titles the earlier trophy and players a ring", () => {
+    expect(designFor(nba, "team", 1972)?.id).toBe("nba-championship-early");
+    expect(designFor(nba, "team", 1980)?.id).toBe("nba-championship-team");
+    expect(designFor(nba, "person", 1991)?.objectKind).toBe("ring");
+    expect(honourNameAt(nba.names, 1949)).toBe("BAA championship");
+    expect(honourNameAt(nba.names, 1950)).toBe("NBA championship");
+  });
+});

@@ -1,0 +1,7 @@
+# Conference and division titles are left out until each sport has cabinet inclusion rules.
+wins:
+  - honour: nba-championship
+    recipient: chicago-bulls
+    editions: ["1991", "1992", "1993", "1996", "1997", "1998"]
+    sources:
+      - { source: wikipedia-bulls, role: independent, locator: Infobox championships }

@@ -1,0 +1,43 @@
+teams:
+  - id: los-angeles-lakers
+    displayName: Los Angeles Lakers
+    sport: basketball
+    teamKind: franchise
+    country: United States
+    city: Los Angeles
+    # The source gives only the year.
+    foundedYear: 1946
+    featured: true
+    summary: Founded in 1946 as the Detroit Gems, the Lakers have won 17 NBA championships, five of them in Minneapolis.
+    names:
+      - { name: Detroit Gems, fromYear: 1946, toYear: 1947 }
+      - { name: Minneapolis Lakers, fromYear: 1947, toYear: 1960 }
+      - { name: Los Angeles Lakers, fromYear: 1960 }
+    managers:
+      - { name: JJ Redick, role: Head coach, fromYear: 2024 }
+    sources:
+      - { source: wikipedia-lakers, role: independent, locator: Infobox and lead }
+      - { source: wikipedia-jj-redick, role: independent, locator: Lead }
+
+  - id: chicago-bulls
+    displayName: Chicago Bulls
+    sport: basketball
+    teamKind: franchise
+    country: United States
+    city: Chicago
+    foundedOn: 1966-01-16
+    featured: true
+    summary: Six NBA championships between 1991 and 1998, won in two separate three-peats.
+    managers:
+      - { name: Billy Donovan, role: Head coach, fromYear: 2020, toYear: 2026 }
+      - { name: Tiago Splitter, role: Head coach, fromYear: 2026 }
+    sources:
+      - { source: wikipedia-bulls, role: independent, locator: Infobox and lead }
+      - { source: wikipedia-bulls-coaches, role: independent, locator: Head coaches table }
+
+  # Context teams give a player's wins somewhere to belong, without a profile of their own.
+  - { id: miami-heat, displayName: Miami Heat, sport: basketball, teamKind: franchise, country: United States, city: Miami }
+  - { id: cleveland-cavaliers, displayName: Cleveland Cavaliers, sport: basketball, teamKind: franchise, country: United States, city: Cleveland }
+  - { id: philadelphia-76ers, displayName: Philadelphia 76ers, sport: basketball, teamKind: franchise, country: United States, city: Philadelphia }
+  - { id: washington-wizards, displayName: Washington Wizards, sport: basketball, teamKind: franchise, country: United States, city: Washington }
+  - { id: usa-basketball, displayName: United States, sport: basketball, teamKind: national, country: United States }

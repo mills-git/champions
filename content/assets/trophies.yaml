@@ -187,6 +187,40 @@ assets:
       tool: Blender headless script
       licence: Original work
       commercialOk: true
+  - id: nba-championship-early-c1285568d9fa
+    design: nba-championship-early
+    sha256: c1285568d9fa5934c28a24002c6505385ac51f49a00b5424f365559573577cb1
+    status: draft
+    lod0:
+      key: trophies/nba-championship-early.c1285568d9fa.lod0.glb
+      triangles: 5744
+      bytes: 36620
+    lod1:
+      key: trophies/nba-championship-early.c1285568d9fa.lod1.glb
+      triangles: 988
+      bytes: 9684
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: nba-championship-team-47f808ed09ba
+    design: nba-championship-team
+    sha256: 47f808ed09ba0cc423ce45371d5da1df2d89849d38608d191937f1e08ec2ee81
+    status: draft
+    lod0:
+      key: trophies/nba-championship-team.47f808ed09ba.lod0.glb
+      triangles: 4960
+      bytes: 28452
+    lod1:
+      key: trophies/nba-championship-team.47f808ed09ba.lod1.glb
+      triangles: 1152
+      bytes: 10268
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
   - id: supercopa-de-espana-team-9a7e05405df8
     design: supercopa-de-espana-team
     sha256: 9a7e05405df8d400c0aa62e5fdf8f27b80988603259ed78605c5fedbb37112e2

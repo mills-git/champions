@@ -1,0 +1,25 @@
+# The Bulls' championships also appear in their own file. Rows for the same win are merged.
+# Pan American Games and Tournament of the Americas golds are left out, with other non-Olympic events.
+wins:
+  - honour: nba-championship
+    recipient: chicago-bulls
+    participants: [{ person: michael-jordan }]
+    editions: ["1991", "1992", "1993", "1996", "1997", "1998"]
+    sources: &jordan
+      - { source: wikipedia-michael-jordan, role: independent, locator: Infobox and Awards and honors }
+  - honour: nba-finals-mvp
+    recipient: michael-jordan
+    editions: ["1991", "1992", "1993", "1996", "1997", "1998"]
+    sources: *jordan
+  - honour: nba-mvp
+    recipient: michael-jordan
+    editions: ["1988", "1991", "1992", "1996", "1998"]
+    sources: *jordan
+  - honour: olympic-basketball
+    recipient: usa-basketball
+    participants: [{ person: michael-jordan, medalStatus: gold }]
+    editions: ["1984", "1992"]
+    sources: *jordan
+  - { honour: nba-defensive-player, recipient: michael-jordan, editions: ["1988"], sources: *jordan }
+  - { honour: nba-rookie-of-the-year, recipient: michael-jordan, editions: ["1985"], sources: *jordan }
+  - { honour: nba-all-star-mvp, recipient: michael-jordan, editions: ["1988", "1996", "1998"], sources: *jordan }

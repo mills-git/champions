@@ -1,0 +1,17 @@
+# 17 BAA and NBA championships, plus the 1948 NBL title the source lists separately.
+# Conference and division titles are left out until each sport has cabinet inclusion rules.
+wins:
+  - honour: nba-championship
+    recipient: los-angeles-lakers
+    editions: ["1949", "1950", "1952", "1953", "1954", "1972", "1980", "1982", "1985", "1987", "1988", "2000", "2001", "2002", "2009", "2010", "2020"]
+    sources: &lakers
+      - { source: wikipedia-lakers, role: independent, locator: Infobox championships }
+  - honour: nbl-championship
+    recipient: los-angeles-lakers
+    editions:
+      - { label: "1948", note: Won as the Minneapolis Lakers before joining the BAA }
+    sources: *lakers
+  - honour: nba-cup
+    recipient: los-angeles-lakers
+    editions: ["2023"]
+    sources: *lakers

@@ -1,0 +1,97 @@
+# Design names describe our own inspired originals, not the real trophies.
+honours:
+  # Teams get the trophy and players get a ring. The trophy was redesigned for the 1977 Finals.
+  - id: nba-championship
+    sport: basketball
+    category: team
+    tier: 1
+    names:
+      - { name: BAA championship, toYear: 1949 }
+      - { name: NBA championship, fromYear: 1950 }
+    designs:
+      - { id: nba-championship-early, name: Silver championship cup, recipientKind: team, objectKind: cup, validTo: 1976 }
+      - { id: nba-championship-team, name: Gold ball above a net, recipientKind: team, objectKind: figurative, validFrom: 1977 }
+      - { id: nba-championship-ring, name: Championship ring, recipientKind: person, objectKind: ring }
+
+  - id: nbl-championship
+    sport: basketball
+    category: team
+    tier: 2
+    names: [{ name: NBL championship }]
+    designs:
+      - { id: nbl-championship-team, name: Small silver cup, recipientKind: team, objectKind: cup }
+
+  - id: nba-finals-mvp
+    sport: basketball
+    category: individual
+    tier: 1
+    names: [{ name: NBA Finals MVP }]
+    designs:
+      - { id: nba-finals-mvp-person, name: Gold ball on a plinth, recipientKind: person, objectKind: ball }
+
+  - id: nba-mvp
+    sport: basketball
+    category: individual
+    tier: 1
+    names: [{ name: NBA Most Valuable Player }]
+    designs:
+      - { id: nba-mvp-person, name: Bronze figure on a plinth, recipientKind: person, objectKind: figurative }
+
+  # The team wins the tournament, and each player gets a medal of their own.
+  - id: olympic-basketball
+    sport: basketball
+    category: team
+    tier: 1
+    names: [{ name: Olympic Games men's basketball }]
+    designs:
+      - { id: olympic-basketball-team, name: Team gold medal set, recipientKind: team, objectKind: medal }
+      - { id: olympic-basketball-gold, name: Gold medal, recipientKind: person, objectKind: medal }
+      - { id: olympic-basketball-bronze, name: Bronze medal, recipientKind: person, objectKind: medal, placement: bronze }
+
+  - id: nba-defensive-player
+    sport: basketball
+    category: individual
+    tier: 2
+    names: [{ name: NBA Defensive Player of the Year }]
+    designs:
+      - { id: nba-defensive-player-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }
+
+  - id: nba-rookie-of-the-year
+    sport: basketball
+    category: individual
+    tier: 2
+    names: [{ name: NBA Rookie of the Year }]
+    designs:
+      - { id: nba-rookie-of-the-year-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }
+
+  - id: nba-cup
+    sport: basketball
+    category: team
+    tier: 2
+    names: [{ name: NBA Cup }]
+    designs:
+      - { id: nba-cup-team, name: Gold cup on a stepped base, recipientKind: team, objectKind: cup }
+
+  - id: nba-all-star-mvp
+    sport: basketball
+    category: individual
+    tier: 3
+    names: [{ name: NBA All-Star Game MVP }]
+    designs:
+      - { id: nba-all-star-mvp-person, name: Silver ball on a plinth, recipientKind: person, objectKind: ball }
+
+  - id: nba-cup-mvp
+    sport: basketball
+    category: individual
+    tier: 3
+    names: [{ name: NBA Cup MVP }]
+    designs:
+      - { id: nba-cup-mvp-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }
+
+  - id: olympic-basketball-mvp
+    sport: basketball
+    category: individual
+    tier: 3
+    names: [{ name: Olympic basketball MVP }]
+    designs:
+      - { id: olympic-basketball-mvp-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }
