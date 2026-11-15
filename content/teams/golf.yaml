@@ -1,0 +1,4 @@
+# Ryder Cup sides, so players' team wins have somewhere to belong.
+teams:
+  - { id: europe-ryder-cup, displayName: Europe, sport: golf, teamKind: composite }
+  - { id: usa-ryder-cup, displayName: United States, sport: golf, teamKind: national, country: United States }

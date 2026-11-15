@@ -1,0 +1,22 @@
+# World Golf Championships and other PGA Tour events are left out until each sport has
+# cabinet inclusion rules. Ryder Cups other than 1999 aren't confirmed by the source.
+wins:
+  - honour: masters
+    recipient: tiger-woods
+    editions: ["1997", "2001", "2002", "2005", "2019"]
+    sources: &tiger
+      - { source: wikipedia-tiger-woods, role: independent, locator: Major championships table and infobox }
+  - { honour: pga-championship, recipient: tiger-woods, editions: ["1999", "2000", "2006", "2007"], sources: *tiger }
+  - { honour: us-open-golf, recipient: tiger-woods, editions: ["2000", "2002", "2008"], sources: *tiger }
+  - { honour: open-championship, recipient: tiger-woods, editions: ["2000", "2005", "2006"], sources: *tiger }
+  - { honour: players-championship, recipient: tiger-woods, editions: ["2001", "2013"], sources: *tiger }
+  - { honour: fedex-cup, recipient: tiger-woods, editions: ["2007", "2009"], sources: *tiger }
+  - honour: ryder-cup
+    recipient: usa-ryder-cup
+    participants: [{ person: tiger-woods }]
+    editions: ["1999"]
+    sources: *tiger
+  - honour: pga-tour-player-of-the-year
+    recipient: tiger-woods
+    editions: ["1997", "1999", "2000", "2001", "2002", "2003", "2005", "2006", "2007", "2009", "2013"]
+    sources: *tiger

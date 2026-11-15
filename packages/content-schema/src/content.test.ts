@@ -236,3 +236,23 @@ describe("American football content", () => {
     expect(first?.year).toBe(2001);
   });
 });
+
+describe("golf content", () => {
+  const majors = ["masters", "pga-championship", "us-open-golf", "open-championship"];
+  const count = (person: string, honours: string[]) =>
+    real.wins.filter((w) => honours.includes(w.honour) && (w.recipient === person || w.participants.some((p) => p.person === person))).length;
+
+  it("matches the totals stated by the sources", () => {
+    expect(count("tiger-woods", majors)).toBe(15);
+    expect(count("tiger-woods", ["masters"])).toBe(5);
+    expect(count("tiger-woods", ["pga-tour-player-of-the-year"])).toBe(11);
+    expect(count("rory-mcilroy", majors)).toBe(6);
+    expect(count("rory-mcilroy", ["ryder-cup"])).toBe(6);
+    expect(count("rory-mcilroy", ["race-to-dubai"])).toBe(7);
+  });
+
+  it("gives Masters champions a jacket", () => {
+    const masters = real.honours.find((h) => h.id === "masters")!;
+    expect(designFor(masters, "person", 2019)?.objectKind).toBe("jacket");
+  });
+});

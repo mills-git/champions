@@ -60,6 +60,20 @@ describe("checkDocument", () => {
     expect(check(trophy({ offsetX: 0.1 })).join()).toContain("not centred on x");
   });
 
+  it("accepts a trophy whose shape is off-centre above a centred base", () => {
+    // A centred base with a heavy handle on one side, like a jug.
+    const document = trophy();
+    const buffer = document.getRoot().listBuffers()[0]!;
+    const handle = document
+      .createAccessor()
+      .setBuffer(buffer)
+      .setType(Accessor.Type.VEC3!)
+      .setArray(new Float32Array([0.2, 0.3, 0, 0.3, 0.3, 0, 0.3, 0.45, 0]));
+    const primitive = document.createPrimitive().setAttribute("POSITION", handle).setMaterial(document.getRoot().listMaterials()[0]!);
+    document.getRoot().listMeshes()[0]!.addPrimitive(primitive);
+    expect(check(document)).toEqual([]);
+  });
+
   it("rejects a trophy floating above the ground", () => {
     expect(check(trophy({ base: 0.1, top: HEIGHT + 0.1 })).join()).toContain("not on the ground");
   });

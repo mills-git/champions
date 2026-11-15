@@ -1,0 +1,77 @@
+# Design names describe our own inspired originals, not the real trophies.
+honours:
+  # A jacket rather than a trophy.
+  - id: masters
+    sport: golf
+    category: individual
+    tier: 1
+    names: [{ name: Masters Tournament }]
+    designs:
+      - { id: masters-person, name: Green jacket, recipientKind: person, objectKind: jacket }
+
+  - id: pga-championship
+    sport: golf
+    category: individual
+    tier: 1
+    names: [{ name: PGA Championship }]
+    designs:
+      - { id: pga-championship-person, name: Large lidded silver cup, recipientKind: person, objectKind: cup }
+
+  - id: us-open-golf
+    sport: golf
+    category: individual
+    tier: 1
+    names: [{ name: U.S. Open }]
+    designs:
+      - { id: us-open-golf-person, name: Silver two-handled cup, recipientKind: person, objectKind: cup }
+
+  - id: open-championship
+    sport: golf
+    category: individual
+    tier: 1
+    names: [{ name: The Open Championship }]
+    designs:
+      - { id: open-championship-person, name: Silver jug with a single handle, recipientKind: person, objectKind: cup }
+
+  - id: players-championship
+    sport: golf
+    category: individual
+    tier: 2
+    names: [{ name: The Players Championship }]
+    designs:
+      - { id: players-championship-person, name: Silver cup, recipientKind: person, objectKind: cup }
+
+  - id: fedex-cup
+    sport: golf
+    category: individual
+    tier: 2
+    names: [{ name: FedEx Cup }]
+    designs:
+      - { id: fedex-cup-person, name: Tall silver figure, recipientKind: person, objectKind: figurative }
+
+  - id: race-to-dubai
+    sport: golf
+    category: individual
+    tier: 2
+    names:
+      - { name: European Tour Order of Merit, toYear: 2008 }
+      - { name: Race to Dubai, fromYear: 2009 }
+    designs:
+      - { id: race-to-dubai-person, name: Silver bowl, recipientKind: person, objectKind: cup }
+
+  # The team wins, and each player shares the team's trophy.
+  - id: ryder-cup
+    sport: golf
+    category: team
+    tier: 2
+    names: [{ name: Ryder Cup }]
+    designs:
+      - { id: ryder-cup-team, name: Small gold cup with handles, recipientKind: team, objectKind: cup }
+
+  - id: pga-tour-player-of-the-year
+    sport: golf
+    category: individual
+    tier: 3
+    names: [{ name: PGA Tour Player of the Year }]
+    designs:
+      - { id: pga-tour-player-of-the-year-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }

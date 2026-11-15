@@ -26,6 +26,13 @@ export const bronze = new MeshStandardMaterial({
   roughness: 0.3,
 });
 
+/** Only the jacket stand-in uses this. */
+export const jacketGreen = new MeshStandardMaterial({
+  color: "#1f5e3a",
+  metalness: 0,
+  roughness: 0.75,
+});
+
 export const plinth = new MeshStandardMaterial({
   color: "#0b1a3d",
   metalness: 0.3,

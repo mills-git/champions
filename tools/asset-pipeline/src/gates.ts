@@ -72,15 +72,22 @@ export function checkDocument(
   }
   const limit = options.height * CENTRE_TOLERANCE;
   if (Math.abs(min[1]) > limit) problems.push(`base sits at y=${min[1].toFixed(3)}, not on the ground`);
-  const centre = vertexCentroid(scene);
+  const centre = baseCentre(scene, min[1], height);
   for (const [axis, index] of [["x", 0], ["z", 2]] as const) {
     if (Math.abs(centre[index]!) > limit) problems.push(`not centred on ${axis}: ${centre[index]!.toFixed(3)}`);
   }
   return problems;
 }
 
-/** The middle of the mesh itself. A bounding box calls a balanced three-handled cup off-centre. */
-function vertexCentroid(scene: Scene): [number, number, number] {
+/** How far up the trophy counts as its base when checking it sits centred. */
+const BASE_BAND = 0.05;
+
+/**
+ * The middle of the trophy's footprint. The base is what stands on the plinth, and it stays
+ * centred even when the shape above it isn't symmetric, like a jug with one handle.
+ */
+function baseCentre(scene: Scene, bottom: number, height: number): [number, number, number] {
+  const ceiling = bottom + height * BASE_BAND;
   let sum: [number, number, number] = [0, 0, 0];
   let count = 0;
   scene.traverse((node) => {
@@ -93,11 +100,11 @@ function vertexCentroid(scene: Scene): [number, number, number] {
       const element: [number, number, number] = [0, 0, 0];
       for (let i = 0; i < position.getCount(); i++) {
         position.getElement(i, element);
-        sum = [
-          sum[0] + m[0] * element[0] + m[4] * element[1] + m[8] * element[2] + m[12],
-          sum[1] + m[1] * element[0] + m[5] * element[1] + m[9] * element[2] + m[13],
-          sum[2] + m[2] * element[0] + m[6] * element[1] + m[10] * element[2] + m[14],
-        ];
+        const x = m[0] * element[0] + m[4] * element[1] + m[8] * element[2] + m[12];
+        const y = m[1] * element[0] + m[5] * element[1] + m[9] * element[2] + m[13];
+        const z = m[2] * element[0] + m[6] * element[1] + m[10] * element[2] + m[14];
+        if (y > ceiling) continue;
+        sum = [sum[0] + x, sum[1] + y, sum[2] + z];
         count += 1;
       }
     }

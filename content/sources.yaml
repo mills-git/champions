@@ -100,3 +100,15 @@ sources:
     url: https://en.wikipedia.org/wiki/Jerry_Rice
     retrievedOn: 2026-11-15
     licence: CC BY-SA 4.0
+  - id: wikipedia-tiger-woods
+    publisher: Wikipedia
+    title: Tiger Woods (revision 1384427082)
+    url: https://en.wikipedia.org/wiki/Tiger_Woods
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-rory-mcilroy
+    publisher: Wikipedia
+    title: Rory McIlroy
+    url: https://en.wikipedia.org/wiki/Rory_McIlroy
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0

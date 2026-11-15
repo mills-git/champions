@@ -221,6 +221,40 @@ assets:
       tool: Blender headless script
       licence: Original work
       commercialOk: true
+  - id: open-championship-person-043471b9cc26
+    design: open-championship-person
+    sha256: 043471b9cc26198e5e51b709b2cb61f58ff0e4a4fb3cc0e6a042a7c73ccc5097
+    status: draft
+    lod0:
+      key: trophies/open-championship-person.043471b9cc26.lod0.glb
+      triangles: 3472
+      bytes: 22864
+    lod1:
+      key: trophies/open-championship-person.043471b9cc26.lod1.glb
+      triangles: 692
+      bytes: 6924
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: pga-championship-person-921ad485e971
+    design: pga-championship-person
+    sha256: 921ad485e97101010095c53f04b473cbc4f532d65af95dceff167d56726d50ce
+    status: draft
+    lod0:
+      key: trophies/pga-championship-person.921ad485e971.lod0.glb
+      triangles: 6104
+      bytes: 41004
+    lod1:
+      key: trophies/pga-championship-person.921ad485e971.lod1.glb
+      triangles: 1150
+      bytes: 12428
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
   - id: super-bowl-team-236d27b06124
     design: super-bowl-team
     sha256: 236d27b0612424a5f8a2458f7dbffd2294a715b51cee1bce8f4ab9a7be91c3cb
@@ -284,6 +318,23 @@ assets:
       key: trophies/uefa-super-cup-team.419833916c98.lod1.glb
       triangles: 828
       bytes: 9148
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: us-open-golf-person-16ec9813009b
+    design: us-open-golf-person
+    sha256: 16ec9813009b12fbfecd6f2c2a419edd1742b0d8fe7187e610d669288b471e03
+    status: draft
+    lod0:
+      key: trophies/us-open-golf-person.16ec9813009b.lod0.glb
+      triangles: 5584
+      bytes: 36988
+    lod1:
+      key: trophies/us-open-golf-person.16ec9813009b.lod1.glb
+      triangles: 988
+      bytes: 10252
     rights:
       origin: procedural
       tool: Blender headless script

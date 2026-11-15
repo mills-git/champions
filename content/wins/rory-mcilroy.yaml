@@ -1,0 +1,24 @@
+# Other tour wins are left out until each sport has cabinet inclusion rules.
+# The source lists a 2026 Race to Dubai title, but its own text calls 2025 his seventh, and the
+# 2026 season may not be over, so 2026 is left out until that's confirmed.
+wins:
+  - honour: masters
+    recipient: rory-mcilroy
+    editions:
+      - { label: "2025", note: Completed the career Grand Slam }
+      - "2026"
+    sources: &rory
+      - { source: wikipedia-rory-mcilroy, role: independent, locator: Infobox and career narrative }
+  - { honour: pga-championship, recipient: rory-mcilroy, editions: ["2012", "2014"], sources: *rory }
+  - { honour: us-open-golf, recipient: rory-mcilroy, editions: ["2011"], sources: *rory }
+  - { honour: open-championship, recipient: rory-mcilroy, editions: ["2014"], sources: *rory }
+  - { honour: players-championship, recipient: rory-mcilroy, editions: ["2019", "2025"], sources: *rory }
+  - { honour: fedex-cup, recipient: rory-mcilroy, editions: ["2016", "2019", "2022"], sources: *rory }
+  - { honour: race-to-dubai, recipient: rory-mcilroy, editions: ["2012", "2014", "2015", "2022", "2023", "2024", "2025"], sources: *rory }
+  - honour: ryder-cup
+    recipient: europe-ryder-cup
+    participants: [{ person: rory-mcilroy }]
+    editions: ["2010", "2012", "2014", "2018", "2023", "2025"]
+    sources: *rory
+  # Seasons as the source gives them.
+  - { honour: pga-tour-player-of-the-year, recipient: rory-mcilroy, editions: ["2012", "2013-14", "2018-19"], sources: *rory }

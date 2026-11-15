@@ -15,7 +15,7 @@ import {
   type Material,
 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { bronze, enamel, gold, silver } from "./materials";
+import { bronze, enamel, gold, jacketGreen, silver } from "./materials";
 import type { Part } from "./parts";
 
 // Code-built placeholders for designs without a pipeline model yet, one shape per kind of object.
@@ -92,9 +92,15 @@ function pieces(kind: string, lod: Lod, placement: string): Piece[] {
         { geometry: at(new BoxGeometry(0.24, 0.3, 0.012), 0, 0.2, 0.024), material: gold },
       ];
     case "jacket":
+      // A jacket hung on a small stand: body, rounded shoulders and sleeves, with a gold hanger.
       return [
-        { geometry: at(new CylinderGeometry(0.11, 0.16, 0.45, radial), 0, 0.225, 0), material: enamel },
-        { geometry: at(new TorusGeometry(0.1, 0.015, 6, radial), 0, 0.44, 0, Math.PI / 2), material: gold },
+        { geometry: at(new BoxGeometry(0.2, 0.04, 0.12), 0, 0.02, 0), material: enamel },
+        { geometry: at(new BoxGeometry(0.26, 0.36, 0.08), 0, 0.3, 0), material: jacketGreen },
+        { geometry: new CylinderGeometry(0.045, 0.045, 0.34, radial / 2).rotateZ(Math.PI / 2).translate(0, 0.47, 0), material: jacketGreen },
+        { geometry: at(new BoxGeometry(0.07, 0.3, 0.075), -0.17, 0.32, 0), material: jacketGreen },
+        { geometry: at(new BoxGeometry(0.07, 0.3, 0.075), 0.17, 0.32, 0), material: jacketGreen },
+        { geometry: at(new CylinderGeometry(0.008, 0.008, 0.1, 6), 0, 0.07, -0.05), material: gold },
+        { geometry: at(new TorusGeometry(0.03, 0.006, 4, radial / 2), 0, 0.54, 0), material: gold },
       ];
     case "ring":
       return [
