@@ -1,0 +1,54 @@
+# Editions are labelled by the season they conclude, with the game's number as a note.
+# Design names describe our own inspired originals, not the real trophies.
+honours:
+  # Teams get the trophy and players get a ring.
+  - id: super-bowl
+    sport: american-football
+    category: team
+    tier: 1
+    names: [{ name: Super Bowl }]
+    designs:
+      - { id: super-bowl-team, name: Silver ball upright on a tapered stand, recipientKind: team, objectKind: figurative }
+      - { id: super-bowl-ring, name: Championship ring, recipientKind: person, objectKind: ring }
+
+  - id: super-bowl-mvp
+    sport: american-football
+    category: individual
+    tier: 1
+    names: [{ name: Super Bowl MVP }]
+    designs:
+      - { id: super-bowl-mvp-person, name: Silver figure on a plinth, recipientKind: person, objectKind: figurative }
+
+  # The Associated Press award, which is the one usually meant by NFL MVP.
+  - id: nfl-mvp
+    sport: american-football
+    category: individual
+    tier: 1
+    names: [{ name: NFL Most Valuable Player }]
+    designs:
+      - { id: nfl-mvp-person, name: Gold ball on a plinth, recipientKind: person, objectKind: ball }
+
+  # A separate award from the Pro Football Writers of America, kept apart from the AP award.
+  - id: pfwa-mvp
+    sport: american-football
+    category: individual
+    tier: 2
+    names: [{ name: PFWA NFL MVP }]
+    designs:
+      - { id: pfwa-mvp-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }
+
+  - id: nfl-offensive-player
+    sport: american-football
+    category: individual
+    tier: 2
+    names: [{ name: NFL Offensive Player of the Year }]
+    designs:
+      - { id: nfl-offensive-player-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }
+
+  - id: nfl-comeback-player
+    sport: american-football
+    category: individual
+    tier: 3
+    names: [{ name: NFL Comeback Player of the Year }]
+    designs:
+      - { id: nfl-comeback-player-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }

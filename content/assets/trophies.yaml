@@ -221,6 +221,23 @@ assets:
       tool: Blender headless script
       licence: Original work
       commercialOk: true
+  - id: super-bowl-team-236d27b06124
+    design: super-bowl-team
+    sha256: 236d27b0612424a5f8a2458f7dbffd2294a715b51cee1bce8f4ab9a7be91c3cb
+    status: draft
+    lod0:
+      key: trophies/super-bowl-team.236d27b06124.lod0.glb
+      triangles: 4080
+      bytes: 24476
+    lod1:
+      key: trophies/super-bowl-team.236d27b06124.lod1.glb
+      triangles: 972
+      bytes: 9268
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
   - id: supercopa-de-espana-team-9a7e05405df8
     design: supercopa-de-espana-team
     sha256: 9a7e05405df8d400c0aa62e5fdf8f27b80988603259ed78605c5fedbb37112e2

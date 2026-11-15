@@ -1,0 +1,19 @@
+# Pro Bowls, All-Pro selections and statistical titles are left out until each sport has
+# cabinet inclusion rules. Sporting News and NEA MVP awards are left out with them.
+wins:
+  - honour: super-bowl
+    recipient: san-francisco-49ers
+    participants: [{ person: jerry-rice }]
+    editions:
+      - { label: "1988", note: Super Bowl XXIII }
+      - { label: "1989", note: Super Bowl XXIV }
+      - { label: "1994", note: Super Bowl XXIX }
+    sources: &source
+      - { source: wikipedia-jerry-rice, role: independent, locator: Infobox and lead }
+  - honour: super-bowl-mvp
+    recipient: jerry-rice
+    editions:
+      - { label: "1988", note: Super Bowl XXIII }
+    sources: *source
+  - { honour: nfl-offensive-player, recipient: jerry-rice, editions: ["1987", "1993"], sources: *source }
+  - { honour: pfwa-mvp, recipient: jerry-rice, editions: ["1987"], sources: *source }

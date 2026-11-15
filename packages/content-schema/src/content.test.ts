@@ -211,3 +211,28 @@ describe("basketball content", () => {
     expect(honourNameAt(nba.names, 1950)).toBe("NBA championship");
   });
 });
+
+describe("American football content", () => {
+  const count = (person: string, honour: string) =>
+    real.wins.filter((w) => w.honour === honour && (w.recipient === person || w.participants.some((p) => p.person === person))).length;
+
+  it("matches the totals stated by the sources", () => {
+    expect(count("tom-brady", "super-bowl")).toBe(7);
+    expect(count("tom-brady", "super-bowl-mvp")).toBe(5);
+    expect(count("tom-brady", "nfl-mvp")).toBe(3);
+    expect(count("jerry-rice", "super-bowl")).toBe(3);
+    expect(count("jerry-rice", "super-bowl-mvp")).toBe(1);
+    expect(count("jerry-rice", "nfl-offensive-player")).toBe(2);
+  });
+
+  it("keeps Rice's writers' MVP apart from the AP award", () => {
+    expect(count("jerry-rice", "nfl-mvp")).toBe(0);
+    expect(count("jerry-rice", "pfwa-mvp")).toBe(1);
+  });
+
+  it("labels Super Bowls by season, naming the game", () => {
+    const first = real.wins.find((w) => w.id === "new-england-patriots:super-bowl:2001");
+    expect(first?.note).toBe("Super Bowl XXXVI");
+    expect(first?.year).toBe(2001);
+  });
+});

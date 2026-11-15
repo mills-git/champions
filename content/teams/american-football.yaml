@@ -1,0 +1,8 @@
+# Context teams give a player's wins somewhere to belong, without a profile of their own.
+teams:
+  - { id: new-england-patriots, displayName: New England Patriots, sport: american-football, teamKind: franchise, country: United States }
+  - { id: tampa-bay-buccaneers, displayName: Tampa Bay Buccaneers, sport: american-football, teamKind: franchise, country: United States, city: Tampa }
+  - { id: san-francisco-49ers, displayName: San Francisco 49ers, sport: american-football, teamKind: franchise, country: United States, city: San Francisco }
+  # Named as the source lists it for Rice's years there.
+  - { id: oakland-raiders, displayName: Oakland Raiders, sport: american-football, teamKind: franchise, country: United States, city: Oakland }
+  - { id: seattle-seahawks, displayName: Seattle Seahawks, sport: american-football, teamKind: franchise, country: United States, city: Seattle }

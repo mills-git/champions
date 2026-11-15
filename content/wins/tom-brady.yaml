@@ -1,0 +1,34 @@
+# Pro Bowls, All-Pro selections and statistical titles are left out until each sport has
+# cabinet inclusion rules.
+wins:
+  - honour: super-bowl
+    recipient: new-england-patriots
+    participants: &brady [{ person: tom-brady }]
+    editions:
+      - { label: "2001", note: Super Bowl XXXVI }
+      - { label: "2003", note: Super Bowl XXXVIII }
+      - { label: "2004", note: Super Bowl XXXIX }
+      - { label: "2014", note: Super Bowl XLIX }
+      - { label: "2016", note: Super Bowl LI }
+      - { label: "2018", note: Super Bowl LIII }
+    sources: &source
+      - { source: wikipedia-tom-brady, role: independent, locator: Infobox and season sections }
+  - honour: super-bowl
+    recipient: tampa-bay-buccaneers
+    participants: *brady
+    editions:
+      - { label: "2020", note: Super Bowl LV }
+    sources: *source
+
+  - honour: super-bowl-mvp
+    recipient: tom-brady
+    editions:
+      - { label: "2001", note: Super Bowl XXXVI }
+      - { label: "2003", note: Super Bowl XXXVIII }
+      - { label: "2014", note: Super Bowl XLIX }
+      - { label: "2016", note: Super Bowl LI }
+      - { label: "2020", note: Super Bowl LV }
+    sources: *source
+  - { honour: nfl-mvp, recipient: tom-brady, editions: ["2007", "2010", "2017"], sources: *source }
+  - { honour: nfl-offensive-player, recipient: tom-brady, editions: ["2007", "2010"], sources: *source }
+  - { honour: nfl-comeback-player, recipient: tom-brady, editions: ["2009"], sources: *source }
