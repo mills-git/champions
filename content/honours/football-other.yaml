@@ -1,0 +1,73 @@
+# Domestic competitions in Italy, Germany, Portugal and Saudi Arabia.
+honours:
+  - id: serie-a
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: Serie A }]
+    designs:
+      - { id: serie-a-team, name: Silver league cup, recipientKind: team, objectKind: cup }
+
+  - id: bundesliga
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: Bundesliga }]
+    designs:
+      - { id: bundesliga-team, name: Silver salver, recipientKind: team, objectKind: plate }
+
+  - id: saudi-pro-league
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: Saudi Pro League }]
+    designs:
+      - { id: saudi-pro-league-team, name: Gold league cup, recipientKind: team, objectKind: cup }
+
+  - id: coppa-italia
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: Coppa Italia }]
+    designs:
+      - { id: coppa-italia-team, name: Silver cup, recipientKind: team, objectKind: cup }
+
+  - id: dfb-pokal
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: DFB-Pokal }]
+    designs:
+      - { id: dfb-pokal-team, name: Silver and gold cup, recipientKind: team, objectKind: cup }
+
+  - id: supercoppa-italiana
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Supercoppa Italiana }]
+    designs:
+      - { id: supercoppa-italiana-team, name: Small silver cup, recipientKind: team, objectKind: cup }
+
+  - id: german-super-cup
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Franz Beckenbauer Supercup }]
+    designs:
+      - { id: german-super-cup-team, name: Small silver cup, recipientKind: team, objectKind: cup }
+
+  - id: supertaca
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Supertaça Cândido de Oliveira }]
+    designs:
+      - { id: supertaca-team, name: Small silver cup, recipientKind: team, objectKind: cup }
+
+  - id: bundesliga-top-scorer
+    sport: football
+    category: individual
+    tier: 3
+    names: [{ name: Bundesliga top scorer }]
+    designs:
+      - { id: bundesliga-top-scorer-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }

@@ -1,0 +1,40 @@
+people:
+  - id: cristiano-ronaldo
+    displayName: Cristiano Ronaldo
+    fullName: Cristiano Ronaldo dos Santos Aveiro
+    sport: football
+    bornOn: 1985-02-05
+    nationality: Portuguese
+    position: Forward
+    featured: true
+    summary: Five Ballons d'Or and 35 senior trophies across England, Spain, Italy, Saudi Arabia and Portugal.
+    memberships:
+      - { team: sporting-cp, fromYear: 2002, toYear: 2003 }
+      - { team: manchester-united, fromYear: 2003, toYear: 2009 }
+      - { team: real-madrid, fromYear: 2009, toYear: 2018 }
+      - { team: juventus, fromYear: 2018, toYear: 2021 }
+      - { team: manchester-united, fromYear: 2021, toYear: 2022 }
+      - { team: al-nassr, fromYear: 2023 }
+      - { team: portugal, fromYear: 2003, toYear: 2026 }
+    sources:
+      - { source: wikipedia-cristiano-ronaldo, role: independent, locator: Infobox and career table }
+
+  - id: harry-kane
+    displayName: Harry Kane
+    fullName: Harry Edward Kane
+    sport: football
+    bornOn: 1993-07-28
+    nationality: English
+    position: Striker
+    featured: true
+    summary: England's record goalscorer, who won his first league titles with Bayern Munich and the 2026 Ballon d'Or.
+    memberships:
+      - { team: tottenham-hotspur, fromYear: 2009, toYear: 2023 }
+      - { team: leyton-orient, fromYear: 2011, toYear: 2011 }
+      - { team: millwall, fromYear: 2012, toYear: 2012 }
+      - { team: norwich-city, fromYear: 2012, toYear: 2013 }
+      - { team: leicester-city, fromYear: 2013, toYear: 2013 }
+      - { team: bayern-munich, fromYear: 2023 }
+      - { team: england, fromYear: 2015 }
+    sources:
+      - { source: wikipedia-harry-kane, role: independent, locator: Infobox }

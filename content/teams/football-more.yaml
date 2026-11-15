@@ -1,0 +1,48 @@
+teams:
+  - id: liverpool
+    displayName: Liverpool
+    sport: football
+    teamKind: club
+    country: England
+    city: Liverpool
+    foundedOn: 1892-06-03
+    featured: true
+    summary: Twenty league titles and six European Cups, the most international trophies of any British club.
+    # The appointment year comes from the dates of the club statements the source cites.
+    managers:
+      - { name: Andoni Iraola, role: Head coach, fromYear: 2026 }
+    sources:
+      - { source: wikipedia-liverpool, role: independent, locator: "Infobox, lead and Honours" }
+
+  - id: manchester-united
+    displayName: Manchester United
+    sport: football
+    teamKind: club
+    country: England
+    city: Manchester
+    foundedOn: 1878-03-05
+    featured: true
+    summary: Founded in 1878 as Newton Heath, United have won 20 league titles, a record 13 of them in the Premier League.
+    names:
+      - { name: Newton Heath LYR F.C., fromYear: 1878, toYear: 1902 }
+      - { name: Manchester United, fromYear: 1902 }
+    # Pochettino was appointed in 2026 to take charge on 18 November 2026. Years can't express
+    # the exact handover, so he shows as head coach from his appointment year.
+    managers:
+      - { name: Michael Carrick, role: Head coach, fromYear: 2026, toYear: 2026 }
+      - { name: Mauricio Pochettino, role: Head coach, fromYear: 2026 }
+    sources:
+      - { source: wikipedia-manchester-united, role: independent, locator: "Infobox, lead and Honours" }
+
+  # Context teams give a player's wins somewhere to belong, without a profile of their own.
+  - { id: sporting-cp, displayName: Sporting CP, sport: football, teamKind: club, country: Portugal, city: Lisbon }
+  - { id: juventus, displayName: Juventus, sport: football, teamKind: club, country: Italy, city: Turin }
+  - { id: al-nassr, displayName: Al-Nassr, sport: football, teamKind: club, country: Saudi Arabia, city: Riyadh }
+  - { id: portugal, displayName: Portugal, sport: football, teamKind: national, country: Portugal }
+  - { id: tottenham-hotspur, displayName: Tottenham Hotspur, sport: football, teamKind: club, country: England, city: London }
+  - { id: leyton-orient, displayName: Leyton Orient, sport: football, teamKind: club, country: England, city: London }
+  - { id: millwall, displayName: Millwall, sport: football, teamKind: club, country: England, city: London }
+  - { id: norwich-city, displayName: Norwich City, sport: football, teamKind: club, country: England, city: Norwich }
+  - { id: leicester-city, displayName: Leicester City, sport: football, teamKind: club, country: England, city: Leicester }
+  - { id: bayern-munich, displayName: Bayern Munich, sport: football, teamKind: club, country: Germany, city: Munich }
+  - { id: england, displayName: England, sport: football, teamKind: national, country: England }

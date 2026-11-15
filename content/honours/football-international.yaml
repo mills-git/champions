@@ -1,0 +1,65 @@
+# European and international competitions and awards not already in football.yaml.
+honours:
+  - id: uefa-euro
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: UEFA European Championship }]
+    designs:
+      - { id: uefa-euro-team, name: Tall silver cup, recipientKind: team, objectKind: cup }
+
+  - id: cup-winners-cup
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: UEFA Cup Winners' Cup }]
+    designs:
+      - { id: cup-winners-cup-team, name: Silver cup with a domed base, recipientKind: team, objectKind: cup }
+
+  - id: fairs-cup
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: Inter-Cities Fairs Cup }]
+    designs:
+      - { id: fairs-cup-team, name: Silver goblet, recipientKind: team, objectKind: cup }
+
+  - id: uefa-nations-league
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: UEFA Nations League }]
+    designs:
+      - { id: uefa-nations-league-team, name: Silver tapered trophy, recipientKind: team, objectKind: figurative }
+
+  - id: arab-club-champions-cup
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: Arab Club Champions Cup }]
+    designs:
+      - { id: arab-club-champions-cup-team, name: Gold cup, recipientKind: team, objectKind: cup }
+
+  - id: uefa-player-of-the-year
+    sport: football
+    category: individual
+    tier: 2
+    names: [{ name: UEFA Men's Player of the Year }]
+    designs:
+      - { id: uefa-player-of-the-year-person, name: Silver figure, recipientKind: person, objectKind: figurative }
+
+  - id: world-cup-golden-boot
+    sport: football
+    category: individual
+    tier: 2
+    names: [{ name: FIFA World Cup Golden Boot }]
+    designs:
+      - { id: world-cup-golden-boot-person, name: Golden boot, recipientKind: person, objectKind: figurative }
+
+  - id: puskas-award
+    sport: football
+    category: individual
+    tier: 3
+    names: [{ name: FIFA Puskás Award }]
+    designs:
+      - { id: puskas-award-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }

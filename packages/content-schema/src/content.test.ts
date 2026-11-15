@@ -256,3 +256,38 @@ describe("golf content", () => {
     expect(designFor(masters, "person", 2019)?.objectKind).toBe("jacket");
   });
 });
+
+describe("more football content", () => {
+  const byRecipient = (recipient: string) => real.wins.filter((w) => w.recipient === recipient);
+  const withPlayer = (person: string) => real.wins.filter((w) => w.participants.some((p) => p.person === person));
+
+  it("matches the totals stated by the sources", () => {
+    expect(byRecipient("barcelona")).toHaveLength(104);
+    expect(byRecipient("liverpool")).toHaveLength(73);
+    expect(byRecipient("manchester-united")).toHaveLength(70);
+    expect(withPlayer("cristiano-ronaldo")).toHaveLength(35);
+    expect(byRecipient("cristiano-ronaldo").filter((w) => w.honour === "ballon-dor")).toHaveLength(5);
+    expect(withPlayer("harry-kane")).toHaveLength(5);
+  });
+
+  it("merges players' club titles without duplicating them", () => {
+    expect(byRecipient("real-madrid")).toHaveLength(106);
+    expect(byRecipient("barcelona").filter((w) => w.honour === "la-liga")).toHaveLength(29);
+    const ucl2014 = real.wins.find((w) => w.id === "real-madrid:european-cup:2013-14");
+    expect(ucl2014?.participants.map((p) => p.person)).toEqual(["cristiano-ronaldo"]);
+  });
+
+  it("counts First Division titles toward the Premier League", () => {
+    const lineage = real.honours.flatMap((h) => h.lineage.map((l) => ({ from: h.id, to: l.to, countsToward: l.countsToward })));
+    expect(resolveHonourFamily("first-division", lineage)).toBe("premier-league");
+    const league = (club: string) => byRecipient(club).filter((w) => ["first-division", "premier-league"].includes(w.honour));
+    expect(league("liverpool")).toHaveLength(20);
+    expect(league("manchester-united")).toHaveLength(20);
+  });
+
+  it("keeps shared Charity Shields counted and marked", () => {
+    const shared = byRecipient("liverpool").filter((w) => w.honour === "community-shield" && w.status === "shared");
+    expect(shared.map((w) => w.label)).toEqual(["1964", "1965", "1977", "1986", "1990"]);
+    expect(shared.every((w) => countsTowardTotal(w))).toBe(true);
+  });
+});

@@ -1,0 +1,41 @@
+# The 35 senior team trophies match the total stated by the source. His Manchester United and
+# Real Madrid titles also appear in those clubs' files, and rows for the same win are merged.
+wins:
+  - honour: supertaca
+    recipient: sporting-cp
+    participants: &ronaldo [{ person: cristiano-ronaldo }]
+    editions: ["2002"]
+    sources: &source
+      - { source: wikipedia-ronaldo-achievements, role: independent, locator: Collective awards }
+
+  - { honour: fa-cup, recipient: manchester-united, participants: *ronaldo, editions: [2003-04], sources: *source }
+  - { honour: league-cup, recipient: manchester-united, participants: *ronaldo, editions: [2005-06, 2008-09], sources: *source }
+  - { honour: premier-league, recipient: manchester-united, participants: *ronaldo, editions: [2006-07, 2007-08, 2008-09], sources: *source }
+  - { honour: community-shield, recipient: manchester-united, participants: *ronaldo, editions: ["2007"], sources: *source }
+  - { honour: european-cup, recipient: manchester-united, participants: *ronaldo, editions: [2007-08], sources: *source }
+  - { honour: fifa-club-world-cup, recipient: manchester-united, participants: *ronaldo, editions: ["2008"], sources: *source }
+
+  - { honour: copa-del-rey, recipient: real-madrid, participants: *ronaldo, editions: [2010-11, 2013-14], sources: *source }
+  - { honour: la-liga, recipient: real-madrid, participants: *ronaldo, editions: [2011-12, 2016-17], sources: *source }
+  - { honour: supercopa-de-espana, recipient: real-madrid, participants: *ronaldo, editions: ["2012", "2017"], sources: *source }
+  - { honour: european-cup, recipient: real-madrid, participants: *ronaldo, editions: [2013-14, 2015-16, 2016-17, 2017-18], sources: *source }
+  - { honour: uefa-super-cup, recipient: real-madrid, participants: *ronaldo, editions: ["2014", "2017"], sources: *source }
+  - { honour: fifa-club-world-cup, recipient: real-madrid, participants: *ronaldo, editions: ["2014", "2016", "2017"], sources: *source }
+
+  - { honour: supercoppa-italiana, recipient: juventus, participants: *ronaldo, editions: ["2018", "2020"], sources: *source }
+  - { honour: serie-a, recipient: juventus, participants: *ronaldo, editions: [2018-19, 2019-20], sources: *source }
+  - { honour: coppa-italia, recipient: juventus, participants: *ronaldo, editions: [2020-21], sources: *source }
+
+  - { honour: arab-club-champions-cup, recipient: al-nassr, participants: *ronaldo, editions: ["2023"], sources: *source }
+  - { honour: saudi-pro-league, recipient: al-nassr, participants: *ronaldo, editions: [2025-26], sources: *source }
+
+  - { honour: uefa-euro, recipient: portugal, participants: *ronaldo, editions: ["2016"], sources: *source }
+  - { honour: uefa-nations-league, recipient: portugal, participants: *ronaldo, editions: [2018-19, 2024-25], sources: *source }
+
+  # 2013 and 2014 were the FIFA Ballon d'Or, which this honour's name periods cover.
+  - { honour: ballon-dor, recipient: cristiano-ronaldo, editions: ["2008", "2013", "2014", "2016", "2017"], sources: *source }
+  - { honour: fifa-world-player, recipient: cristiano-ronaldo, editions: ["2008"], sources: *source }
+  - { honour: the-best-fifa-player, recipient: cristiano-ronaldo, editions: ["2016", "2017"], sources: *source }
+  - { honour: european-golden-shoe, recipient: cristiano-ronaldo, editions: [2007-08, 2010-11, 2013-14, 2014-15], sources: *source }
+  - { honour: uefa-player-of-the-year, recipient: cristiano-ronaldo, editions: [2013-14, 2015-16, 2016-17], sources: *source }
+  - { honour: puskas-award, recipient: cristiano-ronaldo, editions: ["2009"], sources: *source }

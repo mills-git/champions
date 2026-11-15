@@ -1,0 +1,49 @@
+# Senior men's titles. Ronaldo's file also lists some of these, and rows for the same win are
+# merged. The 1886 Manchester Cup and other minor honours are left out.
+wins:
+  - honour: first-division
+    recipient: manchester-united
+    editions: [1907-08, 1910-11, 1951-52, 1955-56, 1956-57, 1964-65, 1966-67]
+    sources: &mufc
+      - { source: wikipedia-manchester-united, role: independent, locator: Honours }
+  - honour: premier-league
+    recipient: manchester-united
+    editions: [1992-93, 1993-94, 1995-96, 1996-97, 1998-99, 1999-00, 2000-01, 2002-03, 2006-07, 2007-08, 2008-09, 2010-11, 2012-13]
+    sources: *mufc
+  - { honour: second-division, recipient: manchester-united, editions: [1935-36, 1974-75], sources: *mufc }
+  - honour: fa-cup
+    recipient: manchester-united
+    editions: [1908-09, 1947-48, 1962-63, 1976-77, 1982-83, 1984-85, 1989-90, 1993-94, 1995-96, 1998-99, 2003-04, 2015-16, 2023-24]
+    sources: *mufc
+  - { honour: league-cup, recipient: manchester-united, editions: [1991-92, 2005-06, 2008-09, 2009-10, 2016-17, 2022-23], sources: *mufc }
+  - honour: community-shield
+    recipient: manchester-united
+    editions:
+      - "1908"
+      - "1911"
+      - "1952"
+      - "1956"
+      - "1957"
+      - { label: "1965", status: shared }
+      - { label: "1967", status: shared }
+      - { label: "1977", status: shared }
+      - "1983"
+      - { label: "1990", status: shared }
+      - "1993"
+      - "1994"
+      - "1996"
+      - "1997"
+      - "2003"
+      - "2007"
+      - "2008"
+      - "2010"
+      - "2011"
+      - "2013"
+      - "2016"
+    sources: *mufc
+  - { honour: european-cup, recipient: manchester-united, editions: [1967-68, 1998-99, 2007-08], sources: *mufc }
+  - { honour: cup-winners-cup, recipient: manchester-united, editions: [1990-91], sources: *mufc }
+  - { honour: uefa-cup, recipient: manchester-united, editions: [2016-17], sources: *mufc }
+  - { honour: uefa-super-cup, recipient: manchester-united, editions: ["1991"], sources: *mufc }
+  - { honour: intercontinental-cup, recipient: manchester-united, editions: ["1999"], sources: *mufc }
+  - { honour: fifa-club-world-cup, recipient: manchester-united, editions: ["2008"], sources: *mufc }

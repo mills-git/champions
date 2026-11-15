@@ -1,0 +1,71 @@
+# English competitions. Design names describe our own inspired originals, not the real trophies.
+honours:
+  # Old First Division titles count toward the Premier League that replaced it in 1992.
+  - id: first-division
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: First Division }]
+    lineage: [{ to: premier-league, kind: rename, countsToward: true }]
+    designs:
+      - { id: first-division-team, name: Old silver league trophy, recipientKind: team, objectKind: cup }
+
+  - id: premier-league
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: Premier League }]
+    designs:
+      - { id: premier-league-team, name: Silver trophy with a gold crown, recipientKind: team, objectKind: cup }
+
+  - id: fa-cup
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: FA Cup }]
+    designs:
+      - { id: fa-cup-team, name: Lidded silver cup with handles, recipientKind: team, objectKind: cup }
+
+  - id: league-cup
+    sport: football
+    category: team
+    tier: 2
+    names:
+      - { name: Football League Cup, toYear: 2016 }
+      - { name: EFL Cup, fromYear: 2017 }
+    designs:
+      - { id: league-cup-team, name: Silver cup with three handles, recipientKind: team, objectKind: cup }
+
+  - id: community-shield
+    sport: football
+    category: team
+    tier: 3
+    names:
+      - { name: FA Charity Shield, toYear: 2001 }
+      - { name: FA Community Shield, fromYear: 2002 }
+    designs:
+      - { id: community-shield-team, name: Silver shield, recipientKind: team, objectKind: shield }
+
+  - id: second-division
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Second Division }]
+    designs:
+      - { id: second-division-team, name: Small silver league cup, recipientKind: team, objectKind: cup }
+
+  - id: football-league-super-cup
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Football League Super Cup }]
+    designs:
+      - { id: football-league-super-cup-team, name: Small silver cup, recipientKind: team, objectKind: cup }
+
+  - id: premier-league-golden-boot
+    sport: football
+    category: individual
+    tier: 2
+    names: [{ name: Premier League Golden Boot }]
+    designs:
+      - { id: premier-league-golden-boot-person, name: Golden boot, recipientKind: person, objectKind: figurative }

@@ -1,0 +1,17 @@
+# Runner-up and third-place finishes are left out, as are team-of-the-season selections and
+# monthly awards.
+wins:
+  - honour: bundesliga
+    recipient: bayern-munich
+    participants: &kane [{ person: harry-kane }]
+    editions: [2024-25, 2025-26]
+    sources: &source
+      - { source: wikipedia-harry-kane, role: independent, locator: Honours }
+  - { honour: dfb-pokal, recipient: bayern-munich, participants: *kane, editions: [2025-26], sources: *source }
+  - { honour: german-super-cup, recipient: bayern-munich, participants: *kane, editions: ["2025", "2026"], sources: *source }
+
+  - { honour: ballon-dor, recipient: harry-kane, editions: ["2026"], sources: *source }
+  - { honour: european-golden-shoe, recipient: harry-kane, editions: [2023-24, 2025-26], sources: *source }
+  - { honour: premier-league-golden-boot, recipient: harry-kane, editions: [2015-16, 2016-17, 2020-21], sources: *source }
+  - { honour: world-cup-golden-boot, recipient: harry-kane, editions: ["2018"], sources: *source }
+  - { honour: bundesliga-top-scorer, recipient: harry-kane, editions: [2023-24, 2024-25, 2025-26], sources: *source }

@@ -112,3 +112,45 @@ sources:
     url: https://en.wikipedia.org/wiki/Rory_McIlroy
     retrievedOn: 2026-11-15
     licence: CC BY-SA 4.0
+  - id: wikipedia-cristiano-ronaldo
+    publisher: Wikipedia
+    title: Cristiano Ronaldo (revision 1385564068)
+    url: https://en.wikipedia.org/wiki/Cristiano_Ronaldo
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-ronaldo-achievements
+    publisher: Wikipedia
+    title: List of career achievements by Cristiano Ronaldo (revision 1385669158)
+    url: https://en.wikipedia.org/wiki/List_of_career_achievements_by_Cristiano_Ronaldo
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-harry-kane
+    publisher: Wikipedia
+    title: Harry Kane
+    url: https://en.wikipedia.org/wiki/Harry_Kane
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-barcelona
+    publisher: Wikipedia
+    title: FC Barcelona (revision 1385542631)
+    url: https://en.wikipedia.org/wiki/FC_Barcelona
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-barcelona-records
+    publisher: Wikipedia
+    title: List of FC Barcelona records and statistics (revision 1384848199)
+    url: https://en.wikipedia.org/wiki/List_of_FC_Barcelona_records_and_statistics
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-liverpool
+    publisher: Wikipedia
+    title: Liverpool F.C.
+    url: https://en.wikipedia.org/wiki/Liverpool_F.C.
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-manchester-united
+    publisher: Wikipedia
+    title: Manchester United F.C.
+    url: https://en.wikipedia.org/wiki/Manchester_United_F.C.
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0

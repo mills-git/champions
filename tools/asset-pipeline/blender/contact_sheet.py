@@ -12,7 +12,7 @@ import bpy
 COLUMNS = 5
 CELL = 1.0
 WIDTH = 1600
-# Square cells keep the width the longer side, so the camera always fits all five columns.
+# Square cells, so every trophy gets the same space.
 HEIGHT_PER_ROW = WIDTH // COLUMNS
 
 
@@ -75,6 +75,8 @@ def main():
     camera_data = bpy.data.cameras.new("camera")
     camera_data.type = "ORTHO"
     camera_data.ortho_scale = COLUMNS * CELL
+    # Always fit the five columns across, however tall the sheet grows.
+    camera_data.sensor_fit = "HORIZONTAL"
     camera = bpy.data.objects.new("camera", camera_data)
     scene.collection.objects.link(camera)
     camera.rotation_euler = (math.radians(90), 0, 0)
