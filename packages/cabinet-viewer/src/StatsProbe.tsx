@@ -1,7 +1,6 @@
 import { useRef, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
-import type { Tier } from "./tier";
-import { TIER_BUDGETS } from "./tier";
+import { TIER_BUDGETS, type Tier } from "@champions/cabinet-layout";
 
 const WARMUP_SECONDS = 3;
 

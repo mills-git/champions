@@ -1,6 +1,4 @@
-import type { Tier } from "@champions/cabinet-layout";
-
-export { TIER_BUDGETS, type Tier, type TierBudget } from "@champions/cabinet-layout";
+import type { Tier } from "./budgets";
 
 export type DeviceSignals = {
   isTouch: boolean;

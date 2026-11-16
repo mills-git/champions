@@ -19,7 +19,11 @@ docs/legal/archive/
 
 # Built by `pnpm asset --all`
 apps/web/public/trophies/
+apps/web/public/hero/
 tools/asset-pipeline/out/
 
 # Local terminal and notification hook logs
 notification_log.txt
+
+# Python bytecode from the Blender scripts
+__pycache__/

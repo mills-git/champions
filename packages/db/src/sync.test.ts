@@ -8,7 +8,7 @@ import { loadContent, type Content, type TrophyAsset } from "@champions/content-
 import { createDb, databaseUrl } from "./client";
 import { runMigrations } from "./migrate";
 import { chooseDesign, getCabinet } from "./cabinet";
-import { getEntityProfile, getFeaturedEntities } from "./queries";
+import { getChampionSummaries, getEntityProfile, getFeaturedEntities } from "./queries";
 import * as t from "./schema";
 import { syncContent } from "./sync";
 
@@ -231,5 +231,27 @@ describe("chooseDesign placements", () => {
 
   it("falls back to the winner's design for a placing without its own", () => {
     expect(chooseDesign([medal("trophy", "winner")], "person", 2010, "runner-up")?.id).toBe("trophy");
+  });
+});
+
+describe("getChampionSummaries", () => {
+  it("gives every featured champion the same total as their profile", async () => {
+    const summaries = await getChampionSummaries(handle.db);
+    for (const summary of summaries) {
+      const profile = await getEntityProfile(handle.db, summary.id, summary.kind);
+      expect(summary.total, summary.id).toBe(profile?.total);
+    }
+    expect(summaries.map((s) => s.id).sort()).toEqual((await getFeaturedEntities(handle.db)).map((e) => e.id).sort());
+  });
+
+  it("leads with a champion's biggest major honours", async () => {
+    const club = (await getChampionSummaries(handle.db)).find((s) => s.id === "fixture-club");
+    expect(club?.highlights[0]).toEqual({ name: "Fixture Champions League", count: 15 });
+    expect(club?.highlights).toHaveLength(2);
+  });
+
+  it("counts team wins for players who shared in them", async () => {
+    const player = (await getChampionSummaries(handle.db)).find((s) => s.id === "fixture-transfer");
+    expect(player?.total).toBe(3);
   });
 });

@@ -1,41 +1,267 @@
-.page {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 48px 16px;
+/* Hero: a full screen of dark blue with a gold glow, the wordmark on top and trophies below. */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  /* clip, not hidden: hidden would make this its own scroll container, and the scroll-linked
+     fade would then track this box instead of the page. */
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 78%, rgba(232, 184, 74, 0.22), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 0%, #132a63, transparent 70%),
+    var(--navy-950);
 }
 
-.page h1 {
-  margin: 0 0 24px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 48px;
-  color: var(--gold-400);
-}
-
-.list {
-  display: grid;
-  gap: 12px;
-  margin: 0 0 32px;
-  padding: 0;
-  list-style: none;
-}
-
-.list a {
+.heroInner {
+  position: relative;
+  min-height: 100svh;
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px;
+  flex-direction: column;
+}
+
+.heroText {
+  position: relative;
+  z-index: 1;
+  /* Full width, so the block can never shrink to its widest line and spill off a phone. */
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14vh 16px 0;
+  text-align: center;
+}
+
+.heroCanvas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 52%;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--gold-200);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.wordmark {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  /* Nine wide capitals: 12.5vw keeps the word inside the screen at every width. */
+  font-size: clamp(36px, 12.5vw, 120px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fff3c8 0%, var(--gold-400) 48%, #a8781f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro {
+  margin: 20px auto 28px;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--gold-400);
+  color: var(--navy-950);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cta:focus-visible,
+.filters a:focus-visible,
+.cardLink:focus-visible,
+.cabinetLink:focus-visible {
+  outline: 3px solid var(--gold-200);
+  outline-offset: 3px;
+}
+
+/* Discovery */
+.discover {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 16px 96px;
+}
+
+.discover h2 {
+  margin: 0 0 20px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 6vw, 44px);
+  color: var(--gold-200);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.filters a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--navy-900);
+  border-radius: 999px;
   color: var(--text);
   text-decoration: none;
 }
 
-.list a:hover,
-.list a:focus-visible {
+.filters a[aria-current="page"] {
+  border-color: var(--gold-400);
+  background: var(--gold-400);
+  color: var(--navy-950);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(160deg, var(--navy-800), var(--navy-900));
+  transition: border-color 0.2s;
+}
+
+.card:hover,
+.card:focus-within {
   border-color: var(--gold-400);
 }
 
-.list span {
+.cardSport {
+  margin: 0;
   color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rank {
+  color: var(--gold-400);
+  font-weight: 600;
+}
+
+.cardName {
+  margin: 6px 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+/* The whole card opens the profile; the cabinet link sits above that. */
+.cardLink {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+
+.cardTotal {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+.cardTotal strong {
+  margin-right: 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--gold-400);
+}
+
+.highlights {
+  flex: 1;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.highlightCount {
+  display: inline-block;
+  min-width: 2ch;
+  color: var(--gold-200);
+  font-weight: 600;
+}
+
+.cabinetLink {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--gold-400);
+  border-radius: 6px;
+  color: var(--gold-400);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Scroll-linked motion: the hero fades and lifts away, and cards rise in. Browsers without
+   scroll-driven animations, and visitors who prefer reduced motion, see everything still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .heroInner {
+      animation: hero-out linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 90%;
+    }
+
+    .card {
+      animation: card-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes hero-out {
+  to {
+    opacity: 0;
+    transform: translateY(-14vh) scale(0.94);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.hero) {
+    scroll-behavior: smooth;
+  }
 }

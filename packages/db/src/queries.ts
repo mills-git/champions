@@ -121,12 +121,79 @@ export async function getFeaturedEntities(db: Db) {
       id: t.entity.id,
       kind: t.entity.kind,
       displayName: t.entity.displayName,
+      sportId: t.sport.id,
       sportName: t.sport.name,
     })
     .from(t.entity)
     .innerJoin(t.sport, eq(t.sport.id, t.entity.sportId))
     .where(and(eq(t.entity.isFeatured, true), isNull(t.entity.removedAt)))
     .orderBy(asc(t.entity.displayName));
+}
+
+export type ChampionSummary = Awaited<ReturnType<typeof getFeaturedEntities>>[number] & {
+  total: number;
+  /** Their biggest major honours, such as "15 UEFA Champions League". */
+  highlights: { name: string; count: number }[];
+};
+
+const HIGHLIGHTS = 2;
+
+/**
+ * Every featured champion with their total and headline honours, in two queries rather than one
+ * profile query each. Totals use the same rules as the profile pages.
+ */
+export async function getChampionSummaries(db: Db): Promise<ChampionSummary[]> {
+  const featured = await getFeaturedEntities(db);
+  const ids = featured.map((entity) => entity.id);
+  if (ids.length === 0) return [];
+
+  const columns = {
+    winId: t.win.id,
+    honourId: t.honour.id,
+    tier: t.honour.tier,
+    category: t.honour.category,
+    label: t.edition.label,
+    year: t.edition.year,
+    status: t.win.status,
+    result: t.win.result,
+    note: t.win.note,
+    supersededByWinId: t.win.supersededByWinId,
+  };
+  const [won, shared, meta] = await Promise.all([
+    db
+      .select({ entityId: t.win.recipientEntityId, ...columns })
+      .from(t.win)
+      .innerJoin(t.edition, eq(t.edition.id, t.win.editionId))
+      .innerJoin(t.honour, eq(t.honour.id, t.edition.honourId))
+      .where(and(inArray(t.win.recipientEntityId, ids), isNull(t.win.removedAt))),
+    db
+      .select({ entityId: t.winParticipant.personId, ...columns })
+      .from(t.winParticipant)
+      .innerJoin(t.win, eq(t.win.id, t.winParticipant.winId))
+      .innerJoin(t.edition, eq(t.edition.id, t.win.editionId))
+      .innerJoin(t.honour, eq(t.honour.id, t.edition.honourId))
+      .where(and(inArray(t.winParticipant.personId, ids), isNull(t.win.removedAt))),
+    loadHonourMeta(db),
+  ]);
+
+  const rowsByEntity = new Map<string, Map<string, WinRow>>();
+  for (const { entityId, ...row } of [...won, ...shared]) {
+    const rows = rowsByEntity.get(entityId) ?? new Map<string, WinRow>();
+    rows.set(row.winId, { ...row, through: null });
+    rowsByEntity.set(entityId, rows);
+  }
+
+  return featured.map((entity) => {
+    const honours = groupHonours([...(rowsByEntity.get(entity.id)?.values() ?? [])], meta);
+    return {
+      ...entity,
+      total: honours.reduce((sum, group) => sum + group.count, 0),
+      highlights: honours
+        .filter((group) => group.count > 0)
+        .slice(0, HIGHLIGHTS)
+        .map((group) => ({ name: group.name, count: group.count })),
+    };
+  });
 }
 
 export async function getEntityProfile(db: Db, id: string, kind: "person" | "team") {

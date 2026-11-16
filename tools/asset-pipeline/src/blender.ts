@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { HERO_CAMERA, HERO_LINEUP, HERO_PLINTH_RADIUS, HERO_POSTER_SIZE } from "@champions/cabinet-layout";
 import type { TrophyDesign } from "./designs";
 
 const run = promisify(execFile);
@@ -43,4 +44,18 @@ export async function buildLathe(design: TrophyDesign, workDir: string) {
 
 export async function renderContactSheet(output: string, files: string[]) {
   await runScript("contact_sheet.py", [output, ...files]);
+}
+
+/** Renders the homepage line-up from the same models and framing as the live hero. */
+export async function renderHeroPoster(output: string, files: Record<string, string>, workDir: string) {
+  const scene = {
+    lineup: HERO_LINEUP.map((item) => ({ ...item, file: files[item.design] })),
+    camera: HERO_CAMERA,
+    plinthRadius: HERO_PLINTH_RADIUS,
+    size: HERO_POSTER_SIZE,
+  };
+  const sceneFile = join(workDir, "hero-poster.json");
+  writeFileSync(sceneFile, JSON.stringify(scene));
+  mkdirSync(dirname(output), { recursive: true });
+  await runScript("hero_poster.py", [output, sceneFile]);
 }

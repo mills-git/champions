@@ -8,7 +8,7 @@ import { PlayerControls, type PlayerCommands } from "./PlayerControls";
 import { RoomShells } from "./RoomShells";
 import { StatsProbe } from "./StatsProbe";
 import { StudioEnvironment } from "./StudioEnvironment";
-import { readTier, TIER_BUDGETS } from "./tier";
+import { readTier, TIER_BUDGETS } from "@champions/cabinet-layout";
 import { TouchControls } from "./TouchControls";
 import styles from "./CabinetCanvas.module.css";
 

@@ -4,7 +4,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, stringify } from "yaml";
 import { loadContent, type TrophyAsset } from "@champions/content-schema";
-import { buildLathe, renderContactSheet } from "./blender";
+import { HERO_LINEUP, HERO_POSTER_PATH } from "@champions/cabinet-layout";
+import { buildLathe, renderContactSheet, renderHeroPoster } from "./blender";
 import { loadDesigns, type TrophyDesign } from "./designs";
 import { checkDocument, countTriangles, validateGlb, type Lod } from "./gates";
 import { createIo, optimise } from "./optimise";
@@ -131,6 +132,17 @@ async function main() {
     const sheet = assets.map((asset) => join(root, "apps/web/public", asset.lod0.key));
     await renderContactSheet(join(workDir, "contact-sheet.png"), sheet);
     console.log(`Contact sheet: tools/asset-pipeline/out/contact-sheet.png (${assets.length} trophies)`);
+
+    const byDesign = new Map(assets.map((asset) => [asset.design, join(root, "apps/web/public", asset.lod0.key)]));
+    const poster = join(root, "apps/web/public", HERO_POSTER_PATH);
+    if (HERO_LINEUP.every(({ design }) => byDesign.has(design))) {
+      await renderHeroPoster(poster, Object.fromEntries(byDesign), workDir);
+      console.log(`Homepage still: apps/web/public/${HERO_POSTER_PATH}`);
+    } else {
+      // A stale still would show trophies the live hero no longer does.
+      rmSync(poster, { force: true });
+      console.log("Homepage still skipped: not every hero trophy has a model yet.");
+    }
   }
 
   if (failures.length > 0) process.exit(1);
