@@ -55,11 +55,36 @@ function factSourceRow(source: FactSource) {
   };
 }
 
+export type SyncOptions = {
+  now?: Date;
+  /** Records new wins without notifying anyone. For back-filling history in bulk. */
+  quiet?: boolean;
+};
+
+export type SyncResult = {
+  /** Wins that weren't in the database before. */
+  newWins: number;
+  /** New wins recent enough to notify followers about. */
+  announced: number;
+};
+
+const ANNOUNCE_WITHIN_DAYS = 90;
+
+/**
+ * Whether a newly added win is news, rather than history being filled in. Dated wins count if
+ * they ended in the last 90 days; undated ones if they're from this year or last.
+ */
+export function isRecentWin(win: { year: number; endOn?: string | null }, now: Date): boolean {
+  if (win.endOn) return now.getTime() - new Date(win.endOn).getTime() <= ANNOUNCE_WITHIN_DAYS * 24 * 60 * 60 * 1000;
+  return win.year >= now.getUTCFullYear() - 1;
+}
+
 /**
  * Makes the content tables match the content files, in one transaction.
- * It only touches content tables, so user data is never at risk.
+ * It only touches content tables, so user data is never at risk. Each new win gets a
+ * `win_added` event in the same transaction, for the notification fan-out to pick up.
  */
-export async function syncContent(db: Db, content: Content) {
+export async function syncContent(db: Db, content: Content, { now = new Date(), quiet = false }: SyncOptions = {}): Promise<SyncResult> {
   const { sports, sources, honours, people, teams, wins, assets } = content;
 
   const entities = [
@@ -78,7 +103,14 @@ export async function syncContent(db: Db, content: Content) {
   const honourIds = honours.map((h) => h.id);
   const winIds = winRows.map((w) => w.id);
 
-  await db.transaction(async (tx) => {
+  return db.transaction(async (tx) => {
+    // Removed wins still have rows, so a win that comes back isn't new.
+    const known = new Set<string>();
+    for (const batch of chunks(winIds)) {
+      const rows = await tx.select({ id: t.win.id }).from(t.win).where(inArray(t.win.id, batch));
+      for (const row of rows) known.add(row.id);
+    }
+
     await upsert(tx, t.sport, sports.map((s) => ({ id: s.id, name: s.name, parentId: s.parent ?? null })));
     await upsert(tx, t.source, sources.map((s) => ({ ...s, licence: s.licence ?? null })));
 
@@ -121,6 +153,8 @@ export async function syncContent(db: Db, content: Content) {
       ...people.flatMap((p) => p.sources.map((s) => ({ factType: "person" as const, factId: p.id, ...factSourceRow(s) }))),
       ...teams.flatMap((x) => x.sources.map((s) => ({ factType: "team" as const, factId: x.id, ...factSourceRow(s) }))),
       ...wins.flatMap((w) => w.sources.map((s) => ({ factType: "win" as const, factId: w.id, ...factSourceRow(s) }))),
+      // The date of an edition is a fact of its own, with its own sources.
+      ...content.editionDates.flatMap((d) => d.sources.map((s) => ({ factType: "edition" as const, factId: d.editionId, ...factSourceRow(s) }))),
     ]);
 
     // Old versions stay on record as retired, so a model's history is never lost.
@@ -137,5 +171,15 @@ export async function syncContent(db: Db, content: Content) {
       w.statusEvents.map((e) => ({ id: `${w.id}:${e.on}:${e.status}`, winId: w.id, status: e.status, occurredOn: e.on, reason: e.reason })),
     );
     if (events.length > 0) await tx.insert(t.winStatusEvent).values(events).onConflictDoNothing();
+
+    const added = wins
+      .filter((w) => !known.has(w.id))
+      .map((w) => {
+        const suppressNotifications = quiet || !isRecentWin(w, now);
+        // Nothing to fan out for history, so it's done from the start.
+        return { type: "win_added" as const, winId: w.id, occurredAt: now, suppressNotifications, fannedOutAt: suppressNotifications ? now : null };
+      });
+    for (const batch of chunks(added)) await tx.insert(t.domainEvent).values(batch).onConflictDoNothing();
+    return { newWins: added.length, announced: added.filter((e) => !e.suppressNotifications).length };
   });
 }

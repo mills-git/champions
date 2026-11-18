@@ -1,0 +1,60 @@
+# The day each edition was decided: the deciding game.
+editions:
+  - honour: nba-championship
+    dates:
+      "1949": 1949-04-13
+      "1950": 1950-04-23
+      "1952": 1952-04-25
+      "1953": 1953-04-10
+      "1954": 1954-04-12
+      "1972": 1972-05-07
+      "1980": 1980-05-16
+      "1982": 1982-06-08
+      "1985": 1985-06-09
+      "1987": 1987-06-14
+      "1988": 1988-06-21
+      "1991": 1991-06-12
+      "1992": 1992-06-14
+      "1993": 1993-06-20
+      "1996": 1996-06-16
+      "1997": 1997-06-13
+      "1998": 1998-06-14
+      "2000": 2000-06-19
+      "2001": 2001-06-15
+      "2002": 2002-06-12
+      "2009": 2009-06-14
+      "2010": 2010-06-17
+      "2012": 2012-06-21
+      "2013": 2013-06-20
+      "2016": 2016-06-19
+      # Played in the bubble at Walt Disney World, in October.
+      "2020": 2020-10-11
+    sources:
+      - { source: wikipedia-nba-finals, role: independent, locator: "Last game in the series table of each year's Finals article, such as \"1998 NBA Finals\"" }
+
+  - honour: olympic-basketball
+    dates:
+      "1984": 1984-08-10
+      "1992": 1992-08-08
+      "2008": 2008-08-24
+      "2012": 2012-08-12
+      "2024": 2024-08-10
+      # 2004 (bronze) is left undated: the bronze game's date couldn't be read from the page.
+    sources:
+      - { source: wikipedia-olympic-basketball, role: independent, locator: "Gold medal game in each Games' men's tournament article; 1984 and 1992 from the tournament's last day" }
+
+  - honour: super-bowl
+    # Labels are NFL seasons; each Super Bowl is played early the next year.
+    dates:
+      "1988": 1989-01-22
+      "1989": 1990-01-28
+      "1994": 1995-01-29
+      "2001": 2002-02-03
+      "2003": 2004-02-01
+      "2004": 2005-02-06
+      "2014": 2015-02-01
+      "2016": 2017-02-05
+      "2018": 2019-02-03
+      "2020": 2021-02-07
+    sources:
+      - { source: wikipedia-super-bowl-games, role: independent, locator: "Infobox date in each game's article, such as \"Super Bowl XXIII\"" }

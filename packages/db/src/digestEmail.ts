@@ -1,0 +1,91 @@
+import type { DigestBatch, TrophyUpdate } from "./notifications";
+
+const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const escape = (text: string) => text.replace(/[&<>"']/g, (c) => ENTITIES[c]!);
+
+export function profilePath(champion: { id: string; kind: "person" | "team" }) {
+  return `/${champion.kind === "person" ? "players" : "teams"}/${champion.id}`;
+}
+
+/**
+ * "won the Leagues Cup 2025 with Inter Miami", and who it's about, kept apart so a page or an
+ * email can link the name.
+ */
+export function describeUpdate(update: Pick<TrophyUpdate, "honourName" | "label" | "result" | "winner" | "through">) {
+  const honour = `${update.honourName} ${update.label}`;
+  const placing = update.result === "winner" ? "won" : `took ${update.result} at`;
+  return update.through
+    ? { who: update.through, text: `${placing} the ${honour} with ${update.winner.displayName}` }
+    : { who: update.winner, text: `${placing} the ${honour}` };
+}
+
+export type DigestEmail = { to: string; subject: string; text: string; html: string };
+
+export function renderDigest(batch: DigestBatch, siteUrl: string): DigestEmail {
+  const count = batch.updates.length;
+  const subject = count === 1 ? "1 trophy update from Champions" : `${count} trophy updates from Champions`;
+  const lines = batch.updates.map(describeUpdate);
+  const firstName = batch.name.split(" ")[0] || batch.name;
+
+  const text = [
+    `Hi ${firstName},`,
+    "",
+    "New trophies for the champions you follow:",
+    "",
+    ...lines.map(({ who, text }) => `- ${who.displayName} ${text}`),
+    "",
+    `See them all: ${siteUrl}/inbox`,
+    `To stop these emails, turn off the daily digest at ${siteUrl}/inbox`,
+  ].join("\n");
+
+  const items = lines
+    .map(
+      ({ who, text }) =>
+        `<li style="margin:0 0 10px"><a href="${siteUrl}${profilePath(who)}" style="color:#e8b84a">${escape(who.displayName)}</a> ${escape(text)}</li>`,
+    )
+    .join("\n");
+
+  const html = `<!doctype html>
+<html lang="en-GB">
+<body style="margin:0;padding:24px;background:#050b1c;color:#f3efe3;font-family:Segoe UI,Arial,sans-serif">
+<div style="max-width:560px;margin:0 auto">
+<p style="margin:0 0 4px;color:#e8b84a;font-family:Georgia,serif;font-weight:600;letter-spacing:0.08em">CHAMPIONS</p>
+<h1 style="margin:0 0 16px;font-family:Georgia,serif;font-size:26px;color:#f5dfa8">${escape(subject)}</h1>
+<p>Hi ${escape(firstName)}, here's what's new for the champions you follow:</p>
+<ul style="padding-left:20px">
+${items}
+</ul>
+<p><a href="${siteUrl}/inbox" style="color:#e8b84a">See them all in your inbox</a></p>
+<p style="color:#b4b9c9;font-size:13px">To stop these emails, turn off the daily digest in your <a href="${siteUrl}/inbox" style="color:#b4b9c9">inbox</a>.</p>
+</div>
+</body>
+</html>`;
+
+  return { to: batch.email, subject, text, html };
+}
+
+/** A complete .eml file, which Outlook, Apple Mail and Thunderbird open directly. */
+export function toEml(email: DigestEmail, from: string, date: Date): string {
+  const boundary = `champions-${date.getTime()}`;
+  return [
+    `From: ${from}`,
+    `To: ${email.to}`,
+    `Subject: ${email.subject}`,
+    `Date: ${date.toUTCString()}`,
+    "MIME-Version: 1.0",
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+    "",
+    `--${boundary}`,
+    "Content-Type: text/plain; charset=utf-8",
+    "",
+    email.text,
+    "",
+    `--${boundary}`,
+    "Content-Type: text/html; charset=utf-8",
+    "",
+    email.html,
+    "",
+    `--${boundary}--`,
+    "",
+  ].join("\r\n");
+}

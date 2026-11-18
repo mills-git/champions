@@ -2,7 +2,15 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
 import { HERO_POSTER_PATH, HERO_POSTER_SIZE } from "@champions/cabinet-layout";
-import { getChampionSummaries, type ChampionSummary } from "@champions/db";
+import {
+  describeUpdate,
+  getAnniversaries,
+  getChampionSummaries,
+  profilePath,
+  type Anniversary,
+  type CalendarDay,
+  type ChampionSummary,
+} from "@champions/db";
 import { HeroCanvasLoader, type HeroPoster } from "@/components/HeroCanvasLoader";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getDb } from "@/lib/db";
@@ -16,6 +24,42 @@ export const dynamic = "force-dynamic";
 function heroPoster(): HeroPoster | undefined {
   if (!existsSync(join(process.cwd(), "public", HERO_POSTER_PATH))) return undefined;
   return { src: `/${HERO_POSTER_PATH}`, ...HERO_POSTER_SIZE };
+}
+
+/** Today's date in the UK, where Champions is run from. */
+function todayInLondon(): CalendarDay {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "numeric", day: "numeric" })
+    .formatToParts(new Date());
+  const part = (type: string) => Number(parts.find((p) => p.type === type)!.value);
+  return { year: part("year"), month: part("month"), day: part("day") };
+}
+
+const dayMonth = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+
+function OnThisDay({ items }: { items: Anniversary[] }) {
+  if (items.length === 0) return null;
+  const anyToday = items.some((item) => item.daysAhead === 0);
+  return (
+    <section className={styles.onThisDay} aria-labelledby="on-this-day-title">
+      <h2 id="on-this-day-title">{anyToday ? "On this day" : "This week in trophy history"}</h2>
+      <ul>
+        {items.map((item) => {
+          const { who, text } = describeUpdate(item);
+          const years = `${item.yearsAgo} ${item.yearsAgo === 1 ? "year" : "years"} ago`;
+          return (
+            <li key={item.winId} className={item.daysAhead === 0 ? styles.today : undefined}>
+              <time dateTime={item.on}>
+                {item.daysAhead === 0 ? `Today, ${years}` : `${dayMonth.format(new Date(item.on))}, ${years}`}
+              </time>
+              <p>
+                <Link href={profilePath(who)}>{who.displayName}</Link> {text}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
 }
 
 function profileHref(champion: ChampionSummary) {
@@ -52,7 +96,11 @@ function ChampionCard({ champion, rank }: { champion: ChampionSummary; rank: num
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ sport?: string }> }) {
   const { sport } = await searchParams;
-  const champions = (await getChampionSummaries(getDb())).sort(
+  const [summaries, anniversaries] = await Promise.all([
+    getChampionSummaries(getDb()),
+    getAnniversaries(getDb(), todayInLondon(), { days: 7, limit: 6 }),
+  ]);
+  const champions = summaries.sort(
     (a, b) => b.total - a.total || a.displayName.localeCompare(b.displayName),
   );
   const sports = [...new Map(champions.map((c) => [c.sportId, c.sportName]))].sort((a, b) => a[1].localeCompare(b[1]));
@@ -77,6 +125,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </div>
         </div>
       </section>
+
+      <OnThisDay items={anniversaries} />
 
       <section id="discover" className={styles.discover} aria-labelledby="discover-title">
         <h2 id="discover-title">Discover the champions</h2>

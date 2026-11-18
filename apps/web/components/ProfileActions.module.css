@@ -1,4 +1,4 @@
-.idol {
+.actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -6,8 +6,8 @@
   margin-top: 16px;
 }
 
-.choose,
-.clear {
+.action,
+.quiet {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -23,20 +23,20 @@
   cursor: pointer;
 }
 
-.clear {
+.quiet {
   border-color: var(--line);
   color: var(--muted);
   font-weight: 400;
 }
 
-.choose:disabled,
-.clear:disabled {
+.action:disabled,
+.quiet:disabled {
   opacity: 0.6;
   cursor: progress;
 }
 
-.choose:focus-visible,
-.clear:focus-visible {
+.action:focus-visible,
+.quiet:focus-visible {
   outline: 3px solid var(--gold-200);
   outline-offset: 3px;
 }
@@ -65,4 +65,9 @@
 .placeholder {
   display: inline-block;
   height: 44px;
+}
+
+.action[aria-pressed="true"] {
+  background: var(--gold-400);
+  color: var(--navy-950);
 }

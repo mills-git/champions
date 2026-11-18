@@ -36,6 +36,20 @@
       "when": 1794871522086,
       "tag": "0004_quick_fallen_one",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795041900463,
+      "tag": "0005_wealthy_felicia_hardy",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795042658155,
+      "tag": "0006_needy_silver_samurai",
+      "breakpoints": true
     }
   ]
 }

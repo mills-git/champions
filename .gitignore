@@ -22,6 +22,9 @@ apps/web/public/trophies/
 apps/web/public/hero/
 tools/asset-pipeline/out/
 
+# Daily digest emails written locally instead of sent
+outbox/
+
 # Local terminal and notification hook logs
 notification_log.txt
 

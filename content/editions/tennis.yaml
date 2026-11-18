@@ -1,0 +1,97 @@
+# The day of the men's singles final. The articles give each tournament's dates, and the final
+# is its last match, so most dates are the tournament's last day. Exceptions are noted.
+editions:
+  - honour: australian-open
+    dates:
+      "2004": 2004-02-01
+      "2006": 2006-01-29
+      "2007": 2007-01-28
+      "2008": 2008-01-27
+      "2010": 2010-01-31
+      "2011": 2011-01-30
+      # Finished after midnight, but started on the 29th.
+      "2012": 2012-01-29
+      "2013": 2013-01-27
+      "2015": 2015-02-01
+      "2016": 2016-01-31
+      "2017": 2017-01-29
+      "2018": 2018-01-28
+      "2019": 2019-01-27
+      "2020": 2020-02-02
+      # Moved to February by COVID-19.
+      "2021": 2021-02-21
+      "2023": 2023-01-29
+    sources:
+      - { source: wikipedia-australian-open-years, role: independent, locator: "Last day of the infobox dates in each year's article, such as \"2012 Australian Open\"" }
+
+  - honour: french-open
+    dates:
+      "2009": 2009-06-07
+      "2016": 2016-06-05
+      "2021": 2021-06-13
+      "2023": 2023-06-11
+    sources:
+      - { source: wikipedia-french-open-years, role: independent, locator: "Last day of the infobox dates in each year's article, such as \"2016 French Open\"" }
+
+  - honour: wimbledon
+    dates:
+      "2003": 2003-07-06
+      "2004": 2004-07-04
+      "2005": 2005-07-03
+      "2006": 2006-07-09
+      "2007": 2007-07-08
+      "2009": 2009-07-05
+      "2011": 2011-07-03
+      "2012": 2012-07-08
+      "2014": 2014-07-06
+      "2015": 2015-07-12
+      "2017": 2017-07-16
+      "2018": 2018-07-15
+      "2019": 2019-07-14
+      "2021": 2021-07-11
+      "2022": 2022-07-10
+    sources:
+      - { source: wikipedia-wimbledon-years, role: independent, locator: "Last day of the infobox dates in each year's article, such as \"2012 Wimbledon Championships\"" }
+
+  - honour: us-open
+    dates:
+      "2004": 2004-09-12
+      "2005": 2005-09-11
+      "2006": 2006-09-10
+      "2007": 2007-09-09
+      # A Monday final; the tournament ran to 8 September.
+      "2008": 2008-09-08
+      # Postponed from 11 to 12 September by rain, as the article says.
+      "2011": 2011-09-12
+      # 2015 is left undated: its article's schedule and its dates disagree on the final's day.
+      "2018": 2018-09-09
+      "2023": 2023-09-10
+    sources:
+      - { source: wikipedia-us-open-years, role: independent, locator: "Last day of the infobox dates in each year's article, such as \"2011 US Open (tennis)\"" }
+
+  - honour: atp-finals
+    dates:
+      "2003": 2003-11-16
+      "2004": 2004-11-21
+      "2006": 2006-11-19
+      "2007": 2007-11-18
+      "2008": 2008-11-16
+      "2010": 2010-11-28
+      "2011": 2011-11-27
+      # 2012 and 2013 finished on a Monday.
+      "2012": 2012-11-12
+      "2013": 2013-11-11
+      "2014": 2014-11-16
+      "2015": 2015-11-22
+      "2022": 2022-11-20
+      "2023": 2023-11-19
+    sources:
+      - { source: wikipedia-atp-finals-years, role: independent, locator: "Final day's heading in each year's article for 2010 to 2015; the last day of the infobox dates otherwise" }
+
+  - honour: olympic-tennis-singles
+    dates:
+      "2024": 2024-08-04
+      # 2008 (bronze) and 2012 (silver) are left undated: the pages don't give those matches' days.
+    sources:
+      - { source: wikipedia-olympic-tennis-2024, role: independent, locator: "Last day of the event's dates, when the gold medal match was played" }
+  # The 2008 Olympic doubles gold is left undated for the same reason.

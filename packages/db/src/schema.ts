@@ -9,6 +9,7 @@ import {
   serial,
   text,
   timestamp,
+  uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 // IDs are stable slugs from the content files, so a re-sync always lands on the same row.
@@ -23,7 +24,7 @@ export const objectKind = pgEnum("object_kind", [
 ]);
 export const winStatus = pgEnum("win_status", ["valid", "vacated", "disputed", "shared"]);
 export const sourceRole = pgEnum("source_role", ["primary", "independent"]);
-export const factType = pgEnum("fact_type", ["person", "team", "win"]);
+export const factType = pgEnum("fact_type", ["person", "team", "win", "edition"]);
 export const assetStatus = pgEnum("asset_status", ["draft", "approved", "retired", "takedown"]);
 
 export const sport = pgTable("sport", {
@@ -348,3 +349,63 @@ export const idolChangeLog = pgTable(
   },
   (t) => [index("idol_change_log_user_idx").on(t.userId, t.changedAt)],
 );
+
+/** Champions a user follows, to hear about their new trophies. */
+export const follow = pgTable(
+  "follow",
+  {
+    userId: text().notNull().references(() => user.id, { onDelete: "cascade" }),
+    entityId: text().notNull().references(() => entity.id),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.entityId] }), index("follow_entity_idx").on(t.entityId)],
+);
+
+export const domainEventType = pgEnum("domain_event_type", ["win_added"]);
+
+/**
+ * Something that happened to the content, written by sync in the same transaction as the
+ * change. One per win at most, so a win can never notify twice, even if it's removed and
+ * added back.
+ */
+export const domainEvent = pgTable(
+  "domain_event",
+  {
+    id: serial().primaryKey(),
+    type: domainEventType().notNull(),
+    winId: text().notNull().references(() => win.id),
+    occurredAt: timestamp({ withTimezone: true }).notNull(),
+    /** Set for back-filled history, which is recorded but notifies nobody. */
+    suppressNotifications: boolean().notNull(),
+    /** When followers were notified. Null until the fan-out has run. */
+    fannedOutAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [uniqueIndex("domain_event_type_win_idx").on(t.type, t.winId)],
+);
+
+/** One user's copy of an event: what the inbox and the digest show. */
+export const notification = pgTable(
+  "notification",
+  {
+    id: serial().primaryKey(),
+    userId: text().notNull().references(() => user.id, { onDelete: "cascade" }),
+    eventId: integer().notNull().references(() => domainEvent.id),
+    /** The followed champion that brought this to the user. */
+    entityId: text().notNull().references(() => entity.id),
+    createdAt: createdAt(),
+    readAt: timestamp({ withTimezone: true }),
+    /** When it went out in a daily digest. Null if it hasn't, or never will. */
+    digestedAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex("notification_user_event_idx").on(t.userId, t.eventId),
+    index("notification_user_created_idx").on(t.userId, t.createdAt),
+  ],
+);
+
+export const notificationPref = pgTable("notification_pref", {
+  userId: text().primaryKey().references(() => user.id, { onDelete: "cascade" }),
+  dailyDigest: boolean().notNull().default(true),
+  lastDigestAt: timestamp({ withTimezone: true }),
+  updatedAt: updatedAt(),
+});

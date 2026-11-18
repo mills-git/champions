@@ -87,6 +87,61 @@
   outline-offset: 3px;
 }
 
+/* On this day */
+.onThisDay {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 16px 0;
+}
+
+.onThisDay h2 {
+  margin: 0 0 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 5vw, 34px);
+  color: var(--gold-200);
+}
+
+.onThisDay ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.onThisDay li {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--navy-900);
+}
+
+.onThisDay li.today {
+  border-color: var(--gold-400);
+}
+
+.onThisDay time {
+  color: var(--gold-400);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.onThisDay p {
+  margin: 6px 0 0;
+}
+
+.onThisDay a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.onThisDay a:focus-visible {
+  outline: 3px solid var(--gold-200);
+  outline-offset: 3px;
+}
+
 /* Discovery */
 .discover {
   max-width: 1120px;

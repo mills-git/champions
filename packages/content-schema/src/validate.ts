@@ -106,6 +106,28 @@ export function validateContent(content: Content): Issue[] {
     }
   }
 
+  const editionsWon = new Map<string, Win[]>();
+  for (const win of content.wins) editionsWon.set(win.editionId, [...(editionsWon.get(win.editionId) ?? []), win]);
+  for (const id of duplicates(content.editionDates.map((d) => d.editionId))) error(id, "edition dated twice");
+  for (const dated of content.editionDates) {
+    checkSources(dated.editionId, dated.sources);
+    if (!honours.has(dated.honour)) {
+      error(dated.editionId, `unknown honour "${dated.honour}"`);
+      continue;
+    }
+    const won = editionsWon.get(dated.editionId);
+    if (!won) {
+      error(dated.editionId, "dated, but no win is in this edition (check the label)");
+      continue;
+    }
+    // A season or an NFL year can end early the next calendar year, but never further off.
+    const year = Number(dated.endOn.slice(0, 4));
+    if (Math.abs(year - won[0]!.year) > 1) error(dated.editionId, `date ${dated.endOn} is far from the edition's year ${won[0]!.year}`);
+    for (const win of won) {
+      if (win.endOn && win.endOn !== dated.endOn) error(win.id, `endOn ${win.endOn} disagrees with the editions file's ${dated.endOn}`);
+    }
+  }
+
   for (const win of content.wins) {
     const honour = honours.get(win.honour);
     if (!honour) {

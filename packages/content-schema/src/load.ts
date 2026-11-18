@@ -4,6 +4,7 @@ import { parse } from "yaml";
 import type { z } from "zod";
 import {
   assetsFileSchema,
+  editionsFileSchema,
   honoursFileSchema,
   peopleFileSchema,
   sourcesFileSchema,
@@ -43,6 +44,15 @@ export type Win = {
   sources: FactSource[];
 };
 
+/** One dated edition, from the editions files. */
+export type EditionDate = {
+  editionId: string;
+  honour: string;
+  label: string;
+  endOn: string;
+  sources: FactSource[];
+};
+
 export type Content = {
   sports: Sport[];
   sources: Source[];
@@ -50,6 +60,7 @@ export type Content = {
   people: Person[];
   teams: Team[];
   wins: Win[];
+  editionDates: EditionDate[];
   assets: TrophyAsset[];
 };
 
@@ -144,14 +155,34 @@ export function expandWins(groups: WinGroup[]): Win[] {
   return [...wins.values()];
 }
 
+export function expandEditionDates(groups: { honour: string; dates: Record<string, string>; sources: FactSource[] }[]): EditionDate[] {
+  return groups.flatMap((group) =>
+    Object.entries(group.dates).map(([label, endOn]) => ({
+      editionId: editionId(group.honour, label),
+      honour: group.honour,
+      label,
+      endOn,
+      sources: group.sources,
+    })),
+  );
+}
+
+/** Gives every win of a dated edition its date. A date already on a win is kept; validation flags a clash. */
+export function applyEditionDates(wins: Win[], dates: EditionDate[]): Win[] {
+  const byEdition = new Map(dates.map((d) => [d.editionId, d.endOn]));
+  return wins.map((win) => (win.endOn || !byEdition.has(win.editionId) ? win : { ...win, endOn: byEdition.get(win.editionId) }));
+}
+
 export function loadContent(root: string): Content {
+  const editionDates = expandEditionDates(readAll(root, "editions", editionsFileSchema).flatMap((f) => f.editions));
   return {
     sports: readAll(root, "sports.yaml", sportsFileSchema).flatMap((f) => f.sports),
     sources: readAll(root, "sources.yaml", sourcesFileSchema).flatMap((f) => f.sources),
     honours: readAll(root, "honours", honoursFileSchema).flatMap((f) => f.honours),
     people: readAll(root, "people", peopleFileSchema).flatMap((f) => f.people),
     teams: readAll(root, "teams", teamsFileSchema).flatMap((f) => f.teams),
-    wins: expandWins(readAll(root, "wins", winsFileSchema).flatMap((f) => f.wins)),
+    wins: applyEditionDates(expandWins(readAll(root, "wins", winsFileSchema).flatMap((f) => f.wins)), editionDates),
+    editionDates,
     assets: readAll(root, "assets", assetsFileSchema).flatMap((f) => f.assets),
   };
 }

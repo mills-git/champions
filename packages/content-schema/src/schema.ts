@@ -169,6 +169,20 @@ export const trophyAssetSchema = z.strictObject({
   }),
 });
 
+/**
+ * The day each edition of an honour was decided: the final, the last round, the ceremony.
+ * Kept apart from wins because one edition can appear in several files (a club's and a
+ * player's), and its date must be the same in all of them.
+ */
+export const editionDatesSchema = z.strictObject({
+  honour: slug,
+  /** Labels as in the wins files ("2008-09", "2009"), mapped to ISO dates. */
+  dates: z.record(z.string(), isoDate),
+  sources: z.array(factSourceSchema).min(1),
+});
+export type EditionDates = z.infer<typeof editionDatesSchema>;
+
+export const editionsFileSchema = z.strictObject({ editions: z.array(editionDatesSchema) });
 export const assetsFileSchema = z.strictObject({ assets: z.array(trophyAssetSchema) });
 export const sportsFileSchema = z.strictObject({ sports: z.array(sportSchema) });
 export const sourcesFileSchema = z.strictObject({ sources: z.array(sourceSchema) });

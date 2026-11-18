@@ -1,0 +1,277 @@
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { eq, sql } from "drizzle-orm";
+import postgres from "postgres";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { loadContent, type Content, type Win } from "@champions/content-schema";
+import { createDb, databaseUrl } from "./client";
+import { runMigrations } from "./migrate";
+import {
+  countUnread,
+  fanOutEvents,
+  listTrophyUpdates,
+  markAllRead,
+  sendDailyDigests,
+  setDailyDigest,
+  setFollow,
+  type DigestBatch,
+} from "./notifications";
+import * as t from "./schema";
+import { getAnniversaries } from "./onThisDay";
+import { isRecentWin, syncContent } from "./sync";
+
+// Its own database, so this file can run alongside the other database tests.
+const TEST_DATABASE = "champions_notify_test";
+const here = dirname(fileURLToPath(import.meta.url));
+const fixtures = loadContent(resolve(here, "../../content-schema/fixtures"));
+const adminUrl = databaseUrl();
+
+let handle: ReturnType<typeof createDb>;
+const db = () => handle.db;
+
+const NOW = new Date("2026-06-01T12:00:00Z");
+const hoursLater = (hours: number) => new Date(NOW.getTime() + hours * 60 * 60 * 1000);
+
+/** A new Bowl win for the Gridiron, with the Quarterback playing in it. */
+function bowlWin(label: string, extra: Partial<Win> = {}): Win {
+  const template = fixtures.wins.find((w) => w.honour === "fixture-bowl")!;
+  return {
+    ...template,
+    id: `fixture-gridiron:fixture-bowl:${label}`,
+    editionId: `fixture-bowl:${label}`,
+    label,
+    year: Number(label),
+    ...extra,
+  };
+}
+
+function withWins(...wins: Win[]): Content {
+  return { ...fixtures, wins: [...fixtures.wins, ...wins] };
+}
+
+async function addUser(id: string) {
+  await db().insert(t.user).values({ id, name: `${id} Tester`, email: `${id}@example.test` });
+}
+
+async function notificationsFor(userId: string) {
+  return db().select().from(t.notification).where(eq(t.notification.userId, userId));
+}
+
+/** Back to just the fixtures, with no users and no wins added by earlier tests. */
+async function resetToFixtures() {
+  await db().execute(sql`truncate ${t.user}, ${t.domainEvent}, ${t.win} cascade`);
+  await syncContent(db(), fixtures, { now: NOW });
+}
+
+beforeAll(async () => {
+  const admin = postgres(adminUrl, { max: 1, onnotice: () => {} });
+  await admin.unsafe(`drop database if exists ${TEST_DATABASE} with (force)`);
+  await admin.unsafe(`create database ${TEST_DATABASE}`);
+  await admin.end();
+
+  handle = createDb(adminUrl.replace(/\/[^/]+$/, `/${TEST_DATABASE}`));
+  await runMigrations(handle.db);
+});
+
+beforeEach(async () => {
+  await resetToFixtures();
+  await fanOutEvents(db(), NOW);
+});
+
+afterAll(async () => {
+  await handle.sql.end();
+});
+
+describe("isRecentWin", () => {
+  it("counts undated wins from this year or last, and dated ones from the last 90 days", () => {
+    expect(isRecentWin({ year: 2026 }, NOW)).toBe(true);
+    expect(isRecentWin({ year: 2025 }, NOW)).toBe(true);
+    expect(isRecentWin({ year: 2024 }, NOW)).toBe(false);
+    expect(isRecentWin({ year: 2026, endOn: "2026-03-10" }, NOW)).toBe(true);
+    expect(isRecentWin({ year: 2026, endOn: "2026-02-01" }, NOW)).toBe(false);
+  });
+});
+
+describe("win notifications", () => {
+  it("records the first sync of history without notifying anyone", async () => {
+    const events = await db().select().from(t.domainEvent);
+    expect(events).toHaveLength(fixtures.wins.length);
+    expect(events.every((e) => e.suppressNotifications && e.fannedOutAt)).toBe(true);
+  });
+
+  it("notifies a follower of a new win exactly once", async () => {
+    await addUser("ana");
+    await setFollow(db(), "ana", "fixture-gridiron", true);
+
+    expect(await syncContent(db(), withWins(bowlWin("2026")), { now: NOW })).toEqual({ newWins: 1, announced: 1 });
+    expect(await fanOutEvents(db(), NOW)).toEqual({ events: 1, notifications: 1 });
+
+    // Running everything again changes nothing.
+    expect(await syncContent(db(), withWins(bowlWin("2026")), { now: hoursLater(1) })).toEqual({ newWins: 0, announced: 0 });
+    expect(await fanOutEvents(db(), hoursLater(1))).toEqual({ events: 0, notifications: 0 });
+    expect(await notificationsFor("ana")).toHaveLength(1);
+  });
+
+  it("doesn't notify again when a removed win comes back", async () => {
+    await addUser("ana");
+    await setFollow(db(), "ana", "fixture-gridiron", true);
+    await syncContent(db(), withWins(bowlWin("2026")), { now: NOW });
+    await fanOutEvents(db(), NOW);
+    await syncContent(db(), fixtures, { now: hoursLater(1) });
+    await syncContent(db(), withWins(bowlWin("2026")), { now: hoursLater(2) });
+    await fanOutEvents(db(), hoursLater(2));
+    expect(await notificationsFor("ana")).toHaveLength(1);
+  });
+
+  it("notifies nobody about back-filled history", async () => {
+    await addUser("ana");
+    await setFollow(db(), "ana", "fixture-gridiron", true);
+    expect(await syncContent(db(), withWins(bowlWin("1999")), { now: NOW })).toEqual({ newWins: 1, announced: 0 });
+    expect(await fanOutEvents(db(), NOW)).toEqual({ events: 0, notifications: 0 });
+    expect(await notificationsFor("ana")).toEqual([]);
+  });
+
+  it("notifies nobody about a recent win added with --quiet", async () => {
+    await addUser("ana");
+    await setFollow(db(), "ana", "fixture-gridiron", true);
+    expect(await syncContent(db(), withWins(bowlWin("2026")), { now: NOW, quiet: true })).toEqual({ newWins: 1, announced: 0 });
+    await fanOutEvents(db(), NOW);
+    expect(await notificationsFor("ana")).toEqual([]);
+  });
+
+  it("reaches followers of a player in a team's win, once each, even if they follow both", async () => {
+    for (const id of ["teamFan", "playerFan", "bothFan", "otherFan"]) await addUser(id);
+    await setFollow(db(), "teamFan", "fixture-gridiron", true);
+    await setFollow(db(), "playerFan", "fixture-quarterback", true);
+    await setFollow(db(), "bothFan", "fixture-gridiron", true);
+    await setFollow(db(), "bothFan", "fixture-quarterback", true);
+    await setFollow(db(), "otherFan", "fixture-golfer", true);
+
+    await syncContent(db(), withWins(bowlWin("2026")), { now: NOW });
+    expect(await fanOutEvents(db(), NOW)).toEqual({ events: 1, notifications: 3 });
+
+    const [forPlayerFan] = await listTrophyUpdates(db(), "playerFan");
+    expect(forPlayerFan).toMatchObject({
+      label: "2026",
+      winner: { id: "fixture-gridiron" },
+      through: { id: "fixture-quarterback", displayName: "Quinn Quarterback" },
+    });
+    const [forBothFan] = await listTrophyUpdates(db(), "bothFan");
+    expect(forBothFan!.through).toBeNull();
+    expect(await notificationsFor("otherFan")).toEqual([]);
+  });
+
+  it("names the honour as it was called at the time", async () => {
+    await addUser("ana");
+    await setFollow(db(), "ana", "fixture-gridiron", true);
+    await syncContent(db(), withWins(bowlWin("2026")), { now: NOW });
+    await fanOutEvents(db(), NOW);
+    const [update] = await listTrophyUpdates(db(), "ana");
+    const honour = fixtures.honours.find((h) => h.id === "fixture-bowl")!;
+    expect(update!.honourName).toBe(honour.names.at(-1)!.name);
+  });
+
+  it("counts unread updates until they're marked read", async () => {
+    await addUser("ana");
+    await setFollow(db(), "ana", "fixture-gridiron", true);
+    await syncContent(db(), withWins(bowlWin("2025"), bowlWin("2026")), { now: NOW });
+    await fanOutEvents(db(), NOW);
+    expect(await countUnread(db(), "ana")).toBe(2);
+    await markAllRead(db(), "ana", NOW);
+    expect(await countUnread(db(), "ana")).toBe(0);
+  });
+
+  it("stops after unfollowing", async () => {
+    await addUser("ana");
+    await setFollow(db(), "ana", "fixture-gridiron", true);
+    await setFollow(db(), "ana", "fixture-gridiron", false);
+    await syncContent(db(), withWins(bowlWin("2026")), { now: NOW });
+    await fanOutEvents(db(), NOW);
+    expect(await notificationsFor("ana")).toEqual([]);
+    expect(await setFollow(db(), "ana", "nobody", true)).toEqual({ ok: false, reason: "unknown-champion" });
+  });
+});
+
+describe("sendDailyDigests", () => {
+  async function newWinFor(...userIds: string[]) {
+    for (const id of userIds) {
+      await addUser(id);
+      await setFollow(db(), id, "fixture-gridiron", true);
+    }
+    await syncContent(db(), withWins(bowlWin("2026")), { now: NOW });
+    await fanOutEvents(db(), NOW);
+  }
+
+  it("sends each opted-in follower one digest, then nothing until there's news", async () => {
+    await newWinFor("ana", "ben");
+    await setDailyDigest(db(), "ben", false);
+    const sent: DigestBatch[] = [];
+    const send = async (batch: DigestBatch) => void sent.push(batch);
+
+    expect(await sendDailyDigests(db(), send, hoursLater(1))).toBe(1);
+    expect(sent.map((b) => [b.email, b.updates.length])).toEqual([["ana@example.test", 1]]);
+    expect(await sendDailyDigests(db(), send, hoursLater(30))).toBe(0);
+  });
+
+  it("sends at most one digest a day", async () => {
+    await newWinFor("ana");
+    const send = async () => {};
+    expect(await sendDailyDigests(db(), send, hoursLater(1))).toBe(1);
+
+    await syncContent(db(), withWins(bowlWin("2026"), bowlWin("2025")), { now: hoursLater(2) });
+    await fanOutEvents(db(), hoursLater(2));
+    expect(await sendDailyDigests(db(), send, hoursLater(3))).toBe(0);
+    expect(await sendDailyDigests(db(), send, hoursLater(22))).toBe(1);
+  });
+
+  it("tries again next time if sending fails", async () => {
+    await newWinFor("ana");
+    await expect(
+      sendDailyDigests(db(), async () => {
+        throw new Error("mail server down");
+      }, hoursLater(1)),
+    ).rejects.toThrow("mail server down");
+    expect(await sendDailyDigests(db(), async () => {}, hoursLater(2))).toBe(1);
+  });
+
+  it("doesn't send a backlog to someone who turns the digest back on", async () => {
+    await newWinFor("ana");
+    await setDailyDigest(db(), "ana", false);
+    await sendDailyDigests(db(), async () => {}, hoursLater(1));
+    await setDailyDigest(db(), "ana", true);
+    expect(await sendDailyDigests(db(), async () => {}, hoursLater(72))).toBe(0);
+  });
+});
+
+describe("getAnniversaries", () => {
+  /** A Masters win for the featured golfer, decided on the given day. */
+  function mastersWin(label: string, endOn: string, extra: Partial<Win> = {}): Win {
+    const template = fixtures.wins.find((w) => w.honour === "fixture-masters")!;
+    return { ...template, id: `fixture-golfer:fixture-masters:${label}`, editionId: `fixture-masters:${label}`, label, year: Number(label), endOn, ...extra };
+  }
+
+  it("finds trophies won on this day and the next few, nearest first", async () => {
+    await syncContent(db(), withWins(mastersWin("2011", "2011-04-10"), mastersWin("2015", "2015-04-12"), mastersWin("2016", "2016-05-01")), { now: NOW });
+    const found = await getAnniversaries(db(), { year: 2026, month: 4, day: 10 }, { days: 7 });
+    expect(found.map((a) => [a.label, a.daysAhead, a.yearsAgo])).toEqual([
+      ["2011", 0, 15],
+      ["2015", 2, 11],
+    ]);
+    expect(found[0]).toMatchObject({ winner: { id: "fixture-golfer" }, through: null });
+  });
+
+  it("looks ahead across New Year", async () => {
+    await syncContent(db(), withWins(mastersWin("2011", "2011-01-02")), { now: NOW });
+    const [found] = await getAnniversaries(db(), { year: 2026, month: 12, day: 30 }, { days: 7 });
+    expect(found).toMatchObject({ label: "2011", daysAhead: 3, yearsAgo: 16 });
+  });
+
+  it("leaves out vacated wins and champions who aren't featured", async () => {
+    await syncContent(
+      db(),
+      withWins(mastersWin("2011", "2011-04-10", { status: "vacated" }), bowlWin("2011", { endOn: "2011-04-10" })),
+      { now: NOW },
+    );
+    expect(await getAnniversaries(db(), { year: 2026, month: 4, day: 10 })).toEqual([]);
+  });
+});

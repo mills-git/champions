@@ -12,7 +12,9 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         <Link href="/" className={styles.home}>
           {SITE_NAME}
         </Link>
-        <Link href="/idols">Sporting Idols</Link>
+        <Link href="/idols">
+          <span className={styles.wide}>Sporting </span>Idols
+        </Link>
       </nav>
       <AccountMenu googleConfigured={googleConfigured} />
     </header>

@@ -2,7 +2,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { countsTowardTotal, honourNameAt, resolveHonourFamily } from "./honours";
-import { editionYear, expandWins, loadContent } from "./load";
+import { applyEditionDates, editionYear, expandEditionDates, expandWins, loadContent } from "./load";
 import type { WinGroup } from "./schema";
 import { designFor, isFullySourced, validateContent } from "./validate";
 
@@ -289,5 +289,42 @@ describe("more football content", () => {
     const shared = byRecipient("liverpool").filter((w) => w.honour === "community-shield" && w.status === "shared");
     expect(shared.map((w) => w.label)).toEqual(["1964", "1965", "1977", "1986", "1990"]);
     expect(shared.every((w) => countsTowardTotal(w))).toBe(true);
+  });
+});
+
+describe("edition dates", () => {
+  const source = { source: fixtures.sources[0]!.id, role: "independent" as const };
+  const bowl = fixtures.wins.find((w) => w.honour === "fixture-bowl" && w.label === "2005")!;
+  const withDates = (dates: Record<string, string>, honour = "fixture-bowl") => {
+    const editionDates = expandEditionDates([{ honour, dates, sources: [source] }]);
+    return { ...fixtures, editionDates, wins: applyEditionDates(fixtures.wins, editionDates) };
+  };
+
+  it("gives every win in the edition its date", () => {
+    const content = withDates({ "2005": "2006-02-05" });
+    expect(content.wins.find((w) => w.id === bowl.id)?.endOn).toBe("2006-02-05");
+    expect(errors(content)).toEqual([]);
+  });
+
+  it("refuses a label nobody won, a date in the wrong year and an unknown honour", () => {
+    expect(errors(withDates({ "2006": "2007-02-04" })).map((i) => i.message)).toEqual([
+      "dated, but no win is in this edition (check the label)",
+    ]);
+    expect(errors(withDates({ "2005": "2009-02-05" })).map((i) => i.message)).toEqual([
+      "date 2009-02-05 is far from the edition's year 2005",
+    ]);
+    expect(errors(withDates({ "2005": "2006-02-05" }, "no-such-honour"))).toHaveLength(1);
+  });
+
+  it("refuses a date that disagrees with one written on the win", () => {
+    const content = withDates({ "2005": "2006-02-05" });
+    content.wins = content.wins.map((w) => (w.id === bowl.id ? { ...w, endOn: "2006-02-06" } : w));
+    expect(errors(content).map((i) => i.where)).toEqual([bowl.id]);
+  });
+
+  it("dates the real headline honours, each with a source", () => {
+    expect(real.editionDates.length).toBeGreaterThanOrEqual(180);
+    expect(real.editionDates.every((d) => d.sources.length > 0)).toBe(true);
+    expect(real.wins.find((w) => w.id === "barcelona:european-cup:2008-09")?.endOn).toBe("2009-05-27");
   });
 });

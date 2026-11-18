@@ -1,0 +1,45 @@
+# The day each major was won: the final round, or the playoff when it ran to another day.
+editions:
+  - honour: masters
+    dates:
+      "1997": 1997-04-13
+      "2001": 2001-04-08
+      "2002": 2002-04-14
+      # Won in a playoff straight after the final round; the event ran 7 to 10 April.
+      "2005": 2005-04-10
+      "2019": 2019-04-14
+      # Won in a playoff the same Sunday.
+      "2025": 2025-04-13
+      "2026": 2026-04-12
+    sources:
+      - { source: wikipedia-masters-years, role: independent, locator: "Final round heading and infobox dates in each year's article, such as \"2019 Masters Tournament\"" }
+
+  - honour: pga-championship
+    dates:
+      "1999": 1999-08-15
+      # 2000 is left undated: the article doesn't say which day Woods won the playoff.
+      "2006": 2006-08-20
+      "2007": 2007-08-12
+      "2012": 2012-08-12
+      "2014": 2014-08-10
+    sources:
+      - { source: wikipedia-pga-championship-years, role: independent, locator: "Final round heading and infobox dates in each year's article" }
+
+  - honour: us-open-golf
+    dates:
+      "2000": 2000-06-18
+      "2002": 2002-06-16
+      # Won in an 18-hole playoff on the Monday.
+      "2008": 2008-06-16
+      "2011": 2011-06-19
+    sources:
+      - { source: wikipedia-us-open-golf-years, role: independent, locator: "Final round and playoff headings in each year's article" }
+
+  - honour: open-championship
+    dates:
+      "2000": 2000-07-23
+      "2005": 2005-07-17
+      "2006": 2006-07-23
+      "2014": 2014-07-20
+    sources:
+      - { source: wikipedia-open-championship-years, role: independent, locator: "Final round heading and infobox dates in each year's article" }

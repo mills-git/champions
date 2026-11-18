@@ -154,3 +154,137 @@ sources:
     url: https://en.wikipedia.org/wiki/Manchester_United_F.C.
     retrievedOn: 2026-11-15
     licence: CC BY-SA 4.0
+
+  # Sources for the dates in content/editions, read 2026-11-18.
+  - id: wikipedia-european-cup-finals
+    publisher: Wikipedia
+    title: European Cup and UEFA Champions League finals (one article per final)
+    url: https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-club-world-cup-finals
+    publisher: Wikipedia
+    title: FIFA Club World Cup finals (one article per final)
+    url: https://en.wikipedia.org/wiki/List_of_FIFA_Club_World_Cup_finals
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-intercontinental-cup
+    publisher: Wikipedia
+    title: Intercontinental Cup (1960–2004)
+    url: https://en.wikipedia.org/wiki/Intercontinental_Cup_(1960%E2%80%932004)
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2024-fifa-intercontinental-cup
+    publisher: Wikipedia
+    title: 2024 FIFA Intercontinental Cup
+    url: https://en.wikipedia.org/wiki/2024_FIFA_Intercontinental_Cup
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2022-world-cup-final
+    publisher: Wikipedia
+    title: 2022 FIFA World Cup final
+    url: https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-euro-2016-final
+    publisher: Wikipedia
+    title: UEFA Euro 2016 final
+    url: https://en.wikipedia.org/wiki/UEFA_Euro_2016_final
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-copa-america-finals
+    publisher: Wikipedia
+    title: 2021 and 2024 Copa América finals
+    url: https://en.wikipedia.org/wiki/2024_Copa_Am%C3%A9rica_final
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-olympic-football-2008
+    publisher: Wikipedia
+    title: "Football at the 2008 Summer Olympics – Men's tournament"
+    url: https://en.wikipedia.org/wiki/Football_at_the_2008_Summer_Olympics_%E2%80%93_Men%27s_tournament
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-ballon-dor-ceremonies
+    publisher: Wikipedia
+    title: "Ballon d'Or and FIFA Ballon d'Or (one article per year)"
+    url: https://en.wikipedia.org/wiki/Ballon_d%27Or
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-nba-finals
+    publisher: Wikipedia
+    title: NBA and BAA Finals (one article per year)
+    url: https://en.wikipedia.org/wiki/List_of_NBA_champions
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-olympic-basketball
+    publisher: Wikipedia
+    title: "Basketball at the Summer Olympics – Men's tournaments (one article per Games)"
+    url: https://en.wikipedia.org/wiki/Basketball_at_the_Summer_Olympics
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-super-bowl-games
+    publisher: Wikipedia
+    title: Super Bowl games (one article per game)
+    url: https://en.wikipedia.org/wiki/List_of_Super_Bowl_champions
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-australian-open-years
+    publisher: Wikipedia
+    title: Australian Open (one article per year)
+    url: https://en.wikipedia.org/wiki/Australian_Open
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-french-open-years
+    publisher: Wikipedia
+    title: French Open (one article per year)
+    url: https://en.wikipedia.org/wiki/French_Open
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-wimbledon-years
+    publisher: Wikipedia
+    title: Wimbledon Championships (one article per year)
+    url: https://en.wikipedia.org/wiki/The_Championships,_Wimbledon
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-us-open-years
+    publisher: Wikipedia
+    title: US Open tennis (one article per year)
+    url: https://en.wikipedia.org/wiki/US_Open_(tennis)
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-atp-finals-years
+    publisher: Wikipedia
+    title: ATP Finals and Tennis Masters Cup (one article per year)
+    url: https://en.wikipedia.org/wiki/ATP_Finals
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-olympic-tennis-2024
+    publisher: Wikipedia
+    title: "Tennis at the 2024 Summer Olympics – Men's singles"
+    url: https://en.wikipedia.org/wiki/Tennis_at_the_2024_Summer_Olympics_%E2%80%93_Men%27s_singles
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-masters-years
+    publisher: Wikipedia
+    title: Masters Tournament (one article per year)
+    url: https://en.wikipedia.org/wiki/Masters_Tournament
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-pga-championship-years
+    publisher: Wikipedia
+    title: PGA Championship (one article per year)
+    url: https://en.wikipedia.org/wiki/PGA_Championship
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-us-open-golf-years
+    publisher: Wikipedia
+    title: U.S. Open golf (one article per year)
+    url: https://en.wikipedia.org/wiki/U.S._Open_(golf)
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-open-championship-years
+    publisher: Wikipedia
+    title: The Open Championship (one article per year)
+    url: https://en.wikipedia.org/wiki/The_Open_Championship
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0

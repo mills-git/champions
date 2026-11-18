@@ -1,0 +1,113 @@
+# The day each edition was decided: the final, or the ceremony for an award.
+# Labels match the wins files. Only editions some champion won need a date.
+editions:
+  - honour: european-cup
+    dates:
+      1955-56: 1956-06-13
+      1956-57: 1957-05-30
+      1957-58: 1958-05-28
+      1958-59: 1959-06-03
+      1959-60: 1960-05-18
+      1965-66: 1966-05-11
+      1967-68: 1968-05-29
+      1976-77: 1977-05-25
+      1977-78: 1978-05-10
+      1980-81: 1981-05-27
+      1983-84: 1984-05-30
+      1991-92: 1992-05-20
+      1997-98: 1998-05-20
+      1998-99: 1999-05-26
+      1999-00: 2000-05-24
+      2001-02: 2002-05-15
+      2004-05: 2005-05-25
+      2005-06: 2006-05-17
+      2007-08: 2008-05-21
+      2008-09: 2009-05-27
+      2010-11: 2011-05-28
+      2013-14: 2014-05-24
+      2014-15: 2015-06-06
+      2015-16: 2016-05-28
+      2016-17: 2017-06-03
+      2017-18: 2018-05-26
+      2018-19: 2019-06-01
+      2021-22: 2022-05-28
+      2023-24: 2024-06-01
+    sources:
+      - { source: wikipedia-european-cup-finals, role: independent, locator: "Infobox date in each final's own article, such as \"2009 UEFA Champions League final\"" }
+
+  - honour: fifa-club-world-cup
+    dates:
+      "2008": 2008-12-21
+      "2009": 2009-12-19
+      "2011": 2011-12-18
+      "2014": 2014-12-20
+      "2015": 2015-12-20
+      "2016": 2016-12-18
+      "2017": 2017-12-16
+      "2018": 2018-12-22
+      "2019": 2019-12-21
+      # The 2022 edition was played in February 2023.
+      "2022": 2023-02-11
+    sources:
+      - { source: wikipedia-club-world-cup-finals, role: independent, locator: "Infobox date in each final's own article, such as \"2017 FIFA Club World Cup final\"" }
+
+  - honour: intercontinental-cup
+    dates:
+      # Two legs; the second, at the Bernabéu, decided it.
+      "1960": 1960-09-04
+      "1998": 1998-12-01
+      "1999": 1999-11-30
+      "2002": 2002-12-03
+    sources:
+      - { source: wikipedia-intercontinental-cup, role: independent, locator: "Infobox date in each year's article, such as \"1998 Intercontinental Cup\"" }
+
+  - honour: fifa-intercontinental-cup
+    dates:
+      "2024": 2024-12-18
+    sources:
+      - { source: wikipedia-2024-fifa-intercontinental-cup, role: independent, locator: "Infobox: tournament dates, ending with the final" }
+
+  - honour: fifa-world-cup
+    dates:
+      "2022": 2022-12-18
+    sources:
+      - { source: wikipedia-2022-world-cup-final, role: independent, locator: Infobox }
+
+  - honour: uefa-euro
+    dates:
+      "2016": 2016-07-10
+    sources:
+      - { source: wikipedia-euro-2016-final, role: independent, locator: Infobox }
+
+  - honour: copa-america
+    dates:
+      "2021": 2021-07-10
+      "2024": 2024-07-14
+    sources:
+      - { source: wikipedia-copa-america-finals, role: independent, locator: "Infobox of the 2021 and 2024 final articles" }
+
+  - honour: olympic-football
+    dates:
+      "2008": 2008-08-23
+    sources:
+      - { source: wikipedia-olympic-football-2008, role: independent, locator: "Infobox dates, which end with the final" }
+
+  - honour: ballon-dor
+    dates:
+      "2008": 2008-12-02
+      "2009": 2009-12-01
+      # 2010 to 2015 were the FIFA Ballon d'Or, awarded the following January.
+      "2010": 2011-01-10
+      "2011": 2012-01-09
+      "2012": 2013-01-07
+      "2013": 2014-01-13
+      "2014": 2015-01-12
+      "2015": 2016-01-11
+      "2016": 2016-12-12
+      "2017": 2017-12-07
+      "2019": 2019-12-02
+      "2021": 2021-11-29
+      "2023": 2023-10-30
+      "2026": 2026-10-26
+    sources:
+      - { source: wikipedia-ballon-dor-ceremonies, role: independent, locator: "Infobox date in each year's article, such as \"2010 FIFA Ballon d'Or\"" }

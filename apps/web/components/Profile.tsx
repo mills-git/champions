@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { HonourGroup } from "@champions/db";
 import { googleConfigured } from "@/lib/auth";
 import { Honours } from "./Honours";
-import { IdolButton } from "./IdolButton";
+import { ProfileActions } from "./ProfileActions";
 import { SiteHeader } from "./SiteHeader";
 import styles from "./Profile.module.css";
 
@@ -37,7 +37,7 @@ export function Profile({ entityId, name, sport, summary, facts, total, honours,
             Walk the trophy cabinet
           </Link>
         )}
-        <IdolButton entityId={entityId} name={name} googleConfigured={googleConfigured} />
+        <ProfileActions entityId={entityId} name={name} googleConfigured={googleConfigured} />
       </header>
       <dl className={styles.facts}>
         {facts.map((fact) => (
