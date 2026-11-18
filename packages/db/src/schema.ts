@@ -256,3 +256,95 @@ export const entityImage = pgTable(
   },
   (t) => [primaryKey({ columns: [t.entityId, t.assetId] })],
 );
+
+// ---------------------------------------------------------------------------------------------
+// People who use the site. Content sync never touches these tables.
+// The first four are the tables Better Auth expects, with its field names.
+
+const createdAt = () => timestamp({ withTimezone: true }).notNull().defaultNow();
+const updatedAt = () => timestamp({ withTimezone: true }).notNull().defaultNow();
+
+export const user = pgTable("user", {
+  id: text().primaryKey(),
+  name: text().notNull(),
+  email: text().notNull().unique(),
+  emailVerified: boolean().notNull().default(false),
+  /** Google's profile picture link. Stored by Better Auth, never shown: the site loads no outside images. */
+  image: text(),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
+export const session = pgTable(
+  "session",
+  {
+    id: text().primaryKey(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    token: text().notNull().unique(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+    ipAddress: text(),
+    userAgent: text(),
+    userId: text().notNull().references(() => user.id, { onDelete: "cascade" }),
+  },
+  (t) => [index("session_user_idx").on(t.userId)],
+);
+
+export const account = pgTable(
+  "account",
+  {
+    id: text().primaryKey(),
+    accountId: text().notNull(),
+    providerId: text().notNull(),
+    userId: text().notNull().references(() => user.id, { onDelete: "cascade" }),
+    accessToken: text(),
+    refreshToken: text(),
+    idToken: text(),
+    accessTokenExpiresAt: timestamp({ withTimezone: true }),
+    refreshTokenExpiresAt: timestamp({ withTimezone: true }),
+    scope: text(),
+    password: text(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("account_user_idx").on(t.userId)],
+);
+
+export const verification = pgTable(
+  "verification",
+  {
+    id: text().primaryKey(),
+    identifier: text().notNull(),
+    value: text().notNull(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("verification_identifier_idx").on(t.identifier)],
+);
+
+/** Each user's one Sporting Idol. Choosing another replaces the row. */
+export const idolChoice = pgTable(
+  "idol_choice",
+  {
+    userId: text().primaryKey().references(() => user.id, { onDelete: "cascade" }),
+    entityId: text().notNull().references(() => entity.id),
+    chosenAt: timestamp({ withTimezone: true }).notNull(),
+  },
+  (t) => [index("idol_choice_entity_idx").on(t.entityId)],
+);
+
+/** Every change of idol, so limits on how often someone can switch can be enforced later. */
+export const idolChangeLog = pgTable(
+  "idol_change_log",
+  {
+    id: serial().primaryKey(),
+    userId: text().notNull().references(() => user.id, { onDelete: "cascade" }),
+    /** Null when the user had no idol before. */
+    fromEntityId: text().references(() => entity.id),
+    /** Null when the user cleared their idol. */
+    toEntityId: text().references(() => entity.id),
+    changedAt: timestamp({ withTimezone: true }).notNull(),
+  },
+  (t) => [index("idol_change_log_user_idx").on(t.userId, t.changedAt)],
+);

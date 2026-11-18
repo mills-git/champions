@@ -10,6 +10,7 @@
     "db:up": "docker compose up -d --wait db",
     "db:generate": "pnpm --filter @champions/db generate",
     "db:migrate": "pnpm --filter @champions/db migrate",
+    "db:seed-users": "pnpm --filter @champions/db seed-users",
     "asset": "pnpm --filter @champions/asset-pipeline asset",
     "content:check": "pnpm --filter @champions/content-schema check",
     "content:sync": "pnpm --filter @champions/db sync"

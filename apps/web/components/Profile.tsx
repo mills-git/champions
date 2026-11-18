@@ -1,10 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { HonourGroup } from "@champions/db";
+import { googleConfigured } from "@/lib/auth";
 import { Honours } from "./Honours";
+import { IdolButton } from "./IdolButton";
+import { SiteHeader } from "./SiteHeader";
 import styles from "./Profile.module.css";
 
 type Props = {
+  entityId: string;
   name: string;
   sport: string;
   summary: string | null;
@@ -15,12 +19,11 @@ type Props = {
   cabinetHref: string;
 };
 
-export function Profile({ name, sport, summary, facts, total, honours, sources, cabinetHref }: Props) {
+export function Profile({ entityId, name, sport, summary, facts, total, honours, sources, cabinetHref }: Props) {
   return (
+    <>
+    <SiteHeader />
     <main className={styles.page}>
-      <nav className={styles.nav}>
-        <Link href="/">All champions</Link>
-      </nav>
       <header className={styles.header}>
         <p className={styles.sport}>{sport}</p>
         <h1>{name}</h1>
@@ -34,6 +37,7 @@ export function Profile({ name, sport, summary, facts, total, honours, sources, 
             Walk the trophy cabinet
           </Link>
         )}
+        <IdolButton entityId={entityId} name={name} googleConfigured={googleConfigured} />
       </header>
       <dl className={styles.facts}>
         {facts.map((fact) => (
@@ -57,5 +61,6 @@ export function Profile({ name, sport, summary, facts, total, honours, sources, 
         </ul>
       </footer>
     </main>
+    </>
   );
 }

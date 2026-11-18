@@ -86,7 +86,7 @@ Raw 3D binaries live in object storage, not git.
 | 3D | React Three Fiber on WebGLRenderer. Nothing here needs WebGPU |
 | Scroll | GSAP ScrollTrigger |
 | Database | PostgreSQL in Docker locally, Drizzle ORM. Neon (EU region) once it's hosted |
-| Auth | Better Auth with magic link and Google, Turnstile for bots |
+| Auth | Better Auth with Google sign-in. Magic links and Turnstile wait until before going public |
 | Hosting | Local, then Vercel Hobby behind a password. Vercel Pro only if it goes public or commercial |
 | Assets | Cloudflare R2 and CDN (no egress fees) |
 | Email | Resend |

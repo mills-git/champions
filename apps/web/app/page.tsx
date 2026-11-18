@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HERO_POSTER_PATH, HERO_POSTER_SIZE } from "@champions/cabinet-layout";
 import { getChampionSummaries, type ChampionSummary } from "@champions/db";
 import { HeroCanvasLoader, type HeroPoster } from "@/components/HeroCanvasLoader";
+import { SiteHeader } from "@/components/SiteHeader";
 import { getDb } from "@/lib/db";
 import { SITE_NAME } from "@/lib/site";
 import styles from "./home.module.css";
@@ -60,6 +61,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   return (
     <main>
       <section className={styles.hero}>
+        <SiteHeader overlay />
         <div className={styles.heroInner}>
           <HeroCanvasLoader className={styles.heroCanvas} poster={heroPoster()} />
           <div className={styles.heroText}>

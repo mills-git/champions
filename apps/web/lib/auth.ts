@@ -1,0 +1,47 @@
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { nextCookies } from "better-auth/next-js";
+import { headers } from "next/headers";
+import { tables } from "@champions/db";
+import { getDb } from "./db";
+
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
+/** False until the Google Cloud client is set up, in which case sign-in buttons explain why. */
+export const googleConfigured = Boolean(googleClientId && googleClientSecret);
+
+export const auth = betterAuth({
+  // BETTER_AUTH_URL and BETTER_AUTH_SECRET are read from the environment.
+  database: drizzleAdapter(getDb(), {
+    provider: "pg",
+    schema: {
+      user: tables.user,
+      session: tables.session,
+      account: tables.account,
+      verification: tables.verification,
+    },
+  }),
+  socialProviders: googleConfigured
+    ? {
+        google: {
+          clientId: googleClientId!,
+          clientSecret: googleClientSecret!,
+          // Lets someone with several Google accounts pick which one to use.
+          prompt: "select_account",
+        },
+      }
+    : {},
+  emailAndPassword: { enabled: false },
+  // Sign-in failures land on our own page rather than Better Auth's default one.
+  onAPIError: { errorURL: "/sign-in" },
+  telemetry: { enabled: false },
+  // Must be last: lets server actions set cookies.
+  plugins: [nextCookies()],
+});
+
+/** The signed-in user for this request, or null. */
+export async function currentUser() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  return session?.user ?? null;
+}

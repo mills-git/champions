@@ -9,6 +9,7 @@
     "generate": "drizzle-kit generate",
     "migrate": "tsx src/migrate.ts",
     "sync": "tsx src/syncCli.ts",
+    "seed-users": "tsx src/seedUsers.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

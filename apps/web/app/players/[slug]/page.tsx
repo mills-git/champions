@@ -43,6 +43,7 @@ export default async function PlayerPage({ params }: Params) {
 
   return (
     <Profile
+      entityId={slug}
       name={profile.displayName}
       sport={profile.sportName}
       summary={profile.summary}
