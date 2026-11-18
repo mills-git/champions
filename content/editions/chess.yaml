@@ -1,0 +1,18 @@
+# The day each World Championship match ended, from each match article's dates.
+editions:
+  - honour: world-chess-championship
+    dates:
+      "1985": 1985-11-09
+      "1986": 1986-10-08
+      "1987": 1987-12-19
+      "1990": 1990-12-30
+      # 1993 is left undated: its article didn't give the end date clearly.
+      "1995": 1995-10-16
+      "2013": 2013-11-22
+      "2014": 2014-11-23
+      # Decided by rapid tiebreak games on the last day.
+      "2016": 2016-11-30
+      "2018": 2018-11-28
+      "2021": 2021-12-10
+    sources:
+      - { source: wikipedia-world-chess-championship-matches, role: independent, locator: "Dates in each match's article, such as \"World Chess Championship 2013\"" }

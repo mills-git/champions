@@ -1,0 +1,4 @@
+# Olympiad teams, so players' team golds have somewhere to belong.
+teams:
+  - { id: soviet-union-chess, displayName: Soviet Union, sport: chess, teamKind: national, country: Soviet Union }
+  - { id: russia-chess, displayName: Russia, sport: chess, teamKind: national, country: Russia }

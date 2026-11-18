@@ -1,0 +1,74 @@
+# Counts match what his article states: team gold at all eight Olympiads he played, eleven Chess
+# Oscars, and nine Linares wins. Left out pending a clearer source: his 1999 and 2001 rapid
+# titles (the list says one wasn't recognised by FIDE) and the GMA World Cup.
+wins:
+  # 1985–1990 were the undisputed title; 1993 and 1995 the classical title after the split.
+  # 1987 was a drawn match, which kept the title.
+  - honour: world-chess-championship
+    recipient: garry-kasparov
+    editions:
+      - "1985"
+      - "1986"
+      - { label: "1987", note: Retained the title in a drawn match }
+      - "1990"
+      - "1993"
+      - "1995"
+    sources: &kasparov
+      - { source: wikipedia-garry-kasparov, role: independent, locator: "Lead, infobox and the World Championship sections" }
+  # The final of the 1983–84 Candidates cycle, against Smyslov.
+  - { honour: candidates-tournament, recipient: garry-kasparov, editions: ["1984"], sources: *kasparov }
+  - { honour: world-junior-chess-championship, recipient: garry-kasparov, editions: ["1980"], sources: *kasparov }
+
+  - honour: chess-olympiad
+    recipient: soviet-union-chess
+    participants: [{ person: garry-kasparov }]
+    editions: ["1980", "1982", "1986", "1988"]
+    sources: &olympiads
+      - { source: wikipedia-garry-kasparov, role: independent, locator: Olympiads table }
+  - honour: chess-olympiad
+    recipient: russia-chess
+    participants: [{ person: garry-kasparov }]
+    editions: ["1992", "1994", "1996", "2002"]
+    sources: *olympiads
+  - honour: chess-olympiad-board
+    recipient: garry-kasparov
+    representing: soviet-union-chess
+    editions:
+      - { label: "1980", result: bronze }
+      - { label: "1982", result: bronze }
+      - "1986"
+      - "1988"
+    sources: *olympiads
+  - honour: chess-olympiad-board
+    recipient: garry-kasparov
+    representing: russia-chess
+    editions:
+      - "1992"
+      - { label: "1996", result: silver }
+    sources: *olympiads
+
+  - honour: chess-oscar
+    recipient: garry-kasparov
+    editions: ["1982", "1983", "1985", "1986", "1987", "1988", "1995", "1996", "1999", "2001", "2002"]
+    sources:
+      - { source: wikipedia-chess-oscar, role: independent, locator: Winners table }
+      - { source: wikipedia-garry-kasparov, role: independent, locator: Lead }
+  - honour: linares-chess
+    recipient: garry-kasparov
+    editions:
+      - "1990"
+      - "1992"
+      - "1993"
+      - "1997"
+      - "1999"
+      - { label: "2000", status: shared, note: Shared with Vladimir Kramnik }
+      - "2001"
+      - "2002"
+      # Level on points with Topalov, and first on the tiebreak.
+      - "2005"
+    sources:
+      - { source: wikipedia-linares-chess, role: independent, locator: Winners list }
+  - honour: tata-steel-chess
+    recipient: garry-kasparov
+    editions: ["1999", "2000", "2001"]
+    sources: *kasparov

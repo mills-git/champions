@@ -34,6 +34,23 @@ assets:
       tool: Blender headless script
       licence: Original work
       commercialOk: true
+  - id: chess-olympiad-team-e2334dc71477
+    design: chess-olympiad-team
+    sha256: e2334dc7147780babc9a3bd0efb35185e0cce58d5e4fd0d3992a98ad32e3b78d
+    status: draft
+    lod0:
+      key: trophies/chess-olympiad-team.e2334dc71477.lod0.glb
+      triangles: 5904
+      bytes: 39600
+    lod1:
+      key: trophies/chess-olympiad-team.e2334dc71477.lod1.glb
+      triangles: 1060
+      bytes: 11764
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
   - id: copa-america-team-38c6a8ba7790
     design: copa-america-team
     sha256: 38c6a8ba77903a6925dd6bde1e72109e24252dfdab2158c4aa9e1be99420b696
@@ -454,6 +471,57 @@ assets:
       key: trophies/wimbledon-person.09160eff05dc.lod1.glb
       triangles: 1114
       bytes: 10948
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: world-blitz-chess-championship-person-cf8dddde6590
+    design: world-blitz-chess-championship-person
+    sha256: cf8dddde6590029092e3cf9b100bb8d52ce065fb59e319e4d8da01ef8d1710c9
+    status: draft
+    lod0:
+      key: trophies/world-blitz-chess-championship-person.cf8dddde6590.lod0.glb
+      triangles: 3280
+      bytes: 25108
+    lod1:
+      key: trophies/world-blitz-chess-championship-person.cf8dddde6590.lod1.glb
+      triangles: 900
+      bytes: 11300
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: world-chess-championship-person-6ada9ed7b7a6
+    design: world-chess-championship-person
+    sha256: 6ada9ed7b7a617230d82d9bafd275aaedafd61fcbb3b0e648c31cdcab93c64f5
+    status: draft
+    lod0:
+      key: trophies/world-chess-championship-person.6ada9ed7b7a6.lod0.glb
+      triangles: 5360
+      bytes: 33712
+    lod1:
+      key: trophies/world-chess-championship-person.6ada9ed7b7a6.lod1.glb
+      triangles: 1332
+      bytes: 12716
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: world-rapid-chess-championship-person-9ec3260e3a7b
+    design: world-rapid-chess-championship-person
+    sha256: 9ec3260e3a7b032c669a1cb19285d5cf6f14f7aaf92df892f9eaebadba768a15
+    status: draft
+    lod0:
+      key: trophies/world-rapid-chess-championship-person.9ec3260e3a7b.lod0.glb
+      triangles: 4480
+      bytes: 31588
+    lod1:
+      key: trophies/world-rapid-chess-championship-person.9ec3260e3a7b.lod1.glb
+      triangles: 1224
+      bytes: 13728
     rights:
       origin: procedural
       tool: Blender headless script

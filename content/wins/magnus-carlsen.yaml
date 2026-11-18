@@ -1,0 +1,57 @@
+# Counts match the totals his article states: five world titles, six rapid, nine blitz, eight
+# Tata Steel and seven Norway Chess. Tata Steel's lower groups and Norway Chess's separate blitz
+# event aren't counted.
+wins:
+  - honour: world-chess-championship
+    recipient: magnus-carlsen
+    editions: ["2013", "2014", "2016", "2018", "2021"]
+    sources: &carlsen
+      - { source: wikipedia-magnus-carlsen, role: independent, locator: "Lead and the World Championship sections" }
+  - honour: world-rapid-chess-championship
+    recipient: magnus-carlsen
+    editions: ["2014", "2015", "2019", "2022", "2023", "2025"]
+    sources: *carlsen
+  # FIDE agreed to a shared title in 2024 after the final was deadlocked.
+  - honour: world-blitz-chess-championship
+    recipient: magnus-carlsen
+    editions:
+      - "2009"
+      - "2014"
+      - "2017"
+      - "2018"
+      - "2019"
+      - "2022"
+      - "2023"
+      - { label: "2024", status: shared, note: Shared with Ian Nepomniachtchi }
+      - "2025"
+    sources: *carlsen
+  - { honour: fide-world-cup, recipient: magnus-carlsen, editions: ["2023"], sources: *carlsen }
+  - { honour: candidates-tournament, recipient: magnus-carlsen, editions: ["2013"], sources: *carlsen }
+  - honour: chess-oscar
+    recipient: magnus-carlsen
+    editions: ["2009", "2010", "2011", "2012", "2013"]
+    sources:
+      - { source: wikipedia-chess-oscar, role: independent, locator: Winners table }
+  - honour: tata-steel-chess
+    recipient: magnus-carlsen
+    editions:
+      - { label: "2008", status: shared, note: Shared first place with Levon Aronian }
+      - "2010"
+      - "2013"
+      - "2015"
+      - "2016"
+      - "2018"
+      - "2019"
+      - "2022"
+    sources: *carlsen
+  - honour: norway-chess
+    recipient: magnus-carlsen
+    editions: ["2016", "2019", "2020", "2021", "2022", "2024", "2025"]
+    sources: *carlsen
+  # Board 1 for Norway, which didn't medal as a team.
+  - honour: chess-olympiad-board
+    recipient: magnus-carlsen
+    editions:
+      - { label: "2022", result: bronze }
+      - { label: "2024", result: bronze }
+    sources: *carlsen

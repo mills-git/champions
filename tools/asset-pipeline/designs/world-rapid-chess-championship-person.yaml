@@ -1,0 +1,16 @@
+# Inspired original: a silver queen piece with a gilt coronet and finial.
+id: world-rapid-chess-championship-person
+method: lathe
+height: 0.44
+material: silver
+sections:
+  - material: enamel
+    points: [[0, 0], [0.14, 0], [0.14, 0.045], [0.11, 0.055]]
+  - points: [[0.11, 0.055], [0.105, 0.075], [0.085, 0.09], [0.09, 0.105], [0.065, 0.12], [0.048, 0.17], [0.04, 0.24], [0.038, 0.29], [0.046, 0.31]]
+  - points: [[0.046, 0.31], [0.078, 0.32], [0.078, 0.333], [0.05, 0.343]]
+  - points: [[0.05, 0.343], [0.06, 0.38], [0.08, 0.41]]
+  - material: gold
+    points: [[0.08, 0.41], [0.088, 0.415], [0.088, 0.43], [0.06, 0.435]]
+  - points: [[0.06, 0.435], [0.04, 0.445], [0.02, 0.455]]
+  - material: gold
+    points: [[0.02, 0.455], [0.03, 0.465], [0.028, 0.48], [0, 0.488]]

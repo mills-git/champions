@@ -257,6 +257,37 @@ describe("golf content", () => {
   });
 });
 
+describe("chess content", () => {
+  const count = (person: string, honour: string) =>
+    real.wins.filter((w) => w.honour === honour && (w.recipient === person || w.participants.some((p) => p.person === person))).length;
+
+  it("matches the totals stated by the sources", () => {
+    expect(count("magnus-carlsen", "world-chess-championship")).toBe(5);
+    expect(count("magnus-carlsen", "world-rapid-chess-championship")).toBe(6);
+    expect(count("magnus-carlsen", "world-blitz-chess-championship")).toBe(9);
+    expect(count("magnus-carlsen", "tata-steel-chess")).toBe(8);
+    expect(count("magnus-carlsen", "norway-chess")).toBe(7);
+    expect(count("magnus-carlsen", "chess-oscar")).toBe(5);
+    expect(count("garry-kasparov", "world-chess-championship")).toBe(6);
+    expect(count("garry-kasparov", "chess-olympiad")).toBe(8);
+    expect(count("garry-kasparov", "chess-oscar")).toBe(11);
+    expect(count("garry-kasparov", "linares-chess")).toBe(9);
+    expect(count("garry-kasparov", "tata-steel-chess")).toBe(3);
+  });
+
+  it("names Kasparov's split-era titles as the classical championship", () => {
+    const championship = real.honours.find((h) => h.id === "world-chess-championship")!;
+    expect(honourNameAt(championship.names, 1990)).toBe("World Chess Championship");
+    expect(honourNameAt(championship.names, 1995)).toBe("Classical World Chess Championship");
+    expect(honourNameAt(championship.names, 2013)).toBe("World Chess Championship");
+  });
+
+  it("keeps shared titles counted but marked", () => {
+    expect(real.wins.find((w) => w.id === "magnus-carlsen:world-blitz-chess-championship:2024")?.status).toBe("shared");
+    expect(real.wins.find((w) => w.id === "garry-kasparov:linares-chess:2000")?.status).toBe("shared");
+  });
+});
+
 describe("more football content", () => {
   const byRecipient = (recipient: string) => real.wins.filter((w) => w.recipient === recipient);
   const withPlayer = (person: string) => real.wins.filter((w) => w.participants.some((p) => p.person === person));

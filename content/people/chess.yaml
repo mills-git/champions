@@ -1,0 +1,29 @@
+people:
+  # He gave up the classical world title in 2023 but still competes, so he isn't retired.
+  - id: magnus-carlsen
+    displayName: Magnus Carlsen
+    fullName: Sven Magnus Øen Carlsen
+    sport: chess
+    bornOn: 1990-11-30
+    nationality: Norwegian
+    featured: true
+    summary: Five-time World Chess Champion, and the reigning six-time World Rapid and nine-time World Blitz champion.
+    sources:
+      - { source: wikipedia-magnus-carlsen, role: independent, locator: Infobox and lead }
+
+  # Born Garik Kimovich Weinstein; he took his mother's surname at 12.
+  - id: garry-kasparov
+    displayName: Garry Kasparov
+    fullName: Garry Kimovich Kasparov
+    sport: chess
+    bornOn: 1963-04-13
+    nationality: Russian
+    retired: true
+    featured: true
+    summary: World Champion from 1985 to 2000, and ranked world No. 1 for a record 255 months.
+    # Olympiad teams: the Soviet Union until 1991, then Russia.
+    memberships:
+      - { team: soviet-union-chess, fromYear: 1980, toYear: 1988 }
+      - { team: russia-chess, fromYear: 1992, toYear: 2002 }
+    sources:
+      - { source: wikipedia-garry-kasparov, role: independent, locator: "Infobox, lead and Retirement" }

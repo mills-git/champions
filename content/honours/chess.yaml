@@ -1,0 +1,114 @@
+# Design names describe our own inspired originals, not the real trophies.
+# Left out until each sport has cabinet inclusion rules: national championships, the European
+# Team Championship, the Freestyle Chess world title and other invitational tournaments.
+honours:
+  # Kasparov's 1993 and 1995 titles came after he and the challenger broke away from FIDE.
+  # That line is known as the Classical World Chess Championship, and FIDE's and the classical
+  # titles were reunited in 2006.
+  - id: world-chess-championship
+    sport: chess
+    category: individual
+    tier: 1
+    names:
+      - { name: World Chess Championship, toYear: 1992 }
+      - { name: Classical World Chess Championship, fromYear: 1993, toYear: 2005 }
+      - { name: World Chess Championship, fromYear: 2006 }
+    designs:
+      - { id: world-chess-championship-person, name: Gilt king piece on a dark plinth, recipientKind: person, objectKind: figurative }
+
+  - id: world-rapid-chess-championship
+    sport: chess
+    category: individual
+    tier: 1
+    names: [{ name: World Rapid Chess Championship }]
+    designs:
+      - { id: world-rapid-chess-championship-person, name: Silver queen piece with a gilt coronet, recipientKind: person, objectKind: figurative }
+
+  - id: world-blitz-chess-championship
+    sport: chess
+    category: individual
+    tier: 1
+    names: [{ name: World Blitz Chess Championship }]
+    designs:
+      - { id: world-blitz-chess-championship-person, name: Silver tower piece, recipientKind: person, objectKind: figurative }
+
+  - id: chess-olympiad
+    sport: chess
+    category: team
+    tier: 2
+    names: [{ name: Chess Olympiad }]
+    designs:
+      - { id: chess-olympiad-team, name: Gold two-handled cup, recipientKind: team, objectKind: cup }
+
+  # Medals for the best score on each board, apart from the team result.
+  - id: chess-olympiad-board
+    sport: chess
+    category: individual
+    tier: 2
+    names: [{ name: Chess Olympiad board medal }]
+    designs:
+      - { id: chess-olympiad-board-gold, name: Gold medal, recipientKind: person, objectKind: medal }
+      - { id: chess-olympiad-board-silver, name: Silver medal, recipientKind: person, objectKind: medal, placement: silver }
+      - { id: chess-olympiad-board-bronze, name: Bronze medal, recipientKind: person, objectKind: medal, placement: bronze }
+
+  - id: fide-world-cup
+    sport: chess
+    category: individual
+    tier: 2
+    names: [{ name: FIDE World Cup }]
+    designs:
+      - { id: fide-world-cup-person, name: Silver cup, recipientKind: person, objectKind: cup }
+
+  - id: candidates-tournament
+    sport: chess
+    category: individual
+    tier: 2
+    names: [{ name: Candidates Tournament }]
+    designs:
+      - { id: candidates-tournament-person, name: Silver plate, recipientKind: person, objectKind: plate }
+
+  # Voted by chess journalists as the player of the year.
+  - id: chess-oscar
+    sport: chess
+    category: individual
+    tier: 2
+    names: [{ name: Chess Oscar }]
+    designs:
+      - { id: chess-oscar-person, name: Gilt statuette, recipientKind: person, objectKind: figurative }
+
+  - id: world-junior-chess-championship
+    sport: chess
+    category: individual
+    tier: 2
+    names: [{ name: World Junior Chess Championship }]
+    designs:
+      - { id: world-junior-chess-championship-person, name: Small silver cup, recipientKind: person, objectKind: cup }
+
+  # Played at Wijk aan Zee. Named after its sponsor: Hoogovens until its 1999 merger formed
+  # Corus, and Tata Steel from 2011.
+  - id: tata-steel-chess
+    sport: chess
+    category: individual
+    tier: 2
+    names:
+      - { name: Hoogovens Tournament, toYear: 1999 }
+      - { name: Corus Chess Tournament, fromYear: 2000, toYear: 2010 }
+      - { name: Tata Steel Chess Tournament, fromYear: 2011 }
+    designs:
+      - { id: tata-steel-chess-person, name: Silver bowl, recipientKind: person, objectKind: cup }
+
+  - id: linares-chess
+    sport: chess
+    category: individual
+    tier: 2
+    names: [{ name: Linares International Chess Tournament }]
+    designs:
+      - { id: linares-chess-person, name: Silver cup on a stone base, recipientKind: person, objectKind: cup }
+
+  - id: norway-chess
+    sport: chess
+    category: individual
+    tier: 2
+    names: [{ name: Norway Chess }]
+    designs:
+      - { id: norway-chess-person, name: Glass and silver plaque, recipientKind: person, objectKind: plaque }
