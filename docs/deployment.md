@@ -88,7 +88,15 @@ Without this, the daily job still fills everyone's inbox on the site. Digests ju
 1. Open your address. It should ask for the site password.
 2. Sign in with Google, on your PC and on your Pixel.
 3. Follow a champion, then check your inbox page loads.
-4. In Vercel's **Settings → Cron Jobs**, choose **Run** on the notification job. Its log should report the events, notifications and digests it handled.
+4. Run the daily job yourself, with your `CRON_SECRET` in place of the placeholder. It runs the real job, which is safe to repeat:
+
+   ```powershell
+   Invoke-RestMethod https://<your address>.vercel.app/api/cron/notifications -Headers @{ Authorization = "Bearer <CRON_SECRET>" }
+   ```
+
+   It should answer with the events, notifications and digests it handled. "Unauthorised" means the secret doesn't match the one in Vercel. A change to `CRON_SECRET` there only takes effect after a redeploy.
+
+Vercel lists the job under **Observability → Schedules → Cron Jobs**, the new home of what used to be **Settings → Cron Jobs**. Its **View Logs** button opens the runtime logs filtered to the job's path. Every run writes one line starting `[notifications]`: who called, and either the result or why it was refused. Vercel only runs the job on the production deployment.
 
 Then tell Claude the address, and it can check the live site.
 
