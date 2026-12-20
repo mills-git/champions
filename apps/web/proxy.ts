@@ -21,5 +21,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!unlock|_next/static|_next/image|favicon.ico|icon.svg).*)"],
+  // The cron route has its own secret, since Vercel's scheduler can't type the site password.
+  matcher: ["/((?!unlock|api/cron|_next/static|_next/image|favicon.ico|icon.svg).*)"],
 };

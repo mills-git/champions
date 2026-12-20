@@ -1,0 +1,100 @@
+# Deploying Champions privately
+
+This puts the site on the internet at a fixed address, still behind the site password and the Google guest list. It uses three free services:
+
+| Service | What for | Free plan, as of December 2026 |
+|---|---|---|
+| [Vercel](https://vercel.com) Hobby | Runs the site and the daily job | Free. Daily scheduled jobs only, run at some point within the chosen hour. 1 million function calls and 100 GB of transfer a month |
+| [Neon](https://neon.com) Free | The PostgreSQL database | Free for good, no card needed. 1 GB of storage and 100 compute-hours a month. It sleeps after 5 idle minutes and wakes on the next request, so the first page after a quiet spell is a little slower |
+| [Resend](https://resend.com) Free (optional) | Emails the daily digest | 100 emails a day, 3,000 a month |
+
+Plans change, so glance at each pricing page as you sign up. Expect about 30 minutes in all. Each step is something only you can do, because it means creating accounts and handling secrets. Never paste a secret into a chat, a commit or an issue.
+
+## 1. Create the database (Neon)
+
+1. Sign up at [neon.com](https://neon.com) and create a project called `champions`. Pick PostgreSQL 17, the version used locally, and the region closest to London that's offered.
+2. On the project's dashboard, open **Connect**. You need two connection strings:
+   - **Pooled.** Its host name contains `-pooler`. The site uses this one.
+   - **Direct.** Turn pooling off to see it. Your PC uses this one to set up the tables.
+
+## 2. Fill the database from your PC
+
+In a PowerShell terminal at the repository root, with the **direct** string in place of the placeholder:
+
+```powershell
+$env:DATABASE_URL = "<direct connection string>"; pnpm db:migrate
+```
+
+```powershell
+$env:DATABASE_URL = "<direct connection string>"; pnpm content:sync --quiet
+```
+
+`--quiet` loads every trophy as history, so nobody is notified about it. Close the terminal afterwards, so the hosted address isn't left set for later commands. Your local database is untouched.
+
+## 3. Make the secrets
+
+Run this twice and keep both results somewhere safe, such as your password manager:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+```
+
+One is the hosted site's `BETTER_AUTH_SECRET`; use a new one rather than your local one. The other is `CRON_SECRET`. Also choose a new, strong `SITE_PASSWORD` for the hosted site.
+
+## 4. Put the site on Vercel
+
+1. Sign up at [vercel.com](https://vercel.com) with your GitHub account and choose the free Hobby plan.
+2. Choose **Add New → Project**, and import the `champions` repository. Give Vercel access to it if asked.
+3. Set **Project Name** to something like `champions-private`. Your address will be `https://<project name>.vercel.app`; check the exact one Vercel shows.
+4. Set **Root Directory** to `apps/web`. Leave the framework (Next.js) and the build settings as they are.
+5. Under **Environment Variables**, add:
+
+   | Name | Value |
+   |---|---|
+   | `SITE_PASSWORD` | The new site password |
+   | `DATABASE_URL` | Neon's **pooled** connection string |
+   | `BETTER_AUTH_SECRET` | The first generated secret |
+   | `BETTER_AUTH_URL` | `https://<your address>.vercel.app`, with no slash at the end |
+   | `GOOGLE_CLIENT_ID` | The same as in your `.env.local` |
+   | `GOOGLE_CLIENT_SECRET` | The same as in your `.env.local` |
+   | `CRON_SECRET` | The second generated secret |
+
+6. Choose **Deploy**.
+7. Optional but worth it: in **Settings → Functions**, set the region to London if it's offered, or to whichever is nearest your Neon region. Then redeploy, so pages and the database talk over a short distance.
+
+The daily job is set up automatically from `apps/web/vercel.json`. It runs once a day between 07:00 and 07:59 UTC, and you'll see it under **Settings → Cron Jobs**.
+
+## 5. Let Google sign people in there
+
+In Google Cloud, open **Google Auth Platform → Clients**, then your `Champions local` client. Add the following, keeping the localhost entries so local sign-in still works:
+
+- **Authorized JavaScript origins:** `https://<your address>.vercel.app`
+- **Authorized redirect URIs:** `https://<your address>.vercel.app/api/auth/callback/google`
+
+Save. Your test-user list is still the guest list.
+
+## 6. Optional: email the daily digest
+
+Without this, the daily job still fills everyone's inbox on the site. Digests just wait, unsent and unmarked, until email is set up.
+
+1. Sign up at [resend.com](https://resend.com) and create an API key with sending access.
+2. In Vercel, add `RESEND_API_KEY` (the key) and `DIGEST_FROM`, the sender, such as `Champions <you@yourdomain>`.
+   - Sending to anyone needs a domain you own, verified in Resend. A `vercel.app` address can't be verified.
+   - Without your own domain, Resend's test sender (`onboarding@resend.dev`) should still reach your own account's email address. Resend's pricing pages don't spell this out, so check what its dashboard says when you sign up.
+3. Redeploy, so the new settings take effect.
+
+## 7. Check it works
+
+1. Open your address. It should ask for the site password.
+2. Sign in with Google, on your PC and on your Pixel.
+3. Follow a champion, then check your inbox page loads.
+4. In Vercel's **Settings → Cron Jobs**, choose **Run** on the notification job. Its log should report the events, notifications and digests it handled.
+
+Then tell Claude the address, and it can check the live site.
+
+## Updating it later
+
+- **Code:** pushing to `main` deploys automatically, after the "Yes, update main" step you already use.
+- **Content:** after a content change reaches `main`, sync it into the hosted database the same way as in step 2, but without `--quiet` when the new wins are news that followers should hear about. The sync also notifies followers straight away.
+- **Trophy models:** run `pnpm asset --all` as usual and commit the files it changes in `apps/web/public`. They're committed because the hosted site can't run Blender.
+- **Preview deployments** of other branches get their own addresses. Google sign-in only works at the main address you registered.

@@ -17,9 +17,8 @@ docs/legal/archive/
 *.blend
 *.blend1
 
-# Built by `pnpm asset --all`
-apps/web/public/trophies/
-apps/web/public/hero/
+# Built by `pnpm asset --all`. The finished models and the homepage still in apps/web/public
+# are committed, because the hosted site can't run Blender; only the working files stay out.
 tools/asset-pipeline/out/
 
 # Daily digest emails written locally instead of sent

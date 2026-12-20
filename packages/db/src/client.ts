@@ -14,8 +14,20 @@ export function databaseUrl(): string {
   return LOCAL_DATABASE_URL;
 }
 
+/**
+ * Hosted databases such as Neon hand out connections through a pooler (PgBouncer), which can't
+ * keep the prepared statements postgres-js uses by default. Their pooled addresses say so.
+ */
+export function usesPooler(url: string): boolean {
+  try {
+    return new URL(url).hostname.includes("-pooler");
+  } catch {
+    return false;
+  }
+}
+
 export function createDb(url = databaseUrl()) {
-  const sql = postgres(url, { max: 5, onnotice: () => {} });
+  const sql = postgres(url, { max: 5, onnotice: () => {}, prepare: !usesPooler(url) });
   return { db: drizzle(sql, { schema, casing: "snake_case" }), sql };
 }
 

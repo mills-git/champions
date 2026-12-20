@@ -89,3 +89,27 @@ export function toEml(email: DigestEmail, from: string, date: Date): string {
     "",
   ].join("\r\n");
 }
+
+export type EmailSettings = { resendApiKey: string; from: string };
+
+/** Email settings from the environment, or null when sending isn't set up. */
+export function emailSettingsFromEnv(env: Record<string, string | undefined> = process.env): EmailSettings | null {
+  const resendApiKey = env.RESEND_API_KEY;
+  const from = env.DIGEST_FROM;
+  return resendApiKey && from ? { resendApiKey, from } : null;
+}
+
+/**
+ * Sends one email through Resend's API. Throws if Resend refuses it, so the digest isn't marked
+ * as sent and the next run tries again.
+ */
+export async function sendWithResend(email: DigestEmail, settings: EmailSettings): Promise<void> {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${settings.resendApiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: settings.from, to: [email.to], subject: email.subject, html: email.html, text: email.text }),
+  });
+  if (!response.ok) {
+    throw new Error(`Resend refused the digest for ${email.to}: ${response.status} ${(await response.text()).slice(0, 300)}`);
+  }
+}
