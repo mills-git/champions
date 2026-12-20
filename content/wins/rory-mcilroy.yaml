@@ -1,6 +1,4 @@
 # Other tour wins are left out until each sport has cabinet inclusion rules.
-# The source lists a 2026 Race to Dubai title, but its own text calls 2025 his seventh, and the
-# 2026 season may not be over, so 2026 is left out until that's confirmed.
 wins:
   - honour: masters
     recipient: rory-mcilroy
@@ -14,7 +12,15 @@ wins:
   - { honour: open-championship, recipient: rory-mcilroy, editions: ["2014"], sources: *rory }
   - { honour: players-championship, recipient: rory-mcilroy, editions: ["2019", "2025"], sources: *rory }
   - { honour: fedex-cup, recipient: rory-mcilroy, editions: ["2016", "2019", "2022"], sources: *rory }
+  # 2026 was confirmed once the season ended on 15 November 2026: first in the final standings,
+  # and his article now gives eight titles.
   - { honour: race-to-dubai, recipient: rory-mcilroy, editions: ["2012", "2014", "2015", "2022", "2023", "2024", "2025"], sources: *rory }
+  - honour: race-to-dubai
+    recipient: rory-mcilroy
+    editions: ["2026"]
+    sources:
+      - { source: wikipedia-rory-mcilroy, role: independent, locator: "Lead (\"eight times\") and infobox" }
+      - { source: wikipedia-2026-european-tour, role: independent, locator: Race to Dubai final standings }
   - honour: ryder-cup
     recipient: europe-ryder-cup
     participants: [{ person: rory-mcilroy }]

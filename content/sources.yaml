@@ -320,3 +320,11 @@ sources:
     url: https://en.wikipedia.org/wiki/World_Chess_Championship
     retrievedOn: 2026-11-18
     licence: CC BY-SA 4.0
+
+  # Content update, read 2026-12-20.
+  - id: wikipedia-2026-european-tour
+    publisher: Wikipedia
+    title: 2026 European Tour
+    url: https://en.wikipedia.org/wiki/2026_European_Tour
+    retrievedOn: 2026-12-20
+    licence: CC BY-SA 4.0

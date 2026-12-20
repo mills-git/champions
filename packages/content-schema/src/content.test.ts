@@ -248,7 +248,7 @@ describe("golf content", () => {
     expect(count("tiger-woods", ["pga-tour-player-of-the-year"])).toBe(11);
     expect(count("rory-mcilroy", majors)).toBe(6);
     expect(count("rory-mcilroy", ["ryder-cup"])).toBe(6);
-    expect(count("rory-mcilroy", ["race-to-dubai"])).toBe(7);
+    expect(count("rory-mcilroy", ["race-to-dubai"])).toBe(8);
   });
 
   it("gives Masters champions a jacket", () => {
