@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getEntityProfile } from "@champions/db";
 import { Profile } from "@/components/Profile";
+import { TeamList, type TeamSpell } from "@/components/TeamList";
 import { getDb } from "@/lib/db";
 import { SITE_NAME } from "@/lib/site";
 
@@ -34,12 +35,13 @@ export default async function PlayerPage({ params }: Params) {
 
   const { person, memberships } = profile;
   // One entry per team, in order of first joining, so return spells sit together.
-  const spells = new Map<string, string[]>();
+  const spells = new Map<string, TeamSpell>();
   for (const m of memberships) {
     const years = m.fromYear === m.toYear ? `${m.fromYear}` : `${m.fromYear}–${m.toYear ?? "present"}`;
-    spells.set(m.team, [...(spells.get(m.team) ?? []), years]);
+    const spell = spells.get(m.teamId) ?? { teamId: m.teamId, name: m.team, linkable: m.linkable, years: [] };
+    spell.years.push(years);
+    spells.set(m.teamId, spell);
   }
-  const clubs = [...spells].map(([team, years]) => `${team} (${years.join(", ")})`).join(", ");
 
   return (
     <Profile
@@ -55,7 +57,7 @@ export default async function PlayerPage({ params }: Params) {
         { label: "Age", value: person.diedOn ? "Deceased" : ageOn(new Date(), person.bornOn) },
         { label: "Nationality", value: person.nationality },
         ...(person.position ? [{ label: "Position", value: person.position }] : []),
-        ...(clubs ? [{ label: "Teams", value: clubs }] : []),
+        ...(spells.size > 0 ? [{ label: "Teams", value: <TeamList spells={[...spells.values()]} />, wide: true }] : []),
       ]}
     />
   );

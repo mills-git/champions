@@ -257,7 +257,14 @@ export async function getEntityProfile(db: Db, id: string, kind: "person" | "tea
   if (kind === "person") {
     const [person] = await db.select().from(t.person).where(eq(t.person.entityId, id));
     const memberships = await db
-      .select({ team: t.entity.displayName, fromYear: t.membership.fromYear, toYear: t.membership.toYear })
+      .select({
+        teamId: t.membership.teamId,
+        team: t.entity.displayName,
+        // Team pages 404 unless the team is featured and not removed, so only those get a link.
+        linkable: sql<boolean>`${t.entity.isFeatured} and ${t.entity.removedAt} is null`,
+        fromYear: t.membership.fromYear,
+        toYear: t.membership.toYear,
+      })
       .from(t.membership)
       .innerJoin(t.entity, eq(t.entity.id, t.membership.teamId))
       .where(eq(t.membership.personId, id))

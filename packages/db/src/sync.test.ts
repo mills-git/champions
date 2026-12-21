@@ -152,6 +152,15 @@ describe("getEntityProfile", () => {
     expect(player?.total).toBe(3);
   });
 
+  it("marks a membership team linkable only when its page exists", async () => {
+    const player = await getEntityProfile(handle.db, "fixture-transfer", "person");
+    const memberships = player?.kind === "person" ? player.memberships : [];
+    expect(memberships.map((m) => [m.teamId, m.linkable])).toEqual([
+      ["fixture-club", true],
+      ["fixture-rivals", false],
+    ]);
+  });
+
   it("returns object kinds beyond cups", async () => {
     const golfer = await getEntityProfile(handle.db, "fixture-golfer", "person");
     expect(golfer?.honours[0]?.objectKinds).toEqual(["jacket"]);

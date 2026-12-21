@@ -12,7 +12,7 @@ type Props = {
   name: string;
   sport: string;
   summary: string | null;
-  facts: { label: string; value: ReactNode }[];
+  facts: { label: string; value: ReactNode; wide?: boolean }[];
   total: number;
   honours: HonourGroup[];
   sources: { publisher: string; title: string; url: string }[];
@@ -41,7 +41,7 @@ export function Profile({ entityId, name, sport, summary, facts, total, honours,
       </header>
       <dl className={styles.facts}>
         {facts.map((fact) => (
-          <div key={fact.label}>
+          <div key={fact.label} className={fact.wide ? styles.wide : undefined}>
             <dt>{fact.label}</dt>
             <dd>{fact.value}</dd>
           </div>
