@@ -9,7 +9,16 @@ describe("controls", () => {
 
   it("shows the walking hints on a keyboard", () => {
     const actions = hintFor({ touch: false, inspecting: false }).map((control) => control.short);
-    expect(actions).toEqual(["walk", "drag to look", "next or previous trophy", "list", "look closer", "all controls"]);
+    expect(actions).toEqual([
+      "walk",
+      "hold to run",
+      "jump",
+      "drag to look",
+      "next or previous trophy",
+      "list",
+      "look closer",
+      "all controls",
+    ]);
   });
 
   it("swaps to the close-up hints while inspecting", () => {

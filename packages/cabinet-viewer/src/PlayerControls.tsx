@@ -1,9 +1,17 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { moveWithCollision, type InspectPose, type Segment, type Waypoint } from "@champions/cabinet-layout";
+import {
+  moveWithCollision,
+  speedFor,
+  STANDING,
+  stepJump,
+  type InspectPose,
+  type JumpState,
+  type Segment,
+  type Waypoint,
+} from "@champions/cabinet-layout";
 import type { PlayerInput } from "./input";
 
-const WALK_SPEED = 2.4;
 const MOUSE_SENSITIVITY = 0.0022;
 const TOUCH_SENSITIVITY = 0.005;
 const MAX_PITCH = 1.3;
@@ -21,6 +29,9 @@ const KEY_AXES: Record<string, { forward?: number; strafe?: number }> = {
   KeyD: { strafe: 1 },
   ArrowRight: { strafe: 1 },
 };
+
+const RUN_KEYS = ["ShiftLeft", "ShiftRight"];
+const JUMP_KEY = "Space";
 
 /**
  * Set `teleport` and the next frame moves the player there. While `inspect` is set the camera
@@ -58,13 +69,23 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input, comm
   const shown = useRef<InspectPose | null>(null);
   const easing = useRef(false);
   const wasInspecting = useRef(false);
+  const jump = useRef<JumpState>(STANDING);
+  /** Set by a fresh Space press and used up by the next frame, so holding Space does not hop on landing. */
+  const jumpQueued = useRef(false);
 
   useEffect(() => {
     camera.rotation.order = "YXZ";
     let dragging = false;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (!(event.code in KEY_AXES)) return;
+      if (event.code === JUMP_KEY) {
+        // Let Space still press a focused button or type in a field.
+        if (event.target instanceof HTMLElement && event.target.closest("button, input, textarea, select, a")) return;
+        event.preventDefault();
+        if (!event.repeat) jumpQueued.current = true;
+        return;
+      }
+      if (!(event.code in KEY_AXES) && !RUN_KEYS.includes(event.code)) return;
       event.preventDefault();
       keys.add(event.code);
     };
@@ -114,9 +135,13 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input, comm
       yaw.current = commands.teleport.yaw;
       pitch.current = VIEWING_PITCH;
       commands.teleport = null;
+      jump.current = STANDING;
     }
 
     const frozen = !!inspecting || commands.paused;
+    const wantsJump = jumpQueued.current && !frozen;
+    jumpQueued.current = false;
+    jump.current = stepJump(jump.current, wantsJump, seconds);
     if (frozen) {
       input.lookX = 0;
       input.lookY = 0;
@@ -141,7 +166,8 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input, comm
 
     const sin = Math.sin(yaw.current);
     const cos = Math.cos(yaw.current);
-    const distance = WALK_SPEED * seconds;
+    const running = !frozen && RUN_KEYS.some((code) => keys.has(code));
+    const distance = speedFor(running) * seconds;
     position.current = moveWithCollision(
       position.current,
       {
@@ -154,7 +180,7 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input, comm
 
     const goal: InspectPose = inspecting ?? {
       x: position.current.x,
-      y: eyeHeight,
+      y: eyeHeight + jump.current.height,
       z: position.current.z,
       yaw: yaw.current,
       pitch: pitch.current,
