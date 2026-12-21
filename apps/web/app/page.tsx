@@ -13,6 +13,7 @@ import {
 } from "@champions/db";
 import { HeroCanvasLoader, type HeroPoster } from "@/components/HeroCanvasLoader";
 import { SiteHeader } from "@/components/SiteHeader";
+import { filterChampions, parseKind } from "@/lib/champion-filter";
 import { getDb } from "@/lib/db";
 import { SITE_NAME } from "@/lib/site";
 import styles from "./home.module.css";
@@ -98,15 +99,33 @@ function ChampionCard({ champion, rank }: { champion: ChampionSummary; rank: num
   );
 }
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ sport?: string }> }) {
-  const { sport } = await searchParams;
+interface DiscoverState {
+  q?: string;
+  kind?: string;
+  sport?: string;
+}
+
+/** A link into the Discover section that keeps whichever of search, type and sport are set. */
+function discoverHref(state: DiscoverState) {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(state)) if (value) params.set(key, value);
+  const query = params.toString();
+  return `/${query ? `?${query}` : ""}#discover`;
+}
+
+export default async function HomePage({ searchParams }: { searchParams: Promise<DiscoverState> }) {
+  const { q: rawQ, kind: rawKind, sport: rawSport } = await searchParams;
+  const q = rawQ?.trim().slice(0, 100) || undefined;
+  const kind = parseKind(rawKind);
   const [summaries, anniversaries] = await Promise.all([
     getChampionSummaries(getDb()),
     getAnniversaries(getDb(), todayInLondon(), { days: 7, limit: 6 }),
   ]);
   const champions = summaries.sort((a, b) => b.total - a.total || a.displayName.localeCompare(b.displayName));
   const sports = [...new Map(champions.map((c) => [c.sportId, c.sportName]))].sort((a, b) => a[1].localeCompare(b[1]));
-  const shown = sport ? champions.filter((c) => c.sportId === sport) : champions;
+  const sport = sports.some(([id]) => id === rawSport) ? rawSport : undefined;
+  const shown = filterChampions(champions, { q, kind, sport });
+  const filtered = Boolean(q || kind || sport);
 
   return (
     <main>
@@ -132,16 +151,51 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
       <section id="discover" className={styles.discover} aria-labelledby="discover-title">
         <h2 id="discover-title">Discover the champions</h2>
+        <form method="get" action="/#discover" role="search" className={styles.search}>
+          <label htmlFor="discover-search">Search champions</label>
+          <input
+            id="discover-search"
+            type="search"
+            name="q"
+            defaultValue={q}
+            placeholder="Name or sport"
+            maxLength={100}
+            autoComplete="off"
+          />
+          {kind && <input type="hidden" name="kind" value={kind} />}
+          {sport && <input type="hidden" name="sport" value={sport} />}
+          <button type="submit">Search</button>
+        </form>
+        <nav aria-label="Filter by type" className={styles.filters}>
+          <Link href={discoverHref({ q, sport })} aria-current={!kind ? "page" : undefined}>
+            Players and teams
+          </Link>
+          <Link href={discoverHref({ q, sport, kind: "player" })} aria-current={kind === "player" ? "page" : undefined}>
+            Players
+          </Link>
+          <Link href={discoverHref({ q, sport, kind: "team" })} aria-current={kind === "team" ? "page" : undefined}>
+            Teams
+          </Link>
+        </nav>
         <nav aria-label="Filter by sport" className={styles.filters}>
-          <Link href="/#discover" aria-current={!sport ? "page" : undefined}>
+          <Link href={discoverHref({ q, kind })} aria-current={!sport ? "page" : undefined}>
             All sports
           </Link>
           {sports.map(([id, name]) => (
-            <Link key={id} href={`/?sport=${id}#discover`} aria-current={sport === id ? "page" : undefined}>
+            <Link key={id} href={discoverHref({ q, kind, sport: id })} aria-current={sport === id ? "page" : undefined}>
               {name}
             </Link>
           ))}
         </nav>
+        <p role="status" className={styles.count}>
+          {shown.length} {shown.length === 1 ? "champion" : "champions"}
+          {filtered && (
+            <>
+              {" "}
+              <Link href="/#discover">Clear filters</Link>
+            </>
+          )}
+        </p>
         {shown.length > 0 ? (
           <ol className={styles.grid}>
             {shown.map((champion) => (
@@ -149,7 +203,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             ))}
           </ol>
         ) : (
-          <p>No champions for that sport yet.</p>
+          <p>No champions match.</p>
         )}
       </section>
     </main>
