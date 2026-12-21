@@ -4,6 +4,31 @@
   padding: 16px 16px 48px;
 }
 
+/* On wide screens the content stays centred and the contents sidebar sits in the right gutter. */
+@media (min-width: 1200px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 760px) 1fr;
+  }
+
+  .page {
+    grid-column: 2;
+    width: 100%;
+  }
+}
+
+.facts,
+.sources,
+.tier {
+  scroll-margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.page) {
+    scroll-behavior: smooth;
+  }
+}
+
 .header {
   margin-bottom: 32px;
 }

@@ -1,11 +1,15 @@
 import type { HonourEdition, HonourGroup } from "@champions/db";
 import styles from "./Profile.module.css";
 
-const TIER_TITLES: Record<number, string> = {
+export const TIER_TITLES: Record<number, string> = {
   1: "Major honours",
   2: "Other honours",
   3: "Minor honours",
 };
+
+export function tiersOf(honours: HonourGroup[]) {
+  return [...new Set(honours.map((group) => group.tier))].sort();
+}
 
 function displayLabel(label: string) {
   return label.replace("-", "–");
@@ -44,11 +48,10 @@ function HonourRow({ group }: { group: HonourGroup }) {
 }
 
 export function Honours({ honours }: { honours: HonourGroup[] }) {
-  const tiers = [...new Set(honours.map((group) => group.tier))].sort();
   return (
     <>
-      {tiers.map((tier) => (
-        <section key={tier} className={styles.tier}>
+      {tiersOf(honours).map((tier) => (
+        <section key={tier} id={`honours-tier-${tier}`} className={styles.tier}>
           <h2>{TIER_TITLES[tier]}</h2>
           {honours
             .filter((group) => group.tier === tier)
