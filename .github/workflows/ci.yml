@@ -61,3 +61,8 @@ jobs:
 
       - name: Test
         run: pnpm test
+
+      # Catches what the checks above can't, such as an update that breaks Next.js. It needs no
+      # secrets or database; the "default secret" errors it logs from sign-in are expected.
+      - name: Build
+        run: pnpm build

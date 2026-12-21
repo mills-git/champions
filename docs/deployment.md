@@ -116,6 +116,18 @@ Afterwards, check the run's log: it should say "Migrations applied." and "Synced
 
 Migrations run here too, but Vercel deploys code separately, so a migration can land a little before or after the code that uses it. That's fine for additions. For anything destructive, such as dropping a column, plan the order by hand.
 
+## Dependency updates
+
+Dependabot, GitHub's update bot, keeps the pinned versions moving. `.github/dependabot.yml` has it open pull requests on Monday mornings for packages and GitHub Actions, at least seven days after a release. React, three.js and Drizzle each arrive as a group, other minor and patch updates share one pull request, and other major updates come one at a time. Versions stay pinned exactly.
+
+Security alerts and fixes don't come from that file. Switch them on once, in the repository on GitHub: under **Settings → Advanced Security**, enable **Dependency graph**, **Dependabot alerts** and **Dependabot security updates**. Expect one moderate alert for an old esbuild inside `drizzle-kit`, which [doesn't affect the site](phase-5-status.md).
+
+Before merging one of these pull requests:
+
+- A change to `pnpm-lock.yaml` also runs the [content sync](#automatic-content-sync) against the hosted database, and redeploys the site.
+- For three.js or React, walk a cabinet in the browser, including on the `mid` tier.
+- For Drizzle, check that CI's database tests pass and that `pnpm db:generate` creates no new migration.
+
 ## Updating it later
 
 - **Code:** pushing to `main` deploys automatically, after the "Yes, update main" step you already use.

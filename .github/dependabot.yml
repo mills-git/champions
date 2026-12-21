@@ -1,0 +1,55 @@
+# Opens pull requests for newer versions, Monday mornings. Security fixes are separate: they are
+# switched on in the repository settings and don't wait for this schedule (see docs/deployment.md).
+version: 2
+updates:
+  # "npm" covers pnpm too. The root directory takes in every workspace package.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/London
+    # Keeps versions pinned exactly, as the rest of the repository does.
+    versioning-strategy: increase
+    # Lets a new release settle, so a bad one is likely to be pulled or patched first.
+    cooldown:
+      default-days: 7
+    # Packages that have to move together. A dependency joins the first group that matches it.
+    groups:
+      react:
+        patterns:
+          - react
+          - react-dom
+          - "@types/react*"
+      # three and drizzle are below 1.0, where a "minor" release can break things.
+      three:
+        patterns:
+          - three
+          - "@types/three"
+          - "@react-three/*"
+      drizzle:
+        patterns:
+          - drizzle-orm
+          - drizzle-kit
+      # Everything else. Other major updates arrive one per pull request.
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/London
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"

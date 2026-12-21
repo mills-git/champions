@@ -10,7 +10,7 @@ Package manager is pnpm only. Run from the repo root.
 
 - `pnpm dev`: the site at <http://localhost:3100> (`.claude/launch.json` has a `web` entry for the preview pane).
 - `pnpm db:up`, then `pnpm db:migrate` and `pnpm content:sync`: local Postgres in Docker, tables, then content.
-- `pnpm test`, `pnpm typecheck`, `pnpm content:check`, `pnpm format:check`: the four checks CI runs on every PR. Run all four before opening one. The database tests need `pnpm db:up`.
+- `pnpm test`, `pnpm typecheck`, `pnpm content:check`, `pnpm format:check`, `pnpm build`: the five checks CI runs on every PR. Run all five before opening one. The database tests need `pnpm db:up`.
 - `pnpm format`: fixes whatever `format:check` reports. Prettier covers code (ts, tsx, css, json) only, not markdown or the YAML under `content/`.
 - `pnpm db:generate`: after a schema change.
 - `pnpm asset <slug>`: builds one trophy model (`--all` builds every one).
