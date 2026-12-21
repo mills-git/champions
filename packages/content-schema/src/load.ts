@@ -5,6 +5,7 @@ import type { z } from "zod";
 import {
   assetsFileSchema,
   editionsFileSchema,
+  highlightsFileSchema,
   honoursFileSchema,
   peopleFileSchema,
   sourcesFileSchema,
@@ -13,6 +14,7 @@ import {
   winsFileSchema,
   type WIN_STATUSES,
   type FactSource,
+  type Highlight,
   type Honour,
   type Person,
   type Source,
@@ -61,6 +63,7 @@ export type Content = {
   teams: Team[];
   wins: Win[];
   editionDates: EditionDate[];
+  highlights: (Highlight & { editionId: string })[];
   assets: TrophyAsset[];
 };
 
@@ -187,6 +190,9 @@ export function loadContent(root: string): Content {
     teams: readAll(root, "teams", teamsFileSchema).flatMap((f) => f.teams),
     wins: applyEditionDates(expandWins(readAll(root, "wins", winsFileSchema).flatMap((f) => f.wins)), editionDates),
     editionDates,
+    highlights: readAll(root, "highlights", highlightsFileSchema)
+      .flatMap((f) => f.highlights)
+      .map((h) => ({ ...h, editionId: editionId(h.honour, h.label) })),
     assets: readAll(root, "assets", assetsFileSchema).flatMap((f) => f.assets),
   };
 }

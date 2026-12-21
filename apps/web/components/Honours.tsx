@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { HonourEdition, HonourGroup } from "@champions/db";
 import styles from "./Profile.module.css";
 
@@ -11,7 +12,7 @@ export function tiersOf(honours: HonourGroup[]) {
   return [...new Set(honours.map((group) => group.tier))].sort();
 }
 
-function displayLabel(label: string) {
+export function displayLabel(label: string) {
   return label.replace("-", "–");
 }
 
@@ -24,7 +25,12 @@ function Edition({ edition, honourName }: { edition: HonourEdition; honourName: 
   ].filter(Boolean);
   return (
     <li className={edition.counted ? undefined : styles.uncounted}>
-      <span className={styles.editionLabel}>{displayLabel(edition.label)}</span>
+      <Link
+        className={styles.editionLabel}
+        href={`/honours/${encodeURIComponent(edition.honourId)}/${encodeURIComponent(edition.label)}`}
+      >
+        {displayLabel(edition.label)}
+      </Link>
       {edition.status !== "valid" && <span className={styles.status}> {edition.status}</span>}
       {detail.length > 0 && <span className={styles.editionDetail}> {detail.join(" · ")}</span>}
     </li>

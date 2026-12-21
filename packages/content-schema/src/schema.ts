@@ -190,6 +190,22 @@ export const editionDatesSchema = z.strictObject({
 export type EditionDates = z.infer<typeof editionDatesSchema>;
 
 export const editionsFileSchema = z.strictObject({ editions: z.array(editionDatesSchema) });
+
+/**
+ * A highlights video for one edition. Only the 11-character YouTube ID is stored, never a URL,
+ * so nothing but an ID can reach the embed's `src`. Use official channels, not re-uploads.
+ */
+export const highlightSchema = z.strictObject({
+  honour: slug,
+  /** The edition's label as in the wins files ("2005-06", "2009"). */
+  label: z.string().min(1),
+  youtubeId: z.string().regex(/^[\w-]{11}$/, "expected an 11-character YouTube video ID, not a URL"),
+  title: z.string().min(1),
+  channel: z.string().min(1),
+});
+export type Highlight = z.output<typeof highlightSchema>;
+
+export const highlightsFileSchema = z.strictObject({ highlights: z.array(highlightSchema) });
 export const assetsFileSchema = z.strictObject({ assets: z.array(trophyAssetSchema) });
 export const sportsFileSchema = z.strictObject({ sports: z.array(sportSchema) });
 export const sourcesFileSchema = z.strictObject({ sources: z.array(sourceSchema) });

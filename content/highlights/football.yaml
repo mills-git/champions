@@ -1,0 +1,9 @@
+# Highlights videos, shown embedded on an edition's page. Store only the 11-character YouTube ID.
+# Use an official channel (the competition, a broadcaster or a club), never a fan re-upload, and
+# check the video plays in the embed. Label matches the wins files.
+highlights:
+  - honour: european-cup
+    label: 2004-05
+    youtubeId: 3ojXHf293M8
+    title: "ISTANBUL 05: Liverpool 3-3 Milan | Highlights of the greatest ever final"
+    channel: Liverpool FC

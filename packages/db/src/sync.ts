@@ -236,7 +236,18 @@ export async function syncContent(
       await tx.delete(t.winParticipant).where(inArray(t.winParticipant.winId, winIds));
     }
     await tx.delete(t.factSource);
+    await tx.delete(t.editionHighlight);
 
+    await insertAll(
+      tx,
+      t.editionHighlight,
+      content.highlights.map((h) => ({
+        editionId: h.editionId,
+        youtubeId: h.youtubeId,
+        title: h.title,
+        channel: h.channel,
+      })),
+    );
     await insertAll(
       tx,
       t.teamNamePeriod,

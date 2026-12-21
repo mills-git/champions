@@ -8,7 +8,7 @@ import { loadContent, type Content, type TrophyAsset } from "@champions/content-
 import { createDb, databaseUrl } from "../src/client";
 import { runMigrations } from "../src/migrate";
 import { chooseDesign, getCabinet } from "../src/cabinet";
-import { getChampionSummaries, getEntityProfile, getFeaturedEntities } from "../src/queries";
+import { getChampionSummaries, getEditionPage, getEntityProfile, getFeaturedEntities } from "../src/queries";
 import * as t from "../src/schema";
 import { syncContent } from "../src/sync";
 
@@ -290,5 +290,45 @@ describe("getChampionSummaries", () => {
   it("counts team wins for players who shared in them", async () => {
     const player = (await getChampionSummaries(handle.db)).find((s) => s.id === "fixture-transfer");
     expect(player?.total).toBe(3);
+  });
+});
+
+describe("getEditionPage", () => {
+  it("shows the winner, the players who share the win, and the curated video", async () => {
+    const page = await getEditionPage(handle.db, "fixture-premier-league", "2012-13");
+    expect(page?.winners.map((w) => w.id)).toEqual(["fixture-club"]);
+    expect(page?.winners[0]?.participants.map((p) => p.id)).toEqual(["fixture-transfer"]);
+    expect(page?.highlights).toEqual([
+      { youtubeId: "fixture_001", title: "Fixture highlights", channel: "Fixture Channel" },
+    ]);
+    expect(page?.sources.length).toBeGreaterThan(0);
+  });
+
+  it("has no highlights section data for an edition without a video", async () => {
+    const page = await getEditionPage(handle.db, "fixture-premier-league", "2017-18");
+    expect(page?.highlights).toEqual([]);
+  });
+
+  it("keeps a vacated win on the page with its status", async () => {
+    const page = await getEditionPage(handle.db, "fixture-award", "2016");
+    expect(page?.winners.map((w) => w.status)).toEqual(["vacated"]);
+  });
+
+  it("uses the name the honour had at the time", async () => {
+    const early = await getEditionPage(handle.db, "fixture-first-division", "1989-90");
+    const later = await getEditionPage(handle.db, "fixture-premier-league", "2012-13");
+    expect(early?.honourName).not.toBe(later?.honourName);
+  });
+
+  it("is missing for an unknown honour or label", async () => {
+    expect(await getEditionPage(handle.db, "fixture-premier-league", "1066")).toBeNull();
+    expect(await getEditionPage(handle.db, "no-such-honour", "2012-13")).toBeNull();
+  });
+
+  it("gives each honours-list edition the honour it belongs to, so the year can link to its page", async () => {
+    const profile = await getEntityProfile(handle.db, "fixture-club", "team");
+    const ids = profile?.honours.flatMap((g) => g.editions.map((e) => e.honourId));
+    expect(ids).toContain("fixture-first-division");
+    expect(ids).toContain("fixture-premier-league");
   });
 });

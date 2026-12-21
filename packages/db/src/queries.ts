@@ -5,6 +5,8 @@ import * as t from "./schema";
 
 export type HonourEdition = {
   winId: string;
+  /** The honour this edition belongs to, which can be an earlier name in a renamed family. */
+  honourId: string;
   label: string;
   year: number;
   /** The name at the time, such as "European Cup" for a 1956 win. */
@@ -71,6 +73,7 @@ export function groupHonours(rows: WinRow[], meta: HonourMeta): HonourGroup[] {
     });
     group.editions.push({
       winId: row.winId,
+      honourId: row.honourId,
       label: row.label,
       year: row.year,
       nameAtTime: honourNameAt(ownNames, row.year),
@@ -287,4 +290,98 @@ export async function getEntityProfile(db: Db, id: string, kind: "person" | "tea
     .where(eq(t.teamManagerPeriod.teamId, id))
     .orderBy(desc(t.teamManagerPeriod.fromYear));
   return { ...base, kind: "team" as const, team: team!, managers, honours, total, sources: sourceRows };
+}
+
+export type EditionWinner = {
+  id: string;
+  name: string;
+  kind: "person" | "team";
+  /** Profile pages 404 unless the entity is featured and not removed, so only those get a link. */
+  linkable: boolean;
+};
+
+/** Everything the edition page shows: one tournament year of one honour, and who won it. */
+export async function getEditionPage(db: Db, honourId: string, label: string) {
+  const [edition] = await db
+    .select({
+      id: t.edition.id,
+      honourId: t.edition.honourId,
+      label: t.edition.label,
+      year: t.edition.year,
+      endOn: t.edition.endOn,
+    })
+    .from(t.edition)
+    .innerJoin(t.honour, eq(t.honour.id, t.edition.honourId))
+    .where(and(eq(t.edition.honourId, honourId), eq(t.edition.label, label), isNull(t.honour.removedAt)));
+  if (!edition) return null;
+
+  const linkable = sql<boolean>`${t.entity.isFeatured} and ${t.entity.removedAt} is null`;
+  const wins = await db
+    .select({
+      winId: t.win.id,
+      status: t.win.status,
+      result: t.win.result,
+      note: t.win.note,
+      id: t.entity.id,
+      name: t.entity.displayName,
+      kind: t.entity.kind,
+      linkable,
+    })
+    .from(t.win)
+    .innerJoin(t.entity, eq(t.entity.id, t.win.recipientEntityId))
+    .where(and(eq(t.win.editionId, edition.id), isNull(t.win.removedAt)))
+    .orderBy(asc(t.entity.displayName));
+  if (wins.length === 0) return null;
+
+  const winIds = wins.map((w) => w.winId);
+  const [participants, highlights, sources, meta] = await Promise.all([
+    db
+      .select({
+        winId: t.winParticipant.winId,
+        id: t.entity.id,
+        name: t.entity.displayName,
+        kind: t.entity.kind,
+        linkable,
+        role: t.winParticipant.role,
+      })
+      .from(t.winParticipant)
+      .innerJoin(t.entity, eq(t.entity.id, t.winParticipant.personId))
+      .where(inArray(t.winParticipant.winId, winIds))
+      .orderBy(asc(t.entity.displayName)),
+    db
+      .select({
+        youtubeId: t.editionHighlight.youtubeId,
+        title: t.editionHighlight.title,
+        channel: t.editionHighlight.channel,
+      })
+      .from(t.editionHighlight)
+      .where(eq(t.editionHighlight.editionId, edition.id))
+      .orderBy(asc(t.editionHighlight.title)),
+    db
+      .selectDistinct({ publisher: t.source.publisher, title: t.source.title, url: t.source.url })
+      .from(t.factSource)
+      .innerJoin(t.source, eq(t.source.id, t.factSource.sourceId))
+      .where(
+        or(
+          and(eq(t.factSource.factType, "edition"), eq(t.factSource.factId, edition.id)),
+          and(eq(t.factSource.factType, "win"), inArray(t.factSource.factId, winIds)),
+        ),
+      ),
+    loadHonourMeta(db),
+  ]);
+
+  const family = resolveHonourFamily(honourId, meta.lineage);
+  const names = meta.names.get(honourId) ?? meta.names.get(family) ?? [];
+  return {
+    ...edition,
+    /** The name when it was played, such as "European Cup" for 1956. */
+    honourName: honourNameAt(names, edition.year),
+    winners: wins.map(({ winId, ...winner }) => ({
+      ...winner,
+      winId,
+      participants: participants.filter((p) => p.winId === winId),
+    })),
+    highlights,
+    sources,
+  };
 }

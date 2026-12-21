@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { countsTowardTotal, honourNameAt, resolveHonourFamily } from "../src/honours";
 import { applyEditionDates, editionYear, expandEditionDates, expandWins, loadContent } from "../src/load";
-import type { WinGroup } from "../src/schema";
+import { highlightSchema, type WinGroup } from "../src/schema";
 import { designFor, isFullySourced, validateContent } from "../src/validate";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -399,5 +399,40 @@ describe("edition dates", () => {
     expect(real.editionDates.length).toBeGreaterThanOrEqual(180);
     expect(real.editionDates.every((d) => d.sources.length > 0)).toBe(true);
     expect(real.wins.find((w) => w.id === "barcelona:european-cup:2008-09")?.endOn).toBe("2009-05-27");
+  });
+});
+
+describe("highlights", () => {
+  const win = fixtures.wins[0]!;
+  const video = { honour: win.honour, label: win.label, youtubeId: "abcdefghijk", title: "Final", channel: "Official" };
+  const withVideos = (...videos: (typeof video)[]) => ({
+    ...fixtures,
+    highlights: videos.map((v) => ({ ...v, editionId: `${v.honour}:${v.label}` })),
+  });
+
+  it("accepts a video for an edition somebody won", () => {
+    expect(validateContent(withVideos(video))).toEqual(validateContent(fixtures));
+  });
+
+  it("refuses a video for an edition nobody won", () => {
+    expect(errors(withVideos({ ...video, label: "1066" })).map((i) => i.message)).toEqual([
+      "highlights video abcdefghijk is for an edition no win is in (check the label)",
+    ]);
+  });
+
+  it("warns about a video listed twice", () => {
+    const warnings = validateContent(withVideos(video, video)).filter((i) => i.severity === "warning");
+    expect(warnings.map((i) => i.message)).toContain("highlights video listed twice");
+  });
+
+  it("takes only a bare YouTube ID, never a URL", () => {
+    expect(highlightSchema.safeParse(video).success).toBe(true);
+    expect(highlightSchema.safeParse({ ...video, youtubeId: "https://youtu.be/abcdefghijk" }).success).toBe(false);
+    expect(highlightSchema.safeParse({ ...video, youtubeId: "short" }).success).toBe(false);
+  });
+
+  it("has every real video on an edition someone won", () => {
+    expect(real.highlights.length).toBeGreaterThan(0);
+    expect(errors(real)).toEqual([]);
   });
 });

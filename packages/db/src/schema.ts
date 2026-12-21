@@ -168,6 +168,21 @@ export const edition = pgTable(
   (t) => [index("edition_honour_idx").on(t.honourId)],
 );
 
+/** A curated highlights video for an edition. Rebuilt on every sync, since nothing refers to it. */
+export const editionHighlight = pgTable(
+  "edition_highlight",
+  {
+    editionId: text()
+      .notNull()
+      .references(() => edition.id),
+    /** The 11-character YouTube ID only, so no URL is ever stored or embedded. */
+    youtubeId: text().notNull(),
+    title: text().notNull(),
+    channel: text().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.editionId, t.youtubeId] })],
+);
+
 export const trophyDesign = pgTable("trophy_design", {
   id: text().primaryKey(),
   honourId: text()

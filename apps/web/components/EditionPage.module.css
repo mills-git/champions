@@ -1,0 +1,126 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+}
+
+.header {
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 9vw, 56px);
+  line-height: 1.1;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--gold-400);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.date {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.section h2 {
+  margin: 0 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  color: var(--gold-200);
+}
+
+.winners,
+.players,
+.sources ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.winner {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.winnerName {
+  font-size: 20px;
+}
+
+.winner a,
+.sources a,
+.videos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--gold-400);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.winner a:hover,
+.winner a:focus-visible,
+.sources a:hover,
+.sources a:focus-visible,
+.videos a:hover,
+.videos a:focus-visible {
+  text-decoration: underline;
+}
+
+.detail {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status {
+  color: var(--gold-200);
+  font-size: 14px;
+}
+
+.players {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.players li {
+  display: inline;
+}
+
+.players li:not(:last-child)::after {
+  content: ", ";
+}
+
+.videos {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.videos figcaption {
+  margin-top: 8px;
+}
+
+.sources {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sources a {
+  padding: 8px 0;
+  font-weight: 400;
+}

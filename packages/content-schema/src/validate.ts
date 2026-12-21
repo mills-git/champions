@@ -124,6 +124,15 @@ export function validateContent(content: Content): Issue[] {
     }
   }
 
+  for (const id of duplicates(content.highlights.map((h) => `${h.editionId}:${h.youtubeId}`))) {
+    warn(id, "highlights video listed twice");
+  }
+  for (const video of content.highlights) {
+    if (!editionsWon.has(video.editionId)) {
+      error(video.editionId, `highlights video ${video.youtubeId} is for an edition no win is in (check the label)`);
+    }
+  }
+
   for (const win of content.wins) {
     const honour = honours.get(win.honour);
     if (!honour) {
