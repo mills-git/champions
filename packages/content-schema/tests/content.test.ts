@@ -1,10 +1,10 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { countsTowardTotal, honourNameAt, resolveHonourFamily } from "./honours";
-import { applyEditionDates, editionYear, expandEditionDates, expandWins, loadContent } from "./load";
-import type { WinGroup } from "./schema";
-import { designFor, isFullySourced, validateContent } from "./validate";
+import { countsTowardTotal, honourNameAt, resolveHonourFamily } from "../src/honours";
+import { applyEditionDates, editionYear, expandEditionDates, expandWins, loadContent } from "../src/load";
+import type { WinGroup } from "../src/schema";
+import { designFor, isFullySourced, validateContent } from "../src/validate";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixtures = loadContent(resolve(here, "../fixtures"));

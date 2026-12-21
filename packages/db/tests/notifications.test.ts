@@ -4,8 +4,8 @@ import { eq, sql } from "drizzle-orm";
 import postgres from "postgres";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { loadContent, type Content, type Win } from "@champions/content-schema";
-import { createDb, databaseUrl } from "./client";
-import { runMigrations } from "./migrate";
+import { createDb, databaseUrl } from "../src/client";
+import { runMigrations } from "../src/migrate";
 import {
   countUnread,
   fanOutEvents,
@@ -15,10 +15,10 @@ import {
   setDailyDigest,
   setFollow,
   type DigestBatch,
-} from "./notifications";
-import * as t from "./schema";
-import { getAnniversaries } from "./onThisDay";
-import { isRecentWin, syncContent } from "./sync";
+} from "../src/notifications";
+import * as t from "../src/schema";
+import { getAnniversaries } from "../src/onThisDay";
+import { isRecentWin, syncContent } from "../src/sync";
 
 // Its own database, so this file can run alongside the other database tests.
 const TEST_DATABASE = "champions_notify_test";

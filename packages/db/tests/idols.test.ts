@@ -4,12 +4,12 @@ import { eq } from "drizzle-orm";
 import postgres from "postgres";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { loadContent } from "@champions/content-schema";
-import { createDb, databaseUrl } from "./client";
-import { chooseIdol, getIdol, getIdolRankings, PRIVATE_RULES, PUBLIC_RULES } from "./idols";
-import { runMigrations } from "./migrate";
-import { removeSeedUsers, seedUsers } from "./seedUsers";
-import * as t from "./schema";
-import { syncContent } from "./sync";
+import { createDb, databaseUrl } from "../src/client";
+import { chooseIdol, getIdol, getIdolRankings, PRIVATE_RULES, PUBLIC_RULES } from "../src/idols";
+import { runMigrations } from "../src/migrate";
+import { removeSeedUsers, seedUsers } from "../src/seedUsers";
+import * as t from "../src/schema";
+import { syncContent } from "../src/sync";
 
 // Its own database, so this file can run alongside the sync tests.
 const TEST_DATABASE = "champions_idols_test";

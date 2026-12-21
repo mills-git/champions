@@ -1,7 +1,7 @@
 import type { MeshStandardMaterial } from "three";
 import { describe, expect, it } from "vitest";
 import { MAX_PARTS, STAND_IN_TRIANGLES } from "@champions/cabinet-layout";
-import { countTriangles, standInParts } from "./standIns";
+import { countTriangles, standInParts } from "../src/standIns";
 
 const KINDS = ["cup", "plate", "shield", "figurative", "ball", "ring", "jacket", "medal", "belt", "plaque", "unknown"];
 

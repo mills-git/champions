@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moveWithCollision, rectSegments, resolveCircle, type Segment } from "./collision";
+import { moveWithCollision, rectSegments, resolveCircle, type Segment } from "../src/collision";
 
 const RADIUS = 0.3;
 const wall: Segment = { a: { x: -5, z: 0 }, b: { x: 5, z: 0 } };

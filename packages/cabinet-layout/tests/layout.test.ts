@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { MODEL_TRIANGLE_LIMITS, TIER_BUDGETS, type Tier } from "./budgets";
-import { moveWithCollision, resolveCircle } from "./collision";
-import { buildLayout, describeLabels, MAX_SHOWN, roomAt, type ExhibitInput, type Layout } from "./layout";
-import { estimateLoad, visibleRooms } from "./visibility";
+import { MODEL_TRIANGLE_LIMITS, TIER_BUDGETS, type Tier } from "../src/budgets";
+import { moveWithCollision, resolveCircle } from "../src/collision";
+import { buildLayout, describeLabels, MAX_SHOWN, roomAt, type ExhibitInput, type Layout } from "../src/layout";
+import { estimateLoad, visibleRooms } from "../src/visibility";
 
 const PLAYER_RADIUS = 0.3;
 const TIERS: Tier[] = ["low", "mid", "desktop"];

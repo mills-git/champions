@@ -5,12 +5,12 @@ import type { PgTable } from "drizzle-orm/pg-core";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadContent, type Content, type TrophyAsset } from "@champions/content-schema";
-import { createDb, databaseUrl } from "./client";
-import { runMigrations } from "./migrate";
-import { chooseDesign, getCabinet } from "./cabinet";
-import { getChampionSummaries, getEntityProfile, getFeaturedEntities } from "./queries";
-import * as t from "./schema";
-import { syncContent } from "./sync";
+import { createDb, databaseUrl } from "../src/client";
+import { runMigrations } from "../src/migrate";
+import { chooseDesign, getCabinet } from "../src/cabinet";
+import { getChampionSummaries, getEntityProfile, getFeaturedEntities } from "../src/queries";
+import * as t from "../src/schema";
+import { syncContent } from "../src/sync";
 
 const TEST_DATABASE = "champions_test";
 const here = dirname(fileURLToPath(import.meta.url));

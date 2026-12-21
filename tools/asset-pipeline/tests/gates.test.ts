@@ -1,6 +1,6 @@
 import { Accessor, Document, Primitive } from "@gltf-transform/core";
 import { describe, expect, it } from "vitest";
-import { checkDocument, countTriangles } from "./gates";
+import { checkDocument, countTriangles } from "../src/gates";
 
 const HEIGHT = 0.5;
 

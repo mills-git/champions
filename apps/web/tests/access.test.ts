@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accessToken, safeEqual, safeNextPath } from "./access";
+import { accessToken, safeEqual, safeNextPath } from "../lib/access";
 
 describe("accessToken", () => {
   it("is a stable 64-character hex hash", async () => {

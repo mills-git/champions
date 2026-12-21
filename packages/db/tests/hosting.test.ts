@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { usesPooler } from "./client";
-import { emailSettingsFromEnv, sendWithResend } from "./digestEmail";
+import { usesPooler } from "../src/client";
+import { emailSettingsFromEnv, sendWithResend } from "../src/digestEmail";
 
 describe("usesPooler", () => {
   it("spots a pooled hosted address and leaves local ones alone", () => {

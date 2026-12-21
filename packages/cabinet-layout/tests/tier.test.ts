@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectTier } from "./tier";
+import { detectTier } from "../src/tier";
 
 describe("detectTier", () => {
   it("treats non-touch devices as desktop", () => {
