@@ -282,7 +282,7 @@
   text-decoration: none;
 }
 
-/* Scroll-linked motion: the hero fades and lifts away, and cards rise in. Browsers without
+/* Scroll-linked motion: the hero fades away, and cards rise in. Browsers without
    scroll-driven animations, and visitors who prefer reduced motion, see everything still. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -300,10 +300,10 @@
   }
 }
 
+/* Opacity only: scaling a box whose trophies sit at its bottom made them drift diagonally. */
 @keyframes hero-out {
   to {
     opacity: 0;
-    transform: translateY(-14vh) scale(0.94);
   }
 }
 

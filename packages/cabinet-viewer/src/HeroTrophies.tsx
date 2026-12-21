@@ -50,6 +50,15 @@ function Turning({ phase, still, children }: { phase: number; still: boolean; ch
  */
 export function HeroTrophies({ onReady }: { onReady?: () => void }) {
   const still = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
+  // Stop drawing once the hero has scrolled away, so the render loop doesn't compete with scrolling.
+  const box = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    if (!box.current) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? true));
+    observer.observe(box.current);
+    return () => observer.disconnect();
+  }, []);
   const [models, setModels] = useState<Record<string, string>>({});
   const loaded = useRef(new Set<string>());
   const markLoaded = useMemo(
@@ -75,36 +84,39 @@ export function HeroTrophies({ onReady }: { onReady?: () => void }) {
   }, []);
 
   return (
-    <Canvas
-      dpr={[1, 1.75]}
-      gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
-      camera={{ fov: HERO_CAMERA.fov, near: 0.1, far: 30, position: [0, HERO_CAMERA.height, HERO_CAMERA.distance] }}
-      aria-hidden
-    >
-      <FitCamera />
-      <StudioEnvironment />
-      <ambientLight intensity={0.35} color="#8ea6e8" />
-      {HERO_LINEUP.map(({ design, x, scale, phase }) => {
-        const standIn = <InstancedParts parts={standInParts("cup", 0)} transforms={ORIGIN} />;
-        const key = models[design];
-        return (
-          <group key={design} position-x={x} scale={scale}>
-            <Turning phase={phase} still={still}>
-              {key ? (
-                <Suspense fallback={standIn}>
-                  <Model url={`/${key}`} onLoaded={markLoaded[design]!} />
-                </Suspense>
-              ) : (
-                standIn
-              )}
-            </Turning>
-            <mesh position-y={-0.01} rotation-x={-Math.PI / 2}>
-              <circleGeometry args={[HERO_PLINTH_RADIUS, 48]} />
-              <meshStandardMaterial color="#050c1f" metalness={0.2} roughness={0.6} />
-            </mesh>
-          </group>
-        );
-      })}
-    </Canvas>
+    <div ref={box} style={{ width: "100%", height: "100%" }}>
+      <Canvas
+        frameloop={visible ? "always" : "never"}
+        dpr={[1, 1.75]}
+        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+        camera={{ fov: HERO_CAMERA.fov, near: 0.1, far: 30, position: [0, HERO_CAMERA.height, HERO_CAMERA.distance] }}
+        aria-hidden
+      >
+        <FitCamera />
+        <StudioEnvironment />
+        <ambientLight intensity={0.35} color="#8ea6e8" />
+        {HERO_LINEUP.map(({ design, x, scale, phase }) => {
+          const standIn = <InstancedParts parts={standInParts("cup", 0)} transforms={ORIGIN} />;
+          const key = models[design];
+          return (
+            <group key={design} position-x={x} scale={scale}>
+              <Turning phase={phase} still={still}>
+                {key ? (
+                  <Suspense fallback={standIn}>
+                    <Model url={`/${key}`} onLoaded={markLoaded[design]!} />
+                  </Suspense>
+                ) : (
+                  standIn
+                )}
+              </Turning>
+              <mesh position-y={-0.01} rotation-x={-Math.PI / 2}>
+                <circleGeometry args={[HERO_PLINTH_RADIUS, 48]} />
+                <meshStandardMaterial color="#050c1f" metalness={0.2} roughness={0.6} />
+              </mesh>
+            </group>
+          );
+        })}
+      </Canvas>
+    </div>
   );
 }
