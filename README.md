@@ -32,6 +32,8 @@ Then open <http://localhost:3100>. Copy `apps/web/.env.example` to `apps/web/.en
 pnpm test
 ```
 
+The database tests need the local Postgres (`pnpm db:up`). The same checks (content check, typecheck, tests) run in CI on every pull request; see `.github/workflows/ci.yml`.
+
 ```bash
 pnpm typecheck
 ```
