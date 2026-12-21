@@ -1,0 +1,61 @@
+.card {
+  position: fixed;
+  z-index: 3;
+  left: 16px;
+  bottom: 76px;
+  width: min(340px, calc(100vw - 32px));
+  max-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  border: 1px solid rgba(232, 184, 74, 0.5);
+  border-radius: 8px;
+  background: rgba(5, 11, 28, 0.88);
+  color: #f3efe3;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.card h2 {
+  margin: 0;
+  font: 22px Georgia, "Times New Roman", serif;
+}
+
+.design,
+.count {
+  margin: 2px 0 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 10px 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 14px;
+}
+
+.card button {
+  min-height: 44px;
+  border: 1px solid #e8b84a;
+  border-radius: 6px;
+  background: none;
+  color: #f3efe3;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.card button:focus-visible {
+  outline: 3px solid #e8b84a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .card {
+    left: 8px;
+    max-height: 40vh;
+  }
+}

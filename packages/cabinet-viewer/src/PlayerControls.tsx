@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { moveWithCollision, type Segment, type Waypoint } from "@champions/cabinet-layout";
+import { moveWithCollision, type InspectPose, type Segment, type Waypoint } from "@champions/cabinet-layout";
 import type { PlayerInput } from "./input";
 
 const WALK_SPEED = 2.4;
@@ -22,8 +22,19 @@ const KEY_AXES: Record<string, { forward?: number; strafe?: number }> = {
   ArrowRight: { strafe: 1 },
 };
 
-/** Set `teleport` and the next frame moves the player there. */
-export type PlayerCommands = { teleport: Waypoint | null };
+/**
+ * Set `teleport` and the next frame moves the player there. While `inspect` is set the camera
+ * eases to that close-up pose and walking is paused; clear it and the camera eases back.
+ */
+export type PlayerCommands = { teleport: Waypoint | null; inspect: InspectPose | null };
+
+/** Higher is snappier. */
+const EASE_RATE = 7;
+
+function easeAngle(from: number, to: number, amount: number): number {
+  const diff = Math.atan2(Math.sin(to - from), Math.cos(to - from));
+  return from + diff * amount;
+}
 
 type Props = {
   start: Waypoint;
@@ -42,6 +53,10 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input, comm
   const yaw = useRef(start.yaw);
   const pitch = useRef(0);
   const keys = useMemo(() => new Set<string>(), []);
+  /** Where the camera is drawn, which trails the player while easing into or out of a close-up. */
+  const shown = useRef<InspectPose | null>(null);
+  const easing = useRef(false);
+  const wasInspecting = useRef(false);
 
   useEffect(() => {
     camera.rotation.order = "YXZ";
@@ -90,22 +105,29 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input, comm
   useFrame((_, delta) => {
     const seconds = Math.min(delta, MAX_FRAME_SECONDS);
 
+    const inspecting = commands.inspect;
+    let snap = false;
     if (commands.teleport) {
+      snap = true;
       position.current = { x: commands.teleport.x, z: commands.teleport.z };
       yaw.current = commands.teleport.yaw;
       pitch.current = VIEWING_PITCH;
       commands.teleport = null;
     }
 
+    if (inspecting) {
+      input.lookX = 0;
+      input.lookY = 0;
+    }
     yaw.current -= input.lookX * TOUCH_SENSITIVITY;
     pitch.current -= input.lookY * TOUCH_SENSITIVITY;
     pitch.current = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pitch.current));
     input.lookX = 0;
     input.lookY = 0;
 
-    let forward = input.forward;
-    let strafe = input.strafe;
-    for (const code of keys) {
+    let forward = inspecting ? 0 : input.forward;
+    let strafe = inspecting ? 0 : input.strafe;
+    for (const code of inspecting ? [] : keys) {
       forward += KEY_AXES[code]?.forward ?? 0;
       strafe += KEY_AXES[code]?.strafe ?? 0;
     }
@@ -128,8 +150,36 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input, comm
       segments,
     );
 
-    camera.position.set(position.current.x, eyeHeight, position.current.z);
-    camera.rotation.set(pitch.current, yaw.current, 0);
+    const goal: InspectPose = inspecting ?? {
+      x: position.current.x,
+      y: eyeHeight,
+      z: position.current.z,
+      yaw: yaw.current,
+      pitch: pitch.current,
+    };
+    if (!!inspecting !== wasInspecting.current) {
+      wasInspecting.current = !!inspecting;
+      easing.current = true;
+    }
+    const current = shown.current;
+    if (!current || snap) {
+      shown.current = { ...goal };
+      easing.current = false;
+    } else if (easing.current) {
+      const amount = 1 - Math.exp(-EASE_RATE * seconds);
+      current.x += (goal.x - current.x) * amount;
+      current.y += (goal.y - current.y) * amount;
+      current.z += (goal.z - current.z) * amount;
+      current.yaw = easeAngle(current.yaw, goal.yaw, amount);
+      current.pitch += (goal.pitch - current.pitch) * amount;
+      const gap = Math.abs(current.x - goal.x) + Math.abs(current.y - goal.y) + Math.abs(current.z - goal.z);
+      if (gap < 0.002) easing.current = false;
+    } else {
+      shown.current = { ...goal };
+    }
+    const view = shown.current!;
+    camera.position.set(view.x, view.y, view.z);
+    camera.rotation.set(view.pitch, view.yaw, 0);
     onMove(position.current.x, position.current.z);
   });
 

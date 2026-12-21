@@ -1,7 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { MODEL_TRIANGLE_LIMITS, TIER_BUDGETS, type Tier } from "../src/budgets";
 import { moveWithCollision, resolveCircle } from "../src/collision";
-import { buildLayout, describeLabels, MAX_SHOWN, roomAt, type ExhibitInput, type Layout } from "../src/layout";
+import {
+  buildLayout,
+  describeLabels,
+  groupExhibitsByRoom,
+  inspectPoseFor,
+  isAtStand,
+  MAX_SHOWN,
+  nearestExhibit,
+  roomAt,
+  type ExhibitInput,
+  type Layout,
+} from "../src/layout";
 import { estimateLoad, visibleRooms } from "../src/visibility";
 
 const PLAYER_RADIUS = 0.3;
@@ -127,5 +138,34 @@ describe("describeLabels", () => {
   it("lists a few and spans many", () => {
     expect(describeLabels(["2009", "2011", "2015"])).toBe("2009, 2011, 2015");
     expect(describeLabels(["1955-56", "1956-57", "2021-22", "2023-24"])).toBe("1955–56 to 2023–24");
+  });
+});
+
+describe("trophy list and inspect helpers", () => {
+  const layout = buildLayout(federerScale);
+
+  it("groups every exhibit under its room with its original index", () => {
+    const groups = groupExhibitsByRoom(layout);
+    const flat = groups.flatMap((group) => group.exhibits);
+    expect(flat).toHaveLength(layout.exhibits.length);
+    for (const { exhibit, index } of flat) expect(layout.exhibits[index]).toBe(exhibit);
+    for (const group of groups) for (const { exhibit } of group.exhibits) expect(exhibit.roomIndex).toBe(group.room.index);
+  });
+
+  it("puts the inspect camera in front of the hero trophy, looking down at it", () => {
+    for (const exhibit of layout.exhibits) {
+      const pose = inspectPoseFor(exhibit);
+      expect(Math.hypot(pose.x - exhibit.hero.x, pose.z - exhibit.hero.z)).toBeCloseTo(0.95);
+      expect(pose.yaw).toBe(exhibit.waypoint.yaw);
+      expect(pose.pitch).toBeLessThan(0);
+    }
+  });
+
+  it("recognises the viewing spot and finds the nearest stand", () => {
+    const target = layout.exhibits[3]!;
+    expect(isAtStand(target, target.waypoint.x, target.waypoint.z)).toBe(true);
+    expect(isAtStand(target, layout.spawn.x, layout.spawn.z)).toBe(false);
+    expect(nearestExhibit(layout, target.waypoint.x, target.waypoint.z)).toBe(3);
+    expect(nearestExhibit(buildLayout([]), 0, 0)).toBe(-1);
   });
 });

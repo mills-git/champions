@@ -189,3 +189,54 @@ export function describeLabels(labels: string[]): string {
   if (pretty.length <= 3) return pretty.join(", ");
   return `${pretty[0]} to ${pretty[pretty.length - 1]}`;
 }
+
+export type RoomGroup = { room: Room; exhibits: { exhibit: PlacedExhibit; index: number }[] };
+
+/** Exhibits grouped under their room, each keeping its index in `layout.exhibits`. */
+export function groupExhibitsByRoom(layout: Layout): RoomGroup[] {
+  return layout.rooms
+    .map((room) => ({
+      room,
+      exhibits: layout.exhibits
+        .map((exhibit, index) => ({ exhibit, index }))
+        .filter((entry) => entry.exhibit.roomIndex === room.index),
+    }))
+    .filter((group) => group.exhibits.length > 0);
+}
+
+export type InspectPose = { x: number; y: number; z: number; yaw: number; pitch: number };
+
+const INSPECT_DISTANCE = 0.95;
+const INSPECT_EYE_RISE = 0.3;
+const INSPECT_LOOK_RISE = 0.22;
+
+/** A close-up camera pose in front of an exhibit's hero trophy, looking at it. */
+export function inspectPoseFor(exhibit: PlacedExhibit): InspectPose {
+  const { x, y, z, yaw } = exhibit.hero;
+  const camera = {
+    x: x + Math.sin(yaw) * INSPECT_DISTANCE,
+    y: y + INSPECT_EYE_RISE,
+    z: z + Math.cos(yaw) * INSPECT_DISTANCE,
+  };
+  const drop = y + INSPECT_LOOK_RISE - camera.y;
+  return { ...camera, yaw, pitch: Math.atan2(drop, INSPECT_DISTANCE) };
+}
+
+/** Whether a player at (x, z) is standing at the exhibit's viewing spot. */
+export function isAtStand(exhibit: PlacedExhibit, x: number, z: number, tolerance = 0.6): boolean {
+  return Math.hypot(exhibit.waypoint.x - x, exhibit.waypoint.z - z) <= tolerance;
+}
+
+/** The exhibit whose viewing spot is nearest (x, z), or -1 when the cabinet is empty. */
+export function nearestExhibit(layout: Layout, x: number, z: number): number {
+  let best = -1;
+  let bestDistance = Infinity;
+  layout.exhibits.forEach((exhibit, index) => {
+    const distance = Math.hypot(exhibit.waypoint.x - x, exhibit.waypoint.z - z);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = index;
+    }
+  });
+  return best;
+}
