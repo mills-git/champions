@@ -62,6 +62,16 @@
   cursor: pointer;
 }
 
+.nav kbd {
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid rgba(232, 184, 74, 0.7);
+  border-radius: 4px;
+  color: #e8b84a;
+  font: inherit;
+  font-size: 13px;
+}
+
 .nav button:focus-visible {
   outline: 3px solid #e8b84a;
   outline-offset: 2px;
@@ -88,4 +98,21 @@
     monospace;
   background: rgba(5, 11, 28, 0.7);
   pointer-events: none;
+}
+
+/* Five buttons will not fit side by side on a phone at full size, so they share the row instead. */
+@media (max-width: 640px) {
+  .nav {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    gap: 6px;
+  }
+
+  .nav button {
+    flex: 1;
+    padding: 0 4px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
 }

@@ -25,8 +25,9 @@ const KEY_AXES: Record<string, { forward?: number; strafe?: number }> = {
 /**
  * Set `teleport` and the next frame moves the player there. While `inspect` is set the camera
  * eases to that close-up pose and walking is paused; clear it and the camera eases back.
+ * While `paused` is set, walking and looking are ignored, for when a dialog covers the view.
  */
-export type PlayerCommands = { teleport: Waypoint | null; inspect: InspectPose | null };
+export type PlayerCommands = { teleport: Waypoint | null; inspect: InspectPose | null; paused: boolean };
 
 /** Higher is snappier. */
 const EASE_RATE = 7;
@@ -115,7 +116,8 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input, comm
       commands.teleport = null;
     }
 
-    if (inspecting) {
+    const frozen = !!inspecting || commands.paused;
+    if (frozen) {
       input.lookX = 0;
       input.lookY = 0;
     }
@@ -125,9 +127,9 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input, comm
     input.lookX = 0;
     input.lookY = 0;
 
-    let forward = inspecting ? 0 : input.forward;
-    let strafe = inspecting ? 0 : input.strafe;
-    for (const code of inspecting ? [] : keys) {
+    let forward = frozen ? 0 : input.forward;
+    let strafe = frozen ? 0 : input.strafe;
+    for (const code of frozen ? [] : keys) {
       forward += KEY_AXES[code]?.forward ?? 0;
       strafe += KEY_AXES[code]?.strafe ?? 0;
     }

@@ -1,0 +1,78 @@
+.hint {
+  position: fixed;
+  z-index: 2;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 12px;
+  list-style: none;
+  border-radius: 6px;
+  background: rgba(5, 11, 28, 0.75);
+  color: #f3efe3;
+  font:
+    14px/1.4 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  pointer-events: none;
+  /* Bright for a few seconds, then it settles back so it does not compete with the trophies. */
+  animation: settle 1s ease 8s forwards;
+}
+
+.hint kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  margin-right: 2px;
+  padding: 0 6px;
+  border: 1px solid rgba(232, 184, 74, 0.7);
+  border-radius: 4px;
+  color: #e8b84a;
+  font: inherit;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* The close-up card takes the bottom-left corner, so the strip moves out of its way. */
+.aside {
+  top: 12px;
+  bottom: auto;
+  left: auto;
+  right: 16px;
+}
+
+@keyframes settle {
+  to {
+    opacity: 0.6;
+  }
+}
+
+/* Narrow screens keep the nav buttons along the bottom, so the strip rides above them. */
+@media (max-width: 900px) {
+  .hint {
+    left: 16px;
+    right: 16px;
+    bottom: 132px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    justify-content: center;
+  }
+
+  .aside {
+    top: auto;
+    left: auto;
+    right: 16px;
+    bottom: 132px;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+    opacity: 0.85;
+  }
+}

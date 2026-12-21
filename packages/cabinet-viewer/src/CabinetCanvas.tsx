@@ -10,6 +10,9 @@ import {
   visibleRooms,
   type Layout,
 } from "@champions/cabinet-layout";
+import { canvasLabel, isHelpKey, KEYS } from "./controls";
+import { ControlsHelp } from "./ControlsHelp";
+import { ControlsHint } from "./ControlsHint";
 import { Exhibits } from "./Exhibits";
 import { InspectCard } from "./InspectCard";
 import { createPlayerInput } from "./input";
@@ -29,6 +32,25 @@ const PORTRAIT_STEP_BACK = 1.6;
 /** Close enough to count as standing at a stand, which allows for the portrait step back. */
 const AT_STAND = PORTRAIT_STEP_BACK + 0.6;
 
+const HELP_SEEN_KEY = "champions.cabinet.controlsSeen";
+
+/** Storage can be blocked (private modes, embedded frames), in which case help simply shows each visit. */
+function helpSeen(): boolean {
+  try {
+    return window.localStorage.getItem(HELP_SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function rememberHelpSeen() {
+  try {
+    window.localStorage.setItem(HELP_SEEN_KEY, "1");
+  } catch {
+    // Nothing to do: the panel will just open again next time.
+  }
+}
+
 const WALK_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
 
 type Props = { layout: Layout; title: string; backHref: string };
@@ -38,7 +60,7 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
   const isTouch = useMemo(() => window.matchMedia("(pointer: coarse)").matches, []);
   const showStats = useMemo(() => new URLSearchParams(window.location.search).has("stats"), []);
   const input = useMemo(createPlayerInput, []);
-  const commands = useMemo<PlayerCommands>(() => ({ teleport: null, inspect: null }), []);
+  const commands = useMemo<PlayerCommands>(() => ({ teleport: null, inspect: null, paused: false }), []);
   const stats = useRef<HTMLPreElement>(null);
   const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, TIER_BUDGETS[tier].dpr));
   const [room, setRoom] = useState(0);
@@ -46,6 +68,8 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
   const [target, setTarget] = useState(-1);
   const [listOpen, setListOpen] = useState(false);
   const [inspecting, setInspecting] = useState(false);
+  // New visitors get the controls up front; after that it is a button away.
+  const [helpOpen, setHelpOpen] = useState(() => !helpSeen());
   const position = useRef({ x: layout.spawn.x, z: layout.spawn.z });
 
   const onMove = useCallback(
@@ -99,23 +123,35 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
     setInspecting(true);
   }, [commands, goTo, layout, target]);
 
+  const toggleHelp = useCallback(() => setHelpOpen((open) => !open), []);
+  const closeHelp = useCallback(() => setHelpOpen(false), []);
+
+  // The camera stays put behind the dialog, and closing it counts as having seen the controls.
+  useEffect(() => {
+    commands.paused = helpOpen;
+    if (!helpOpen) rememberHelpSeen();
+  }, [commands, helpOpen]);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.target instanceof HTMLInputElement) return;
-      if (event.code === "KeyN") goTo(target + 1);
-      if (event.code === "KeyB") goTo(target - 1);
-      if (event.code === "KeyL") setListOpen((open) => !open);
-      if (event.code === "KeyE") {
+      // The dialog closes itself on Esc and traps the other keys.
+      if (helpOpen) return;
+      if (isHelpKey(event)) toggleHelp();
+      if (event.code === KEYS.next) goTo(target + 1);
+      if (event.code === KEYS.previous) goTo(target - 1);
+      if (event.code === KEYS.list) setListOpen((open) => !open);
+      if (event.code === KEYS.inspect) {
         if (inspecting) stopInspecting();
         else startInspecting();
       }
-      if (event.code === "Escape" && inspecting) stopInspecting();
+      if (event.code === KEYS.back && inspecting) stopInspecting();
       // Walking away leaves the close-up.
       if (inspecting && WALK_KEYS.has(event.code)) stopInspecting();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [goTo, inspecting, startInspecting, stopInspecting, target]);
+  }, [goTo, helpOpen, inspecting, startInspecting, stopInspecting, target, toggleHelp]);
 
   const focused = layout.exhibits[target];
   const announcement = focused
@@ -128,7 +164,7 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
         dpr={dpr}
         gl={{ antialias: tier !== "low", powerPreference: "high-performance" }}
         camera={{ fov: 70, near: 0.05, far: 60 }}
-        aria-label={`${title}'s trophy cabinet. Walk with W, A, S and D, jump between trophies with N and B, open the trophy list with L, and look closer at a trophy with E.`}
+        aria-label={canvasLabel(title)}
       >
         <color attach="background" args={["#030714"]} />
         <PerformanceMonitor onDecline={() => setDpr((value) => Math.max(1, value - DPR_STEP))} />
@@ -149,6 +185,7 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
       </Canvas>
 
       {isTouch && <TouchControls input={input} />}
+      <ControlsHint touch={isTouch} inspecting={inspecting} />
 
       <div className={styles.hud}>
         <a className={styles.back} href={backHref}>
@@ -158,22 +195,32 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
         {layout.exhibits.length === 0 && <p className={styles.room}>No honours on record yet.</p>}
       </div>
 
-      {layout.exhibits.length > 0 && (
-        <div className={styles.nav}>
-          <button type="button" onClick={() => goTo(target - 1)}>
-            Previous trophy
-          </button>
-          <button type="button" onClick={() => goTo(target + 1)}>
-            Next trophy
-          </button>
-          <button type="button" onClick={inspecting ? stopInspecting : startInspecting}>
-            {inspecting ? "Back" : "Look closer"}
-          </button>
-          <button type="button" aria-expanded={listOpen} onClick={() => setListOpen((open) => !open)}>
-            Trophy list
-          </button>
-        </div>
-      )}
+      <div className={styles.nav}>
+        {layout.exhibits.length > 0 && (
+          <>
+            <button type="button" aria-keyshortcuts="B" onClick={() => goTo(target - 1)}>
+              Previous trophy {!isTouch && <kbd>B</kbd>}
+            </button>
+            <button type="button" aria-keyshortcuts="N" onClick={() => goTo(target + 1)}>
+              Next trophy {!isTouch && <kbd>N</kbd>}
+            </button>
+            <button type="button" aria-keyshortcuts="E" onClick={inspecting ? stopInspecting : startInspecting}>
+              {inspecting ? "Back" : "Look closer"} {!isTouch && <kbd>E</kbd>}
+            </button>
+            <button
+              type="button"
+              aria-keyshortcuts="L"
+              aria-expanded={listOpen}
+              onClick={() => setListOpen((open) => !open)}
+            >
+              Trophy list {!isTouch && <kbd>L</kbd>}
+            </button>
+          </>
+        )}
+        <button type="button" aria-keyshortcuts="H" aria-haspopup="dialog" onClick={toggleHelp}>
+          Controls {!isTouch && <kbd>?</kbd>}
+        </button>
+      </div>
 
       <TrophyList
         layout={layout}
@@ -186,6 +233,8 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
         onClose={() => setListOpen(false)}
       />
       {inspecting && focused && <InspectCard exhibit={focused} onClose={stopInspecting} />}
+
+      {helpOpen && <ControlsHelp touch={isTouch} onClose={closeHelp} />}
 
       <p className={styles.announce} aria-live="polite">
         {announcement}
