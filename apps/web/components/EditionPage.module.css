@@ -48,6 +48,26 @@
   list-style: none;
 }
 
+.winnersRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.winners {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Phones: the trophy sits under the winners. */
+@media (max-width: 560px) {
+  .winnersRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+}
+
 .winner {
   padding: 12px 0;
   border-bottom: 1px solid var(--line);

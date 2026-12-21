@@ -5,3 +5,4 @@ export * from "./layout";
 export * from "./movement";
 export * from "./tier";
 export * from "./visibility";
+export * from "./still";

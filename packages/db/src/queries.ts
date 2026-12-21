@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, inArray, isNull, or, sql } from "drizzle-orm";
 import { countsTowardTotal, honourNameAt, resolveHonourFamily } from "@champions/content-schema";
+import { getEditionTrophy } from "./cabinet";
 import type { Db } from "./client";
 import * as t from "./schema";
 
@@ -322,6 +323,7 @@ export async function getEditionPage(db: Db, honourId: string, label: string) {
       status: t.win.status,
       result: t.win.result,
       note: t.win.note,
+      supersededByWinId: t.win.supersededByWinId,
       id: t.entity.id,
       name: t.entity.displayName,
       kind: t.entity.kind,
@@ -372,7 +374,9 @@ export async function getEditionPage(db: Db, honourId: string, label: string) {
 
   const family = resolveHonourFamily(honourId, meta.lineage);
   const names = meta.names.get(honourId) ?? meta.names.get(family) ?? [];
+  const trophy = await getEditionTrophy(db, honourId, edition.year, wins);
   return {
+    trophy,
     ...edition,
     /** The name when it was played, such as "European Cup" for 1956. */
     honourName: honourNameAt(names, edition.year),

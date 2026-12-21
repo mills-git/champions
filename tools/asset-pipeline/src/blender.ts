@@ -55,6 +55,13 @@ export async function renderContactSheet(output: string, files: string[]) {
   await runScript("contact_sheet.py", [output, ...files]);
 }
 
+export async function renderTrophyStills(jobs: { file: string; output: string }[], workDir: string) {
+  mkdirSync(workDir, { recursive: true });
+  const jobsFile = join(workDir, "trophy-stills.json");
+  writeFileSync(jobsFile, JSON.stringify(jobs));
+  await runScript("trophy_stills.py", [jobsFile]);
+}
+
 /** Renders the homepage line-up from the same models and framing as the live hero. */
 export async function renderHeroPoster(output: string, files: Record<string, string>, workDir: string) {
   const scene = {

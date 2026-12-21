@@ -146,6 +146,7 @@ Glossy gold exposes lumpy AI meshes, and most trophies are lathe shapes, so AI g
 6. **Gate:** glTF Validator plus triangle, texture, material, height, origin and size checks.
 7. **Review:** turntable contact sheet in a fixed HDRI, plus a human no-logos check.
 8. **Publish:** content-hashed R2 key and a manifest linked to `trophy_design`.
+9. **Still image:** a `.webp` render of each model is committed beside it, under the same hash and rights record, for pages that show a trophy without live 3D. `pnpm asset --stills` redraws them all.
 
 ### Notifications
 

@@ -4,8 +4,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, stringify } from "yaml";
 import { loadContent, type TrophyAsset } from "@champions/content-schema";
-import { HERO_LINEUP, HERO_POSTER_PATH } from "@champions/cabinet-layout";
-import { buildLathe, renderContactSheet, renderHeroPoster } from "./blender";
+import { HERO_LINEUP, HERO_POSTER_PATH, trophyStillKey } from "@champions/cabinet-layout";
+import { buildLathe, renderContactSheet, renderHeroPoster, renderTrophyStills } from "./blender";
 import { loadDesigns, type TrophyDesign } from "./designs";
 import { checkDocument, countTriangles, validateGlb, type Lod } from "./gates";
 import { createIo, optimise } from "./optimise";
@@ -89,18 +89,32 @@ async function processDesign(design: TrophyDesign, existing: TrophyAsset | undef
 
 function removeOldFiles(assets: TrophyAsset[]) {
   if (!existsSync(publicDir)) return;
-  const current = new Set(assets.flatMap((a) => [a.lod0.key, a.lod1.key]).map((key) => key.replace("trophies/", "")));
+  const keys = assets.flatMap((a) => [a.lod0.key, a.lod1.key, trophyStillKey(a.lod0.key)]);
+  const current = new Set(keys.map((key) => key.replace("trophies/", "")));
   for (const name of readdirSync(publicDir)) {
-    if (name.endsWith(".glb") && !current.has(name)) rmSync(join(publicDir, name));
+    if (/\.(glb|webp)$/.test(name) && !current.has(name)) rmSync(join(publicDir, name));
   }
+}
+
+/** Only missing stills are drawn after a build, so unchanged ones don't churn in git; `--stills` redraws all. */
+async function renderStills(assets: TrophyAsset[], all: boolean) {
+  const jobs = assets
+    .map((asset) => ({
+      file: join(root, "apps/web/public", asset.lod0.key),
+      output: join(root, "apps/web/public", trophyStillKey(asset.lod0.key)),
+    }))
+    .filter((job) => all || !existsSync(job.output));
+  if (jobs.length > 0) await renderTrophyStills(jobs, workDir);
+  console.log(`Trophy stills drawn: ${jobs.length}`);
 }
 
 async function main() {
   const target = process.argv[2];
   if (!target) {
-    console.error("Usage: pnpm asset <design-id> | pnpm asset --all");
+    console.error("Usage: pnpm asset <design-id> | pnpm asset --all | pnpm asset --stills");
     process.exit(1);
   }
+  if (target === "--stills") return renderStills(readManifest(), true);
 
   const designs = loadDesigns(designsDir);
   const chosen = target === "--all" ? designs : designs.filter((design) => design.id === target);
@@ -127,6 +141,7 @@ async function main() {
   if (assets.length > 0) {
     writeManifest(assets);
     removeOldFiles(assets);
+    await renderStills(assets, false);
     writeFileSync(
       join(publicDir, "index.json"),
       JSON.stringify(Object.fromEntries(assets.map((a) => [a.design, a.lod0.key]))),

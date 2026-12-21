@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { getEditionPage } from "@champions/db";
 import { displayLabel } from "./Honours";
 import { SiteHeader } from "./SiteHeader";
+import { TrophyCard } from "./TrophyCard";
 import { YouTubeEmbed } from "./YouTubeEmbed";
 import styles from "./EditionPage.module.css";
 
@@ -26,7 +27,7 @@ function detailOf(winner: Edition["winners"][number]) {
 }
 
 export function EditionPage({ edition }: { edition: Edition }) {
-  const { honourName, label, endOn, winners, highlights, sources } = edition;
+  const { honourName, label, endOn, winners, highlights, sources, trophy } = edition;
   return (
     <>
       <SiteHeader />
@@ -39,26 +40,31 @@ export function EditionPage({ edition }: { edition: Edition }) {
 
         <section className={styles.section} aria-labelledby="winners">
           <h2 id="winners">{winners.length > 1 ? "Winners" : "Winner"}</h2>
-          <ul className={styles.winners}>
-            {winners.map((winner) => (
-              <li key={winner.winId} className={styles.winner}>
-                <span className={styles.winnerName}>
-                  <EntityName entity={winner} />
-                </span>
-                {winner.status !== "valid" && <span className={styles.status}> {winner.status}</span>}
-                {detailOf(winner).length > 0 && <span className={styles.detail}> {detailOf(winner).join(" · ")}</span>}
-                {winner.participants.length > 0 && (
-                  <ul className={styles.players} aria-label={`Players for ${winner.name}`}>
-                    {winner.participants.map((player) => (
-                      <li key={player.id}>
-                        <EntityName entity={player} />
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
+          <div className={styles.winnersRow}>
+            <ul className={styles.winners}>
+              {winners.map((winner) => (
+                <li key={winner.winId} className={styles.winner}>
+                  <span className={styles.winnerName}>
+                    <EntityName entity={winner} />
+                  </span>
+                  {winner.status !== "valid" && <span className={styles.status}> {winner.status}</span>}
+                  {detailOf(winner).length > 0 && (
+                    <span className={styles.detail}> {detailOf(winner).join(" · ")}</span>
+                  )}
+                  {winner.participants.length > 0 && (
+                    <ul className={styles.players} aria-label={`Players for ${winner.name}`}>
+                      {winner.participants.map((player) => (
+                        <li key={player.id}>
+                          <EntityName entity={player} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {trophy && <TrophyCard trophy={trophy} honourName={honourName} />}
+          </div>
         </section>
 
         {highlights.length > 0 && (

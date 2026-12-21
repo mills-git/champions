@@ -1,5 +1,5 @@
 import { and, asc, eq, inArray, isNull, notInArray, or, sql } from "drizzle-orm";
-import type { ExhibitInput } from "@champions/cabinet-layout";
+import { trophyStillKey, type ExhibitInput } from "@champions/cabinet-layout";
 import { countsTowardTotal, honourNameAt } from "@champions/content-schema";
 import type { Db } from "./client";
 import * as t from "./schema";
@@ -22,6 +22,59 @@ export function chooseDesign(
   const forResult = inYear.filter((d) => d.placement === result);
   const candidates = forResult.length > 0 ? forResult : inYear.filter((d) => d.placement === "winner");
   return candidates.find((d) => d.recipientKind === recipientKind) ?? candidates[0] ?? inYear[0];
+}
+
+/** Every design's usable models, best first. */
+function loadModels(db: Db) {
+  return db
+    .select({
+      designId: t.designAsset.designId,
+      lod0: t.asset.storageKey,
+      lod1: t.asset.lodStorageKey,
+      triangles: t.asset.triangles,
+      lodTriangles: t.asset.lodTriangles,
+    })
+    .from(t.designAsset)
+    .innerJoin(t.asset, eq(t.asset.id, t.designAsset.assetId))
+    .where(notInArray(t.asset.status, ["retired", "takedown"]))
+    .orderBy(asc(t.designAsset.priority));
+}
+
+type EditionWinner = {
+  id: string;
+  name: string;
+  kind: "person" | "team";
+  linkable: boolean;
+  status: (typeof t.winStatus.enumValues)[number];
+  result: string;
+  supersededByWinId: string | null;
+};
+
+/**
+ * The trophy to show for one edition, with the cabinets that hold it. There is one picture even
+ * when the title is shared, and none when no win counts or the design has no model.
+ */
+export async function getEditionTrophy(db: Db, honourId: string, year: number, winners: EditionWinner[]) {
+  const counted = winners.filter((w) =>
+    countsTowardTotal({ status: w.status, supersededBy: w.supersededByWinId ?? undefined }),
+  );
+  const lead = counted.find((w) => w.result === "winner") ?? counted[0];
+  if (!lead) return null;
+
+  const designs = await db
+    .select()
+    .from(t.trophyDesign)
+    .where(and(eq(t.trophyDesign.honourId, honourId), isNull(t.trophyDesign.removedAt)));
+  const design = chooseDesign(designs, lead.kind, year, lead.result);
+  const model = design && (await loadModels(db)).find((m) => m.designId === design.id);
+  if (!design || !model) return null;
+
+  return {
+    name: design.name,
+    objectKind: design.objectKind,
+    image: `/${trophyStillKey(model.lod0)}`,
+    cabinets: counted.filter((w) => w.linkable).map(({ id, name, kind }) => ({ id, name, kind })),
+  };
 }
 
 export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
@@ -65,18 +118,7 @@ export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
       .from(t.trophyDesign)
       .where(and(inArray(t.trophyDesign.honourId, honourIds), isNull(t.trophyDesign.removedAt))),
     db.select().from(t.honourNamePeriod).where(inArray(t.honourNamePeriod.honourId, honourIds)),
-    db
-      .select({
-        designId: t.designAsset.designId,
-        lod0: t.asset.storageKey,
-        lod1: t.asset.lodStorageKey,
-        triangles: t.asset.triangles,
-        lodTriangles: t.asset.lodTriangles,
-      })
-      .from(t.designAsset)
-      .innerJoin(t.asset, eq(t.asset.id, t.designAsset.assetId))
-      .where(notInArray(t.asset.status, ["retired", "takedown"]))
-      .orderBy(asc(t.designAsset.priority)),
+    loadModels(db),
   ]);
 
   const currentYear = new Date().getFullYear();

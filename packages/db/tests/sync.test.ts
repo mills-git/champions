@@ -332,3 +332,43 @@ describe("getEditionPage", () => {
     expect(ids).toContain("fixture-premier-league");
   });
 });
+
+describe("getEditionPage trophy", () => {
+  const model = (design: string): TrophyAsset => ({
+    id: design,
+    design,
+    sha256: "c".repeat(64),
+    status: "draft",
+    lod0: { key: `trophies/${design}.lod0.glb`, triangles: 100, bytes: 1000 },
+    lod1: { key: `trophies/${design}.lod1.glb`, triangles: 50, bytes: 500 },
+    rights: { origin: "procedural", tool: "Fixture", licence: "Original work", commercialOk: true },
+  });
+  const designsOf = (honourId: string) => fixtures.honours.find((h) => h.id === honourId)!.designs.map((d) => d.id);
+
+  beforeAll(async () => {
+    const designs = ["fixture-continental-new", ...designsOf("fixture-award")];
+    await syncContent(handle.db, { ...fixtures, assets: designs.map(model) });
+  });
+
+  it("shows the design of that year, with a cabinet for the winner", async () => {
+    const page = await getEditionPage(handle.db, "fixture-continental", "2023-24");
+    expect(page?.trophy).toEqual({
+      name: "New cup",
+      objectKind: "cup",
+      image: "/trophies/fixture-continental-new.webp",
+      cabinets: [{ id: "fixture-club", name: page?.winners[0]?.name, kind: "team" }],
+    });
+  });
+
+  it("shows nothing for a design with no model", async () => {
+    const page = await getEditionPage(handle.db, "fixture-continental", "1955-56");
+    expect(page?.trophy).toBeNull();
+  });
+
+  it("shows nothing when the only win was vacated", async () => {
+    expect(designsOf("fixture-award").length).toBeGreaterThan(0);
+    const page = await getEditionPage(handle.db, "fixture-award", "2016");
+    expect(page?.trophy).toBeNull();
+    expect((await getEditionPage(handle.db, "fixture-award", "2014"))?.trophy).not.toBeNull();
+  });
+});
