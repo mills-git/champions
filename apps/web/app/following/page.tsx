@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { listFollows, profilePath } from "@champions/db";
+import { SignInButton } from "@/components/SignInButton";
+import { SiteHeader } from "@/components/SiteHeader";
+import { currentUser, googleConfigured } from "@/lib/auth";
+import { getDb } from "@/lib/db";
+import { SITE_NAME } from "@/lib/site";
+import { UnfollowButton } from "./FollowingControls";
+import styles from "./following.module.css";
+
+export const metadata: Metadata = { title: `Following | ${SITE_NAME}` };
+export const dynamic = "force-dynamic";
+
+export default async function FollowingPage() {
+  const user = await currentUser();
+  if (!user) {
+    return (
+      <>
+        <SiteHeader />
+        <main className={styles.page}>
+          <h1>Following</h1>
+          <p>Sign in to follow champions and hear about their new trophies.</p>
+          <SignInButton googleConfigured={googleConfigured} className={styles.signIn} />
+        </main>
+      </>
+    );
+  }
+
+  const follows = await listFollows(getDb(), user.id);
+
+  return (
+    <>
+      <SiteHeader />
+      <main className={styles.page}>
+        <h1>Following</h1>
+        {follows.length === 0 ? (
+          <p className={styles.empty}>
+            You aren&apos;t following anyone yet. <Link href="/#discover">Find champions to follow</Link>.
+          </p>
+        ) : (
+          <ul className={styles.follows}>
+            {follows.map((f) => (
+              <li key={f.entityId}>
+                <Link href={profilePath({ id: f.entityId, kind: f.kind })}>{f.displayName}</Link>
+                <UnfollowButton entityId={f.entityId} name={f.displayName} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </main>
+    </>
+  );
+}

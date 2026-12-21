@@ -34,7 +34,10 @@ export function AccountMenu({ googleConfigured }: { googleConfigured: boolean })
 
   return (
     <div className={styles.account}>
-      <Link href="/inbox" className={styles.inbox} aria-current={pathname === "/inbox" ? "page" : undefined}>
+      <Link href="/following" className={styles.accountLink} aria-current={pathname === "/following" ? "page" : undefined}>
+        Following
+      </Link>
+      <Link href="/inbox" className={styles.accountLink} aria-current={pathname === "/inbox" ? "page" : undefined}>
         Inbox
         {unread > 0 && (
           <span className={styles.badge}>

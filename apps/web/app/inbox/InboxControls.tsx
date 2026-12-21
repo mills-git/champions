@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { markInboxRead, setDigest } from "@/app/actions/inbox";
-import { setFollowing } from "@/app/actions/profile";
 import { authClient } from "@/lib/auth-client";
 import styles from "./inbox.module.css";
 
@@ -51,27 +50,6 @@ export function DigestToggle({ initial }: { initial: boolean }) {
         {message}
       </p>
     </div>
-  );
-}
-
-export function UnfollowButton({ entityId, name }: { entityId: string; name: string }) {
-  const router = useRouter();
-  const [pending, startTransition] = useTransition();
-  return (
-    <button
-      type="button"
-      className={styles.unfollow}
-      disabled={pending}
-      aria-label={`Unfollow ${name}`}
-      onClick={() =>
-        startTransition(async () => {
-          await setFollowing(entityId, false);
-          router.refresh();
-        })
-      }
-    >
-      Unfollow
-    </button>
   );
 }
 

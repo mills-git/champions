@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { describeUpdate, getDailyDigest, listFollows, listTrophyUpdates, profilePath } from "@champions/db";
+import { describeUpdate, getDailyDigest, listTrophyUpdates, profilePath } from "@champions/db";
 import { SignInButton } from "@/components/SignInButton";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { SITE_NAME } from "@/lib/site";
-import { DigestToggle, MarkInboxRead, SignOutButton, UnfollowButton } from "./InboxControls";
+import { DigestToggle, MarkInboxRead, SignOutButton } from "./InboxControls";
 import styles from "./inbox.module.css";
 
 export const metadata: Metadata = { title: `Inbox | ${SITE_NAME}` };
@@ -30,9 +30,8 @@ export default async function InboxPage() {
   }
 
   const db = getDb();
-  const [updates, follows, digest] = await Promise.all([
+  const [updates, digest] = await Promise.all([
     listTrophyUpdates(db, user.id, { limit: 100 }),
-    listFollows(db, user.id),
     getDailyDigest(db, user.id),
   ]);
   const unread = updates.filter((u) => !u.readAt).length;
@@ -69,24 +68,6 @@ export default async function InboxPage() {
             </ul>
           )}
           <p className={styles.note}>Trophies are added by hand once they&apos;re confirmed, so updates can arrive a few days after the event.</p>
-        </section>
-
-        <section aria-labelledby="following-title">
-          <h2 id="following-title">Following</h2>
-          {follows.length === 0 ? (
-            <p className={styles.empty}>
-              You aren&apos;t following anyone yet. <Link href="/#discover">Find champions to follow</Link>.
-            </p>
-          ) : (
-            <ul className={styles.follows}>
-              {follows.map((f) => (
-                <li key={f.entityId}>
-                  <Link href={profilePath({ id: f.entityId, kind: f.kind })}>{f.displayName}</Link>
-                  <UnfollowButton entityId={f.entityId} name={f.displayName} />
-                </li>
-              ))}
-            </ul>
-          )}
         </section>
 
         <section aria-labelledby="settings-title">

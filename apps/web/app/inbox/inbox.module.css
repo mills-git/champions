@@ -23,8 +23,7 @@
   font-size: 18px;
 }
 
-.updates,
-.follows {
+.updates {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -64,27 +63,6 @@
   color: var(--gold-400);
 }
 
-.follows {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.follows li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 6px 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-}
-
-.follows a {
-  text-decoration: none;
-}
-
-.unfollow,
 .signOut {
   min-height: 36px;
   padding: 0 12px;
@@ -139,7 +117,6 @@
 }
 
 .page a:focus-visible,
-.unfollow:focus-visible,
 .signOut:focus-visible,
 .signIn:focus-visible,
 .toggle input:focus-visible {

@@ -1,0 +1,74 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 16px 72px;
+}
+
+.page h1 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 9vw, 56px);
+  color: var(--gold-200);
+}
+
+.page a {
+  color: var(--gold-400);
+}
+
+.follows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.follows li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.follows a {
+  text-decoration: none;
+}
+
+.unfollow {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.signIn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold-400);
+  color: var(--navy-950);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.page a:focus-visible,
+.unfollow:focus-visible,
+.signIn:focus-visible {
+  outline: 3px solid var(--gold-200);
+  outline-offset: 3px;
+}
