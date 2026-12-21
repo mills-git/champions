@@ -75,6 +75,7 @@ class MeshBuilder:
         self.verts = []
         self.faces = []
         self.face_materials = []
+        self.flat_faces = set()
 
     def add_section(self, points, segments, material):
         """Each section has its own vertices, which keeps the edges between sections crisp."""
@@ -128,6 +129,30 @@ class MeshBuilder:
                 self.face_materials.append(material)
 
 
+def signed_area(outline):
+    return sum(ax * bz - bx * az for (ax, az), (bx, bz) in zip(outline, outline[1:] + outline[:1])) / 2
+
+
+def add_plate(builder, outline, thickness, forward, material):
+    """Extrudes a flat outline front to back. Blender's -Y is the trophy's front."""
+    if signed_area(outline) < 0:
+        outline = outline[::-1]
+    count = len(outline)
+    start = len(builder.verts)
+    for y in (-forward - thickness / 2, -forward + thickness / 2):
+        builder.verts.extend((x, y, z) for x, z in outline)
+    front = list(range(start, start + count))
+    back = list(range(start + count, start + 2 * count))
+    faces = [tuple(front), tuple(reversed(back))]
+    for i in range(count):
+        j = (i + 1) % count
+        faces.append((front[i], back[i], back[j], front[j]))
+    for face in faces:
+        builder.flat_faces.add(len(builder.faces))
+        builder.faces.append(face)
+        builder.face_materials.append(material)
+
+
 def make_material(name):
     colour, metallic, roughness = MATERIALS[name]
     material = bpy.data.materials.new(name)
@@ -161,6 +186,15 @@ def build(design, lod):
                 handles.get("material", default_material),
             )
 
+    for plate in design.get("plates", []):
+        add_plate(
+            builder,
+            [tuple(p) for p in plate["outline"]],
+            plate["thickness"],
+            plate.get("forward", 0.0),
+            plate.get("material", default_material),
+        )
+
     top = max(vertex[2] for vertex in builder.verts)
     scale = design["height"] / top
     verts = [(x * scale, y * scale, z * scale) for x, y, z in builder.verts]
@@ -171,7 +205,8 @@ def build(design, lod):
     for name in names:
         mesh.materials.append(make_material(name))
     mesh.polygons.foreach_set("material_index", [names.index(m) for m in builder.face_materials])
-    mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
+    smooth = [index not in builder.flat_faces for index in range(len(mesh.polygons))]
+    mesh.polygons.foreach_set("use_smooth", smooth)
     mesh.update()
 
     obj = bpy.data.objects.new(design["id"], mesh)

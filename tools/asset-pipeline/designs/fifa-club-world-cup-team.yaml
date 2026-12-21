@@ -1,0 +1,12 @@
+# Inspired original: a tall gold flame on a waisted column with silver collars.
+id: fifa-club-world-cup-team
+method: lathe
+height: 0.64
+material: gold
+sections:
+  - material: enamel
+    points: [[0, 0], [0.13, 0], [0.13, 0.07], [0.09, 0.08]]
+  - points: [[0.09, 0.08], [0.06, 0.14], [0.035, 0.26], [0.045, 0.36]]
+  - material: silver
+    points: [[0.045, 0.36], [0.09, 0.375], [0.045, 0.39]]
+  - points: [[0.045, 0.39], [0.11, 0.47], [0.125, 0.55], [0.09, 0.63], [0.04, 0.71], [0, 0.8]]

@@ -50,7 +50,11 @@ honours:
     sport: football
     category: team
     tier: 3
-    names: [{ name: Second Division }]
+    # The second tier was called the First Division from 1992 to 2004. The open-ended name goes
+    # last because it also labels the honour's row on a profile.
+    names:
+      - { name: First Division (second tier), fromYear: 1993, toYear: 2004 }
+      - { name: Second Division }
     designs:
       - { id: second-division-team, name: Small silver league cup, recipientKind: team, objectKind: cup }
 
@@ -61,6 +65,22 @@ honours:
     names: [{ name: Football League Super Cup }]
     designs:
       - { id: football-league-super-cup-team, name: Small silver cup, recipientKind: team, objectKind: cup }
+
+  - id: full-members-cup
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Full Members' Cup }]
+    designs:
+      - { id: full-members-cup-team, name: Squat silver cup with two handles, recipientKind: team, objectKind: cup }
+
+  - id: football-league-centenary-trophy
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Football League Centenary Trophy }]
+    designs:
+      - { id: football-league-centenary-trophy-team, name: Slim silver goblet on a tall base, recipientKind: team, objectKind: cup }
 
   - id: premier-league-golden-boot
     sport: football

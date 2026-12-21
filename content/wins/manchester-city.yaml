@@ -1,0 +1,20 @@
+# Senior men's titles. The regional Manchester Cups won before 1904 are left out. City's 2001-02
+# second-tier title was called the First Division, but it isn't a top-flight title.
+wins:
+  - honour: first-division
+    recipient: manchester-city
+    editions: [1936-37, 1967-68]
+    sources: &mcfc
+      - { source: wikipedia-manchester-city, role: independent, locator: Honours }
+  - honour: premier-league
+    recipient: manchester-city
+    editions: [2011-12, 2013-14, 2017-18, 2018-19, 2020-21, 2021-22, 2022-23, 2023-24]
+    sources: *mcfc
+  - { honour: second-division, recipient: manchester-city, editions: [1898-99, 1902-03, 1909-10, 1927-28, 1946-47, 1965-66, 2001-02], sources: *mcfc }
+  - { honour: fa-cup, recipient: manchester-city, editions: [1903-04, 1933-34, 1955-56, 1968-69, 2010-11, 2018-19, 2022-23, 2025-26], sources: *mcfc }
+  - { honour: league-cup, recipient: manchester-city, editions: [1969-70, 1975-76, 2013-14, 2015-16, 2017-18, 2018-19, 2019-20, 2020-21, 2025-26], sources: *mcfc }
+  - { honour: community-shield, recipient: manchester-city, editions: ["1937", "1968", "1972", "2012", "2018", "2019", "2024"], sources: *mcfc }
+  - { honour: european-cup, recipient: manchester-city, editions: [2022-23], sources: *mcfc }
+  - { honour: cup-winners-cup, recipient: manchester-city, editions: [1969-70], sources: *mcfc }
+  - { honour: uefa-super-cup, recipient: manchester-city, editions: ["2023"], sources: *mcfc }
+  - { honour: fifa-club-world-cup, recipient: manchester-city, editions: ["2023"], sources: *mcfc }

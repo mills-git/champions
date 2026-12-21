@@ -24,13 +24,16 @@ editions:
       2007-08: 2008-05-21
       2008-09: 2009-05-27
       2010-11: 2011-05-28
+      2011-12: 2012-05-19
       2013-14: 2014-05-24
       2014-15: 2015-06-06
       2015-16: 2016-05-28
       2016-17: 2017-06-03
       2017-18: 2018-05-26
       2018-19: 2019-06-01
+      2020-21: 2021-05-29
       2021-22: 2022-05-28
+      2022-23: 2023-06-10
       2023-24: 2024-06-01
     sources:
       - { source: wikipedia-european-cup-finals, role: independent, locator: "Infobox date in each final's own article, such as \"2009 UEFA Champions League final\"" }
@@ -46,8 +49,12 @@ editions:
       "2017": 2017-12-16
       "2018": 2018-12-22
       "2019": 2019-12-21
+      # The 2021 edition was played in February 2022.
+      "2021": 2022-02-12
       # The 2022 edition was played in February 2023.
       "2022": 2023-02-11
+      "2023": 2023-12-22
+      "2025": 2025-07-13
     sources:
       - { source: wikipedia-club-world-cup-finals, role: independent, locator: "Infobox date in each final's own article, such as \"2017 FIFA Club World Cup final\"" }
 

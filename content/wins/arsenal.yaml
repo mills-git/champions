@@ -1,0 +1,35 @@
+# Senior men's titles. County cups, wartime competitions and friendly trophies are left out.
+wins:
+  - honour: first-division
+    recipient: arsenal
+    editions: [1930-31, 1932-33, 1933-34, 1934-35, 1937-38, 1947-48, 1952-53, 1970-71, 1988-89, 1990-91]
+    sources: &afc
+      - { source: wikipedia-arsenal, role: independent, locator: Honours }
+  - { honour: premier-league, recipient: arsenal, editions: [1997-98, 2001-02, 2003-04, 2025-26], sources: *afc }
+  - { honour: fa-cup, recipient: arsenal, editions: [1929-30, 1935-36, 1949-50, 1970-71, 1978-79, 1992-93, 1997-98, 2001-02, 2002-03, 2004-05, 2013-14, 2014-15, 2016-17, 2019-20], sources: *afc }
+  - { honour: league-cup, recipient: arsenal, editions: [1986-87, 1992-93], sources: *afc }
+  - honour: community-shield
+    recipient: arsenal
+    editions:
+      - "1930"
+      - "1931"
+      - "1933"
+      - "1934"
+      - "1938"
+      - "1948"
+      - "1953"
+      - { label: "1991", status: shared }
+      - "1998"
+      - "1999"
+      - "2002"
+      - "2004"
+      - "2014"
+      - "2015"
+      - "2017"
+      - "2020"
+      - "2023"
+      - "2026"
+    sources: *afc
+  - { honour: football-league-centenary-trophy, recipient: arsenal, editions: ["1988"], sources: *afc }
+  - { honour: cup-winners-cup, recipient: arsenal, editions: [1993-94], sources: *afc }
+  - { honour: fairs-cup, recipient: arsenal, editions: [1969-70], sources: *afc }

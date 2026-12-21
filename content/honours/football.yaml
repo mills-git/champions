@@ -40,7 +40,7 @@ honours:
     tier: 1
     names: [{ name: FIFA Club World Cup }]
     designs:
-      - { id: fifa-club-world-cup-team, name: Gold spiral figure, recipientKind: team, objectKind: figurative }
+      - { id: fifa-club-world-cup-team, name: Gold flame-shaped figure, recipientKind: team, objectKind: figurative }
 
   - id: intercontinental-cup
     sport: football

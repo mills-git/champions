@@ -1,0 +1,25 @@
+# Senior men's major titles. The Anglo-Italian League Cup-Winners' Cup and the regional, wartime
+# and friendly trophies on the club's page are left out.
+wins:
+  - honour: first-division
+    recipient: tottenham-hotspur
+    editions: [1950-51, 1960-61]
+    sources: &thfc
+      - { source: tottenham-hotspur-honours, role: primary, locator: "Men's First Team, Major Honours" }
+      - { source: wikipedia-tottenham-hotspur, role: independent, locator: Honours }
+  - { honour: second-division, recipient: tottenham-hotspur, editions: [1919-20, 1949-50], sources: *thfc }
+  - { honour: fa-cup, recipient: tottenham-hotspur, editions: [1900-01, 1920-21, 1960-61, 1961-62, 1966-67, 1980-81, 1981-82, 1990-91], sources: *thfc }
+  - { honour: league-cup, recipient: tottenham-hotspur, editions: [1970-71, 1972-73, 1998-99, 2007-08], sources: *thfc }
+  - honour: community-shield
+    recipient: tottenham-hotspur
+    editions:
+      - "1921"
+      - "1951"
+      - "1961"
+      - "1962"
+      - { label: "1967", status: shared }
+      - { label: "1981", status: shared }
+      - { label: "1991", status: shared }
+    sources: *thfc
+  - { honour: uefa-cup, recipient: tottenham-hotspur, editions: [1971-72, 1983-84, 2024-25], sources: *thfc }
+  - { honour: cup-winners-cup, recipient: tottenham-hotspur, editions: [1962-63], sources: *thfc }

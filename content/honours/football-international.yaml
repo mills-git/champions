@@ -16,6 +16,14 @@ honours:
     designs:
       - { id: cup-winners-cup-team, name: Silver cup with a domed base, recipientKind: team, objectKind: cup }
 
+  - id: uefa-conference-league
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: UEFA Conference League }]
+    designs:
+      - { id: uefa-conference-league-team, name: Ribbed silver column cup, recipientKind: team, objectKind: cup }
+
   - id: fairs-cup
     sport: football
     category: team

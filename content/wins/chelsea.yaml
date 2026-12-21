@@ -1,0 +1,19 @@
+# Senior men's titles, as listed in the source's honours table.
+wins:
+  - honour: first-division
+    recipient: chelsea
+    editions: [1954-55]
+    sources: &cfc
+      - { source: wikipedia-chelsea, role: independent, locator: Honours }
+  - { honour: premier-league, recipient: chelsea, editions: [2004-05, 2005-06, 2009-10, 2014-15, 2016-17], sources: *cfc }
+  - { honour: second-division, recipient: chelsea, editions: [1983-84, 1988-89], sources: *cfc }
+  - { honour: fa-cup, recipient: chelsea, editions: [1969-70, 1996-97, 1999-00, 2006-07, 2008-09, 2009-10, 2011-12, 2017-18], sources: *cfc }
+  - { honour: league-cup, recipient: chelsea, editions: [1964-65, 1997-98, 2004-05, 2006-07, 2014-15], sources: *cfc }
+  - { honour: community-shield, recipient: chelsea, editions: ["1955", "2000", "2005", "2009"], sources: *cfc }
+  - { honour: full-members-cup, recipient: chelsea, editions: [1985-86, 1989-90], sources: *cfc }
+  - { honour: european-cup, recipient: chelsea, editions: [2011-12, 2020-21], sources: *cfc }
+  - { honour: uefa-cup, recipient: chelsea, editions: [2012-13, 2018-19], sources: *cfc }
+  - { honour: uefa-conference-league, recipient: chelsea, editions: [2024-25], sources: *cfc }
+  - { honour: cup-winners-cup, recipient: chelsea, editions: [1970-71, 1997-98], sources: *cfc }
+  - { honour: uefa-super-cup, recipient: chelsea, editions: ["1998", "2021"], sources: *cfc }
+  - { honour: fifa-club-world-cup, recipient: chelsea, editions: ["2021", "2025"], sources: *cfc }

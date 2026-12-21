@@ -335,6 +335,10 @@ describe("more football content", () => {
     expect(byRecipient("barcelona")).toHaveLength(104);
     expect(byRecipient("liverpool")).toHaveLength(73);
     expect(byRecipient("manchester-united")).toHaveLength(70);
+    expect(byRecipient("manchester-city")).toHaveLength(45);
+    expect(byRecipient("arsenal")).toHaveLength(51);
+    expect(byRecipient("chelsea")).toHaveLength(38);
+    expect(byRecipient("tottenham-hotspur")).toHaveLength(27);
     expect(withPlayer("cristiano-ronaldo")).toHaveLength(35);
     expect(byRecipient("cristiano-ronaldo").filter((w) => w.honour === "ballon-dor")).toHaveLength(5);
     expect(withPlayer("harry-kane")).toHaveLength(5);
@@ -356,12 +360,26 @@ describe("more football content", () => {
       byRecipient(club).filter((w) => ["first-division", "premier-league"].includes(w.honour));
     expect(league("liverpool")).toHaveLength(20);
     expect(league("manchester-united")).toHaveLength(20);
+    expect(league("manchester-city")).toHaveLength(10);
+    expect(league("arsenal")).toHaveLength(14);
+    expect(league("chelsea")).toHaveLength(6);
+    expect(league("tottenham-hotspur")).toHaveLength(2);
+  });
+
+  it("keeps the second tier's First Division years apart from the league titles", () => {
+    const secondTier = real.honours.find((h) => h.id === "second-division")!;
+    expect(honourNameAt(secondTier.names, 2002)).toBe("First Division (second tier)");
+    expect(honourNameAt(secondTier.names, 1989)).toBe("Second Division");
+    expect(honourNameAt(secondTier.names, 2026)).toBe("Second Division");
+    expect(real.wins.find((w) => w.id === "manchester-city:second-division:2001-02")).toBeDefined();
   });
 
   it("keeps shared Charity Shields counted and marked", () => {
     const shared = byRecipient("liverpool").filter((w) => w.honour === "community-shield" && w.status === "shared");
     expect(shared.map((w) => w.label)).toEqual(["1964", "1965", "1977", "1986", "1990"]);
     expect(shared.every((w) => countsTowardTotal(w))).toBe(true);
+    expect(real.wins.find((w) => w.id === "arsenal:community-shield:1991")?.status).toBe("shared");
+    expect(real.wins.find((w) => w.id === "tottenham-hotspur:community-shield:1991")?.status).toBe("shared");
   });
 });
 

@@ -1,0 +1,9 @@
+# Inspired original: a straight silver column cup ringed with raised bands.
+id: uefa-conference-league-team
+method: lathe
+height: 0.6
+material: silver
+sections:
+  - material: enamel
+    points: [[0, 0], [0.13, 0], [0.13, 0.08], [0.09, 0.09]]
+  - points: [[0.09, 0.09], [0.07, 0.14], [0.08, 0.16], [0.07, 0.18], [0.075, 0.24], [0.092, 0.26], [0.077, 0.28], [0.085, 0.35], [0.103, 0.37], [0.088, 0.39], [0.097, 0.46], [0.115, 0.48], [0.1, 0.5], [0.13, 0.6], [0.115, 0.6], [0.085, 0.5], [0, 0.47]]

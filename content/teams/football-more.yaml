@@ -34,12 +34,75 @@ teams:
     sources:
       - { source: wikipedia-manchester-united, role: independent, locator: "Infobox, lead and Honours" }
 
+  - id: manchester-city
+    displayName: Manchester City
+    sport: football
+    teamKind: club
+    country: England
+    city: Manchester
+    foundedYear: 1880
+    featured: true
+    summary: Founded as St. Mark's (West Gorton), City have won ten league titles, including four in a row from 2021 to 2024.
+    names:
+      - { name: "St. Mark's (West Gorton)", fromYear: 1880, toYear: 1887 }
+      - { name: Ardwick Association F.C., fromYear: 1887, toYear: 1894 }
+      - { name: Manchester City, fromYear: 1894 }
+    managers:
+      - { name: Enzo Maresca, role: Head coach, fromYear: 2026 }
+    sources:
+      - { source: wikipedia-manchester-city, role: independent, locator: "Infobox, lead and Honours" }
+
+  - id: arsenal
+    displayName: Arsenal
+    sport: football
+    teamKind: club
+    country: England
+    city: London
+    foundedOn: 1886-10-04
+    featured: true
+    summary: Founded as Dial Square, Arsenal have won fourteen league titles and a record fourteen FA Cups.
+    managers:
+      - { name: Mikel Arteta, role: Head coach, fromYear: 2019 }
+    sources:
+      - { source: wikipedia-arsenal, role: independent, locator: "Infobox, lead and Honours" }
+
+  - id: chelsea
+    displayName: Chelsea
+    sport: football
+    teamKind: club
+    country: England
+    city: London
+    foundedOn: 1905-03-10
+    featured: true
+    summary: Six league titles and two European Cups, and the first club to win all four main UEFA competitions.
+    managers:
+      - { name: Xabi Alonso, role: Head coach, fromYear: 2026 }
+    sources:
+      - { source: wikipedia-chelsea, role: independent, locator: "Infobox, lead and Honours" }
+
+  - id: tottenham-hotspur
+    displayName: Tottenham Hotspur
+    sport: football
+    teamKind: club
+    country: England
+    city: London
+    foundedOn: 1882-09-05
+    featured: true
+    summary: Founded in 1882, Spurs have won two league titles, eight FA Cups and three UEFA Cups or Europa Leagues.
+    names:
+      - { name: Hotspur F.C., fromYear: 1882, toYear: 1884 }
+      - { name: Tottenham Hotspur, fromYear: 1884 }
+    managers:
+      - { name: Roberto De Zerbi, role: Head coach, fromYear: 2026 }
+    sources:
+      - { source: tottenham-hotspur-honours, role: primary, locator: "Men's First Team, Major Honours" }
+      - { source: wikipedia-tottenham-hotspur, role: independent, locator: "Infobox, lead and Honours" }
+
   # Context teams give a player's wins somewhere to belong, without a profile of their own.
   - { id: sporting-cp, displayName: Sporting CP, sport: football, teamKind: club, country: Portugal, city: Lisbon }
   - { id: juventus, displayName: Juventus, sport: football, teamKind: club, country: Italy, city: Turin }
   - { id: al-nassr, displayName: Al-Nassr, sport: football, teamKind: club, country: Saudi Arabia, city: Riyadh }
   - { id: portugal, displayName: Portugal, sport: football, teamKind: national, country: Portugal }
-  - { id: tottenham-hotspur, displayName: Tottenham Hotspur, sport: football, teamKind: club, country: England, city: London }
   - { id: leyton-orient, displayName: Leyton Orient, sport: football, teamKind: club, country: England, city: London }
   - { id: millwall, displayName: Millwall, sport: football, teamKind: club, country: England, city: London }
   - { id: norwich-city, displayName: Norwich City, sport: football, teamKind: club, country: England, city: Norwich }

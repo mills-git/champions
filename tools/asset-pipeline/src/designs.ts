@@ -22,6 +22,19 @@ const latheDesign = z.strictObject({
       material: material.optional(),
     })
     .optional(),
+  /** Flat pieces, such as a shield, that a turned profile can't make. */
+  plates: z
+    .array(
+      z.strictObject({
+        /** The face seen from the front, as [across, up] points in the same units as the sections. */
+        outline: z.array(point).min(3),
+        thickness: z.number().positive(),
+        /** How far the middle of the plate sits in front of the trophy's axis. */
+        forward: z.number().optional(),
+        material: material.optional(),
+      }),
+    )
+    .optional(),
 });
 
 const meshyDesign = z.strictObject({
