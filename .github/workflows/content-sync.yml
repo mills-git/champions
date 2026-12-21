@@ -1,0 +1,69 @@
+name: Content sync
+
+# Loads the content/ folder into the hosted database. Runs when content (or the code that
+# loads it) changes on main, or by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "packages/db/**"
+      - "packages/content-schema/**"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/content-sync.yml"
+  workflow_dispatch:
+    inputs:
+      quiet:
+        description: "Record new wins without notifying anyone (for back-filling history)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Two merges in a row queue up instead of running at the same time.
+concurrency:
+  group: content-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Fails before the database is touched if the content is invalid.
+      - run: pnpm content:check
+
+      # Without this, the tools would quietly fall back to the local development database.
+      - name: Check the database secret is set
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::The DATABASE_URL secret is not set on the 'production' environment."
+            exit 1
+          fi
+
+      - name: Apply database migrations
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: pnpm db:migrate
+
+      - name: Sync content
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          QUIET: ${{ inputs.quiet && '--quiet' || '' }}
+        run: pnpm content:sync $QUIET

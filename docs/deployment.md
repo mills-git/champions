@@ -19,6 +19,8 @@ Plans change, so glance at each pricing page as you sign up. Expect about 30 min
 
 ## 2. Fill the database from your PC
 
+You can skip this step if you'd rather let GitHub do it: set up [automatic content sync](#automatic-content-sync) below, then run the workflow by hand with **quiet** ticked. Doing it from your PC works just as well.
+
 In a PowerShell terminal at the repository root, with the **direct** string in place of the placeholder:
 
 ```powershell
@@ -100,9 +102,23 @@ Vercel lists the job under **Observability → Schedules → Cron Jobs**, the ne
 
 Then tell Claude the address, and it can check the live site.
 
+## Automatic content sync
+
+A GitHub Actions workflow, `.github/workflows/content-sync.yml`, loads the content into the hosted database whenever a change to `content/` (or the code that loads it) reaches `main`. It checks the content first, applies any new database migrations, then syncs. Followers are notified of new wins, as with a normal sync. Two merges in quick succession queue rather than overlap.
+
+One-time setup, in your repository on GitHub:
+
+1. Go to **Settings → Environments → New environment** and create one called `production`.
+2. In that environment, under **Environment secrets**, add `DATABASE_URL` with Neon's **direct** connection string (the one your PC used in step 2). Paste it only into that field, never into a chat, a commit or an issue.
+3. Merge this workflow to `main`, then open **Actions → Content sync → Run workflow** and tick **quiet**. That loads everything as history without notifying anyone, and proves the secret works.
+
+Afterwards, check the run's log: it should say "Migrations applied." and "Synced … entities and … wins." Running it again is safe and reports no new wins. If the secret is missing, the run stops with a clear error instead of touching anything.
+
+Migrations run here too, but Vercel deploys code separately, so a migration can land a little before or after the code that uses it. That's fine for additions. For anything destructive, such as dropping a column, plan the order by hand.
+
 ## Updating it later
 
 - **Code:** pushing to `main` deploys automatically, after the "Yes, update main" step you already use.
-- **Content:** after a content change reaches `main`, sync it into the hosted database the same way as in step 2, but without `--quiet` when the new wins are news that followers should hear about. The sync also notifies followers straight away.
+- **Content:** merging a content change to `main` syncs it automatically and notifies followers. To load wins as history instead, run **Actions → Content sync → Run workflow** with **quiet** ticked. Syncing from your PC as in step 2 still works.
 - **Trophy models:** run `pnpm asset --all` as usual and commit the files it changes in `apps/web/public`. They're committed because the hosted site can't run Blender.
 - **Preview deployments** of other branches get their own addresses. Google sign-in only works at the main address you registered.
