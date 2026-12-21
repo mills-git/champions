@@ -28,7 +28,16 @@ export const factSourceSchema = z.strictObject({
 });
 
 export const OBJECT_KINDS = [
-  "cup", "plate", "shield", "figurative", "ball", "ring", "jacket", "medal", "belt", "plaque",
+  "cup",
+  "plate",
+  "shield",
+  "figurative",
+  "ball",
+  "ring",
+  "jacket",
+  "medal",
+  "belt",
+  "plaque",
 ] as const;
 
 export const designSchema = z.strictObject({
@@ -75,9 +84,7 @@ export const personSchema = z.strictObject({
   retired: z.boolean().default(false),
   featured: z.boolean().default(false),
   summary: z.string().optional(),
-  memberships: z
-    .array(z.strictObject({ team: slug, fromYear: year, toYear: year.optional() }))
-    .default([]),
+  memberships: z.array(z.strictObject({ team: slug, fromYear: year, toYear: year.optional() })).default([]),
   sources: z.array(factSourceSchema).default([]),
 });
 

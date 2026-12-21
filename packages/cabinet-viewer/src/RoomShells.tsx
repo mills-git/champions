@@ -38,7 +38,9 @@ function Shell({ layout, room, nextTitle }: { layout: Layout; room: Room; nextTi
     const trims = mergeGeometries(
       [0.09, height - 0.28].flatMap((y) =>
         [-1, 1].map((side) =>
-          new BoxGeometry(0.04, 0.025, length).applyMatrix4(new Matrix4().makeTranslation(side * (width / 2 - 0.02), y, centreZ)),
+          new BoxGeometry(0.04, 0.025, length).applyMatrix4(
+            new Matrix4().makeTranslation(side * (width / 2 - 0.02), y, centreZ),
+          ),
         ),
       ),
     )!;
@@ -83,12 +85,7 @@ export function RoomShells({ layout, rooms }: { layout: Layout; rooms: number[] 
   return (
     <>
       {rooms.map((index) => (
-        <Shell
-          key={index}
-          layout={layout}
-          room={layout.rooms[index]!}
-          nextTitle={layout.rooms[index + 1]?.title}
-        />
+        <Shell key={index} layout={layout} room={layout.rooms[index]!} nextTitle={layout.rooms[index + 1]?.title} />
       ))}
     </>
   );

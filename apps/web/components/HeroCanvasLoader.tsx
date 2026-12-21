@@ -6,10 +6,7 @@ import { readTier } from "@champions/cabinet-layout";
 import styles from "./HeroCanvasLoader.module.css";
 
 // three.js loads only after the page is idle, so it never delays the headline.
-const HeroTrophies = dynamic(
-  () => import("@champions/cabinet-viewer").then((m) => m.HeroTrophies),
-  { ssr: false },
-);
+const HeroTrophies = dynamic(() => import("@champions/cabinet-viewer").then((m) => m.HeroTrophies), { ssr: false });
 
 export type HeroPoster = { src: string; width: number; height: number };
 

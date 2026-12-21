@@ -25,7 +25,10 @@ function readManifest(): TrophyAsset[] {
 function writeManifest(assets: TrophyAsset[]) {
   mkdirSync(dirname(manifestPath), { recursive: true });
   const sorted = [...assets].sort((a, b) => a.design.localeCompare(b.design));
-  writeFileSync(manifestPath, `# Written by the asset pipeline. Only change a status by hand.\n${stringify({ assets: sorted })}`);
+  writeFileSync(
+    manifestPath,
+    `# Written by the asset pipeline. Only change a status by hand.\n${stringify({ assets: sorted })}`,
+  );
 }
 
 async function processLod(design: TrophyDesign, lod: Lod, input: string) {
@@ -49,10 +52,7 @@ async function processDesign(design: TrophyDesign, existing: TrophyAsset | undef
   const lod0 = await processLod(design, "lod0", built.lod0);
   const lod1 = await processLod(design, "lod1", built.lod1);
 
-  const problems = [
-    ...lod0.problems.map((p) => `lod0: ${p}`),
-    ...lod1.problems.map((p) => `lod1: ${p}`),
-  ];
+  const problems = [...lod0.problems.map((p) => `lod0: ${p}`), ...lod1.problems.map((p) => `lod1: ${p}`)];
   if (problems.length > 0) {
     throw new Error(`${design.id} failed its gates:\n  ${problems.join("\n  ")}`);
   }
@@ -127,7 +127,10 @@ async function main() {
   if (assets.length > 0) {
     writeManifest(assets);
     removeOldFiles(assets);
-    writeFileSync(join(publicDir, "index.json"), JSON.stringify(Object.fromEntries(assets.map((a) => [a.design, a.lod0.key]))));
+    writeFileSync(
+      join(publicDir, "index.json"),
+      JSON.stringify(Object.fromEntries(assets.map((a) => [a.design, a.lod0.key]))),
+    );
 
     const sheet = assets.map((asset) => join(root, "apps/web/public", asset.lod0.key));
     await renderContactSheet(join(workDir, "contact-sheet.png"), sheet);

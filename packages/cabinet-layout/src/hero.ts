@@ -30,6 +30,5 @@ export const HERO_POSTER_PATH = "hero/hero-poster.webp";
  * box, it then lines up with the live trophies on any screen, so swapping one for the other
  * doesn't jump.
  */
-const posterAspect =
-  HERO_CAMERA.fitWidth / (2 * Math.tan((HERO_CAMERA.fov * Math.PI) / 360) * HERO_CAMERA.distance);
+const posterAspect = HERO_CAMERA.fitWidth / (2 * Math.tan((HERO_CAMERA.fov * Math.PI) / 360) * HERO_CAMERA.distance);
 export const HERO_POSTER_SIZE = { width: 1200, height: Math.round(1200 / posterAspect) } as const;

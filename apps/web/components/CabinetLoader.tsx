@@ -5,13 +5,10 @@ import { useSyncExternalStore } from "react";
 import type { Layout } from "@champions/cabinet-viewer";
 
 // three.js stays out of the server render and out of every other route's bundle.
-const CabinetCanvas = dynamic(
-  () => import("@champions/cabinet-viewer").then((m) => m.CabinetCanvas),
-  {
-    ssr: false,
-    loading: () => <p style={{ padding: 24 }}>Opening the cabinet…</p>,
-  },
-);
+const CabinetCanvas = dynamic(() => import("@champions/cabinet-viewer").then((m) => m.CabinetCanvas), {
+  ssr: false,
+  loading: () => <p style={{ padding: 24 }}>Opening the cabinet…</p>,
+});
 
 function hasWebGl() {
   try {
@@ -24,7 +21,11 @@ function hasWebGl() {
 type Props = { layout: Layout; title: string; backHref: string };
 
 export function CabinetLoader({ layout, title, backHref }: Props) {
-  const supported = useSyncExternalStore(() => () => {}, hasWebGl, () => true);
+  const supported = useSyncExternalStore(
+    () => () => {},
+    hasWebGl,
+    () => true,
+  );
   if (!supported) {
     return (
       <main style={{ padding: 24 }}>

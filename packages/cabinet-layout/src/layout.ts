@@ -152,9 +152,7 @@ export function buildLayout(input: ExhibitInput[]): Layout {
         count,
         base: { x: centre.x, z: centre.z, yaw },
         hero: place(HERO_SLOT.f, HERO_SLOT.s, HERO_SLOT.y, HERO_SLOT.scale),
-        repeats: REPEAT_SLOTS.slice(0, Math.min(count, MAX_SHOWN) - 1).map((p) =>
-          place(p.f, p.s, p.y, REPEAT_SCALE),
-        ),
+        repeats: REPEAT_SLOTS.slice(0, Math.min(count, MAX_SHOWN) - 1).map((p) => place(p.f, p.s, p.y, REPEAT_SCALE)),
         plaque: place(BASE.depth / 2 + 0.005, 0, 0.45, 1),
         waypoint: {
           x: centre.x + front.x * VIEWING_DISTANCE,

@@ -16,7 +16,8 @@ describe("standInParts", () => {
   });
 
   it("gives silver and bronze medals their own metal", () => {
-    const metal = (placement: string) => standInParts("medal", 0, placement).map((p) => (p.material as MeshStandardMaterial).color.getHexString());
+    const metal = (placement: string) =>
+      standInParts("medal", 0, placement).map((p) => (p.material as MeshStandardMaterial).color.getHexString());
     expect(metal("silver")).not.toEqual(metal("winner"));
     expect(metal("bronze")).not.toEqual(metal("winner"));
     expect(metal("bronze")).not.toEqual(metal("silver"));

@@ -14,11 +14,7 @@ function duplicates(ids: string[]): string[] {
 }
 
 /** The design a recipient receives for a given year. Redesigns are separate dated rows. */
-export function designFor(
-  honour: Honour,
-  recipientKind: Design["recipientKind"],
-  year: number,
-): Design | undefined {
+export function designFor(honour: Honour, recipientKind: Design["recipientKind"], year: number): Design | undefined {
   return honour.designs.find(
     (design) =>
       design.recipientKind === recipientKind &&
@@ -29,9 +25,7 @@ export function designFor(
 
 /** A fact is ready to show publicly once two separate kinds of source back it. */
 export function isFullySourced(sources: Win["sources"]): boolean {
-  return (
-    sources.some((s) => s.role === "primary") && sources.some((s) => s.role === "independent")
-  );
+  return sources.some((s) => s.role === "primary") && sources.some((s) => s.role === "independent");
 }
 
 export function validateContent(content: Content): Issue[] {
@@ -122,9 +116,11 @@ export function validateContent(content: Content): Issue[] {
     }
     // A season or an NFL year can end early the next calendar year, but never further off.
     const year = Number(dated.endOn.slice(0, 4));
-    if (Math.abs(year - won[0]!.year) > 1) error(dated.editionId, `date ${dated.endOn} is far from the edition's year ${won[0]!.year}`);
+    if (Math.abs(year - won[0]!.year) > 1)
+      error(dated.editionId, `date ${dated.endOn} is far from the edition's year ${won[0]!.year}`);
     for (const win of won) {
-      if (win.endOn && win.endOn !== dated.endOn) error(win.id, `endOn ${win.endOn} disagrees with the editions file's ${dated.endOn}`);
+      if (win.endOn && win.endOn !== dated.endOn)
+        error(win.id, `endOn ${win.endOn} disagrees with the editions file's ${dated.endOn}`);
     }
   }
 
@@ -135,11 +131,7 @@ export function validateContent(content: Content): Issue[] {
       continue;
     }
 
-    const recipientKind = people.has(win.recipient)
-      ? "person"
-      : teams.has(win.recipient)
-        ? "team"
-        : undefined;
+    const recipientKind = people.has(win.recipient) ? "person" : teams.has(win.recipient) ? "team" : undefined;
     if (!recipientKind) {
       error(win.id, `unknown recipient "${win.recipient}"`);
       continue;
@@ -176,10 +168,7 @@ export function validateContent(content: Content): Issue[] {
       }
       if (recipientKind === "team") {
         const atClub = person.memberships.some(
-          (m) =>
-            m.team === win.recipient &&
-            m.fromYear <= win.year &&
-            (m.toYear === undefined || win.year <= m.toYear),
+          (m) => m.team === win.recipient && m.fromYear <= win.year && (m.toYear === undefined || win.year <= m.toYear),
         );
         if (!atClub) warn(win.id, `${person.id} has no membership of ${win.recipient} in ${win.year}`);
       }

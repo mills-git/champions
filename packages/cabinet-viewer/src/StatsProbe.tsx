@@ -27,7 +27,9 @@ export function StatsProbe({ tier, output }: { tier: Tier; output: RefObject<HTM
     const { calls, triangles } = gl.info.render;
     const worstText = Number.isFinite(worst.current) ? worst.current.toFixed(0) : "-";
     const minutes = Math.floor(elapsed.current / 60);
-    const seconds = Math.floor(elapsed.current % 60).toString().padStart(2, "0");
+    const seconds = Math.floor(elapsed.current % 60)
+      .toString()
+      .padStart(2, "0");
     output.current.textContent = [
       `tier ${tier}  ${minutes}:${seconds}`,
       `fps ${fps.toFixed(0)}  worst ${worstText}  target ${budget.fps}`,

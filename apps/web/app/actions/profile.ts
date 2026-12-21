@@ -7,8 +7,7 @@ import { getDb } from "@/lib/db";
 import { IDOL_RULES } from "@/lib/idols";
 
 export type ProfileState =
-  | { signedIn: false }
-  | { signedIn: true; idol: { entityId: string; displayName: string } | null; following: boolean };
+  { signedIn: false } | { signedIn: true; idol: { entityId: string; displayName: string } | null; following: boolean };
 
 /** What the signed-in visitor has chosen about one champion, for its profile page. */
 export async function getProfileState(entityId: string): Promise<ProfileState> {

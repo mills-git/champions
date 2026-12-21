@@ -12,9 +12,7 @@ const latheDesign = z.strictObject({
   /** Finished height in metres. Profiles are in free units and are scaled to this. */
   height: z.number().positive(),
   material,
-  sections: z
-    .array(z.strictObject({ points: z.array(point).min(2), material: material.optional() }))
-    .min(1),
+  sections: z.array(z.strictObject({ points: z.array(point).min(2), material: material.optional() })).min(1),
   handles: z
     .strictObject({
       count: z.number().int().min(1),

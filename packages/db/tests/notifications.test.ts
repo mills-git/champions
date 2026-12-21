@@ -50,7 +50,9 @@ function withWins(...wins: Win[]): Content {
 }
 
 async function addUser(id: string) {
-  await db().insert(t.user).values({ id, name: `${id} Tester`, email: `${id}@example.test` });
+  await db()
+    .insert(t.user)
+    .values({ id, name: `${id} Tester`, email: `${id}@example.test` });
 }
 
 async function notificationsFor(userId: string) {
@@ -107,7 +109,10 @@ describe("win notifications", () => {
     expect(await fanOutEvents(db(), NOW)).toEqual({ events: 1, notifications: 1 });
 
     // Running everything again changes nothing.
-    expect(await syncContent(db(), withWins(bowlWin("2026")), { now: hoursLater(1) })).toEqual({ newWins: 0, announced: 0 });
+    expect(await syncContent(db(), withWins(bowlWin("2026")), { now: hoursLater(1) })).toEqual({
+      newWins: 0,
+      announced: 0,
+    });
     expect(await fanOutEvents(db(), hoursLater(1))).toEqual({ events: 0, notifications: 0 });
     expect(await notificationsFor("ana")).toHaveLength(1);
   });
@@ -134,7 +139,10 @@ describe("win notifications", () => {
   it("notifies nobody about a recent win added with --quiet", async () => {
     await addUser("ana");
     await setFollow(db(), "ana", "fixture-gridiron", true);
-    expect(await syncContent(db(), withWins(bowlWin("2026")), { now: NOW, quiet: true })).toEqual({ newWins: 1, announced: 0 });
+    expect(await syncContent(db(), withWins(bowlWin("2026")), { now: NOW, quiet: true })).toEqual({
+      newWins: 1,
+      announced: 0,
+    });
     await fanOutEvents(db(), NOW);
     expect(await notificationsFor("ana")).toEqual([]);
   });
@@ -227,9 +235,13 @@ describe("sendDailyDigests", () => {
   it("tries again next time if sending fails", async () => {
     await newWinFor("ana");
     await expect(
-      sendDailyDigests(db(), async () => {
-        throw new Error("mail server down");
-      }, hoursLater(1)),
+      sendDailyDigests(
+        db(),
+        async () => {
+          throw new Error("mail server down");
+        },
+        hoursLater(1),
+      ),
     ).rejects.toThrow("mail server down");
     expect(await sendDailyDigests(db(), async () => {}, hoursLater(2))).toBe(1);
   });
@@ -247,11 +259,23 @@ describe("getAnniversaries", () => {
   /** A Masters win for the featured golfer, decided on the given day. */
   function mastersWin(label: string, endOn: string, extra: Partial<Win> = {}): Win {
     const template = fixtures.wins.find((w) => w.honour === "fixture-masters")!;
-    return { ...template, id: `fixture-golfer:fixture-masters:${label}`, editionId: `fixture-masters:${label}`, label, year: Number(label), endOn, ...extra };
+    return {
+      ...template,
+      id: `fixture-golfer:fixture-masters:${label}`,
+      editionId: `fixture-masters:${label}`,
+      label,
+      year: Number(label),
+      endOn,
+      ...extra,
+    };
   }
 
   it("finds trophies won on this day and the next few, nearest first", async () => {
-    await syncContent(db(), withWins(mastersWin("2011", "2011-04-10"), mastersWin("2015", "2015-04-12"), mastersWin("2016", "2016-05-01")), { now: NOW });
+    await syncContent(
+      db(),
+      withWins(mastersWin("2011", "2011-04-10"), mastersWin("2015", "2015-04-12"), mastersWin("2016", "2016-05-01")),
+      { now: NOW },
+    );
     const found = await getAnniversaries(db(), { year: 2026, month: 4, day: 10 }, { days: 7 });
     expect(found.map((a) => [a.label, a.daysAhead, a.yearsAgo])).toEqual([
       ["2011", 0, 15],

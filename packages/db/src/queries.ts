@@ -85,9 +85,7 @@ export function groupHonours(rows: WinRow[], meta: HonourMeta): HonourGroup[] {
   }
 
   for (const group of groups.values()) group.editions.sort((a, b) => b.year - a.year);
-  return [...groups.values()].sort(
-    (a, b) => a.tier - b.tier || b.count - a.count || a.name.localeCompare(b.name),
-  );
+  return [...groups.values()].sort((a, b) => a.tier - b.tier || b.count - a.count || a.name.localeCompare(b.name));
 }
 
 async function loadHonourMeta(db: Db): Promise<HonourMeta> {
@@ -207,7 +205,9 @@ export async function getEntityProfile(db: Db, id: string, kind: "person" | "tea
     })
     .from(t.entity)
     .innerJoin(t.sport, eq(t.sport.id, t.entity.sportId))
-    .where(and(eq(t.entity.id, id), eq(t.entity.kind, kind), eq(t.entity.isFeatured, true), isNull(t.entity.removedAt)));
+    .where(
+      and(eq(t.entity.id, id), eq(t.entity.kind, kind), eq(t.entity.isFeatured, true), isNull(t.entity.removedAt)),
+    );
   if (!base) return null;
 
   const rows = await db
@@ -230,7 +230,9 @@ export async function getEntityProfile(db: Db, id: string, kind: "person" | "tea
     .innerJoin(t.honour, eq(t.honour.id, t.edition.honourId))
     .innerJoin(t.entity, eq(t.entity.id, t.win.recipientEntityId))
     .leftJoin(t.winParticipant, and(eq(t.winParticipant.winId, t.win.id), eq(t.winParticipant.personId, id)))
-    .where(and(isNull(t.win.removedAt), or(eq(t.win.recipientEntityId, id), sql`${t.winParticipant.personId} is not null`)))
+    .where(
+      and(isNull(t.win.removedAt), or(eq(t.win.recipientEntityId, id), sql`${t.winParticipant.personId} is not null`)),
+    )
     .orderBy(desc(t.edition.year));
 
   const winRows: WinRow[] = rows.map((row) => ({
@@ -247,7 +249,13 @@ export async function getEntityProfile(db: Db, id: string, kind: "person" | "tea
       or(
         and(eq(t.factSource.factType, kind), eq(t.factSource.factId, id)),
         winRows.length > 0
-          ? and(eq(t.factSource.factType, "win"), inArray(t.factSource.factId, winRows.map((row) => row.winId)))
+          ? and(
+              eq(t.factSource.factType, "win"),
+              inArray(
+                t.factSource.factId,
+                winRows.map((row) => row.winId),
+              ),
+            )
           : undefined,
       ),
     );

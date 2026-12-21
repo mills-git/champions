@@ -30,12 +30,19 @@ export async function GET(request: Request) {
 
     // Without email, digests wait rather than being marked as sent.
     const settings = emailSettingsFromEnv();
-    const siteUrl = (process.env.SITE_URL ?? process.env.BETTER_AUTH_URL ?? new URL(request.url).origin).replace(/\/$/, "");
+    const siteUrl = (process.env.SITE_URL ?? process.env.BETTER_AUTH_URL ?? new URL(request.url).origin).replace(
+      /\/$/,
+      "",
+    );
     const digests = settings
       ? await sendDailyDigests(db, (batch) => sendWithResend(renderDigest(batch, siteUrl), settings), now)
       : null;
 
-    const result = { events: fanned.events, notifications: fanned.notifications, digests: digests ?? "email not set up" };
+    const result = {
+      events: fanned.events,
+      notifications: fanned.notifications,
+      digests: digests ?? "email not set up",
+    };
     console.log(`[notifications] run by ${caller} in ${Date.now() - started}ms: ${JSON.stringify(result)}`);
     return Response.json(result);
   } catch (error) {

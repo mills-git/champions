@@ -9,11 +9,7 @@ export function TeamList({ spells }: { spells: TeamSpell[] }) {
       {spells.map(({ teamId, name, linkable, years }) => (
         <li key={teamId}>
           <span className={styles.teamItem}>
-            {linkable ? (
-              <Link href={`/teams/${teamId}`}>{name}</Link>
-            ) : (
-              <span className={styles.teamName}>{name}</span>
-            )}
+            {linkable ? <Link href={`/teams/${teamId}`}>{name}</Link> : <span className={styles.teamName}>{name}</span>}
             <span className={styles.teamYears}>{years.join(", ")}</span>
           </span>
         </li>

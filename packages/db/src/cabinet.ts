@@ -28,7 +28,9 @@ export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
   const [entity] = await db
     .select({ displayName: t.entity.displayName })
     .from(t.entity)
-    .where(and(eq(t.entity.id, id), eq(t.entity.kind, kind), eq(t.entity.isFeatured, true), isNull(t.entity.removedAt)));
+    .where(
+      and(eq(t.entity.id, id), eq(t.entity.kind, kind), eq(t.entity.isFeatured, true), isNull(t.entity.removedAt)),
+    );
   if (!entity) return null;
 
   const wins = await db
@@ -45,16 +47,23 @@ export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
     .innerJoin(t.edition, eq(t.edition.id, t.win.editionId))
     .innerJoin(t.honour, eq(t.honour.id, t.edition.honourId))
     .leftJoin(t.winParticipant, and(eq(t.winParticipant.winId, t.win.id), eq(t.winParticipant.personId, id)))
-    .where(and(isNull(t.win.removedAt), or(eq(t.win.recipientEntityId, id), sql`${t.winParticipant.personId} is not null`)))
+    .where(
+      and(isNull(t.win.removedAt), or(eq(t.win.recipientEntityId, id), sql`${t.winParticipant.personId} is not null`)),
+    )
     .orderBy(asc(t.edition.year));
 
   // Vacated and superseded wins stay on the profile list but never reach the shelf.
-  const shelf = wins.filter((w) => countsTowardTotal({ status: w.status, supersededBy: w.supersededByWinId ?? undefined }));
+  const shelf = wins.filter((w) =>
+    countsTowardTotal({ status: w.status, supersededBy: w.supersededByWinId ?? undefined }),
+  );
   const honourIds = [...new Set(shelf.map((w) => w.honourId))];
   if (honourIds.length === 0) return { displayName: entity.displayName, exhibits: [] };
 
   const [designs, names, models] = await Promise.all([
-    db.select().from(t.trophyDesign).where(and(inArray(t.trophyDesign.honourId, honourIds), isNull(t.trophyDesign.removedAt))),
+    db
+      .select()
+      .from(t.trophyDesign)
+      .where(and(inArray(t.trophyDesign.honourId, honourIds), isNull(t.trophyDesign.removedAt))),
     db.select().from(t.honourNamePeriod).where(inArray(t.honourNamePeriod.honourId, honourIds)),
     db
       .select({
@@ -73,7 +82,12 @@ export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
   const currentYear = new Date().getFullYear();
   const exhibits = new Map<string, ExhibitInput>();
   for (const win of shelf) {
-    const design = chooseDesign(designs.filter((d) => d.honourId === win.honourId), kind, win.year, win.result);
+    const design = chooseDesign(
+      designs.filter((d) => d.honourId === win.honourId),
+      kind,
+      win.year,
+      win.result,
+    );
     const key = design?.id ?? `${win.honourId}:no-design`;
     const existing = exhibits.get(key);
     if (existing) {

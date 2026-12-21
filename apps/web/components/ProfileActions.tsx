@@ -24,7 +24,15 @@ function idolFailure(result: SetIdolResult): string | null {
  * Follow and Sporting Idol controls for one champion. The profile page itself is pre-built, so
  * who is signed in, and what they've chosen, is fetched here after it loads.
  */
-export function ProfileActions({ entityId, name, googleConfigured }: { entityId: string; name: string; googleConfigured: boolean }) {
+export function ProfileActions({
+  entityId,
+  name,
+  googleConfigured,
+}: {
+  entityId: string;
+  name: string;
+  googleConfigured: boolean;
+}) {
   const [state, setState] = useState<ProfileState | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();

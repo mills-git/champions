@@ -19,7 +19,11 @@ export function AccountMenu({ googleConfigured }: { googleConfigured: boolean })
   useEffect(() => {
     if (!userId) return;
     let current = true;
-    const refresh = () => getUnreadCount().then((n) => current && setUnread(n ?? 0), () => {});
+    const refresh = () =>
+      getUnreadCount().then(
+        (n) => current && setUnread(n ?? 0),
+        () => {},
+      );
     refresh();
     window.addEventListener(INBOX_READ_EVENT, refresh);
     return () => {
@@ -30,11 +34,16 @@ export function AccountMenu({ googleConfigured }: { googleConfigured: boolean })
 
   // Holds the space, so the header doesn't shift when the session arrives.
   if (isPending) return <span className={styles.accountPlaceholder} aria-hidden />;
-  if (!data) return <SignInButton googleConfigured={googleConfigured} className={styles.accountButton} label="Sign in" />;
+  if (!data)
+    return <SignInButton googleConfigured={googleConfigured} className={styles.accountButton} label="Sign in" />;
 
   return (
     <div className={styles.account}>
-      <Link href="/following" className={styles.accountLink} aria-current={pathname === "/following" ? "page" : undefined}>
+      <Link
+        href="/following"
+        className={styles.accountLink}
+        aria-current={pathname === "/following" ? "page" : undefined}
+      >
         Following
       </Link>
       <Link href="/inbox" className={styles.accountLink} aria-current={pathname === "/inbox" ? "page" : undefined}>

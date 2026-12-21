@@ -10,8 +10,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const fixtures = loadContent(resolve(here, "../fixtures"));
 const real = loadContent(resolve(here, "../../../content"));
 
-const errors = (content: typeof fixtures) =>
-  validateContent(content).filter((issue) => issue.severity === "error");
+const errors = (content: typeof fixtures) => validateContent(content).filter((issue) => issue.severity === "error");
 
 describe("editionYear", () => {
   it.each([
@@ -120,7 +119,11 @@ describe("validateContent", () => {
     ["an unknown source", { sources: [{ source: "nope", role: "primary" as const }] }, "unknown source"],
     ["a vacated win with no explanation", { status: "vacated" as const, statusEvents: [] }, "status event"],
   ])("rejects %s", (_, change, message) => {
-    expect(errors(withWin(change)).map((e) => e.message).join()).toContain(message);
+    expect(
+      errors(withWin(change))
+        .map((e) => e.message)
+        .join(),
+    ).toContain(message);
   });
 
   it("rejects a duplicate entity id", () => {
@@ -130,7 +133,12 @@ describe("validateContent", () => {
 
   it("warns when a fact has only one kind of source", () => {
     expect(isFullySourced([{ source: "a", role: "independent" }])).toBe(false);
-    expect(isFullySourced([{ source: "a", role: "independent" }, { source: "b", role: "primary" }])).toBe(true);
+    expect(
+      isFullySourced([
+        { source: "a", role: "independent" },
+        { source: "b", role: "primary" },
+      ]),
+    ).toBe(true);
   });
 });
 
@@ -158,7 +166,18 @@ describe("tennis content", () => {
   const titles = (person: string, honours: string[]) =>
     real.wins.filter((w) => w.recipient === person && honours.includes(w.honour)).length;
   const slams = ["australian-open", "french-open", "wimbledon", "us-open"];
-  const masters = ["indian-wells", "miami-open", "monte-carlo-masters", "hamburg-masters", "madrid-open", "italian-open", "canadian-open", "cincinnati-open", "shanghai-masters", "paris-masters"];
+  const masters = [
+    "indian-wells",
+    "miami-open",
+    "monte-carlo-masters",
+    "hamburg-masters",
+    "madrid-open",
+    "italian-open",
+    "canadian-open",
+    "cincinnati-open",
+    "shanghai-masters",
+    "paris-masters",
+  ];
 
   it("matches the totals stated by the sources", () => {
     expect(titles("federer", slams)).toBe(20);
@@ -199,8 +218,15 @@ describe("basketball content", () => {
     expect(count("michael-jordan", "nba-mvp")).toBe(5);
     expect(count("lebron-james", "nba-finals-mvp")).toBe(4);
     expect(count("lebron-james", "nba-mvp")).toBe(4);
-    const lebronTitles = real.wins.filter((w) => w.honour === "nba-championship" && w.participants.some((p) => p.person === "lebron-james"));
-    expect(lebronTitles.map((w) => w.recipient)).toEqual(["miami-heat", "miami-heat", "cleveland-cavaliers", "los-angeles-lakers"]);
+    const lebronTitles = real.wins.filter(
+      (w) => w.honour === "nba-championship" && w.participants.some((p) => p.person === "lebron-james"),
+    );
+    expect(lebronTitles.map((w) => w.recipient)).toEqual([
+      "miami-heat",
+      "miami-heat",
+      "cleveland-cavaliers",
+      "los-angeles-lakers",
+    ]);
   });
 
   it("merges a team's file and a player's file into one win with both sources", () => {
@@ -221,7 +247,9 @@ describe("basketball content", () => {
 
 describe("American football content", () => {
   const count = (person: string, honour: string) =>
-    real.wins.filter((w) => w.honour === honour && (w.recipient === person || w.participants.some((p) => p.person === person))).length;
+    real.wins.filter(
+      (w) => w.honour === honour && (w.recipient === person || w.participants.some((p) => p.person === person)),
+    ).length;
 
   it("matches the totals stated by the sources", () => {
     expect(count("tom-brady", "super-bowl")).toBe(7);
@@ -247,7 +275,9 @@ describe("American football content", () => {
 describe("golf content", () => {
   const majors = ["masters", "pga-championship", "us-open-golf", "open-championship"];
   const count = (person: string, honours: string[]) =>
-    real.wins.filter((w) => honours.includes(w.honour) && (w.recipient === person || w.participants.some((p) => p.person === person))).length;
+    real.wins.filter(
+      (w) => honours.includes(w.honour) && (w.recipient === person || w.participants.some((p) => p.person === person)),
+    ).length;
 
   it("matches the totals stated by the sources", () => {
     expect(count("tiger-woods", majors)).toBe(15);
@@ -266,7 +296,9 @@ describe("golf content", () => {
 
 describe("chess content", () => {
   const count = (person: string, honour: string) =>
-    real.wins.filter((w) => w.honour === honour && (w.recipient === person || w.participants.some((p) => p.person === person))).length;
+    real.wins.filter(
+      (w) => w.honour === honour && (w.recipient === person || w.participants.some((p) => p.person === person)),
+    ).length;
 
   it("matches the totals stated by the sources", () => {
     expect(count("magnus-carlsen", "world-chess-championship")).toBe(5);
@@ -316,9 +348,12 @@ describe("more football content", () => {
   });
 
   it("counts First Division titles toward the Premier League", () => {
-    const lineage = real.honours.flatMap((h) => h.lineage.map((l) => ({ from: h.id, to: l.to, countsToward: l.countsToward })));
+    const lineage = real.honours.flatMap((h) =>
+      h.lineage.map((l) => ({ from: h.id, to: l.to, countsToward: l.countsToward })),
+    );
     expect(resolveHonourFamily("first-division", lineage)).toBe("premier-league");
-    const league = (club: string) => byRecipient(club).filter((w) => ["first-division", "premier-league"].includes(w.honour));
+    const league = (club: string) =>
+      byRecipient(club).filter((w) => ["first-division", "premier-league"].includes(w.honour));
     expect(league("liverpool")).toHaveLength(20);
     expect(league("manchester-united")).toHaveLength(20);
   });

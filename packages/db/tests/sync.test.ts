@@ -100,7 +100,10 @@ describe("syncContent", () => {
     await syncContent(handle.db, { ...fixtures, assets: [asset("second", "b")] });
 
     const assets = await handle.db.select().from(t.asset).orderBy(t.asset.id);
-    expect(assets.map((a) => [a.id, a.status])).toEqual([["first", "retired"], ["second", "draft"]]);
+    expect(assets.map((a) => [a.id, a.status])).toEqual([
+      ["first", "retired"],
+      ["second", "draft"],
+    ]);
     expect(assets[1]?.lodStorageKey).toBe("trophies/second.lod1.glb");
 
     const links = await handle.db.select().from(t.designAsset);
@@ -211,8 +214,23 @@ describe("getCabinet", () => {
 });
 
 describe("chooseDesign", () => {
-  const design = (id: string, recipientKind: "person" | "team", validFrom: number | null = null, validTo: number | null = null) =>
-    ({ id, honourId: "h", name: id, recipientKind, objectKind: "cup", placement: "winner", validFrom, validTo, removedAt: null }) as const;
+  const design = (
+    id: string,
+    recipientKind: "person" | "team",
+    validFrom: number | null = null,
+    validTo: number | null = null,
+  ) =>
+    ({
+      id,
+      honourId: "h",
+      name: id,
+      recipientKind,
+      objectKind: "cup",
+      placement: "winner",
+      validFrom,
+      validTo,
+      removedAt: null,
+    }) as const;
 
   it("gives a player the ring and the team the trophy from the same win", () => {
     const designs = [design("trophy", "team"), design("ring", "person")];
@@ -229,7 +247,17 @@ describe("chooseDesign", () => {
 
 describe("chooseDesign placements", () => {
   const medal = (id: string, placement: string) =>
-    ({ id, honourId: "h", name: id, recipientKind: "person", objectKind: "medal", placement, validFrom: null, validTo: null, removedAt: null }) as const;
+    ({
+      id,
+      honourId: "h",
+      name: id,
+      recipientKind: "person",
+      objectKind: "medal",
+      placement,
+      validFrom: null,
+      validTo: null,
+      removedAt: null,
+    }) as const;
   const medals = [medal("gold", "winner"), medal("silver", "silver"), medal("bronze", "bronze")];
 
   it("gives each placing its own medal", () => {

@@ -31,49 +31,49 @@ export function Profile({ entityId, name, sport, summary, facts, total, honours,
   const toc: TocEntry[] = [{ id: "top", label: "Top" }, ...sections];
   return (
     <>
-    <SiteHeader />
-    <div className={styles.layout}>
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <p className={styles.sport}>{sport}</p>
-        <h1>{name}</h1>
-        {summary && <p className={styles.summary}>{summary}</p>}
-        <div className={styles.total}>
-          <strong>{total}</strong>
-          <span>honours</span>
-        </div>
-        {total > 0 && (
-          <Link className={styles.cabinet} href={cabinetHref}>
-            Walk the trophy cabinet
-          </Link>
-        )}
-        <ProfileActions entityId={entityId} name={name} googleConfigured={googleConfigured} />
-      </header>
-      {showToc && <ProfileJumpTo entries={toc} />}
-      <dl id="facts" className={styles.facts}>
-        {facts.map((fact) => (
-          <div key={fact.label} className={fact.wide ? styles.wide : undefined}>
-            <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <Honours honours={honours} />
-      <footer id="sources" className={styles.sources}>
-        <h2>Sources</h2>
-        <ul>
-          {sources.map((source) => (
-            <li key={source.url}>
-              <a href={source.url} rel="noreferrer">
-                {source.publisher}: {source.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </footer>
-    </main>
-    {showToc && <ProfileToc entries={toc} />}
-    </div>
+      <SiteHeader />
+      <div className={styles.layout}>
+        <main className={styles.page}>
+          <header className={styles.header}>
+            <p className={styles.sport}>{sport}</p>
+            <h1>{name}</h1>
+            {summary && <p className={styles.summary}>{summary}</p>}
+            <div className={styles.total}>
+              <strong>{total}</strong>
+              <span>honours</span>
+            </div>
+            {total > 0 && (
+              <Link className={styles.cabinet} href={cabinetHref}>
+                Walk the trophy cabinet
+              </Link>
+            )}
+            <ProfileActions entityId={entityId} name={name} googleConfigured={googleConfigured} />
+          </header>
+          {showToc && <ProfileJumpTo entries={toc} />}
+          <dl id="facts" className={styles.facts}>
+            {facts.map((fact) => (
+              <div key={fact.label} className={fact.wide ? styles.wide : undefined}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <Honours honours={honours} />
+          <footer id="sources" className={styles.sources}>
+            <h2>Sources</h2>
+            <ul>
+              {sources.map((source) => (
+                <li key={source.url}>
+                  <a href={source.url} rel="noreferrer">
+                    {source.publisher}: {source.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </footer>
+        </main>
+        {showToc && <ProfileToc entries={toc} />}
+      </div>
     </>
   );
 }

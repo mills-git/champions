@@ -15,12 +15,7 @@ export async function createIo() {
 export async function optimise(input: string, output: string): Promise<Uint8Array> {
   const io = await createIo();
   const document = await io.read(input);
-  await document.transform(
-    weld(),
-    dedup(),
-    prune(),
-    meshopt({ encoder: MeshoptEncoder, level: "medium" }),
-  );
+  await document.transform(weld(), dedup(), prune(), meshopt({ encoder: MeshoptEncoder, level: "medium" }));
   await io.write(output, document);
   return io.writeBinary(document);
 }

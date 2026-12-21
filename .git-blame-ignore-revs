@@ -1,0 +1,8 @@
+# Formatting-only commits, hidden from `git blame`. GitHub reads this file automatically;
+# locally run: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format code with Prettier
+cd21387c8f6ab97a55e20a0ad167d31b86edaa12
+
+# Format files merged in from main
+138ac9928e3c9a450c6460147a51d59d515a7c05

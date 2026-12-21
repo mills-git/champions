@@ -4,9 +4,7 @@ type NamePeriod = { name: string; fromYear?: number | null; toYear?: number | nu
 
 /** The name an honour went by in a given year, so old wins keep their period name. */
 export function honourNameAt(names: readonly NamePeriod[], year: number): string {
-  const match = names.find(
-    (n) => (n.fromYear == null || n.fromYear <= year) && (n.toYear == null || year <= n.toYear),
-  );
+  const match = names.find((n) => (n.fromYear == null || n.fromYear <= year) && (n.toYear == null || year <= n.toYear));
   const fallback = names[names.length - 1];
   if (!match && !fallback) throw new Error("An honour needs at least one name");
   return (match ?? fallback)!.name;

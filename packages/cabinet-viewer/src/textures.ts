@@ -33,7 +33,13 @@ export function wallTexture() {
   });
 }
 
-function fitText(context: CanvasRenderingContext2D, text: string, font: (size: number) => string, size: number, maxWidth: number) {
+function fitText(
+  context: CanvasRenderingContext2D,
+  text: string,
+  font: (size: number) => string,
+  size: number,
+  maxWidth: number,
+) {
   let fitted = size;
   context.font = font(fitted);
   while (context.measureText(text).width > maxWidth && fitted > 12) {

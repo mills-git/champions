@@ -47,21 +47,12 @@ export function resolveCircle(position: Vec2, radius: number, segments: readonly
 }
 
 /** Moves in small steps so a large frame delta can't tunnel through a wall. */
-export function moveWithCollision(
-  from: Vec2,
-  delta: Vec2,
-  radius: number,
-  segments: readonly Segment[],
-): Vec2 {
+export function moveWithCollision(from: Vec2, delta: Vec2, radius: number, segments: readonly Segment[]): Vec2 {
   const length = Math.hypot(delta.x, delta.z);
   const steps = Math.max(1, Math.ceil(length / (radius * 0.5)));
   let position = from;
   for (let i = 0; i < steps; i++) {
-    position = resolveCircle(
-      { x: position.x + delta.x / steps, z: position.z + delta.z / steps },
-      radius,
-      segments,
-    );
+    position = resolveCircle({ x: position.x + delta.x / steps, z: position.z + delta.z / steps }, radius, segments);
   }
   return position;
 }

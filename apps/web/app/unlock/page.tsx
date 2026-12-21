@@ -3,11 +3,7 @@ import { SITE_NAME } from "@/lib/site";
 import { UnlockForm } from "./UnlockForm";
 import styles from "./unlock.module.css";
 
-export default async function UnlockPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ next?: string }>;
-}) {
+export default async function UnlockPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams;
   return (
     <main className={styles.page}>

@@ -12,7 +12,12 @@ import styles from "./inbox.module.css";
 export const metadata: Metadata = { title: `Inbox | ${SITE_NAME}` };
 export const dynamic = "force-dynamic";
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/London",
+});
 
 export default async function InboxPage() {
   const user = await currentUser();
@@ -67,7 +72,9 @@ export default async function InboxPage() {
               })}
             </ul>
           )}
-          <p className={styles.note}>Trophies are added by hand once they&apos;re confirmed, so updates can arrive a few days after the event.</p>
+          <p className={styles.note}>
+            Trophies are added by hand once they&apos;re confirmed, so updates can arrive a few days after the event.
+          </p>
         </section>
 
         <section aria-labelledby="settings-title">

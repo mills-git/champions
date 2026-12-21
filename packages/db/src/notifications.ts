@@ -64,7 +64,11 @@ export async function fanOutEvents(db: Db, now = new Date()): Promise<{ events: 
       if (!event) return true;
 
       const [won] = await tx
-        .select({ recipient: t.win.recipientEntityId, representing: t.win.representingTeamId, removedAt: t.win.removedAt })
+        .select({
+          recipient: t.win.recipientEntityId,
+          representing: t.win.representingTeamId,
+          removedAt: t.win.removedAt,
+        })
         .from(t.win)
         .where(eq(t.win.id, event.winId));
       if (won && !won.removedAt && !event.suppressNotifications) {
@@ -82,7 +86,8 @@ export async function fanOutEvents(db: Db, now = new Date()): Promise<{ events: 
           .where(inArray(t.follow.entityId, involved));
         const byUser = new Map<string, string>();
         for (const entityId of involved) {
-          for (const f of followers) if (f.entityId === entityId && !byUser.has(f.userId)) byUser.set(f.userId, entityId);
+          for (const f of followers)
+            if (f.entityId === entityId && !byUser.has(f.userId)) byUser.set(f.userId, entityId);
         }
         if (byUser.size > 0) {
           const inserted = await tx
@@ -168,7 +173,8 @@ export async function listTrophyUpdates(
       label: r.label,
       result: r.result,
       winner: { id: r.winnerId, kind: r.winnerKind, displayName: r.winnerName },
-      through: r.followedId === r.winnerId ? null : { id: r.followedId, kind: r.followedKind, displayName: r.followedName },
+      through:
+        r.followedId === r.winnerId ? null : { id: r.followedId, kind: r.followedKind, displayName: r.followedName },
     };
   });
 }
@@ -250,9 +256,18 @@ export async function sendDailyDigests(
       const ids = await tx
         .select({ id: t.notification.id })
         .from(t.notification)
-        .where(and(eq(t.notification.userId, userId), isNull(t.notification.digestedAt), gt(t.notification.createdAt, since)));
+        .where(
+          and(
+            eq(t.notification.userId, userId),
+            isNull(t.notification.digestedAt),
+            gt(t.notification.createdAt, since),
+          ),
+        );
       if (ids.length === 0) return false;
-      const [person] = await tx.select({ name: t.user.name, email: t.user.email }).from(t.user).where(eq(t.user.id, userId));
+      const [person] = await tx
+        .select({ name: t.user.name, email: t.user.email })
+        .from(t.user)
+        .where(eq(t.user.id, userId));
       if (!person) return false;
 
       const updates = await listTrophyUpdates(tx, userId, { onlyIds: ids.map((r) => r.id), limit: 200 });
@@ -260,7 +275,12 @@ export async function sendDailyDigests(
       await tx
         .update(t.notification)
         .set({ digestedAt: now })
-        .where(inArray(t.notification.id, ids.map((r) => r.id)));
+        .where(
+          inArray(
+            t.notification.id,
+            ids.map((r) => r.id),
+          ),
+        );
       await tx.update(t.notificationPref).set({ lastDigestAt: now }).where(eq(t.notificationPref.userId, userId));
       return true;
     });

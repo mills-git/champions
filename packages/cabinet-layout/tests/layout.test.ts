@@ -38,14 +38,25 @@ const maxModel = {
 
 /** Real Madrid's real counts, one exhibit per trophy design. */
 const realMadrid = [
-  ["la-liga", 1, 36], ["european-cup", 1, 15], ["club-world-cup", 1, 5], ["intercontinental", 1, 3],
-  ["fifa-intercontinental", 1, 1], ["copa-del-rey", 2, 20], ["super-cup", 2, 6], ["latin-cup", 2, 2],
-  ["uefa-cup", 2, 2], ["ibero-american", 2, 1], ["supercopa", 3, 13], ["copa-de-la-liga", 3, 1],
+  ["la-liga", 1, 36],
+  ["european-cup", 1, 15],
+  ["club-world-cup", 1, 5],
+  ["intercontinental", 1, 3],
+  ["fifa-intercontinental", 1, 1],
+  ["copa-del-rey", 2, 20],
+  ["super-cup", 2, 6],
+  ["latin-cup", 2, 2],
+  ["uefa-cup", 2, 2],
+  ["ibero-american", 2, 1],
+  ["supercopa", 3, 13],
+  ["copa-de-la-liga", 3, 1],
   ["copa-eva-duarte", 3, 1],
 ].map(([id, tier, count]) => exhibit(id as string, tier as number, count as number, pipelineModel));
 
 /** Invented, but sized like a tennis career of about 103 titles across many events. */
-const federerScale = Array.from({ length: 26 }, (_, i) => exhibit(`event-${i}`, 1 + (i % 3), [10, 8, 6, 5, 4, 3, 2, 1][i % 8]!));
+const federerScale = Array.from({ length: 26 }, (_, i) =>
+  exhibit(`event-${i}`, 1 + (i % 3), [10, 8, 6, 5, 4, 3, 2, 1][i % 8]!),
+);
 
 /** Every exhibit as heavy as the asset gates allow, as many copies as the stand can hold. */
 const worstCase = Array.from({ length: 30 }, (_, i) => exhibit(`worst-${i}`, 1 + (i % 3), 50, maxModel));
@@ -87,7 +98,11 @@ describe("buildLayout", () => {
 
   it.each(cases)("leaves the spawn point and every viewing spot clear in %s", (_, layout) => {
     // Phones in portrait stand 1.6m further back, so that spot must be clear too.
-    const portrait = layout.exhibits.map(({ waypoint: w }) => ({ ...w, x: w.x + Math.sin(w.yaw) * 1.6, z: w.z + Math.cos(w.yaw) * 1.6 }));
+    const portrait = layout.exhibits.map(({ waypoint: w }) => ({
+      ...w,
+      x: w.x + Math.sin(w.yaw) * 1.6,
+      z: w.z + Math.cos(w.yaw) * 1.6,
+    }));
     for (const point of [layout.spawn, ...layout.exhibits.map((e) => e.waypoint), ...portrait]) {
       expect(resolveCircle(point, PLAYER_RADIUS, layout.segments)).toEqual({ x: point.x, z: point.z });
     }
@@ -122,7 +137,9 @@ describe("estimateLoad", () => {
       for (const room of layout.rooms) {
         const load = estimateLoad(layout, room.index, tier);
         expect(load.drawCalls, `${tier} room ${room.index} draws`).toBeLessThanOrEqual(TIER_BUDGETS[tier].drawCalls);
-        expect(load.triangles, `${tier} room ${room.index} triangles`).toBeLessThanOrEqual(TIER_BUDGETS[tier].triangles);
+        expect(load.triangles, `${tier} room ${room.index} triangles`).toBeLessThanOrEqual(
+          TIER_BUDGETS[tier].triangles,
+        );
       }
     }
   });
@@ -149,7 +166,8 @@ describe("trophy list and inspect helpers", () => {
     const flat = groups.flatMap((group) => group.exhibits);
     expect(flat).toHaveLength(layout.exhibits.length);
     for (const { exhibit, index } of flat) expect(layout.exhibits[index]).toBe(exhibit);
-    for (const group of groups) for (const { exhibit } of group.exhibits) expect(exhibit.roomIndex).toBe(group.room.index);
+    for (const group of groups)
+      for (const { exhibit } of group.exhibits) expect(exhibit.roomIndex).toBe(group.room.index);
   });
 
   it("puts the inspect camera in front of the hero trophy, looking down at it", () => {

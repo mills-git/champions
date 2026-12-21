@@ -1,0 +1,8 @@
+# Keep line endings as LF in the repo and in every checkout, so a formatter or editor on
+# Windows doesn't show whole files as changed.
+* text=auto eol=lf
+
+*.glb binary
+*.webp binary
+*.png binary
+*.jpg binary

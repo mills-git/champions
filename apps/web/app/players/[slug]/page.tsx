@@ -17,8 +17,7 @@ type Params = { params: Promise<{ slug: string }> };
 function ageOn(today: Date, bornOn: string) {
   const born = new Date(bornOn);
   const hadBirthday =
-    today.getMonth() > born.getMonth() ||
-    (today.getMonth() === born.getMonth() && today.getDate() >= born.getDate());
+    today.getMonth() > born.getMonth() || (today.getMonth() === born.getMonth() && today.getDate() >= born.getDate());
   return today.getFullYear() - born.getFullYear() - (hadBirthday ? 0 : 1);
 }
 

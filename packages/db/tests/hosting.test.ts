@@ -4,7 +4,9 @@ import { emailSettingsFromEnv, sendWithResend } from "../src/digestEmail";
 
 describe("usesPooler", () => {
   it("spots a pooled hosted address and leaves local ones alone", () => {
-    expect(usesPooler("postgresql://u:p@ep-cool-name-123-pooler.eu-west-2.aws.neon.tech/db?sslmode=require")).toBe(true);
+    expect(usesPooler("postgresql://u:p@ep-cool-name-123-pooler.eu-west-2.aws.neon.tech/db?sslmode=require")).toBe(
+      true,
+    );
     expect(usesPooler("postgresql://u:p@ep-cool-name-123.eu-west-2.aws.neon.tech/db?sslmode=require")).toBe(false);
     expect(usesPooler("postgres://champions:champions_dev@localhost:5433/champions")).toBe(false);
     expect(usesPooler("not a url")).toBe(false);
@@ -34,11 +36,18 @@ describe("sendWithResend", () => {
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://api.resend.com/emails");
     expect((init.headers as Record<string, string>).Authorization).toBe("Bearer re_test");
-    expect(JSON.parse(init.body as string)).toMatchObject({ to: ["fan@example.test"], from: settings.from, subject: email.subject });
+    expect(JSON.parse(init.body as string)).toMatchObject({
+      to: ["fan@example.test"],
+      from: settings.from,
+      subject: email.subject,
+    });
   });
 
   it("throws when Resend refuses, so the digest isn't marked as sent", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("domain not verified", { status: 403 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("domain not verified", { status: 403 })),
+    );
     await expect(sendWithResend(email, settings)).rejects.toThrow("403");
   });
 });

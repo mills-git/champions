@@ -54,7 +54,12 @@ describe("moveWithCollision", () => {
 describe("rectSegments", () => {
   it("blocks entry into a plinth from any side", () => {
     const plinth = rectSegments(0, 0, 1, 1);
-    for (const [x, z] of [[2, 0], [-2, 0], [0, 2], [0, -2]] as const) {
+    for (const [x, z] of [
+      [2, 0],
+      [-2, 0],
+      [0, 2],
+      [0, -2],
+    ] as const) {
       const result = moveWithCollision({ x, z }, { x: -x, z: -z }, RADIUS, plinth);
       expect(Math.max(Math.abs(result.x), Math.abs(result.z))).toBeGreaterThanOrEqual(0.5 + RADIUS - 1e-6);
     }

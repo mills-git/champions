@@ -155,7 +155,9 @@ export function expandWins(groups: WinGroup[]): Win[] {
   return [...wins.values()];
 }
 
-export function expandEditionDates(groups: { honour: string; dates: Record<string, string>; sources: FactSource[] }[]): EditionDate[] {
+export function expandEditionDates(
+  groups: { honour: string; dates: Record<string, string>; sources: FactSource[] }[],
+): EditionDate[] {
   return groups.flatMap((group) =>
     Object.entries(group.dates).map(([label, endOn]) => ({
       editionId: editionId(group.honour, label),
@@ -170,7 +172,9 @@ export function expandEditionDates(groups: { honour: string; dates: Record<strin
 /** Gives every win of a dated edition its date. A date already on a win is kept; validation flags a clash. */
 export function applyEditionDates(wins: Win[], dates: EditionDate[]): Win[] {
   const byEdition = new Map(dates.map((d) => [d.editionId, d.endOn]));
-  return wins.map((win) => (win.endOn || !byEdition.has(win.editionId) ? win : { ...win, endOn: byEdition.get(win.editionId) }));
+  return wins.map((win) =>
+    win.endOn || !byEdition.has(win.editionId) ? win : { ...win, endOn: byEdition.get(win.editionId) },
+  );
 }
 
 export function loadContent(root: string): Content {

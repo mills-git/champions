@@ -22,7 +22,16 @@ async function runScript(script: string, args: string[]) {
   try {
     await run(
       blenderPath(),
-      ["--background", "--factory-startup", "--python-exit-code", "1", "--python", join(scripts, script), "--", ...args],
+      [
+        "--background",
+        "--factory-startup",
+        "--python-exit-code",
+        "1",
+        "--python",
+        join(scripts, script),
+        "--",
+        ...args,
+      ],
       { maxBuffer: 64 * 1024 * 1024 },
     );
   } catch (error) {

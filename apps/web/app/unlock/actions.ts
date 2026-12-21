@@ -2,13 +2,7 @@
 
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import {
-  ACCESS_COOKIE,
-  ACCESS_MAX_AGE_SECONDS,
-  accessToken,
-  safeEqual,
-  safeNextPath,
-} from "@/lib/access";
+import { ACCESS_COOKIE, ACCESS_MAX_AGE_SECONDS, accessToken, safeEqual, safeNextPath } from "@/lib/access";
 
 export async function unlock(_: { failed: boolean }, form: FormData) {
   const password = process.env.SITE_PASSWORD;

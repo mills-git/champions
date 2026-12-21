@@ -103,7 +103,9 @@ export async function getAnniversaries(
 
   const honourIds = [...new Set(found.map((a) => honourOf.get(a.winId)!.honourId))];
   const periods =
-    honourIds.length > 0 ? await db.select().from(t.honourNamePeriod).where(inArray(t.honourNamePeriod.honourId, honourIds)) : [];
+    honourIds.length > 0
+      ? await db.select().from(t.honourNamePeriod).where(inArray(t.honourNamePeriod.honourId, honourIds))
+      : [];
   for (const item of found) {
     const { honourId, year } = honourOf.get(item.winId)!;
     const names = periods.filter((p) => p.honourId === honourId);

@@ -20,7 +20,16 @@ export const teamKind = pgEnum("team_kind", ["club", "national", "franchise", "c
 export const honourCategory = pgEnum("honour_category", ["team", "individual"]);
 export const lineageKind = pgEnum("lineage_kind", ["rename", "merge", "split"]);
 export const objectKind = pgEnum("object_kind", [
-  "cup", "plate", "shield", "figurative", "ball", "ring", "jacket", "medal", "belt", "plaque",
+  "cup",
+  "plate",
+  "shield",
+  "figurative",
+  "ball",
+  "ring",
+  "jacket",
+  "medal",
+  "belt",
+  "plaque",
 ]);
 export const winStatus = pgEnum("win_status", ["valid", "vacated", "disputed", "shared"]);
 export const sourceRole = pgEnum("source_role", ["primary", "independent"]);
@@ -38,7 +47,9 @@ export const entity = pgTable(
   {
     id: text().primaryKey(),
     kind: entityKind().notNull(),
-    sportId: text().notNull().references(() => sport.id),
+    sportId: text()
+      .notNull()
+      .references(() => sport.id),
     displayName: text().notNull(),
     isFeatured: boolean().notNull().default(false),
     summary: text(),
@@ -48,7 +59,9 @@ export const entity = pgTable(
 );
 
 export const person = pgTable("person", {
-  entityId: text().primaryKey().references(() => entity.id),
+  entityId: text()
+    .primaryKey()
+    .references(() => entity.id),
   fullName: text().notNull(),
   bornOn: date().notNull(),
   diedOn: date(),
@@ -58,7 +71,9 @@ export const person = pgTable("person", {
 });
 
 export const team = pgTable("team", {
-  entityId: text().primaryKey().references(() => entity.id),
+  entityId: text()
+    .primaryKey()
+    .references(() => entity.id),
   teamKind: teamKind().notNull(),
   country: text(),
   city: text(),
@@ -68,7 +83,9 @@ export const team = pgTable("team", {
 
 export const teamNamePeriod = pgTable("team_name_period", {
   id: serial().primaryKey(),
-  teamId: text().notNull().references(() => entity.id),
+  teamId: text()
+    .notNull()
+    .references(() => entity.id),
   name: text().notNull(),
   fromYear: integer(),
   toYear: integer(),
@@ -76,7 +93,9 @@ export const teamNamePeriod = pgTable("team_name_period", {
 
 export const teamManagerPeriod = pgTable("team_manager_period", {
   id: serial().primaryKey(),
-  teamId: text().notNull().references(() => entity.id),
+  teamId: text()
+    .notNull()
+    .references(() => entity.id),
   name: text().notNull(),
   role: text().notNull(),
   fromYear: integer().notNull(),
@@ -87,8 +106,12 @@ export const membership = pgTable(
   "membership",
   {
     id: serial().primaryKey(),
-    personId: text().notNull().references(() => entity.id),
-    teamId: text().notNull().references(() => entity.id),
+    personId: text()
+      .notNull()
+      .references(() => entity.id),
+    teamId: text()
+      .notNull()
+      .references(() => entity.id),
     fromYear: integer().notNull(),
     toYear: integer(),
   },
@@ -97,7 +120,9 @@ export const membership = pgTable(
 
 export const honour = pgTable("honour", {
   id: text().primaryKey(),
-  sportId: text().notNull().references(() => sport.id),
+  sportId: text()
+    .notNull()
+    .references(() => sport.id),
   category: honourCategory().notNull(),
   tier: integer().notNull(),
   removedAt: timestamp({ withTimezone: true }),
@@ -105,7 +130,9 @@ export const honour = pgTable("honour", {
 
 export const honourNamePeriod = pgTable("honour_name_period", {
   id: serial().primaryKey(),
-  honourId: text().notNull().references(() => honour.id),
+  honourId: text()
+    .notNull()
+    .references(() => honour.id),
   name: text().notNull(),
   fromYear: integer(),
   toYear: integer(),
@@ -114,8 +141,12 @@ export const honourNamePeriod = pgTable("honour_name_period", {
 export const honourLineage = pgTable(
   "honour_lineage",
   {
-    fromHonourId: text().notNull().references(() => honour.id),
-    toHonourId: text().notNull().references(() => honour.id),
+    fromHonourId: text()
+      .notNull()
+      .references(() => honour.id),
+    toHonourId: text()
+      .notNull()
+      .references(() => honour.id),
     kind: lineageKind().notNull(),
     countsToward: boolean().notNull(),
   },
@@ -126,7 +157,9 @@ export const edition = pgTable(
   "edition",
   {
     id: text().primaryKey(),
-    honourId: text().notNull().references(() => honour.id),
+    honourId: text()
+      .notNull()
+      .references(() => honour.id),
     label: text().notNull(),
     year: integer().notNull(),
     startOn: date(),
@@ -137,7 +170,9 @@ export const edition = pgTable(
 
 export const trophyDesign = pgTable("trophy_design", {
   id: text().primaryKey(),
-  honourId: text().notNull().references(() => honour.id),
+  honourId: text()
+    .notNull()
+    .references(() => honour.id),
   name: text().notNull(),
   recipientKind: entityKind().notNull(),
   objectKind: objectKind().notNull(),
@@ -151,8 +186,12 @@ export const win = pgTable(
   "win",
   {
     id: text().primaryKey(),
-    editionId: text().notNull().references(() => edition.id),
-    recipientEntityId: text().notNull().references(() => entity.id),
+    editionId: text()
+      .notNull()
+      .references(() => edition.id),
+    recipientEntityId: text()
+      .notNull()
+      .references(() => entity.id),
     representingTeamId: text().references(() => entity.id),
     result: text().notNull(),
     status: winStatus().notNull(),
@@ -166,21 +205,24 @@ export const win = pgTable(
 export const winParticipant = pgTable(
   "win_participant",
   {
-    winId: text().notNull().references(() => win.id),
-    personId: text().notNull().references(() => entity.id),
+    winId: text()
+      .notNull()
+      .references(() => win.id),
+    personId: text()
+      .notNull()
+      .references(() => entity.id),
     role: text().notNull(),
     medalStatus: text(),
   },
-  (t) => [
-    primaryKey({ columns: [t.winId, t.personId] }),
-    index("win_participant_person_idx").on(t.personId),
-  ],
+  (t) => [primaryKey({ columns: [t.winId, t.personId] }), index("win_participant_person_idx").on(t.personId)],
 );
 
 /** Append-only history. Sync adds new rows and never edits or deletes old ones. */
 export const winStatusEvent = pgTable("win_status_event", {
   id: text().primaryKey(),
-  winId: text().notNull().references(() => win.id),
+  winId: text()
+    .notNull()
+    .references(() => win.id),
   status: winStatus().notNull(),
   occurredOn: date().notNull(),
   reason: text().notNull(),
@@ -200,7 +242,9 @@ export const factSource = pgTable(
   {
     factType: factType().notNull(),
     factId: text().notNull(),
-    sourceId: text().notNull().references(() => source.id),
+    sourceId: text()
+      .notNull()
+      .references(() => source.id),
     role: sourceRole().notNull(),
     locator: text(),
     verifiedBy: text(),
@@ -224,7 +268,9 @@ export const asset = pgTable("asset", {
 });
 
 export const assetRights = pgTable("asset_rights", {
-  assetId: text().primaryKey().references(() => asset.id),
+  assetId: text()
+    .primaryKey()
+    .references(() => asset.id),
   origin: text().notNull(),
   tool: text(),
   plan: text(),
@@ -240,8 +286,12 @@ export const assetRights = pgTable("asset_rights", {
 export const designAsset = pgTable(
   "design_asset",
   {
-    designId: text().notNull().references(() => trophyDesign.id),
-    assetId: text().notNull().references(() => asset.id),
+    designId: text()
+      .notNull()
+      .references(() => trophyDesign.id),
+    assetId: text()
+      .notNull()
+      .references(() => asset.id),
     /** Lower wins, so a licensed model can outrank an inspired one. */
     priority: integer().notNull(),
   },
@@ -251,8 +301,12 @@ export const designAsset = pgTable(
 export const entityImage = pgTable(
   "entity_image",
   {
-    entityId: text().notNull().references(() => entity.id),
-    assetId: text().notNull().references(() => asset.id),
+    entityId: text()
+      .notNull()
+      .references(() => entity.id),
+    assetId: text()
+      .notNull()
+      .references(() => asset.id),
     role: text().notNull(),
   },
   (t) => [primaryKey({ columns: [t.entityId, t.assetId] })],
@@ -286,7 +340,9 @@ export const session = pgTable(
     updatedAt: updatedAt(),
     ipAddress: text(),
     userAgent: text(),
-    userId: text().notNull().references(() => user.id, { onDelete: "cascade" }),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
   },
   (t) => [index("session_user_idx").on(t.userId)],
 );
@@ -297,7 +353,9 @@ export const account = pgTable(
     id: text().primaryKey(),
     accountId: text().notNull(),
     providerId: text().notNull(),
-    userId: text().notNull().references(() => user.id, { onDelete: "cascade" }),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
     accessToken: text(),
     refreshToken: text(),
     idToken: text(),
@@ -328,8 +386,12 @@ export const verification = pgTable(
 export const idolChoice = pgTable(
   "idol_choice",
   {
-    userId: text().primaryKey().references(() => user.id, { onDelete: "cascade" }),
-    entityId: text().notNull().references(() => entity.id),
+    userId: text()
+      .primaryKey()
+      .references(() => user.id, { onDelete: "cascade" }),
+    entityId: text()
+      .notNull()
+      .references(() => entity.id),
     chosenAt: timestamp({ withTimezone: true }).notNull(),
   },
   (t) => [index("idol_choice_entity_idx").on(t.entityId)],
@@ -340,7 +402,9 @@ export const idolChangeLog = pgTable(
   "idol_change_log",
   {
     id: serial().primaryKey(),
-    userId: text().notNull().references(() => user.id, { onDelete: "cascade" }),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
     /** Null when the user had no idol before. */
     fromEntityId: text().references(() => entity.id),
     /** Null when the user cleared their idol. */
@@ -354,8 +418,12 @@ export const idolChangeLog = pgTable(
 export const follow = pgTable(
   "follow",
   {
-    userId: text().notNull().references(() => user.id, { onDelete: "cascade" }),
-    entityId: text().notNull().references(() => entity.id),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    entityId: text()
+      .notNull()
+      .references(() => entity.id),
     createdAt: createdAt(),
   },
   (t) => [primaryKey({ columns: [t.userId, t.entityId] }), index("follow_entity_idx").on(t.entityId)],
@@ -373,7 +441,9 @@ export const domainEvent = pgTable(
   {
     id: serial().primaryKey(),
     type: domainEventType().notNull(),
-    winId: text().notNull().references(() => win.id),
+    winId: text()
+      .notNull()
+      .references(() => win.id),
     occurredAt: timestamp({ withTimezone: true }).notNull(),
     /** Set for back-filled history, which is recorded but notifies nobody. */
     suppressNotifications: boolean().notNull(),
@@ -388,10 +458,16 @@ export const notification = pgTable(
   "notification",
   {
     id: serial().primaryKey(),
-    userId: text().notNull().references(() => user.id, { onDelete: "cascade" }),
-    eventId: integer().notNull().references(() => domainEvent.id),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    eventId: integer()
+      .notNull()
+      .references(() => domainEvent.id),
     /** The followed champion that brought this to the user. */
-    entityId: text().notNull().references(() => entity.id),
+    entityId: text()
+      .notNull()
+      .references(() => entity.id),
     createdAt: createdAt(),
     readAt: timestamp({ withTimezone: true }),
     /** When it went out in a daily digest. Null if it hasn't, or never will. */
@@ -404,7 +480,9 @@ export const notification = pgTable(
 );
 
 export const notificationPref = pgTable("notification_pref", {
-  userId: text().primaryKey().references(() => user.id, { onDelete: "cascade" }),
+  userId: text()
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
   dailyDigest: boolean().notNull().default(true),
   lastDigestAt: timestamp({ withTimezone: true }),
   updatedAt: updatedAt(),

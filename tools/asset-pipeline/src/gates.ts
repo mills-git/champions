@@ -29,10 +29,7 @@ export function countTriangles(document: Document): number {
 }
 
 /** Returns one readable problem per failed rule. An empty list means the file passes. */
-export function checkDocument(
-  document: Document,
-  options: { lod: Lod; height: number; bytes: number },
-): string[] {
+export function checkDocument(document: Document, options: { lod: Lod; height: number; bytes: number }): string[] {
   const problems: string[] = [];
   const root = document.getRoot();
   const budget = BUDGETS[options.lod];
@@ -53,7 +50,8 @@ export function checkDocument(
 
   for (const texture of root.listTextures()) {
     const size = texture.getSize();
-    if (size && Math.max(...size) > MAX_TEXTURE_SIZE) problems.push(`texture ${size.join("x")} exceeds ${MAX_TEXTURE_SIZE}`);
+    if (size && Math.max(...size) > MAX_TEXTURE_SIZE)
+      problems.push(`texture ${size.join("x")} exceeds ${MAX_TEXTURE_SIZE}`);
   }
 
   const scene = root.getDefaultScene() ?? root.listScenes()[0];
@@ -73,7 +71,10 @@ export function checkDocument(
   const limit = options.height * CENTRE_TOLERANCE;
   if (Math.abs(min[1]) > limit) problems.push(`base sits at y=${min[1].toFixed(3)}, not on the ground`);
   const centre = baseCentre(scene, min[1], height);
-  for (const [axis, index] of [["x", 0], ["z", 2]] as const) {
+  for (const [axis, index] of [
+    ["x", 0],
+    ["z", 2],
+  ] as const) {
     if (Math.abs(centre[index]!) > limit) problems.push(`not centred on ${axis}: ${centre[index]!.toFixed(3)}`);
   }
   return problems;

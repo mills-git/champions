@@ -28,8 +28,12 @@ function heroPoster(): HeroPoster | undefined {
 
 /** Today's date in the UK, where Champions is run from. */
 function todayInLondon(): CalendarDay {
-  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "numeric", day: "numeric" })
-    .formatToParts(new Date());
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(new Date());
   const part = (type: string) => Number(parts.find((p) => p.type === type)!.value);
   return { year: part("year"), month: part("month"), day: part("day") };
 }
@@ -100,9 +104,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     getChampionSummaries(getDb()),
     getAnniversaries(getDb(), todayInLondon(), { days: 7, limit: 6 }),
   ]);
-  const champions = summaries.sort(
-    (a, b) => b.total - a.total || a.displayName.localeCompare(b.displayName),
-  );
+  const champions = summaries.sort((a, b) => b.total - a.total || a.displayName.localeCompare(b.displayName));
   const sports = [...new Map(champions.map((c) => [c.sportId, c.sportName]))].sort((a, b) => a[1].localeCompare(b[1]));
   const shown = sport ? champions.filter((c) => c.sportId === sport) : champions;
 

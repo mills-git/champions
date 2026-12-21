@@ -17,13 +17,13 @@ function trophy({
     .createAccessor()
     .setBuffer(buffer)
     .setType(Accessor.Type.VEC3!)
-    .setArray(new Float32Array([
-      offsetX - 0.1, base, -0.1,
-      offsetX + 0.1, base, 0.1,
-      offsetX, top, 0.1,
-      offsetX, top, -0.1,
-    ]));
-  const indices = document.createAccessor().setBuffer(buffer).setArray(new Uint16Array([0, 1, 2, 0, 2, 3]));
+    .setArray(
+      new Float32Array([offsetX - 0.1, base, -0.1, offsetX + 0.1, base, 0.1, offsetX, top, 0.1, offsetX, top, -0.1]),
+    );
+  const indices = document
+    .createAccessor()
+    .setBuffer(buffer)
+    .setArray(new Uint16Array([0, 1, 2, 0, 2, 3]));
   const primitive = document
     .createPrimitive()
     .setMode(Primitive.Mode.TRIANGLES!)
@@ -36,8 +36,7 @@ function trophy({
   return document;
 }
 
-const check = (document: Document, bytes = 1000) =>
-  checkDocument(document, { lod: "lod0", height: HEIGHT, bytes });
+const check = (document: Document, bytes = 1000) => checkDocument(document, { lod: "lod0", height: HEIGHT, bytes });
 
 describe("checkDocument", () => {
   it("passes a conforming trophy", () => {
@@ -69,7 +68,10 @@ describe("checkDocument", () => {
       .setBuffer(buffer)
       .setType(Accessor.Type.VEC3!)
       .setArray(new Float32Array([0.2, 0.3, 0, 0.3, 0.3, 0, 0.3, 0.45, 0]));
-    const primitive = document.createPrimitive().setAttribute("POSITION", handle).setMaterial(document.getRoot().listMaterials()[0]!);
+    const primitive = document
+      .createPrimitive()
+      .setAttribute("POSITION", handle)
+      .setMaterial(document.getRoot().listMaterials()[0]!);
     document.getRoot().listMeshes()[0]!.addPrimitive(primitive);
     expect(check(document)).toEqual([]);
   });

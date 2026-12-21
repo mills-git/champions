@@ -45,13 +45,12 @@ export default async function IdolsPage({ searchParams }: { searchParams: Promis
             </>
           ) : myIdol ? (
             <p>
-              Your Sporting Idol is{" "}
-              <Link href={profileHref(myIdol.kind, myIdol.entityId)}>{myIdol.displayName}</Link>.
+              Your Sporting Idol is <Link href={profileHref(myIdol.kind, myIdol.entityId)}>{myIdol.displayName}</Link>.
             </p>
           ) : (
             <p>
-              You haven&apos;t chosen a Sporting Idol yet. Open any <Link href="/#discover">champion&apos;s page</Link> to
-              choose one.
+              You haven&apos;t chosen a Sporting Idol yet. Open any <Link href="/#discover">champion&apos;s page</Link>{" "}
+              to choose one.
             </p>
           )}
         </div>
@@ -86,7 +85,9 @@ export default async function IdolsPage({ searchParams }: { searchParams: Promis
           </ol>
         )}
         {ranking.shown && ranking.total > 0 && (
-          <p className={styles.total}>{fans(ranking.total)} in all{sportId ? " in this sport" : ""}.</p>
+          <p className={styles.total}>
+            {fans(ranking.total)} in all{sportId ? " in this sport" : ""}.
+          </p>
         )}
       </main>
     </>

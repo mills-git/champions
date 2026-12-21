@@ -25,7 +25,9 @@ const hoursAgo = (hours: number) => new Date(NOW.getTime() - hours * 60 * 60 * 1
 const daysLater = (days: number) => new Date(NOW.getTime() + days * 24 * 60 * 60 * 1000);
 
 async function addUser(id: string, { createdAt = hoursAgo(24 * 365), verified = true } = {}) {
-  await db().insert(t.user).values({ id, name: id, email: `${id}@example.test`, emailVerified: verified, createdAt });
+  await db()
+    .insert(t.user)
+    .values({ id, name: id, email: `${id}@example.test`, emailVerified: verified, createdAt });
 }
 
 /** Gives each user an idol, all chosen at `NOW`. */
@@ -109,7 +111,10 @@ describe("chooseIdol", () => {
       reason: "too-soon",
       nextChangeAt: daysLater(30),
     });
-    expect(await chooseIdol(db(), "ana", "fixture-club", { now: daysLater(30), rules })).toEqual({ ok: true, changed: true });
+    expect(await chooseIdol(db(), "ana", "fixture-club", { now: daysLater(30), rules })).toEqual({
+      ok: true,
+      changed: true,
+    });
   });
 
   it("lets only one of two simultaneous changes through the cooldown", async () => {
@@ -134,9 +139,13 @@ describe("chooseIdol", () => {
 describe("getIdolRankings", () => {
   it("ranks champions by fans, with ties sharing a rank", async () => {
     await addFans({
-      a: "fixture-golfer", b: "fixture-golfer", c: "fixture-golfer",
-      d: "fixture-club", e: "fixture-club",
-      f: "fixture-chess", g: "fixture-chess",
+      a: "fixture-golfer",
+      b: "fixture-golfer",
+      c: "fixture-golfer",
+      d: "fixture-club",
+      e: "fixture-club",
+      f: "fixture-chess",
+      g: "fixture-chess",
       h: "fixture-darts",
     });
     const ranking = await getIdolRankings(db(), { now: NOW });
@@ -179,7 +188,11 @@ describe("getIdolRankings", () => {
 
   it("with the public rules, stays hidden until there are 500 counted idols", async () => {
     await addFans({ a: "fixture-golfer", b: "fixture-club" });
-    expect(await getIdolRankings(db(), { now: NOW, rules: PUBLIC_RULES })).toEqual({ total: 2, shown: false, rows: [] });
+    expect(await getIdolRankings(db(), { now: NOW, rules: PUBLIC_RULES })).toEqual({
+      total: 2,
+      shown: false,
+      rows: [],
+    });
     const nearlyEnough = { ...PUBLIC_RULES, minVotesToShow: 2 };
     expect((await getIdolRankings(db(), { now: NOW, rules: nearlyEnough })).shown).toBe(true);
   });

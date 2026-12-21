@@ -12,12 +12,19 @@
   border-radius: 8px;
   background: rgba(5, 11, 28, 0.88);
   color: #f3efe3;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
 }
 
 .card h2 {
   margin: 0;
-  font: 22px Georgia, "Times New Roman", serif;
+  font:
+    22px Georgia,
+    "Times New Roman",
+    serif;
 }
 
 .design,

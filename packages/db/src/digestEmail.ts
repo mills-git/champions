@@ -107,9 +107,17 @@ export async function sendWithResend(email: DigestEmail, settings: EmailSettings
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${settings.resendApiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: settings.from, to: [email.to], subject: email.subject, html: email.html, text: email.text }),
+    body: JSON.stringify({
+      from: settings.from,
+      to: [email.to],
+      subject: email.subject,
+      html: email.html,
+      text: email.text,
+    }),
   });
   if (!response.ok) {
-    throw new Error(`Resend refused the digest for ${email.to}: ${response.status} ${(await response.text()).slice(0, 300)}`);
+    throw new Error(
+      `Resend refused the digest for ${email.to}: ${response.status} ${(await response.text()).slice(0, 300)}`,
+    );
   }
 }

@@ -11,7 +11,11 @@
   position: fixed;
   z-index: 2;
   color: #f3efe3;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
 }
 
 .hud {
@@ -79,7 +83,9 @@
   left: 16px;
   margin: 0;
   padding: 6px 8px;
-  font: 12px/1.4 ui-monospace, monospace;
+  font:
+    12px/1.4 ui-monospace,
+    monospace;
   background: rgba(5, 11, 28, 0.7);
   pointer-events: none;
 }
