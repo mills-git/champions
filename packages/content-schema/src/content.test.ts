@@ -167,11 +167,18 @@ describe("tennis content", () => {
     expect(titles("djokovic", slams)).toBe(24);
     expect(titles("djokovic", masters)).toBe(40);
     expect(titles("djokovic", ["atp-finals"])).toBe(7);
+    expect(titles("alcaraz", slams)).toBe(7);
+    expect(titles("alcaraz", masters)).toBe(9);
+    expect(titles("alcaraz", ["atp-finals"])).toBe(1);
+    expect(titles("sinner", slams)).toBe(5);
+    expect(titles("sinner", masters)).toBe(10);
+    expect(titles("sinner", ["atp-finals"])).toBe(2);
   });
 
   it("records Olympic medals other than gold by their placing", () => {
     const olympics = real.wins.filter((w) => w.honour === "olympic-tennis-singles");
     expect(olympics.map((w) => `${w.recipient} ${w.label} ${w.result}`).sort()).toEqual([
+      "alcaraz 2024 silver",
       "djokovic 2008 bronze",
       "djokovic 2024 winner",
       "federer 2012 silver",

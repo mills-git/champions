@@ -1,0 +1,44 @@
+# 7 Grand Slams, 1 ATP Finals and 9 Masters 1000 titles, matching the totals the source states.
+# The source is current through the 2026 Davis Cup Finals. ATP 500 and 250 titles are left out until
+# each sport has cabinet inclusion rules, as is the 2021 Next Gen ATP Finals. Spain's Davis Cup titles
+# aren't stated on his pages, so none are listed.
+wins:
+  - honour: australian-open
+    recipient: alcaraz
+    editions: ["2026"]
+    sources: &stats
+      - { source: wikipedia-alcaraz-stats, role: independent, locator: Grand Slam and Masters performance tables }
+  - honour: french-open
+    recipient: alcaraz
+    editions: ["2024", "2025"]
+    sources: *stats
+  - honour: wimbledon
+    recipient: alcaraz
+    editions: ["2023", "2024"]
+    sources: *stats
+  - honour: us-open
+    recipient: alcaraz
+    editions: ["2022", "2025"]
+    sources: *stats
+  - honour: atp-finals
+    recipient: alcaraz
+    editions: ["2026"]
+    sources: *stats
+  - honour: atp-year-end-no1
+    recipient: alcaraz
+    editions: ["2022", "2025"]
+    sources: *stats
+
+  - honour: olympic-tennis-singles
+    recipient: alcaraz
+    editions:
+      - { label: "2024", result: silver }
+    sources: *stats
+
+  - { honour: indian-wells, recipient: alcaraz, editions: ["2023", "2024"], sources: *stats }
+  - { honour: miami-open, recipient: alcaraz, editions: ["2022"], sources: *stats }
+  - { honour: monte-carlo-masters, recipient: alcaraz, editions: ["2025"], sources: *stats }
+  - { honour: madrid-open, recipient: alcaraz, editions: ["2022", "2023"], sources: *stats }
+  - { honour: italian-open, recipient: alcaraz, editions: ["2025"], sources: *stats }
+  - { honour: cincinnati-open, recipient: alcaraz, editions: ["2025"], sources: *stats }
+  - { honour: paris-masters, recipient: alcaraz, editions: ["2026"], sources: *stats }

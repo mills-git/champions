@@ -21,6 +21,10 @@ editions:
       # Moved to February by COVID-19.
       "2021": 2021-02-21
       "2023": 2023-01-29
+      "2024": 2024-01-28
+      "2025": 2025-01-26
+      # Ran to 1 February.
+      "2026": 2026-02-01
     sources:
       - { source: wikipedia-australian-open-years, role: independent, locator: "Last day of the infobox dates in each year's article, such as \"2012 Australian Open\"" }
 
@@ -30,6 +34,8 @@ editions:
       "2016": 2016-06-05
       "2021": 2021-06-13
       "2023": 2023-06-11
+      "2024": 2024-06-09
+      "2025": 2025-06-08
     sources:
       - { source: wikipedia-french-open-years, role: independent, locator: "Last day of the infobox dates in each year's article, such as \"2016 French Open\"" }
 
@@ -50,6 +56,10 @@ editions:
       "2019": 2019-07-14
       "2021": 2021-07-11
       "2022": 2022-07-10
+      "2023": 2023-07-16
+      "2024": 2024-07-14
+      "2025": 2025-07-13
+      "2026": 2026-07-12
     sources:
       - { source: wikipedia-wimbledon-years, role: independent, locator: "Last day of the infobox dates in each year's article, such as \"2012 Wimbledon Championships\"" }
 
@@ -65,7 +75,11 @@ editions:
       "2011": 2011-09-12
       # 2015 is left undated: its article's schedule and its dates disagree on the final's day.
       "2018": 2018-09-09
+      "2022": 2022-09-11
       "2023": 2023-09-10
+      "2024": 2024-09-08
+      # The article's start date and its lead disagree, but both give the 7th as the last day.
+      "2025": 2025-09-07
     sources:
       - { source: wikipedia-us-open-years, role: independent, locator: "Last day of the infobox dates in each year's article, such as \"2011 US Open (tennis)\"" }
 
@@ -85,6 +99,9 @@ editions:
       "2015": 2015-11-22
       "2022": 2022-11-20
       "2023": 2023-11-19
+      "2024": 2024-11-17
+      "2025": 2025-11-16
+      "2026": 2026-11-22
     sources:
       - { source: wikipedia-atp-finals-years, role: independent, locator: "Final day's heading in each year's article for 2010 to 2015; the last day of the infobox dates otherwise" }
 

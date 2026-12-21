@@ -25,3 +25,27 @@ people:
     summary: Record holder with 24 Grand Slam singles titles and 40 Masters 1000 titles, and Olympic champion in 2024.
     sources:
       - { source: wikipedia-djokovic, role: independent, locator: Infobox and lead }
+
+  - id: alcaraz
+    displayName: Carlos Alcaraz
+    fullName: Carlos Alcaraz Garfia
+    sport: tennis
+    bornOn: 2003-05-05
+    nationality: Spanish
+    position: Right-handed, two-handed backhand
+    featured: true
+    summary: Winner of 7 Grand Slam singles titles and 9 Masters 1000 titles, a former world No. 1 and Olympic silver medallist in 2024.
+    sources:
+      - { source: wikipedia-alcaraz, role: independent, locator: Infobox and lead }
+
+  - id: sinner
+    displayName: Jannik Sinner
+    fullName: Jannik Sinner
+    sport: tennis
+    bornOn: 2001-08-16
+    nationality: Italian
+    position: Right-handed, two-handed backhand
+    featured: true
+    summary: Winner of 5 Grand Slam singles titles and 10 Masters 1000 titles, a former world No. 1 who led Italy to the Davis Cup in 2023 and 2024.
+    sources:
+      - { source: wikipedia-sinner, role: independent, locator: Infobox and lead }

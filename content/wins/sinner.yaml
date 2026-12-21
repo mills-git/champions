@@ -1,0 +1,43 @@
+# 5 Grand Slams, 2 ATP Finals and 10 Masters 1000 titles, matching the totals the source states.
+# The source is current through the 2026 Wimbledon Championships, so later 2026 titles may be missing.
+# ATP 500 and 250 titles are left out until each sport has cabinet inclusion rules, as is the 2019
+# Next Gen ATP Finals. Italy's 2025 Davis Cup isn't covered by his pages, so only 2023 and 2024 are listed.
+wins:
+  - honour: australian-open
+    recipient: sinner
+    editions: ["2024", "2025"]
+    sources: &stats
+      - { source: wikipedia-sinner-stats, role: independent, locator: Grand Slam and Masters performance tables }
+  - honour: wimbledon
+    recipient: sinner
+    editions: ["2025", "2026"]
+    sources: *stats
+  - honour: us-open
+    recipient: sinner
+    editions: ["2024"]
+    sources: *stats
+  - honour: atp-finals
+    recipient: sinner
+    editions: ["2024", "2025"]
+    sources: *stats
+  - honour: atp-year-end-no1
+    recipient: sinner
+    editions: ["2024"]
+    sources: *stats
+
+  - honour: davis-cup
+    recipient: italy-tennis
+    participants: [{ person: sinner }]
+    editions: ["2023", "2024"]
+    sources:
+      - { source: wikipedia-sinner, role: independent, locator: Lead }
+
+  - { honour: indian-wells, recipient: sinner, editions: ["2026"], sources: *stats }
+  - { honour: miami-open, recipient: sinner, editions: ["2024", "2026"], sources: *stats }
+  - { honour: monte-carlo-masters, recipient: sinner, editions: ["2026"], sources: *stats }
+  - { honour: madrid-open, recipient: sinner, editions: ["2026"], sources: *stats }
+  - { honour: italian-open, recipient: sinner, editions: ["2026"], sources: *stats }
+  - { honour: canadian-open, recipient: sinner, editions: ["2023"], sources: *stats }
+  - { honour: cincinnati-open, recipient: sinner, editions: ["2024"], sources: *stats }
+  - { honour: shanghai-masters, recipient: sinner, editions: ["2024"], sources: *stats }
+  - { honour: paris-masters, recipient: sinner, editions: ["2025"], sources: *stats }
