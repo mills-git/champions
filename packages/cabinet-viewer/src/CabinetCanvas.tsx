@@ -120,9 +120,10 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.target instanceof HTMLInputElement) return;
-      // The dialog closes itself on Esc and traps the other keys.
+      // Holding the key down must not flicker the dialog.
+      if (isHelpKey(event) && !event.repeat) toggleHelp();
+      // The dialog closes itself on Esc, and no other key reaches the room behind it.
       if (helpOpen) return;
-      if (isHelpKey(event)) toggleHelp();
       if (event.code === KEYS.next) goTo(target + 1);
       if (event.code === KEYS.previous) goTo(target - 1);
       if (event.code === KEYS.list) setListOpen((open) => !open);

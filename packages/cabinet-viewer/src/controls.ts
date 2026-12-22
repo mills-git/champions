@@ -120,7 +120,7 @@ export const CONTROLS: readonly Control[] = [
     group: "Help",
     keys: ["?", "H"],
     join: "or",
-    action: "Show these controls",
+    action: "Show or hide these controls",
     short: "all controls",
     codes: [KEYS.help],
     device: "keyboard",
@@ -178,7 +178,7 @@ export function canvasLabel(title: string): string {
   return `${title}'s trophy cabinet. ${spoken}.`;
 }
 
-/** True for the keys that open the controls panel. */
+/** True for the keys that open and close the controls panel. */
 export function isHelpKey(event: { code: string; key: string }): boolean {
   return event.code === KEYS.help || event.key === "?";
 }
