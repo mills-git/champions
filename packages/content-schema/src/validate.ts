@@ -1,3 +1,4 @@
+import { flagCode } from "./countries";
 import type { Content, Win } from "./load";
 import type { Design, Honour } from "./schema";
 
@@ -59,6 +60,12 @@ export function validateContent(content: Content): Issue[] {
     }
   };
 
+  /** Every champion's card shows a flag, so a featured entity needs a country that has one. */
+  const checkFlag = (entity: { id: string; featured: boolean }, field: string, country: string | undefined) => {
+    if (entity.featured && !country) error(entity.id, `featured, so it needs "${field}" for its flag`);
+    else if (entity.featured && country && !flagCode(country)) error(entity.id, `no flag for "${country}"`);
+  };
+
   for (const sport of content.sports) {
     if (sport.parent && !sports.has(sport.parent)) error(sport.id, `unknown parent "${sport.parent}"`);
   }
@@ -74,6 +81,7 @@ export function validateContent(content: Content): Issue[] {
   for (const person of content.people) {
     if (!sports.has(person.sport)) error(person.id, `unknown sport "${person.sport}"`);
     checkSources(person.id, person.sources);
+    checkFlag(person, "represents", person.represents);
     for (const membership of person.memberships) {
       if (!teams.has(membership.team)) error(person.id, `unknown team "${membership.team}"`);
     }
@@ -85,6 +93,7 @@ export function validateContent(content: Content): Issue[] {
   for (const team of content.teams) {
     if (!sports.has(team.sport)) error(team.id, `unknown sport "${team.sport}"`);
     checkSources(team.id, team.sources);
+    checkFlag(team, "country", team.country);
     if (team.foundedOn && team.foundedYear) error(team.id, "give foundedOn or foundedYear, not both");
     if (team.featured && !isFullySourced(team.sources)) {
       warn(team.id, "featured team lacks a primary and an independent source");

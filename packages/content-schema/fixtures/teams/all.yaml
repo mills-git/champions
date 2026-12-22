@@ -3,6 +3,7 @@ teams:
     displayName: Fixture Club
     sport: football
     teamKind: club
+    country: Italy
     featured: true
     names:
       - { name: Fixture Town, toYear: 1959 }

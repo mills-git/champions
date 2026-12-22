@@ -6,6 +6,7 @@ people:
     sport: chess
     bornOn: 1990-11-30
     nationality: Norwegian
+    represents: Norway
     featured: true
     summary: Five-time World Chess Champion, and the reigning six-time World Rapid and nine-time World Blitz champion.
     sources:
@@ -18,6 +19,7 @@ people:
     sport: chess
     bornOn: 1963-04-13
     nationality: Russian
+    represents: Russia
     retired: true
     featured: true
     summary: World Champion from 1985 to 2000, and ranked world No. 1 for a record 255 months.

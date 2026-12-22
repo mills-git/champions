@@ -5,6 +5,7 @@ people:
     sport: football
     bornOn: 1985-02-05
     nationality: Portuguese
+    represents: Portugal
     position: Forward
     featured: true
     summary: Five Ballons d'Or and 35 senior trophies across England, Spain, Italy, Saudi Arabia and Portugal.
@@ -25,6 +26,7 @@ people:
     sport: football
     bornOn: 1993-07-28
     nationality: English
+    represents: England
     position: Striker
     featured: true
     summary: England's record goalscorer, who won his first league titles with Bayern Munich and the 2026 Ballon d'Or.

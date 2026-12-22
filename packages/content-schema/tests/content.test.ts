@@ -131,6 +131,13 @@ describe("validateContent", () => {
     expect(errors(content).some((e) => e.message.includes("duplicate"))).toBe(true);
   });
 
+  it("needs a country with a flag for every featured champion", () => {
+    const [first, ...rest] = fixtures.people;
+    const withCountry = (represents?: string) => ({ ...fixtures, people: [{ ...first!, represents }, ...rest] });
+    expect(errors(withCountry()).map((e) => e.message)).toEqual(['featured, so it needs "represents" for its flag']);
+    expect(errors(withCountry("Narnia")).map((e) => e.message)).toEqual(['no flag for "Narnia"']);
+  });
+
   it("warns when a fact has only one kind of source", () => {
     expect(isFullySourced([{ source: "a", role: "independent" }])).toBe(false);
     expect(

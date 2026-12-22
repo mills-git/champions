@@ -5,6 +5,7 @@ people:
     sport: basketball
     bornOn: 1963-02-17
     nationality: American
+    represents: United States
     position: Shooting guard, small forward
     retired: true
     featured: true
@@ -24,6 +25,7 @@ people:
     sport: basketball
     bornOn: 1984-12-30
     nationality: American
+    represents: United States
     position: Small forward, power forward
     featured: true
     summary: Four-time NBA champion with three different teams, and three-time Olympic champion. Joined the Philadelphia 76ers in 2026.

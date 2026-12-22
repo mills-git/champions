@@ -7,6 +7,7 @@ people:
     sport: tennis
     bornOn: 1981-08-08
     nationality: Swiss
+    represents: Switzerland
     position: Right-handed, one-handed backhand
     retired: true
     featured: true
@@ -20,6 +21,7 @@ people:
     sport: tennis
     bornOn: 1987-05-22
     nationality: Serbian
+    represents: Serbia
     position: Right-handed, two-handed backhand
     featured: true
     summary: Record holder with 24 Grand Slam singles titles and 40 Masters 1000 titles, and Olympic champion in 2024.
@@ -32,6 +34,7 @@ people:
     sport: tennis
     bornOn: 2003-05-05
     nationality: Spanish
+    represents: Spain
     position: Right-handed, two-handed backhand
     featured: true
     summary: Winner of 7 Grand Slam singles titles and 9 Masters 1000 titles, a former world No. 1 and Olympic silver medallist in 2024.
@@ -44,6 +47,7 @@ people:
     sport: tennis
     bornOn: 2001-08-16
     nationality: Italian
+    represents: Italy
     position: Right-handed, two-handed backhand
     featured: true
     summary: Winner of 5 Grand Slam singles titles and 10 Masters 1000 titles, a former world No. 1 who led Italy to the Davis Cup in 2023 and 2024.

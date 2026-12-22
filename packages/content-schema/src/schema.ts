@@ -80,6 +80,8 @@ export const personSchema = z.strictObject({
   bornOn: isoDate,
   diedOn: isoDate.optional(),
   nationality: z.string().min(1),
+  /** The country they compete for, which can differ from their nationality. */
+  represents: z.string().optional(),
   position: z.string().optional(),
   retired: z.boolean().default(false),
   featured: z.boolean().default(false),

@@ -1,5 +1,11 @@
 import { and, asc, desc, eq, inArray, isNull, or, sql } from "drizzle-orm";
-import { countsTowardTotal, honourNameAt, resolveHonourFamily } from "@champions/content-schema";
+import {
+  countsTowardTotal,
+  flagCode,
+  type FlagCode,
+  honourNameAt,
+  resolveHonourFamily,
+} from "@champions/content-schema";
 import { getEditionTrophy } from "./cabinet";
 import type { Db } from "./client";
 import * as t from "./schema";
@@ -125,20 +131,30 @@ export async function getFeaturedEntities(db: Db) {
       displayName: t.entity.displayName,
       sportId: t.sport.id,
       sportName: t.sport.name,
+      /** The country a player represents, or a team is from. */
+      country: sql<string | null>`coalesce(${t.person.represents}, ${t.team.country})`,
     })
     .from(t.entity)
     .innerJoin(t.sport, eq(t.sport.id, t.entity.sportId))
+    .leftJoin(t.person, eq(t.person.entityId, t.entity.id))
+    .leftJoin(t.team, eq(t.team.entityId, t.entity.id))
     .where(and(eq(t.entity.isFeatured, true), isNull(t.entity.removedAt)))
     .orderBy(asc(t.entity.displayName));
 }
 
-export type ChampionSummary = Awaited<ReturnType<typeof getFeaturedEntities>>[number] & {
+export type ChampionSummary = Omit<Awaited<ReturnType<typeof getFeaturedEntities>>[number], "country"> & {
+  country: { name: string; code: FlagCode } | null;
   total: number;
   /** Their biggest major honours, such as "15 UEFA Champions League". */
   highlights: { name: string; count: number }[];
 };
 
 const HIGHLIGHTS = 2;
+
+function withFlag(country: string | null): ChampionSummary["country"] {
+  const code = country ? flagCode(country) : undefined;
+  return country && code ? { name: country, code } : null;
+}
 
 /**
  * Every featured champion with their total and headline honours, in two queries rather than one
@@ -189,6 +205,7 @@ export async function getChampionSummaries(db: Db): Promise<ChampionSummary[]> {
     const honours = groupHonours([...(rowsByEntity.get(entity.id)?.values() ?? [])], meta);
     return {
       ...entity,
+      country: withFlag(entity.country),
       total: honours.reduce((sum, group) => sum + group.count, 0),
       highlights: honours
         .filter((group) => group.count > 0)

@@ -57,6 +57,13 @@
       "when": 1797865447033,
       "tag": "0007_slimy_triathlon",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797939296584,
+      "tag": "0008_hard_midnight",
+      "breakpoints": true
     }
   ]
 }

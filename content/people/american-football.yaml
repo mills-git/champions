@@ -5,6 +5,7 @@ people:
     sport: american-football
     bornOn: 1977-08-03
     nationality: American
+    represents: United States
     position: Quarterback
     retired: true
     featured: true
@@ -22,6 +23,7 @@ people:
     sport: american-football
     bornOn: 1962-10-13
     nationality: American
+    represents: United States
     position: Wide receiver
     retired: true
     featured: true

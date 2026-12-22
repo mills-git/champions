@@ -6,6 +6,7 @@ people:
     sport: football
     bornOn: 1990-01-01
     nationality: Fictional
+    represents: England
     featured: true
     memberships:
       - { team: fixture-club, fromYear: 2010, toYear: 2015 }
@@ -13,7 +14,7 @@ people:
     sources: &sources
       - { source: fixture-primary, role: primary }
       - { source: fixture-independent, role: independent }
-  - { id: fixture-golfer, displayName: Gil Golfer, fullName: Gil Fixture Golfer, sport: golf, bornOn: 1985-01-01, nationality: Fictional, featured: true, sources: *sources }
+  - { id: fixture-golfer, displayName: Gil Golfer, fullName: Gil Fixture Golfer, sport: golf, bornOn: 1985-01-01, nationality: Fictional, represents: Spain, featured: true, sources: *sources }
   - id: fixture-quarterback
     displayName: Quinn Quarterback
     fullName: Quinn Fixture Quarterback

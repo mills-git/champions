@@ -66,6 +66,7 @@ export const person = pgTable("person", {
   bornOn: date().notNull(),
   diedOn: date(),
   nationality: text().notNull(),
+  represents: text(),
   position: text(),
   retired: boolean().notNull().default(false),
 });

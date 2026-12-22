@@ -287,6 +287,13 @@ describe("getChampionSummaries", () => {
     expect(club?.highlights).toHaveLength(2);
   });
 
+  it("flags the country a player represents, or a team is from", async () => {
+    const summaries = await getChampionSummaries(handle.db);
+    const flag = (id: string) => summaries.find((s) => s.id === id)?.country;
+    expect(flag("fixture-transfer")).toEqual({ name: "England", code: "gb-eng" });
+    expect(flag("fixture-club")).toEqual({ name: "Italy", code: "it" });
+  });
+
   it("counts team wins for players who shared in them", async () => {
     const player = (await getChampionSummaries(handle.db)).find((s) => s.id === "fixture-transfer");
     expect(player?.total).toBe(3);

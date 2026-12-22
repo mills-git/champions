@@ -11,6 +11,7 @@ import {
   type CalendarDay,
   type ChampionSummary,
 } from "@champions/db";
+import { CountryFlag } from "@/components/CountryFlag";
 import { HeroCanvasLoader, type HeroPoster } from "@/components/HeroCanvasLoader";
 import { SiteHeader } from "@/components/SiteHeader";
 import { filterChampions, parseKind } from "@/lib/champion-filter";
@@ -76,6 +77,7 @@ function ChampionCard({ champion, rank }: { champion: ChampionSummary; rank: num
     <li className={styles.card}>
       <p className={styles.cardSport}>
         <span className={styles.rank}>#{rank}</span> {champion.sportName}
+        {champion.country && <CountryFlag country={champion.country} />}
       </p>
       <h3 className={styles.cardName}>
         <Link href={profileHref(champion)} className={styles.cardLink}>

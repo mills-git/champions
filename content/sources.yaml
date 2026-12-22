@@ -112,6 +112,11 @@ sources:
     url: https://en.wikipedia.org/wiki/Rory_McIlroy
     retrievedOn: 2026-11-15
     licence: CC BY-SA 4.0
+  - id: olympics-ie-rory-mcilroy
+    publisher: Olympic Federation of Ireland
+    title: Rory McIlroy - Team Ireland
+    url: https://olympics.ie/athlete/rory-mcilroy/
+    retrievedOn: 2026-12-22
   - id: wikipedia-cristiano-ronaldo
     publisher: Wikipedia
     title: Cristiano Ronaldo (revision 1385564068)

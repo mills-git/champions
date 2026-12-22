@@ -1,0 +1,10 @@
+/* The outline keeps flags with dark or white edges visible on the card. Positioned so that it sits above
+   the card-wide link and its tooltip shows. */
+.flag {
+  position: relative;
+  z-index: 1;
+  margin-left: 8px;
+  border: 1px solid var(--line);
+  vertical-align: -2px;
+  box-sizing: content-box;
+}

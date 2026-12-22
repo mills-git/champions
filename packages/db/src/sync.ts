@@ -186,6 +186,7 @@ export async function syncContent(
         bornOn: p.bornOn,
         diedOn: p.diedOn ?? null,
         nationality: p.nationality,
+        represents: p.represents ?? null,
         position: p.position ?? null,
         retired: p.retired,
       })),
