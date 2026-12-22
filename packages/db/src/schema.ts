@@ -324,6 +324,10 @@ export const entityImage = pgTable(
       .notNull()
       .references(() => asset.id),
     role: text().notNull(),
+    alt: text().notNull(),
+    sourceUrl: text().notNull(),
+    licenceUrl: text().notNull(),
+    focus: text().notNull(),
   },
   (t) => [primaryKey({ columns: [t.entityId, t.assetId] })],
 );

@@ -119,6 +119,13 @@ describe("getEntityProfile", () => {
     expect(await getEntityProfile(handle.db, "does-not-exist", "team")).toBeNull();
   });
 
+  it("flags the country on a profile", async () => {
+    const player = await getEntityProfile(handle.db, "fixture-transfer", "person");
+    const club = await getEntityProfile(handle.db, "fixture-club", "team");
+    expect(player?.country).toEqual({ name: "England", code: "gb-eng" });
+    expect(club?.country).toEqual({ name: "Italy", code: "it" });
+  });
+
   it("merges a renamed league into one row and keeps period names", async () => {
     const club = await getEntityProfile(handle.db, "fixture-club", "team");
     const league = club?.honours.find((h) => h.honourId === "fixture-premier-league");
@@ -377,5 +384,33 @@ describe("getEditionPage trophy", () => {
     const page = await getEditionPage(handle.db, "fixture-award", "2016");
     expect(page?.trophy).toBeNull();
     expect((await getEditionPage(handle.db, "fixture-award", "2014"))?.trophy).not.toBeNull();
+  });
+});
+
+/** Last, because syncing without the models used above retires them. */
+describe("portraits", () => {
+  it("shows a player's photo with its credit until it is taken down", async () => {
+    const photo = {
+      person: "fixture-transfer",
+      file: "portraits/fixture.jpg",
+      sha256: "d".repeat(64),
+      status: "draft" as const,
+      alt: "Fixture photo",
+      author: "Fixture Author",
+      licence: "CC BY 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Fixture.jpg",
+      focus: "50% 50%",
+    };
+    const portrait = async () => {
+      const player = await getEntityProfile(handle.db, "fixture-transfer", "person");
+      return player?.kind === "person" ? player.portrait : undefined;
+    };
+
+    await syncContent(handle.db, { ...fixtures, portraits: [photo] });
+    expect(await portrait()).toMatchObject({ file: photo.file, author: photo.author, licence: photo.licence });
+    await syncContent(handle.db, { ...fixtures, portraits: [{ ...photo, status: "takedown" }] });
+    expect(await portrait()).toBeNull();
+    await syncContent(handle.db, fixtures);
   });
 });

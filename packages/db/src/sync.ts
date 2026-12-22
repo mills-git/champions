@@ -93,6 +93,7 @@ export async function syncContent(
   { now = new Date(), quiet = false }: SyncOptions = {},
 ): Promise<SyncResult> {
   const { sports, sources, honours, people, teams, wins, assets } = content;
+  const portraits = content.portraits.map((p) => ({ ...p, assetId: `portrait-${p.person}-${p.sha256.slice(0, 12)}` }));
 
   const entities = [
     ...people.map((p) => ({
@@ -314,18 +315,12 @@ export async function syncContent(
       ),
     ]);
 
-    // Old versions stay on record as retired, so a model's history is never lost.
+    // Old versions stay on record as retired, so a model's or photo's history is never lost.
+    const assetIds = [...assets.map((a) => a.id), ...portraits.map((p) => p.assetId)];
     await tx
       .update(t.asset)
       .set({ status: "retired" })
-      .where(
-        assets.length > 0
-          ? notInArray(
-              t.asset.id,
-              assets.map((a) => a.id),
-            )
-          : undefined,
-      );
+      .where(assetIds.length > 0 ? notInArray(t.asset.id, assetIds) : undefined);
     await upsert(
       tx,
       t.asset,
@@ -353,6 +348,37 @@ export async function syncContent(
         licence: a.rights.licence,
         attribution: a.rights.attribution ?? null,
         commercialOk: a.rights.commercialOk,
+      })),
+    );
+    await upsert(
+      tx,
+      t.asset,
+      portraits.map((p) => ({ id: p.assetId, storageKey: p.file, sha256: p.sha256, status: p.status })),
+    );
+    await upsert(
+      tx,
+      t.assetRights,
+      portraits.map((p) => ({
+        assetId: p.assetId,
+        origin: "licensed",
+        tool: "Wikimedia Commons",
+        licence: p.licence,
+        attribution: p.author,
+        commercialOk: true,
+      })),
+    );
+    await tx.delete(t.entityImage);
+    await insertAll(
+      tx,
+      t.entityImage,
+      portraits.map((p) => ({
+        entityId: p.person,
+        assetId: p.assetId,
+        role: "portrait",
+        alt: p.alt,
+        sourceUrl: p.sourceUrl,
+        licenceUrl: p.licenceUrl,
+        focus: p.focus,
       })),
     );
     await tx.delete(t.designAsset);

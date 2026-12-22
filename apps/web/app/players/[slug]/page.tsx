@@ -47,6 +47,9 @@ export default async function PlayerPage({ params }: Params) {
       entityId={slug}
       name={profile.displayName}
       sport={profile.sportName}
+      country={profile.country}
+      hero
+      portrait={profile.portrait}
       summary={profile.summary}
       total={profile.total}
       honours={profile.honours}

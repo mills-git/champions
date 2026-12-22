@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNull, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, notInArray, or, sql } from "drizzle-orm";
 import {
   countsTowardTotal,
   flagCode,
@@ -215,6 +215,27 @@ export async function getChampionSummaries(db: Db): Promise<ChampionSummary[]> {
   });
 }
 
+/** A player's photo with its credit, unless it has been retired or taken down. */
+async function getPortrait(db: Db, id: string) {
+  const [portrait] = await db
+    .select({
+      file: t.asset.storageKey,
+      alt: t.entityImage.alt,
+      focus: t.entityImage.focus,
+      author: t.assetRights.attribution,
+      licence: t.assetRights.licence,
+      licenceUrl: t.entityImage.licenceUrl,
+      sourceUrl: t.entityImage.sourceUrl,
+    })
+    .from(t.entityImage)
+    .innerJoin(t.asset, eq(t.asset.id, t.entityImage.assetId))
+    .innerJoin(t.assetRights, eq(t.assetRights.assetId, t.asset.id))
+    .where(and(eq(t.entityImage.entityId, id), notInArray(t.asset.status, ["retired", "takedown"])));
+  return portrait ?? null;
+}
+
+export type Portrait = NonNullable<Awaited<ReturnType<typeof getPortrait>>>;
+
 export async function getEntityProfile(db: Db, id: string, kind: "person" | "team") {
   const [base] = await db
     .select({
@@ -298,7 +319,17 @@ export async function getEntityProfile(db: Db, id: string, kind: "person" | "tea
       .innerJoin(t.entity, eq(t.entity.id, t.membership.teamId))
       .where(eq(t.membership.personId, id))
       .orderBy(asc(t.membership.fromYear));
-    return { ...base, kind: "person" as const, person: person!, memberships, honours, total, sources: sourceRows };
+    return {
+      ...base,
+      kind: "person" as const,
+      country: withFlag(person!.represents),
+      portrait: await getPortrait(db, id),
+      person: person!,
+      memberships,
+      honours,
+      total,
+      sources: sourceRows,
+    };
   }
 
   const [team] = await db.select().from(t.team).where(eq(t.team.entityId, id));
@@ -307,7 +338,16 @@ export async function getEntityProfile(db: Db, id: string, kind: "person" | "tea
     .from(t.teamManagerPeriod)
     .where(eq(t.teamManagerPeriod.teamId, id))
     .orderBy(desc(t.teamManagerPeriod.fromYear));
-  return { ...base, kind: "team" as const, team: team!, managers, honours, total, sources: sourceRows };
+  return {
+    ...base,
+    kind: "team" as const,
+    country: withFlag(team!.country),
+    team: team!,
+    managers,
+    honours,
+    total,
+    sources: sourceRows,
+  };
 }
 
 export type EditionWinner = {

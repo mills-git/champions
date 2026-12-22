@@ -1,9 +1,11 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { countsTowardTotal, honourNameAt, resolveHonourFamily } from "../src/honours";
 import { applyEditionDates, editionYear, expandEditionDates, expandWins, loadContent } from "../src/load";
-import { highlightSchema, type WinGroup } from "../src/schema";
+import { highlightSchema, portraitSchema, type WinGroup } from "../src/schema";
 import { designFor, isFullySourced, validateContent } from "../src/validate";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -459,5 +461,20 @@ describe("highlights", () => {
   it("has every real video on an edition someone won", () => {
     expect(real.highlights.length).toBeGreaterThan(0);
     expect(errors(real)).toEqual([]);
+  });
+});
+
+describe("portraits", () => {
+  const { portraits } = real;
+
+  it("has the recorded image for every entry", () => {
+    for (const portrait of portraits) {
+      const image = readFileSync(resolve(here, "../../../apps/web/public", portrait.file));
+      expect(createHash("sha256").update(image).digest("hex"), portrait.person).toBe(portrait.sha256);
+    }
+  });
+
+  it("refuses a licence that limits reuse", () => {
+    expect(portraitSchema.safeParse({ ...portraits[0], licence: "CC BY-NC 2.0" }).success).toBe(false);
   });
 });

@@ -109,6 +109,11 @@ export function validateContent(content: Content): Issue[] {
     }
   }
 
+  for (const id of duplicates(content.portraits.map((p) => p.person))) error(id, "has two portraits");
+  for (const portrait of content.portraits) {
+    if (!people.has(portrait.person)) error(portrait.person, "portrait of an unknown person");
+  }
+
   const editionsWon = new Map<string, Win[]>();
   for (const win of content.wins) editionsWon.set(win.editionId, [...(editionsWon.get(win.editionId) ?? []), win]);
   for (const id of duplicates(content.editionDates.map((d) => d.editionId))) error(id, "edition dated twice");

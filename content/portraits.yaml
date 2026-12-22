@@ -1,0 +1,12 @@
+# Photos of players, from Wikimedia Commons only. Check the licence on the file's Commons page
+# before adding one, and record who to credit. The image itself is in apps/web/public.
+portraits:
+  - person: djokovic
+    file: portraits/djokovic.41fc7a07271a.jpg
+    sha256: 41fc7a07271aa6a1a9f413c186db986077121ae2573d510ffbc002f2eee2da29
+    alt: Novak Djokovic on his knees on the grass after winning his 2011 Wimbledon semi-final
+    author: Carine06
+    licence: CC BY-SA 2.0
+    licenceUrl: https://creativecommons.org/licenses/by-sa/2.0
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Wimbledon_2011_semifinal_win_celebration.jpg
+    focus: "50% 65%"

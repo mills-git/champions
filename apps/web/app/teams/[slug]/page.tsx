@@ -33,6 +33,7 @@ export default async function TeamPage({ params }: Params) {
       entityId={slug}
       name={profile.displayName}
       sport={profile.sportName}
+      country={profile.country}
       summary={profile.summary}
       total={profile.total}
       honours={profile.honours}

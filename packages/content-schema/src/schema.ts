@@ -178,6 +178,28 @@ export const trophyAssetSchema = z.strictObject({
   }),
 });
 
+/** A player's photo and the credit its licence asks for. Only free licences that allow reuse. */
+export const portraitSchema = z.strictObject({
+  person: slug,
+  /** The path under apps/web/public. */
+  file: z.string().regex(/^portraits\/[\w.-]+\.(jpg|webp)$/),
+  sha256: z.string().length(64),
+  status: z.enum(["draft", "approved", "retired", "takedown"]).default("draft"),
+  alt: z.string().min(1),
+  author: z.string().min(1),
+  licence: z.string().regex(/^(CC0|Public domain|CC BY(-SA)? [234]\.0)$/, "needs a licence that allows reuse"),
+  licenceUrl: z.url(),
+  sourceUrl: z.url({ hostname: /^commons\.wikimedia\.org$/ }),
+  /** The part to keep in view when the photo is cropped, as a CSS object-position. */
+  focus: z
+    .string()
+    .regex(/^\d{1,3}% \d{1,3}%$/)
+    .default("50% 50%"),
+});
+export type Portrait = z.output<typeof portraitSchema>;
+
+export const portraitsFileSchema = z.strictObject({ portraits: z.array(portraitSchema) });
+
 /**
  * The day each edition of an honour was decided: the final, the last round, the ceremony.
  * Kept apart from wins because one edition can appear in several files (a club's and a

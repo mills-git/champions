@@ -8,6 +8,7 @@ import {
   highlightsFileSchema,
   honoursFileSchema,
   peopleFileSchema,
+  portraitsFileSchema,
   sourcesFileSchema,
   sportsFileSchema,
   teamsFileSchema,
@@ -17,6 +18,7 @@ import {
   type Highlight,
   type Honour,
   type Person,
+  type Portrait,
   type Source,
   type Sport,
   type Team,
@@ -65,6 +67,7 @@ export type Content = {
   editionDates: EditionDate[];
   highlights: (Highlight & { editionId: string })[];
   assets: TrophyAsset[];
+  portraits: Portrait[];
 };
 
 /** "2004-05" finished in 2005, "1999-00" in 2000, and "2009" in 2009. */
@@ -194,5 +197,6 @@ export function loadContent(root: string): Content {
       .flatMap((f) => f.highlights)
       .map((h) => ({ ...h, editionId: editionId(h.honour, h.label) })),
     assets: readAll(root, "assets", assetsFileSchema).flatMap((f) => f.assets),
+    portraits: readAll(root, "portraits.yaml", portraitsFileSchema).flatMap((f) => f.portraits),
   };
 }
