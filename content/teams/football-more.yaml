@@ -115,6 +115,9 @@ teams:
   # Context teams give a player's wins somewhere to belong, without a profile of their own.
   - { id: sporting-cp, displayName: Sporting CP, sport: football, teamKind: club, country: Portugal, city: Lisbon }
   - { id: juventus, displayName: Juventus, sport: football, teamKind: club, country: Italy, city: Turin }
+  - { id: ac-milan, displayName: AC Milan, sport: football, teamKind: club, country: Italy, city: Milan }
+  - { id: inter-milan, displayName: Inter Milan, sport: football, teamKind: club, country: Italy, city: Milan }
+  - { id: porto, displayName: Porto, sport: football, teamKind: club, country: Portugal, city: Porto }
   - { id: al-nassr, displayName: Al-Nassr, sport: football, teamKind: club, country: Saudi Arabia, city: Riyadh }
   - { id: portugal, displayName: Portugal, sport: football, teamKind: national, country: Portugal }
   - { id: leyton-orient, displayName: Leyton Orient, sport: football, teamKind: club, country: England, city: London }

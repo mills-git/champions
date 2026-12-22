@@ -1,0 +1,14 @@
+# Only the Champions League titles, so those editions have a winner. The club has no profile.
+wins:
+  - honour: european-cup
+    recipient: ac-milan
+    editions: [2002-03]
+    sources:
+      - { source: uefa-champions-league-2002-03, role: primary, locator: Season winners }
+      - { source: wikipedia-european-cup-finals, role: independent, locator: "Infobox of \"2003 UEFA Champions League final\"" }
+  - honour: european-cup
+    recipient: ac-milan
+    editions: [2006-07]
+    sources:
+      - { source: uefa-champions-league-2006-07, role: primary, locator: Season winners }
+      - { source: wikipedia-european-cup-finals, role: independent, locator: "Infobox of \"2007 UEFA Champions League final\"" }

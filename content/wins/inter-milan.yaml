@@ -1,0 +1,8 @@
+# Only the Champions League titles, so those editions have a winner. The club has no profile.
+wins:
+  - honour: european-cup
+    recipient: inter-milan
+    editions: [2009-10]
+    sources:
+      - { source: uefa-champions-league-2009-10, role: primary, locator: Season winners }
+      - { source: wikipedia-european-cup-finals, role: independent, locator: "Infobox of \"2010 UEFA Champions League final\"" }

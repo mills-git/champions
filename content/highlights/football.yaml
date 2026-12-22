@@ -3,10 +3,140 @@
 # check the video plays in the embed. Label matches the wins files.
 highlights:
   - honour: european-cup
+    label: 1999-00
+    youtubeId: cHd2EztCN_w
+    title: "LA OCTAVA | Real Madrid 3-0 Valencia | Champions League 1999/2000"
+    channel: Real Madrid
+  - honour: european-cup
+    label: 2000-01
+    youtubeId: u7-REMNYjIw
+    title: "FC Bayern - Champions League Final vs. Valencia | 2001"
+    channel: FC Bayern München
+  - honour: european-cup
+    label: 2001-02
+    youtubeId: 7bXAZfRTZQk
+    title: "Champions League final 2002 | Bayer Leverkusen 1-2 Real Madrid"
+    channel: Real Madrid
+  - honour: european-cup
+    label: 2002-03
+    youtubeId: rAR3FAwjjJ4
+    title: "Juve v AC Milan #championsleague Penalty Shoot-Out | Dida & Serginho commentators"
+    channel: AC Milan
+  - honour: european-cup
+    label: 2003-04
+    youtubeId: mepGOd5ARoI
+    title: "\"We've won everything\" - Jose Mourinho after winning the Champions League with Porto"
+    channel: Sky Sports Retro
+  - honour: european-cup
     label: 2004-05
     youtubeId: 3ojXHf293M8
     title: "ISTANBUL 05: Liverpool 3-3 Milan | Highlights of the greatest ever final"
     channel: Liverpool FC
+  - honour: european-cup
+    label: 2005-06
+    youtubeId: VsdMmDwCY10
+    title: "🏆 CHAMPIONS LEAGUE FINAL 2006 | BARÇA 2-1 ARSENAL | HIGHLIGHTS"
+    channel: FC Barcelona
+  - honour: european-cup
+    label: 2006-07
+    youtubeId: 5EhQgo2ROqo
+    title: "Champions League 2007: That night in Athens"
+    channel: AC Milan
+  - honour: european-cup
+    label: 2007-08
+    youtubeId: zzphIDv4vmI
+    title: "All-English Drama In Moscow 😲 | Man Utd v Chelsea (1-1 + pens) | 2008 UCL Final Extended Highlights"
+    channel: TNT Sports Football
+  - honour: european-cup
+    label: 2008-09
+    youtubeId: iVSbEVjD8E4
+    title: "BARÇA 2-0 UNITED | Champions League Final 2008/09"
+    channel: FC Barcelona
+  - honour: european-cup
+    label: 2009-10
+    youtubeId: 7ObP3rOUUNU
+    title: "BAYERN MUNICH 0-2 INTER | BACK TO MILANO WITH THE CHAMPIONS LEAGUE | OPEN ACCESS TIMELESS EDITION"
+    channel: Inter
+  - honour: european-cup
+    label: 2010-11
+    youtubeId: fCG5pBNuSbY
+    title: "OFFICIAL HIGHLIGHTS! FC Barcelona 3-1 Manchester United (Champions Final 2011)"
+    channel: FC Barcelona
+  - honour: european-cup
+    label: 2011-12
+    youtubeId: h-eXJpTftvM
+    title: "Bayern 1-1 Chelsea (2012), Final | Iconic Champions League matches"
+    channel: TNT Sports Football
+  - honour: european-cup
+    label: 2012-13
+    youtubeId: fBWzLM2pIDo
+    title: "Borussia Dortmund 1-2 Bayern Munich (2013) | UEFA Champions League Final Classic Highlights"
+    channel: TNT Sports Football
+  - honour: european-cup
+    label: 2013-14
+    youtubeId: 8bPwRcmHqxQ
+    title: "Every Champions League goal 2013/14 | La Décima, Ramos in the 93rd minute & 17 Cristiano strikes!"
+    channel: Real Madrid
+  - honour: european-cup
+    label: 2014-15
+    youtubeId: 1mVu7AzvCDo
+    title: "Champions Final 2015 I Highlights: Juventus FC - FC Barcelona (1-3)"
+    channel: FC Barcelona
+  - honour: european-cup
+    label: 2015-16
+    youtubeId: 8oJXv7O1zYQ
+    title: "Real Madrid 1-1 Atlético Madrid (5-3 pens) (2016) | UEFA Champions League Final Classic Highlights"
+    channel: TNT Sports Football
+  - honour: european-cup
+    label: 2016-17
+    youtubeId: mPKE_dKcE0E
+    title: "Real Madrid 4-1 Juventus (2017) | UEFA Champions League Final Classic Highlights"
+    channel: TNT Sports Football
+  - honour: european-cup
+    label: 2017-18
+    youtubeId: dxo1ycpstiE
+    title: "Real Madrid 3-1 Liverpool (2018) | UEFA Champions League Final Classic Highlights"
+    channel: TNT Sports Football
+  - honour: european-cup
+    label: 2018-19
+    youtubeId: 8gh3F-pEXK0
+    title: "MADRID '19: Liverpool 2-0 Tottenham Hotspur | HIGHLIGHTS"
+    channel: Liverpool FC
+  - honour: european-cup
+    label: 2019-20
+    youtubeId: hWkz3_J3VqI
+    title: "PSG vs Bayern Munich (0-1) | UEFA Champions League final highlights"
+    channel: TNT Sports Football
+  - honour: european-cup
+    label: 2020-21
+    youtubeId: JEPYvfB_Nrw
+    title: "Man City v Chelsea (0-1) | Tuchel's Blues triumph in Porto! | Champions League Final Highlights"
+    channel: TNT Sports Football
+  - honour: european-cup
+    label: 2021-22
+    youtubeId: yVjDk9fscZk
+    title: "Liverpool v Real Madrid (0-1) | Vinicius seals European glory! | Champions League Highlights"
+    channel: TNT Sports Football
+  - honour: european-cup
+    label: 2022-23
+    youtubeId: hIS8_A5Ub34
+    title: "Man City v Inter Milan (1-0) | Pep Guardiola completes Treble! Champions League Final Highlights"
+    channel: TNT Sports Football
+  - honour: european-cup
+    label: 2023-24
+    youtubeId: Qnm176Osaho
+    title: "Kings of Europe! 🏆⚪ | Borussia Dortmund 0-2 Real Madrid | UEFA Champions League Final Highlights"
+    channel: TNT Sports Football
+  - honour: european-cup
+    label: 2024-25
+    youtubeId: ckZIdd-8Pm4
+    title: "Doue Stars As PSG Conquer Europe 🏆 | PSG 5-0 Inter | UEFA Champions League Final Highlights"
+    channel: TNT Sports Football
+  - honour: european-cup
+    label: 2025-26
+    youtubeId: _QliLmqcyh0
+    title: "BACK TO BACK CHAMPIONS! 🏆 | PSG 1-1 Arsenal (PSG win 4-3 on pens) | UEFA Champions League Highlights"
+    channel: TNT Sports Football
   - honour: premier-league
     label: 1992-93
     youtubeId: FCcOXQrTQDc

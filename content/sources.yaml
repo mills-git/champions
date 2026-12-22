@@ -201,6 +201,26 @@ sources:
     url: https://en.wikipedia.org/wiki/Paris_Saint-Germain_FC
     retrievedOn: 2026-12-22
     licence: CC BY-SA 4.0
+  - id: uefa-champions-league-2002-03
+    publisher: UEFA
+    title: Season 2002/03 | UEFA Champions League
+    url: https://www.uefa.com/uefachampionsleague/history/seasons/2002/
+    retrievedOn: 2026-12-22
+  - id: uefa-champions-league-2003-04
+    publisher: UEFA
+    title: Season 2003/04 | UEFA Champions League
+    url: https://www.uefa.com/uefachampionsleague/history/seasons/2003/
+    retrievedOn: 2026-12-22
+  - id: uefa-champions-league-2006-07
+    publisher: UEFA
+    title: Season 2006/07 | UEFA Champions League
+    url: https://www.uefa.com/uefachampionsleague/history/seasons/2006/
+    retrievedOn: 2026-12-22
+  - id: uefa-champions-league-2009-10
+    publisher: UEFA
+    title: Season 2009/10 | UEFA Champions League
+    url: https://www.uefa.com/uefachampionsleague/history/seasons/2009/
+    retrievedOn: 2026-12-22
 
   # Sources for the dates in content/editions, read 2026-11-18.
   - id: wikipedia-european-cup-finals
