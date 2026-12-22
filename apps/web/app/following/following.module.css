@@ -15,6 +15,17 @@
   color: var(--gold-400);
 }
 
+.group {
+  margin-top: 32px;
+}
+
+.group h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 6vw, 32px);
+  color: var(--gold-200);
+}
+
 .follows {
   display: flex;
   flex-wrap: wrap;

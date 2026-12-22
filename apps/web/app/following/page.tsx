@@ -12,6 +12,12 @@ import styles from "./following.module.css";
 export const metadata: Metadata = { title: `Following | ${SITE_NAME}` };
 export const dynamic = "force-dynamic";
 
+/** `filter` is the home page's `?kind=` value, which says "player" where the database says "person". */
+const GROUPS = [
+  { kind: "person", filter: "player", heading: "Players" },
+  { kind: "team", filter: "team", heading: "Teams" },
+] as const;
+
 export default async function FollowingPage() {
   const user = await currentUser();
   if (!user) {
@@ -39,14 +45,30 @@ export default async function FollowingPage() {
             You aren&apos;t following anyone yet. <Link href="/#discover">Find champions to follow</Link>.
           </p>
         ) : (
-          <ul className={styles.follows}>
-            {follows.map((f) => (
-              <li key={f.entityId}>
-                <Link href={profilePath({ id: f.entityId, kind: f.kind })}>{f.displayName}</Link>
-                <UnfollowButton entityId={f.entityId} name={f.displayName} />
-              </li>
-            ))}
-          </ul>
+          GROUPS.map(({ kind, filter, heading }) => {
+            const group = follows.filter((f) => f.kind === kind);
+            const headingId = `following-${filter}`;
+            return (
+              <section key={kind} className={styles.group} aria-labelledby={headingId}>
+                <h2 id={headingId}>{heading}</h2>
+                {group.length === 0 ? (
+                  <p className={styles.empty}>
+                    You aren&apos;t following any {heading.toLowerCase()} yet.{" "}
+                    <Link href={`/?kind=${filter}#discover`}>Find {heading.toLowerCase()} to follow</Link>.
+                  </p>
+                ) : (
+                  <ul className={styles.follows}>
+                    {group.map((f) => (
+                      <li key={f.entityId}>
+                        <Link href={profilePath({ id: f.entityId, kind: f.kind })}>{f.displayName}</Link>
+                        <UnfollowButton entityId={f.entityId} name={f.displayName} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            );
+          })
         )}
       </main>
     </>
