@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import {
   moveWithCollision,
@@ -56,11 +56,17 @@ type Props = {
   input: PlayerInput;
   commands: PlayerCommands;
   onMove: (x: number, z: number) => void;
+  /** Only keys pressed inside this element walk. Left out, the whole window listens. */
+  keyTarget?: RefObject<HTMLElement | null>;
+  pointerLock?: boolean;
 };
 
-export function PlayerControls({ start, eyeHeight, radius, segments, input, commands, onMove }: Props) {
+export function PlayerControls(props: Props) {
+  const { start, eyeHeight, radius, segments, input, commands, onMove, keyTarget, pointerLock = true } = props;
   const camera = useThree((state) => state.camera);
   const canvas = useThree((state) => state.gl.domElement);
+  // Where presses arrive. With an `eventSource` set, the canvas itself ignores the mouse.
+  const surface = useThree((state) => state.events.connected as HTMLElement | undefined) ?? canvas;
   const position = useRef({ x: start.x, z: start.z });
   const yaw = useRef(start.yaw);
   const pitch = useRef(0);
@@ -96,6 +102,7 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input, comm
       if (event.pointerType !== "mouse") return;
       dragging = true;
       // Drag-look keeps working where pointer lock is refused.
+      if (!pointerLock) return;
       void Promise.resolve(canvas.requestPointerLock()).catch(() => {});
     };
     const onPointerUp = () => {
@@ -108,21 +115,26 @@ export function PlayerControls({ start, eyeHeight, radius, segments, input, comm
       input.lookY += event.movementY * (MOUSE_SENSITIVITY / TOUCH_SENSITIVITY);
     };
 
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("keyup", onKeyUp);
+    const element = keyTarget?.current;
+    const keySource = (element ?? window) as Window;
+    // A key let go after focus has moved on would never be heard, so drop them all as it leaves.
+    keySource.addEventListener("keydown", onKeyDown);
+    keySource.addEventListener("keyup", onKeyUp);
+    element?.addEventListener("focusout", onBlur);
     window.addEventListener("blur", onBlur);
     window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("pointermove", onPointerMove);
-    canvas.addEventListener("pointerdown", onPointerDown);
+    surface.addEventListener("pointerdown", onPointerDown);
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("keyup", onKeyUp);
+      keySource.removeEventListener("keydown", onKeyDown);
+      keySource.removeEventListener("keyup", onKeyUp);
+      element?.removeEventListener("focusout", onBlur);
       window.removeEventListener("blur", onBlur);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointermove", onPointerMove);
-      canvas.removeEventListener("pointerdown", onPointerDown);
+      surface.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [camera, canvas, input, keys]);
+  }, [camera, canvas, surface, input, keys, keyTarget, pointerLock]);
 
   useFrame((_, delta) => {
     const seconds = Math.min(delta, MAX_FRAME_SECONDS);

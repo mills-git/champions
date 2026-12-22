@@ -4,7 +4,7 @@ import type { PlayerInput } from "./input";
 const JOYSTICK_RADIUS = 56;
 
 const knobStyle = {
-  position: "fixed",
+  position: "absolute",
   width: 56,
   height: 56,
   marginLeft: -28,
@@ -16,9 +16,9 @@ const knobStyle = {
   pointerEvents: "none",
 } as const;
 
-/** Left half of the screen is a floating joystick, right half is look. */
+/** Left half of the view is a floating joystick, right half is look. */
 export function TouchControls({ input }: { input: PlayerInput }) {
-  const stick = useRef<{ id: number; x: number; y: number } | null>(null);
+  const stick = useRef<{ id: number; x: number; y: number; left: number; top: number } | null>(null);
   const look = useRef<{ id: number; x: number; y: number } | null>(null);
   const knob = useRef<HTMLDivElement>(null);
 
@@ -32,10 +32,12 @@ export function TouchControls({ input }: { input: PlayerInput }) {
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     const { pointerId: id, clientX: x, clientY: y } = event;
     event.currentTarget.setPointerCapture(id);
-    if (x < window.innerWidth / 2) {
+    // The view may sit part way down a page, so the knob is placed within it, not on the screen.
+    const box = event.currentTarget.getBoundingClientRect();
+    if (x - box.left < box.width / 2) {
       if (stick.current) return;
-      stick.current = { id, x, y };
-      moveKnob(x, y, true);
+      stick.current = { id, x, y, left: box.left, top: box.top };
+      moveKnob(x - box.left, y - box.top, true);
     } else if (!look.current) {
       look.current = { id, x, y };
     }
@@ -50,7 +52,8 @@ export function TouchControls({ input }: { input: PlayerInput }) {
       const scale = distance > JOYSTICK_RADIUS ? JOYSTICK_RADIUS / distance : 1;
       input.strafe = (dx * scale) / JOYSTICK_RADIUS;
       input.forward = (-dy * scale) / JOYSTICK_RADIUS;
-      moveKnob(stick.current.x + dx * scale, stick.current.y + dy * scale, true);
+      const { left, top } = stick.current;
+      moveKnob(stick.current.x - left + dx * scale, stick.current.y - top + dy * scale, true);
     } else if (look.current?.id === id) {
       input.lookX += x - look.current.x;
       input.lookY += y - look.current.y;
@@ -76,7 +79,7 @@ export function TouchControls({ input }: { input: PlayerInput }) {
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
-      style={{ position: "fixed", inset: 0, zIndex: 1, touchAction: "none" }}
+      style={{ position: "absolute", inset: 0, zIndex: 1, touchAction: "none" }}
     >
       <div ref={knob} style={knobStyle} />
     </div>

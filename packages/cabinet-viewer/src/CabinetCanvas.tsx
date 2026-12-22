@@ -7,29 +7,23 @@ import {
   inspectPoseFor,
   isAtStand,
   nearestExhibit,
-  roomAt,
   standingSpot,
-  visibleRooms,
   type Layout,
 } from "@champions/cabinet-layout";
+import { CabinetScene, usePlayerRoom } from "./CabinetScene";
 import { canvasLabel, isHelpKey, KEYS } from "./controls";
 import { ControlsHelp } from "./ControlsHelp";
 import { ControlsHint } from "./ControlsHint";
-import { Exhibits } from "./Exhibits";
 import { InspectCard } from "./InspectCard";
 import { createPlayerInput } from "./input";
-import { PlayerControls, type PlayerCommands } from "./PlayerControls";
-import { RoomShells } from "./RoomShells";
+import type { PlayerCommands } from "./PlayerControls";
 import { StatsProbe } from "./StatsProbe";
-import { StudioEnvironment } from "./StudioEnvironment";
 import { readTier, TIER_BUDGETS } from "@champions/cabinet-layout";
 import { TouchControls } from "./TouchControls";
 import { TrophyList } from "./TrophyList";
 import styles from "./CabinetCanvas.module.css";
 
 const DPR_STEP = 0.25;
-const EYE_HEIGHT = 1.6;
-const PLAYER_RADIUS = 0.3;
 /** Close enough to count as standing at a stand, which allows for the portrait step back. */
 const AT_STAND = 2.2;
 
@@ -64,27 +58,12 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
   const commands = useMemo<PlayerCommands>(() => ({ teleport: null, inspect: null, paused: false }), []);
   const stats = useRef<HTMLPreElement>(null);
   const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, TIER_BUDGETS[tier].dpr));
-  const [room, setRoom] = useState(0);
-  const roomRef = useRef(0);
+  const { room, position, onMove } = usePlayerRoom(layout);
   const [target, setTarget] = useState(-1);
   const [listOpen, setListOpen] = useState(false);
   const [inspecting, setInspecting] = useState(false);
   // New visitors get the controls up front; after that it is a button away.
   const [helpOpen, setHelpOpen] = useState(() => !helpSeen());
-  const position = useRef({ x: layout.spawn.x, z: layout.spawn.z });
-
-  const onMove = useCallback(
-    (x: number, z: number) => {
-      position.current = { x, z };
-      const next = roomAt(layout, z);
-      if (next !== roomRef.current) {
-        roomRef.current = next;
-        setRoom(next);
-      }
-    },
-    [layout],
-  );
-
   const goTo = useCallback(
     (index: number) => {
       const count = layout.exhibits.length;
@@ -170,21 +149,8 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
         camera={{ fov: 70, near: 0.05, far: 60 }}
         aria-label={canvasLabel(title)}
       >
-        <color attach="background" args={["#030714"]} />
         <PerformanceMonitor onDecline={() => setDpr((value) => Math.max(1, value - DPR_STEP))} />
-        <StudioEnvironment />
-        <ambientLight intensity={0.35} color="#8ea6e8" />
-        <RoomShells layout={layout} rooms={visibleRooms(layout, room, tier).shells} />
-        <Exhibits layout={layout} current={room} tier={tier} />
-        <PlayerControls
-          start={layout.spawn}
-          eyeHeight={EYE_HEIGHT}
-          radius={PLAYER_RADIUS}
-          segments={layout.segments}
-          input={input}
-          commands={commands}
-          onMove={onMove}
-        />
+        <CabinetScene layout={layout} room={room} tier={tier} input={input} commands={commands} onMove={onMove} />
         {showStats && <StatsProbe tier={tier} output={stats} />}
       </Canvas>
 

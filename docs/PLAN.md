@@ -122,7 +122,7 @@ Federer has about 103 titles and Real Madrid has well over 100 trophies, so room
 - **Lighting:** lightmaps are baked per kit module. Gold relies on a high-contrast studio environment map and baked contact shadows, with no realtime shadows or transmission glass.
 - **Controls:** Pointer Lock and WASD on desktop, with a drag-look fallback. Left joystick and right-side look on touch. A "next trophy" teleport for keyboard users. No head bob.
 - **Fallback:** the honours list is canonical HTML on every profile, and 3D is an enhancement.
-- **Bundles:** three.js loads only on `/cabinet/[slug]`, and profiles show a prerendered poster. On the homepage an AVIF poster is the LCP element, the canvas loads after idle on capable devices, and low-tier devices get video.
+- **Bundles:** three.js loads on the cabinet pages, and on a profile only when the visitor asks to look inside; until then profiles show still pictures. On the homepage an AVIF poster is the LCP element, the canvas loads after idle on capable devices, and low-tier devices get video.
 
 Starting budgets, to be tuned in Phase 0:
 

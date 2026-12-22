@@ -1,0 +1,82 @@
+.peek {
+  color: #f3efe3;
+}
+
+.surface {
+  position: relative;
+  /* Never the whole screen, so there is always page to scroll by on a phone. */
+  height: min(70vh, 460px);
+  overflow: hidden;
+  border-radius: 8px;
+  background: #030714;
+  user-select: none;
+}
+
+.surface:focus-visible {
+  outline: 3px solid #e8b84a;
+  outline-offset: 2px;
+}
+
+.hint,
+.stats {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  background: rgba(5, 11, 28, 0.75);
+  pointer-events: none;
+}
+
+.hint {
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.stats {
+  bottom: 8px;
+  left: 8px;
+  padding: 6px 8px;
+  font:
+    12px/1.4 ui-monospace,
+    monospace;
+}
+
+.caption {
+  margin: 10px 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.buttons button,
+.buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #e8b84a;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.buttons button:focus-visible,
+.buttons a:focus-visible {
+  outline: 3px solid #e8b84a;
+  outline-offset: 2px;
+}

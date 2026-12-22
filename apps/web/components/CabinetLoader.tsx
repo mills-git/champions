@@ -10,7 +10,7 @@ const CabinetCanvas = dynamic(() => import("@champions/cabinet-viewer").then((m)
   loading: () => <p style={{ padding: 24 }}>Opening the cabinet…</p>,
 });
 
-function hasWebGl() {
+export function hasWebGl() {
   try {
     return !!document.createElement("canvas").getContext("webgl2");
   } catch {
