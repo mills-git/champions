@@ -1,9 +1,9 @@
 import type { PlacedExhibit } from "@champions/cabinet-layout";
 import styles from "./InspectCard.module.css";
 
-type Props = { exhibit: PlacedExhibit; onClose: () => void };
+type Props = { exhibit: PlacedExhibit; touch: boolean; onClose: () => void };
 
-export function InspectCard({ exhibit, onClose }: Props) {
+export function InspectCard({ exhibit, touch, onClose }: Props) {
   return (
     <aside className={styles.card} aria-label={`${exhibit.honourName} details`}>
       <h2>{exhibit.honourName}</h2>
@@ -17,7 +17,7 @@ export function InspectCard({ exhibit, onClose }: Props) {
         ))}
       </ul>
       <button type="button" onClick={onClose}>
-        Back to the cabinet (Esc)
+        Back to the cabinet{!touch && " (Esc)"}
       </button>
     </aside>
   );

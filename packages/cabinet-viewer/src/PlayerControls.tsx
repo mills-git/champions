@@ -102,7 +102,8 @@ export function PlayerControls(props: Props) {
       if (event.pointerType !== "mouse") return;
       dragging = true;
       // Drag-look keeps working where pointer lock is refused.
-      if (!pointerLock) return;
+      /** A close-up keeps the pointer free, so one Esc leaves it. */
+      if (!pointerLock || commands.inspect) return;
       void Promise.resolve(canvas.requestPointerLock()).catch(() => {});
     };
     const onPointerUp = () => {
@@ -134,7 +135,7 @@ export function PlayerControls(props: Props) {
       window.removeEventListener("pointermove", onPointerMove);
       surface.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [camera, canvas, surface, input, keys, keyTarget, pointerLock]);
+  }, [camera, canvas, surface, input, commands, keys, keyTarget, pointerLock]);
 
   useFrame((_, delta) => {
     const seconds = Math.min(delta, MAX_FRAME_SECONDS);

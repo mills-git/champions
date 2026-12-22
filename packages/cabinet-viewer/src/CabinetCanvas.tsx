@@ -96,6 +96,8 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
       }
     }
     commands.inspect = inspectPoseFor(layout.exhibits[index]!);
+    /** A locked mouse makes the browser swallow the first Esc, and looking is frozen here anyway. */
+    document.exitPointerLock?.();
     setTarget(index);
     setInspecting(true);
   }, [commands, goTo, layout, target]);
@@ -202,7 +204,7 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
         }}
         onClose={() => setListOpen(false)}
       />
-      {inspecting && focused && <InspectCard exhibit={focused} onClose={stopInspecting} />}
+      {inspecting && focused && <InspectCard exhibit={focused} touch={isTouch} onClose={stopInspecting} />}
 
       {helpOpen && <ControlsHelp touch={isTouch} onClose={closeHelp} />}
 
