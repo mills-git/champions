@@ -1,0 +1,16 @@
+# Inspired original: a silver hexagon on a dark base, with a gold hexagon set in its face.
+id: ligue-1-team
+method: lathe
+height: 0.58
+material: silver
+sections:
+  - material: enamel
+    points: [[0, 0], [0.16, 0], [0.16, 0.07], [0.11, 0.08], [0.11, 0.11], [0, 0.11]]
+  - points: [[0.035, 0.11], [0.03, 0.18], [0, 0.18]]
+plates:
+  - outline: [[0, 0.16], [0.2, 0.275], [0.2, 0.505], [0, 0.62], [-0.2, 0.505], [-0.2, 0.275]]
+    thickness: 0.035
+  - material: gold
+    forward: 0.024
+    outline: [[0, 0.27], [0.104, 0.33], [0.104, 0.45], [0, 0.51], [-0.104, 0.45], [-0.104, 0.33]]
+    thickness: 0.016

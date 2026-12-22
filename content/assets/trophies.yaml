@@ -34,6 +34,23 @@ assets:
       tool: Blender headless script
       licence: Original work
       commercialOk: true
+  - id: bundesliga-team-dcdcd7227e6b
+    design: bundesliga-team
+    sha256: dcdcd7227e6b0d93c4593ec0877f0ae5df59747610ca34d6d6bf83ea55eb2f55
+    status: draft
+    lod0:
+      key: trophies/bundesliga-team.dcdcd7227e6b.lod0.glb
+      triangles: 548
+      bytes: 9032
+    lod1:
+      key: trophies/bundesliga-team.dcdcd7227e6b.lod1.glb
+      triangles: 306
+      bytes: 7148
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
   - id: chess-olympiad-team-e2334dc71477
     design: chess-olympiad-team
     sha256: e2334dc7147780babc9a3bd0efb35185e0cce58d5e4fd0d3992a98ad32e3b78d
@@ -102,6 +119,40 @@ assets:
       tool: Blender headless script
       licence: Original work
       commercialOk: true
+  - id: coupe-de-france-team-f8ec72e9bb24
+    design: coupe-de-france-team
+    sha256: f8ec72e9bb241d101955260db3e7376673cd7e121e7e82cba7121a08084aff86
+    status: draft
+    lod0:
+      key: trophies/coupe-de-france-team.f8ec72e9bb24.lod0.glb
+      triangles: 5424
+      bytes: 34824
+    lod1:
+      key: trophies/coupe-de-france-team.f8ec72e9bb24.lod1.glb
+      triangles: 916
+      bytes: 9356
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: coupe-de-la-ligue-team-c5966605b665
+    design: coupe-de-la-ligue-team
+    sha256: c5966605b6656732c2c65784b89cd39171c7b749e5c50d2346b7365825c0e9ea
+    status: draft
+    lod0:
+      key: trophies/coupe-de-la-ligue-team.c5966605b665.lod0.glb
+      triangles: 2480
+      bytes: 20072
+    lod1:
+      key: trophies/coupe-de-la-ligue-team.c5966605b665.lod1.glb
+      triangles: 684
+      bytes: 9640
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
   - id: cup-winners-cup-team-7209d4d8dda9
     design: cup-winners-cup-team
     sha256: 7209d4d8dda93717e7e694b8367fa2531d5c91a2fd24d19cf45d92b4f9f36798
@@ -131,6 +182,23 @@ assets:
       key: trophies/davis-cup-team.58d330688edb.lod1.glb
       triangles: 900
       bytes: 9800
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: dfb-pokal-team-b87b0948d980
+    design: dfb-pokal-team
+    sha256: b87b0948d98022da741cd438464da68e6ffed313ebd14b1f0f8077aad08e1df7
+    status: draft
+    lod0:
+      key: trophies/dfb-pokal-team.b87b0948d980.lod0.glb
+      triangles: 3360
+      bytes: 24476
+    lod1:
+      key: trophies/dfb-pokal-team.b87b0948d980.lod1.glb
+      triangles: 864
+      bytes: 10752
     rights:
       origin: procedural
       tool: Blender headless script
@@ -289,6 +357,74 @@ assets:
       tool: Blender headless script
       licence: Original work
       commercialOk: true
+  - id: german-championship-team-289a58c33034
+    design: german-championship-team
+    sha256: 289a58c33034aa41ef98e3498310201d5f6b53d3c08f79f4a56a150b3f44a656
+    status: draft
+    lod0:
+      key: trophies/german-championship-team.289a58c33034.lod0.glb
+      triangles: 5584
+      bytes: 36772
+    lod1:
+      key: trophies/german-championship-team.289a58c33034.lod1.glb
+      triangles: 948
+      bytes: 10052
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: german-league-cup-team-394f1b9c8a48
+    design: german-league-cup-team
+    sha256: 394f1b9c8a48dc063b657816d08e70e1141ee717d3b1f037981ca7ce5e94e221
+    status: draft
+    lod0:
+      key: trophies/german-league-cup-team.394f1b9c8a48.lod0.glb
+      triangles: 2320
+      bytes: 17344
+    lod1:
+      key: trophies/german-league-cup-team.394f1b9c8a48.lod1.glb
+      triangles: 612
+      bytes: 7756
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: german-super-cup-team-d5f3226dcafd
+    design: german-super-cup-team
+    sha256: d5f3226dcafda19af4bbfbfe5f1a2cebb179823372340ec511f37ea4c4d34ce8
+    status: draft
+    lod0:
+      key: trophies/german-super-cup-team.d5f3226dcafd.lod0.glb
+      triangles: 2720
+      bytes: 20612
+    lod1:
+      key: trophies/german-super-cup-team.d5f3226dcafd.lod1.glb
+      triangles: 720
+      bytes: 9588
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: intertoto-cup-team-3d2c00d3e37b
+    design: intertoto-cup-team
+    sha256: 3d2c00d3e37bb64f005ea236d398abc40370f78eebdf3e0f4d788a9267712f24
+    status: draft
+    lod0:
+      key: trophies/intertoto-cup-team.3d2c00d3e37b.lod0.glb
+      triangles: 4864
+      bytes: 33268
+    lod1:
+      key: trophies/intertoto-cup-team.3d2c00d3e37b.lod1.glb
+      triangles: 768
+      bytes: 8940
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
   - id: la-liga-team-33f76b440760
     design: la-liga-team
     sha256: 33f76b440760999f95b5c773126d9d4253be56a5b6882e3e0a53d42dfc648b0b
@@ -335,6 +471,40 @@ assets:
       key: trophies/leagues-cup-team.6d529a71f43e.lod1.glb
       triangles: 1032
       bytes: 9092
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: ligue-1-team-4d582cc82cee
+    design: ligue-1-team
+    sha256: 4d582cc82ceef9f12765e8a1f5da9893816498a385369f18178545ccf97490f9
+    status: draft
+    lod0:
+      key: trophies/ligue-1-team.4d582cc82cee.lod0.glb
+      triangles: 480
+      bytes: 8348
+    lod1:
+      key: trophies/ligue-1-team.4d582cc82cee.lod1.glb
+      triangles: 238
+      bytes: 6488
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: ligue-2-team-510d63714895
+    design: ligue-2-team
+    sha256: 510d637148959f20e09d5b58e4446ad6327655cd9ef135c3d7cf44891f4c6e01
+    status: draft
+    lod0:
+      key: trophies/ligue-2-team.510d63714895.lod0.glb
+      triangles: 720
+      bytes: 9676
+    lod1:
+      key: trophies/ligue-2-team.510d63714895.lod1.glb
+      triangles: 324
+      bytes: 6232
     rights:
       origin: procedural
       tool: Blender headless script
@@ -488,6 +658,23 @@ assets:
       key: trophies/supercopa-de-espana-team.9a7e05405df8.lod1.glb
       triangles: 864
       bytes: 9048
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: trophee-des-champions-team-ff338eb9be1e
+    design: trophee-des-champions-team
+    sha256: ff338eb9be1e356a19963304303db0165bb15079309b777dc3a246e9d967ff83
+    status: draft
+    lod0:
+      key: trophies/trophee-des-champions-team.ff338eb9be1e.lod0.glb
+      triangles: 476
+      bytes: 7172
+    lod1:
+      key: trophies/trophee-des-champions-team.ff338eb9be1e.lod1.glb
+      triangles: 234
+      bytes: 5316
     rights:
       origin: procedural
       tool: Blender headless script

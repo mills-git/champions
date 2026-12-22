@@ -189,6 +189,18 @@ sources:
     title: Club Honours
     url: https://www.tottenhamhotspur.com/the-club/history/club-honours/
     retrievedOn: 2026-12-21
+  - id: wikipedia-bayern-munich
+    publisher: Wikipedia
+    title: FC Bayern Munich (revision 1392843813)
+    url: https://en.wikipedia.org/wiki/FC_Bayern_Munich
+    retrievedOn: 2026-12-22
+    licence: CC BY-SA 4.0
+  - id: wikipedia-paris-saint-germain
+    publisher: Wikipedia
+    title: Paris Saint-Germain FC (revision 1392843169)
+    url: https://en.wikipedia.org/wiki/Paris_Saint-Germain_FC
+    retrievedOn: 2026-12-22
+    licence: CC BY-SA 4.0
 
   # Sources for the dates in content/editions, read 2026-11-18.
   - id: wikipedia-european-cup-finals
@@ -214,6 +226,18 @@ sources:
     title: 2024 FIFA Intercontinental Cup
     url: https://en.wikipedia.org/wiki/2024_FIFA_Intercontinental_Cup
     retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2025-fifa-intercontinental-cup-final
+    publisher: Wikipedia
+    title: 2025 FIFA Intercontinental Cup final
+    url: https://en.wikipedia.org/wiki/2025_FIFA_Intercontinental_Cup_final
+    retrievedOn: 2026-12-22
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-fifa-intercontinental-cup-final
+    publisher: Wikipedia
+    title: 2026 FIFA Intercontinental Cup final
+    url: https://en.wikipedia.org/wiki/2026_FIFA_Intercontinental_Cup_final
+    retrievedOn: 2026-12-22
     licence: CC BY-SA 4.0
   - id: wikipedia-2022-world-cup-final
     publisher: Wikipedia

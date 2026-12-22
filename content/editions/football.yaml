@@ -10,6 +10,10 @@ editions:
       1959-60: 1960-05-18
       1965-66: 1966-05-11
       1967-68: 1968-05-29
+      # The 1974 final was drawn and replayed two days later.
+      1973-74: 1974-05-17
+      1974-75: 1975-05-28
+      1975-76: 1976-05-12
       1976-77: 1977-05-25
       1977-78: 1978-05-10
       1980-81: 1981-05-27
@@ -18,6 +22,7 @@ editions:
       1997-98: 1998-05-20
       1998-99: 1999-05-26
       1999-00: 2000-05-24
+      2000-01: 2001-05-23
       2001-02: 2002-05-15
       2004-05: 2005-05-25
       2005-06: 2006-05-17
@@ -25,16 +30,20 @@ editions:
       2008-09: 2009-05-27
       2010-11: 2011-05-28
       2011-12: 2012-05-19
+      2012-13: 2013-05-25
       2013-14: 2014-05-24
       2014-15: 2015-06-06
       2015-16: 2016-05-28
       2016-17: 2017-06-03
       2017-18: 2018-05-26
       2018-19: 2019-06-01
+      2019-20: 2020-08-23
       2020-21: 2021-05-29
       2021-22: 2022-05-28
       2022-23: 2023-06-10
       2023-24: 2024-06-01
+      2024-25: 2025-05-31
+      2025-26: 2026-05-30
     sources:
       - { source: wikipedia-european-cup-finals, role: independent, locator: "Infobox date in each final's own article, such as \"2009 UEFA Champions League final\"" }
 
@@ -43,12 +52,15 @@ editions:
       "2008": 2008-12-21
       "2009": 2009-12-19
       "2011": 2011-12-18
+      "2013": 2013-12-21
       "2014": 2014-12-20
       "2015": 2015-12-20
       "2016": 2016-12-18
       "2017": 2017-12-16
       "2018": 2018-12-22
       "2019": 2019-12-21
+      # The 2020 edition was played in February 2021.
+      "2020": 2021-02-11
       # The 2021 edition was played in February 2022.
       "2021": 2022-02-12
       # The 2022 edition was played in February 2023.
@@ -62,8 +74,11 @@ editions:
     dates:
       # Two legs; the second, at the Bernabéu, decided it.
       "1960": 1960-09-04
+      # Two legs; the second, in Belo Horizonte, completed it.
+      "1976": 1976-12-21
       "1998": 1998-12-01
       "1999": 1999-11-30
+      "2001": 2001-11-27
       "2002": 2002-12-03
     sources:
       - { source: wikipedia-intercontinental-cup, role: independent, locator: "Infobox date in each year's article, such as \"1998 Intercontinental Cup\"" }
@@ -71,7 +86,11 @@ editions:
   - honour: fifa-intercontinental-cup
     dates:
       "2024": 2024-12-18
+      "2025": 2025-12-17
+      "2026": 2026-12-16
     sources:
+      - { source: wikipedia-2025-fifa-intercontinental-cup-final, role: independent, locator: Infobox date }
+      - { source: wikipedia-2026-fifa-intercontinental-cup-final, role: independent, locator: Infobox date }
       - { source: wikipedia-2024-fifa-intercontinental-cup, role: independent, locator: "Infobox: tournament dates, ending with the final" }
 
   - honour: fifa-world-cup

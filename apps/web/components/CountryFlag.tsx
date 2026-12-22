@@ -1,6 +1,8 @@
 import ar from "flag-icons/flags/4x3/ar.svg";
 import ch from "flag-icons/flags/4x3/ch.svg";
+import de from "flag-icons/flags/4x3/de.svg";
 import es from "flag-icons/flags/4x3/es.svg";
+import fr from "flag-icons/flags/4x3/fr.svg";
 import gbEng from "flag-icons/flags/4x3/gb-eng.svg";
 import ie from "flag-icons/flags/4x3/ie.svg";
 import it from "flag-icons/flags/4x3/it.svg";
@@ -18,7 +20,9 @@ type Country = NonNullable<ChampionSummary["country"]>;
 const FLAGS: Record<Country["code"], typeof ar> = {
   ar,
   ch,
+  de,
   es,
+  fr,
   "gb-eng": gbEng,
   ie,
   it,

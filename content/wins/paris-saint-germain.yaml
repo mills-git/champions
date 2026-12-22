@@ -1,0 +1,19 @@
+# Senior men's titles, as listed in the source's honours table.
+wins:
+  - honour: ligue-1
+    recipient: paris-saint-germain
+    editions: [1985-86, 1993-94, 2012-13, 2013-14, 2014-15, 2015-16, 2017-18, 2018-19, 2019-20, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26]
+    sources: &psg
+      - { source: wikipedia-paris-saint-germain, role: independent, locator: Honours }
+  - { honour: ligue-2, recipient: paris-saint-germain, editions: [1970-71], sources: *psg }
+  - honour: coupe-de-france
+    recipient: paris-saint-germain
+    editions: [1981-82, 1982-83, 1992-93, 1994-95, 1997-98, 2003-04, 2005-06, 2009-10, 2014-15, 2015-16, 2016-17, 2017-18, 2019-20, 2020-21, 2023-24, 2024-25]
+    sources: *psg
+  - { honour: coupe-de-la-ligue, recipient: paris-saint-germain, editions: [1994-95, 1997-98, 2007-08, 2013-14, 2014-15, 2015-16, 2016-17, 2017-18, 2019-20], sources: *psg }
+  - { honour: trophee-des-champions, recipient: paris-saint-germain, editions: ["1995", "1998", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2022", "2023", "2024", "2025"], sources: *psg }
+  - { honour: european-cup, recipient: paris-saint-germain, editions: [2024-25, 2025-26], sources: *psg }
+  - { honour: cup-winners-cup, recipient: paris-saint-germain, editions: [1995-96], sources: *psg }
+  - { honour: intertoto-cup, recipient: paris-saint-germain, editions: ["2001"], sources: *psg }
+  - { honour: uefa-super-cup, recipient: paris-saint-germain, editions: ["2025", "2026"], sources: *psg }
+  - { honour: fifa-intercontinental-cup, recipient: paris-saint-germain, editions: ["2025", "2026"], sources: *psg }

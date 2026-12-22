@@ -71,3 +71,53 @@ honours:
     names: [{ name: Bundesliga top scorer }]
     designs:
       - { id: bundesliga-top-scorer-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }
+
+  # The German title before the Bundesliga began counts toward it.
+  - id: german-championship
+    sport: football
+    category: team
+    tier: 1
+    names: [{ name: German championship }]
+    lineage: [{ to: bundesliga, kind: rename, countsToward: true }]
+    designs:
+      - { id: german-championship-team, name: Early league vase, recipientKind: team, objectKind: cup }
+
+  - id: german-league-cup
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: DFL-Ligapokal }]
+    designs:
+      - { id: german-league-cup-team, name: Small silver cup, recipientKind: team, objectKind: cup }
+
+  - id: coupe-de-france
+    sport: football
+    category: team
+    tier: 2
+    names: [{ name: Coupe de France }]
+    designs:
+      - { id: coupe-de-france-team, name: Silver footed cup, recipientKind: team, objectKind: cup }
+
+  - id: coupe-de-la-ligue
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Coupe de la Ligue }]
+    designs:
+      - { id: coupe-de-la-ligue-team, name: Small silver goblet, recipientKind: team, objectKind: cup }
+
+  - id: ligue-2
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: Ligue 2 }]
+    designs:
+      - { id: ligue-2-team, name: Small silver league cup, recipientKind: team, objectKind: cup }
+
+  - id: intertoto-cup
+    sport: football
+    category: team
+    tier: 3
+    names: [{ name: UEFA Intertoto Cup }]
+    designs:
+      - { id: intertoto-cup-team, name: Small silver cup, recipientKind: team, objectKind: cup }

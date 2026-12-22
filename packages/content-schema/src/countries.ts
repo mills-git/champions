@@ -2,6 +2,8 @@
 export const FLAG_CODES = {
   Argentina: "ar",
   England: "gb-eng",
+  France: "fr",
+  Germany: "de",
   Ireland: "ie",
   Italy: "it",
   Norway: "no",

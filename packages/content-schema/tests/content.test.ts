@@ -348,6 +348,8 @@ describe("more football content", () => {
     expect(byRecipient("arsenal")).toHaveLength(51);
     expect(byRecipient("chelsea")).toHaveLength(38);
     expect(byRecipient("tottenham-hotspur")).toHaveLength(27);
+    expect(byRecipient("bayern-munich")).toHaveLength(88);
+    expect(byRecipient("paris-saint-germain")).toHaveLength(62);
     expect(withPlayer("cristiano-ronaldo")).toHaveLength(35);
     expect(byRecipient("cristiano-ronaldo").filter((w) => w.honour === "ballon-dor")).toHaveLength(5);
     expect(withPlayer("harry-kane")).toHaveLength(5);
@@ -358,6 +360,14 @@ describe("more football content", () => {
     expect(byRecipient("barcelona").filter((w) => w.honour === "la-liga")).toHaveLength(29);
     const ucl2014 = real.wins.find((w) => w.id === "real-madrid:european-cup:2013-14");
     expect(ucl2014?.participants.map((p) => p.person)).toEqual(["cristiano-ronaldo"]);
+  });
+
+  it("adds Kane's and Messi's titles to the club's own rows", () => {
+    const bundesliga = real.wins.find((w) => w.id === "bayern-munich:bundesliga:2025-26");
+    expect(bundesliga?.participants.map((p) => p.person)).toEqual(["harry-kane"]);
+    const ligue1 = real.wins.find((w) => w.id === "paris-saint-germain:ligue-1:2021-22");
+    expect(ligue1?.participants.map((p) => p.person)).toEqual(["messi"]);
+    expect(byRecipient("paris-saint-germain").filter((w) => w.honour === "ligue-1")).toHaveLength(14);
   });
 
   it("counts First Division titles toward the Premier League", () => {
@@ -373,6 +383,15 @@ describe("more football content", () => {
     expect(league("arsenal")).toHaveLength(14);
     expect(league("chelsea")).toHaveLength(6);
     expect(league("tottenham-hotspur")).toHaveLength(2);
+  });
+
+  it("counts the pre-Bundesliga German title toward the Bundesliga", () => {
+    const titles = byRecipient("bayern-munich").filter((w) => ["german-championship", "bundesliga"].includes(w.honour));
+    expect(titles).toHaveLength(35);
+    const lineage = real.honours.flatMap((h) =>
+      h.lineage.map((l) => ({ from: h.id, to: l.to, countsToward: l.countsToward })),
+    );
+    expect(resolveHonourFamily("german-championship", lineage)).toBe("bundesliga");
   });
 
   it("keeps the second tier's First Division years apart from the league titles", () => {
