@@ -38,11 +38,13 @@ export async function listFollows(db: Db, userId: string) {
       entityId: t.entity.id,
       displayName: t.entity.displayName,
       kind: t.entity.kind,
+      sportName: t.sport.name,
       /** The country a player represents, or a team is from. */
       country: sql<string | null>`coalesce(${t.person.represents}, ${t.team.country})`,
     })
     .from(t.follow)
     .innerJoin(t.entity, eq(t.entity.id, t.follow.entityId))
+    .innerJoin(t.sport, eq(t.sport.id, t.entity.sportId))
     .leftJoin(t.person, eq(t.person.entityId, t.entity.id))
     .leftJoin(t.team, eq(t.team.entityId, t.entity.id))
     .where(and(eq(t.follow.userId, userId), isNull(t.entity.removedAt)))

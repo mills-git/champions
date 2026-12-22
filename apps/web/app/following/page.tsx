@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { SITE_NAME } from "@/lib/site";
-import { FollowChip } from "./FollowingControls";
+import { FollowChip, FollowGroup } from "./FollowingControls";
 import styles from "./following.module.css";
 
 export const metadata: Metadata = { title: `Following | ${SITE_NAME}` };
@@ -50,8 +50,7 @@ export default async function FollowingPage() {
             const group = follows.filter((f) => f.kind === kind);
             const headingId = `following-${filter}`;
             return (
-              <section key={kind} className={styles.group} aria-labelledby={headingId}>
-                <h2 id={headingId}>{heading}</h2>
+              <FollowGroup key={kind} heading={heading} headingId={headingId} total={group.length}>
                 {group.length === 0 ? (
                   <p className={styles.empty}>
                     You aren&apos;t following any {heading.toLowerCase()} yet.{" "}
@@ -65,13 +64,14 @@ export default async function FollowingPage() {
                         entityId={f.entityId}
                         name={f.displayName}
                         href={profilePath({ id: f.entityId, kind: f.kind })}
+                        sport={f.sportName}
                       >
                         {f.country && <CountryFlag country={f.country} />}
                       </FollowChip>
                     ))}
                   </ul>
                 )}
-              </section>
+              </FollowGroup>
             );
           })
         )}

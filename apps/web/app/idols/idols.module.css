@@ -33,7 +33,11 @@
   color: var(--gold-400);
 }
 
-.signIn {
+/* Either a button or, before Google is set up, a link, so it has to outrank `.mine a`. */
+.mine .signIn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   min-height: 44px;
   margin-top: 12px;
   padding: 0 16px;

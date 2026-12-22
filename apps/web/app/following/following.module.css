@@ -28,7 +28,7 @@
 
 .follows {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
   margin: 16px 0 0;
   padding: 0;
@@ -36,11 +36,12 @@
 }
 
 .follows li {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 6px 0 14px;
+  column-gap: 12px;
+  min-height: 60px;
+  padding: 8px 10px 8px 20px;
   border: 1px solid var(--line);
   border-radius: 999px;
 }
@@ -58,8 +59,33 @@
   color: inherit;
 }
 
+/* A zero basis keeps the button beside a long name instead of wrapping below it. */
+.champion {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.divider {
+  margin-left: 8px;
+  color: var(--muted);
+}
+
+.sport {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.count {
+  color: var(--muted);
+}
+
 .problem {
-  padding: 6px 8px 6px 0;
+  flex-basis: 100%;
+  padding: 6px 0 2px;
   font-size: 14px;
 }
 
@@ -84,7 +110,11 @@
   cursor: pointer;
 }
 
-.signIn {
+/* Either a button or, before Google is set up, a link, so it has to outrank `.page a`. */
+.page .signIn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   min-height: 44px;
   padding: 0 16px;
   border: 0;

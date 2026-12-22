@@ -211,6 +211,7 @@ describe("listFollows", () => {
       "fixture-transfer": { name: "England", code: "gb-eng" },
       "fixture-club": { name: "Italy", code: "it" },
     });
+    expect(follows.map((f) => f.sportName)).toEqual(["Football", "Football"]);
   });
 });
 

@@ -75,7 +75,11 @@
   cursor: pointer;
 }
 
-.signIn {
+/* Either a button or, before Google is set up, a link, so it has to outrank `.page a`. */
+.page .signIn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   min-height: 44px;
   padding: 0 16px;
   border: 0;
