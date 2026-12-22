@@ -49,7 +49,30 @@
   text-decoration: none;
 }
 
-.unfollow {
+.follows li.unfollowed {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.follows li.unfollowed a {
+  color: inherit;
+}
+
+.problem {
+  padding: 6px 8px 6px 0;
+  font-size: 14px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.toggle {
   min-height: 36px;
   padding: 0 12px;
   border: 1px solid var(--line);
@@ -78,7 +101,7 @@
 }
 
 .page a:focus-visible,
-.unfollow:focus-visible,
+.toggle:focus-visible,
 .signIn:focus-visible {
   outline: 3px solid var(--gold-200);
   outline-offset: 3px;

@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { SITE_NAME } from "@/lib/site";
-import { UnfollowButton } from "./FollowingControls";
+import { FollowChip } from "./FollowingControls";
 import styles from "./following.module.css";
 
 export const metadata: Metadata = { title: `Following | ${SITE_NAME}` };
@@ -60,13 +60,14 @@ export default async function FollowingPage() {
                 ) : (
                   <ul className={styles.follows}>
                     {group.map((f) => (
-                      <li key={f.entityId}>
-                        <span>
-                          <Link href={profilePath({ id: f.entityId, kind: f.kind })}>{f.displayName}</Link>
-                          {f.country && <CountryFlag country={f.country} />}
-                        </span>
-                        <UnfollowButton entityId={f.entityId} name={f.displayName} />
-                      </li>
+                      <FollowChip
+                        key={f.entityId}
+                        entityId={f.entityId}
+                        name={f.displayName}
+                        href={profilePath({ id: f.entityId, kind: f.kind })}
+                      >
+                        {f.country && <CountryFlag country={f.country} />}
+                      </FollowChip>
                     ))}
                   </ul>
                 )}
