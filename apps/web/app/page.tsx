@@ -6,14 +6,17 @@ import {
   describeUpdate,
   getAnniversaries,
   getChampionSummaries,
+  listFollows,
   profilePath,
   type Anniversary,
   type CalendarDay,
   type ChampionSummary,
 } from "@champions/db";
 import { CountryFlag } from "@/components/CountryFlag";
+import { FollowButton } from "@/components/FollowButton";
 import { HeroCanvasLoader, type HeroPoster } from "@/components/HeroCanvasLoader";
 import { SiteHeader } from "@/components/SiteHeader";
+import { currentUser, googleConfigured } from "@/lib/auth";
 import { filterChampions, parseKind } from "@/lib/champion-filter";
 import { getDb } from "@/lib/db";
 import { SITE_NAME } from "@/lib/site";
@@ -72,7 +75,22 @@ function profileHref(champion: ChampionSummary) {
   return `/${champion.kind === "person" ? "players" : "teams"}/${champion.id}`;
 }
 
-function ChampionCard({ champion, rank }: { champion: ChampionSummary; rank: number }) {
+/** The ids the signed-in visitor follows, or null when nobody is signed in. */
+async function followedIds() {
+  const user = await currentUser();
+  if (!user) return null;
+  return new Set((await listFollows(getDb(), user.id)).map((follow) => follow.entityId));
+}
+
+function ChampionCard({
+  champion,
+  rank,
+  followed,
+}: {
+  champion: ChampionSummary;
+  rank: number;
+  followed: Set<string> | null;
+}) {
   return (
     <li className={styles.card}>
       <p className={styles.cardSport}>
@@ -94,9 +112,18 @@ function ChampionCard({ champion, rank }: { champion: ChampionSummary; rank: num
           </li>
         ))}
       </ul>
-      <Link href={`${profileHref(champion)}/cabinet`} className={styles.cabinetLink}>
-        Walk the cabinet
-      </Link>
+      <div className={styles.cardActions}>
+        <Link href={`${profileHref(champion)}/cabinet`} className={styles.cabinetLink}>
+          Walk the cabinet
+        </Link>
+        <FollowButton
+          entityId={champion.id}
+          name={champion.displayName}
+          signedIn={followed !== null}
+          initiallyFollowing={followed?.has(champion.id) ?? false}
+          googleConfigured={googleConfigured}
+        />
+      </div>
     </li>
   );
 }
@@ -119,9 +146,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const { q: rawQ, kind: rawKind, sport: rawSport } = await searchParams;
   const q = rawQ?.trim().slice(0, 100) || undefined;
   const kind = parseKind(rawKind);
-  const [summaries, anniversaries] = await Promise.all([
+  const [summaries, anniversaries, followed] = await Promise.all([
     getChampionSummaries(getDb()),
     getAnniversaries(getDb(), todayInLondon(), { days: 7, limit: 6 }),
+    followedIds(),
   ]);
   const champions = summaries.sort((a, b) => b.total - a.total || a.displayName.localeCompare(b.displayName));
   const sports = [...new Map(champions.map((c) => [c.sportId, c.sportName]))].sort((a, b) => a[1].localeCompare(b[1]));
@@ -201,7 +229,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         {shown.length > 0 ? (
           <ol className={styles.grid}>
             {shown.map((champion) => (
-              <ChampionCard key={champion.id} champion={champion} rank={champions.indexOf(champion) + 1} />
+              <ChampionCard
+                key={champion.id}
+                champion={champion}
+                rank={champions.indexOf(champion) + 1}
+                followed={followed}
+              />
             ))}
           </ol>
         ) : (

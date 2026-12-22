@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { getProfileState, setFollowing, setMyIdol, type ProfileState, type SetIdolResult } from "@/app/actions/profile";
 import { authClient } from "@/lib/auth-client";
+import { markFollowToggled } from "@/lib/use-follow";
 import { SignInButton } from "./SignInButton";
 import styles from "./ProfileActions.module.css";
 
@@ -82,7 +83,10 @@ export function ProfileActions({
     act(
       async () => {
         const result = await setFollowing(entityId, follow);
-        if (result.ok) return null;
+        if (result.ok) {
+          markFollowToggled(entityId);
+          return null;
+        }
         return result.reason === "signed-out" ? SIGNED_OUT : "This champion can't be followed right now.";
       },
       follow ? `Following ${name}. New trophies will appear in your inbox.` : `You've stopped following ${name}.`,

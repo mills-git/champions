@@ -1,12 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useCallback, useContext, useEffect, useState, useTransition, type ReactNode } from "react";
-import { getProfileState, setFollowing } from "@/app/actions/profile";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { useFollow } from "@/lib/use-follow";
 import styles from "./following.module.css";
-
-/** Champions toggled since the page loaded, whose list entry may be out of date after Back. */
-const toggled = new Set<string>();
 
 /** Lets each chip tell its group whether it is still followed, so the heading's count stays right. */
 const ReportFollowing = createContext<(entityId: string, following: boolean) => void>(() => {});
@@ -63,47 +60,10 @@ export function FollowChip({
   /** Sits after the name, for the country flag. */
   children?: ReactNode;
 }) {
-  const [following, setFollowed] = useState(true);
-  const [announcement, setAnnouncement] = useState("");
-  const [problem, setProblem] = useState<string | null>(null);
-  const [pending, startTransition] = useTransition();
+  const { following, pending, problem, announcement, toggle } = useFollow(entityId, true);
   const report = useContext(ReportFollowing);
 
   useEffect(() => report(entityId, following), [report, entityId, following]);
-
-  // Back restores the list as first fetched, so ask again about anything changed since.
-  useEffect(() => {
-    if (!toggled.has(entityId)) return;
-    startTransition(async () => {
-      const state = await getProfileState(entityId).catch(() => null);
-      if (state?.signedIn) setFollowed(state.following);
-    });
-  }, [entityId]);
-
-  function toggle() {
-    if (pending) return;
-    const next = !following;
-    setProblem(null);
-    setAnnouncement("");
-    startTransition(async () => {
-      try {
-        const result = await setFollowing(entityId, next);
-        if (!result.ok) {
-          setProblem(
-            result.reason === "signed-out"
-              ? "Your session has ended. Please sign in again."
-              : "This champion can't be followed right now.",
-          );
-          return;
-        }
-        toggled.add(entityId);
-        setFollowed(next);
-        setAnnouncement(next ? `Following ${name} again.` : `Unfollowed ${name}. You can undo this.`);
-      } catch {
-        setProblem("That didn't work. Please try again.");
-      }
-    });
-  }
 
   return (
     <li className={following ? undefined : styles.unfollowed}>
@@ -128,7 +88,7 @@ export function FollowChip({
         className={styles.toggle}
         aria-disabled={pending}
         aria-label={following ? `Unfollow ${name}` : `Undo unfollowing ${name}`}
-        onClick={toggle}
+        onClick={() => toggle((now) => (now ? `Following ${name} again.` : `Unfollowed ${name}. You can undo this.`))}
       >
         {following ? "Unfollow" : "Undo"}
       </button>

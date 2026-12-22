@@ -278,7 +278,7 @@
   line-height: 1.15;
 }
 
-/* The whole card opens the profile; the cabinet link sits above that. */
+/* The whole card opens the profile; the cabinet link and Follow button sit above that. */
 .cardLink {
   color: var(--text);
   text-decoration: none;
@@ -320,10 +320,17 @@
   font-weight: 600;
 }
 
-.cabinetLink {
+.cardActions {
   position: relative;
   z-index: 1;
   align-self: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cabinetLink {
   display: inline-flex;
   align-items: center;
   min-height: 44px;

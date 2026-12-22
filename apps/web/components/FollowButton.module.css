@@ -1,0 +1,47 @@
+.follow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6.5em;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--gold-400);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--gold-400);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.follow[aria-pressed="true"] {
+  background: var(--gold-400);
+  color: var(--navy-950);
+}
+
+.follow[aria-disabled="true"],
+.follow:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.follow:focus-visible {
+  outline: 3px solid var(--gold-200);
+  outline-offset: 3px;
+}
+
+.problem {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
