@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getEntityProfile } from "@champions/db";
+import { CabinetPreview } from "@/components/CabinetPreview";
 import { Profile } from "@/components/Profile";
 import { getDb } from "@/lib/db";
 import { SITE_NAME } from "@/lib/site";
@@ -39,6 +40,7 @@ export default async function TeamPage({ params }: Params) {
       honours={profile.honours}
       sources={profile.sources}
       cabinetHref={`/teams/${slug}/cabinet`}
+      preview={<CabinetPreview id={slug} kind="team" />}
       facts={[
         ...(founded ? [{ label: "Founded", value: founded }] : []),
         ...(team.city ? [{ label: "City", value: `${team.city}${team.country ? `, ${team.country}` : ""}` }] : []),

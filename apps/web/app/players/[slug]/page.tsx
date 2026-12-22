@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getEntityProfile } from "@champions/db";
+import { CabinetPreview } from "@/components/CabinetPreview";
 import { Profile } from "@/components/Profile";
 import { TeamList, type TeamSpell } from "@/components/TeamList";
 import { getDb } from "@/lib/db";
@@ -56,6 +57,7 @@ export default async function PlayerPage({ params }: Params) {
       honours={profile.honours}
       sources={profile.sources}
       cabinetHref={`/players/${slug}/cabinet`}
+      preview={<CabinetPreview id={slug} kind="person" />}
       facts={[
         { label: "Age", value: person.diedOn ? "Deceased" : ageOn(new Date(), person.bornOn) },
         { label: "Nationality", value: person.nationality },

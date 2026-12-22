@@ -3,10 +3,12 @@ import { Canvas } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import {
   describeLabels,
+  findExhibit,
   inspectPoseFor,
   isAtStand,
   nearestExhibit,
   roomAt,
+  standingSpot,
   visibleRooms,
   type Layout,
 } from "@champions/cabinet-layout";
@@ -28,9 +30,8 @@ import styles from "./CabinetCanvas.module.css";
 const DPR_STEP = 0.25;
 const EYE_HEIGHT = 1.6;
 const PLAYER_RADIUS = 0.3;
-const PORTRAIT_STEP_BACK = 1.6;
 /** Close enough to count as standing at a stand, which allows for the portrait step back. */
-const AT_STAND = PORTRAIT_STEP_BACK + 0.6;
+const AT_STAND = 2.2;
 
 const HELP_SEEN_KEY = "champions.cabinet.controlsSeen";
 
@@ -89,10 +90,7 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
       const count = layout.exhibits.length;
       if (count === 0) return;
       const wrapped = (index + count) % count;
-      const { x, z, yaw } = layout.exhibits[wrapped]!.waypoint;
-      // A tall, narrow screen sees less sideways, so step back to fit the whole stand in.
-      const back = window.innerWidth < window.innerHeight ? PORTRAIT_STEP_BACK : 0;
-      commands.teleport = { x: x + Math.sin(yaw) * back, z: z + Math.cos(yaw) * back, yaw };
+      commands.teleport = standingSpot(layout.exhibits[wrapped]!, window.innerWidth < window.innerHeight);
       commands.inspect = null;
       setInspecting(false);
       setTarget(wrapped);
@@ -122,6 +120,12 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
     setTarget(index);
     setInspecting(true);
   }, [commands, goTo, layout, target]);
+
+  // A link from a profile names the trophy to start at. An unknown one starts at the entrance.
+  useEffect(() => {
+    const index = findExhibit(layout, new URLSearchParams(window.location.search).get("trophy"));
+    if (index >= 0) goTo(index);
+  }, [goTo, layout]);
 
   const toggleHelp = useCallback(() => setHelpOpen((open) => !open), []);
   const closeHelp = useCallback(() => setHelpOpen(false), []);

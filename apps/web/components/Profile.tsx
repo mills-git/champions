@@ -25,6 +25,8 @@ type Props = {
   honours: HonourGroup[];
   sources: { publisher: string; title: string; url: string }[];
   cabinetHref: string;
+  /** A look into the cabinet, shown only when there are honours to put in it. */
+  preview: ReactNode;
 };
 
 /** The licence asks for the author, the licence and a note of any change, with links. */
@@ -39,8 +41,9 @@ function PhotoCredit({ portrait }: { portrait: Portrait }) {
 
 export function Profile(props: Props) {
   const { entityId, name, sport, country, hero, portrait, canBeIdol = false, summary } = props;
-  const { facts, total, honours, sources, cabinetHref } = props;
+  const { facts, total, honours, sources, cabinetHref, preview } = props;
   const sections: TocEntry[] = [
+    ...(total > 0 ? [{ id: "cabinet", label: "Cabinet" }] : []),
     ...(facts.length > 0 ? [{ id: "facts", label: "Facts" }] : []),
     ...tiersOf(honours).map((tier) => ({ id: `honours-tier-${tier}`, label: TIER_TITLES[tier] ?? "Honours" })),
     ...(sources.length > 0 ? [{ id: "sources", label: "Sources" }] : []),
@@ -105,6 +108,7 @@ export function Profile(props: Props) {
             </header>
           )}
           {showToc && <ProfileJumpTo entries={toc} />}
+          {total > 0 && preview}
           <dl id="facts" className={styles.facts}>
             {facts.map((fact) => (
               <div key={fact.label} className={fact.wide ? styles.wide : undefined}>

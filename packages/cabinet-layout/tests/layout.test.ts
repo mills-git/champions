@@ -4,12 +4,14 @@ import { moveWithCollision, resolveCircle } from "../src/collision";
 import {
   buildLayout,
   describeLabels,
+  findExhibit,
   groupExhibitsByRoom,
   inspectPoseFor,
   isAtStand,
   MAX_SHOWN,
   nearestExhibit,
   roomAt,
+  standingSpot,
   type ExhibitInput,
   type Layout,
 } from "../src/layout";
@@ -185,5 +187,24 @@ describe("trophy list and inspect helpers", () => {
     expect(isAtStand(target, layout.spawn.x, layout.spawn.z)).toBe(false);
     expect(nearestExhibit(layout, target.waypoint.x, target.waypoint.z)).toBe(3);
     expect(nearestExhibit(buildLayout([]), 0, 0)).toBe(-1);
+  });
+});
+
+describe("jumping to a stand", () => {
+  const layout = buildLayout([exhibit("a", 1, 3), exhibit("b", 2, 1)]);
+
+  it("finds a stand by its design, and nothing for an unknown one", () => {
+    expect(layout.exhibits[findExhibit(layout, "b")]?.designId).toBe("b");
+    expect(findExhibit(layout, "nope")).toBe(-1);
+    expect(findExhibit(layout, null)).toBe(-1);
+  });
+
+  it("stands at the viewing spot, further back on a tall screen", () => {
+    const stand = layout.exhibits[0]!;
+    const wide = standingSpot(stand, false);
+    const tall = standingSpot(stand, true);
+    expect(wide).toEqual(stand.waypoint);
+    expect(Math.abs(tall.x - stand.base.x)).toBeGreaterThan(Math.abs(wide.x - stand.base.x));
+    expect(tall.z).toBeCloseTo(wide.z);
   });
 });

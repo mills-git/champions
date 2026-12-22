@@ -55,6 +55,7 @@ const EXIT_MARGIN = 2;
 const WALL_GAP = 0.1;
 const VIEWING_DISTANCE = 2.4;
 const REPEAT_SCALE = 0.5;
+const PORTRAIT_STEP_BACK = 1.6;
 
 const TIER_TITLES: Record<number, string> = {
   1: "Major honours",
@@ -218,6 +219,18 @@ export function inspectPoseFor(exhibit: PlacedExhibit): InspectPose {
   };
   const drop = y + INSPECT_LOOK_RISE - camera.y;
   return { ...camera, yaw, pitch: Math.atan2(drop, INSPECT_DISTANCE) };
+}
+
+/** The index of a design's stand in `layout.exhibits`, or -1. Links name a trophy by its design. */
+export function findExhibit(layout: Layout, designId: string | null): number {
+  return layout.exhibits.findIndex((exhibit) => exhibit.designId === designId);
+}
+
+/** Where to put someone who jumps to a stand. A tall, narrow view sees less sideways, so it steps back. */
+export function standingSpot(exhibit: PlacedExhibit, portrait: boolean): Waypoint {
+  const { x, z, yaw } = exhibit.waypoint;
+  const back = portrait ? PORTRAIT_STEP_BACK : 0;
+  return { x: x + Math.sin(yaw) * back, z: z + Math.cos(yaw) * back, yaw };
 }
 
 /** Whether a player at (x, z) is standing at the exhibit's viewing spot. */
