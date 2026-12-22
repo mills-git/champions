@@ -10,3 +10,30 @@ portraits:
     licenceUrl: https://creativecommons.org/licenses/by-sa/2.0
     sourceUrl: https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Wimbledon_2011_semifinal_win_celebration.jpg
     focus: "50% 65%"
+  - person: messi
+    file: portraits/messi.d99977669bc7.jpg
+    sha256: d99977669bc7dda8a4a655d5bbcf0e7c8ce6e5a0de6ada3ef5c87aa5c8be9d7d
+    alt: Lionel Messi celebrating with both arms raised, playing for Argentina against Egypt at the 2026 World Cup
+    author: Bryan Berlin
+    licence: CC BY-SA 4.0
+    licenceUrl: https://creativecommons.org/licenses/by-sa/4.0
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Lionel_Messi_Argentina_v_Egypt_7_July_2026-287.jpg
+    focus: "50% 20%"
+  - person: federer
+    file: portraits/federer.cf43f60ea83b.jpg
+    sha256: cf43f60ea83b525d5ffe1611a066604143be3ff1a7cd2fa8380f5aaafb824257
+    alt: Black and white photo of Roger Federer raising both arms to the crowd at the 2018 Rotterdam tournament
+    author: rboed*
+    licence: CC BY 2.0
+    licenceUrl: https://creativecommons.org/licenses/by/2.0
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Roger_Federer_ATP_Rotterdam_2018_The_Winner.jpg
+    focus: "50% 5%"
+  - person: cristiano-ronaldo
+    file: portraits/ronaldo.197065893ba2.jpg
+    sha256: 197065893ba26683477e4c43c8521deb4d3ee6b20f8b50b02c1d902179a23097
+    alt: Cristiano Ronaldo running with arms outstretched after scoring for Portugal against Armenia in 2025
+    author: YantsImages
+    licence: CC BY-SA 4.0
+    licenceUrl: https://creativecommons.org/licenses/by-sa/4.0
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_0895.jpg
+    focus: "50% 0%"
