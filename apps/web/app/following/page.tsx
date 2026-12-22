@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { listFollows, profilePath } from "@champions/db";
+import { CountryFlag } from "@/components/CountryFlag";
 import { SignInButton } from "@/components/SignInButton";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
@@ -60,7 +61,10 @@ export default async function FollowingPage() {
                   <ul className={styles.follows}>
                     {group.map((f) => (
                       <li key={f.entityId}>
-                        <Link href={profilePath({ id: f.entityId, kind: f.kind })}>{f.displayName}</Link>
+                        <span>
+                          <Link href={profilePath({ id: f.entityId, kind: f.kind })}>{f.displayName}</Link>
+                          {f.country && <CountryFlag country={f.country} />}
+                        </span>
                         <UnfollowButton entityId={f.entityId} name={f.displayName} />
                       </li>
                     ))}

@@ -151,7 +151,7 @@ export type ChampionSummary = Omit<Awaited<ReturnType<typeof getFeaturedEntities
 
 const HIGHLIGHTS = 2;
 
-function withFlag(country: string | null): ChampionSummary["country"] {
+export function withFlag(country: string | null): ChampionSummary["country"] {
   const code = country ? flagCode(country) : undefined;
   return country && code ? { name: country, code } : null;
 }

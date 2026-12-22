@@ -1,7 +1,8 @@
-import { and, asc, count, desc, eq, gt, inArray, isNull } from "drizzle-orm";
+import { and, asc, count, desc, eq, gt, inArray, isNull, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { honourNameAt } from "@champions/content-schema";
 import type { Db } from "./client";
+import { withFlag } from "./queries";
 import * as t from "./schema";
 
 // ---------------------------------------------------------------------------------------------
@@ -32,12 +33,21 @@ export async function isFollowing(db: Db, userId: string, entityId: string): Pro
 }
 
 export async function listFollows(db: Db, userId: string) {
-  return db
-    .select({ entityId: t.entity.id, displayName: t.entity.displayName, kind: t.entity.kind })
+  const rows = await db
+    .select({
+      entityId: t.entity.id,
+      displayName: t.entity.displayName,
+      kind: t.entity.kind,
+      /** The country a player represents, or a team is from. */
+      country: sql<string | null>`coalesce(${t.person.represents}, ${t.team.country})`,
+    })
     .from(t.follow)
     .innerJoin(t.entity, eq(t.entity.id, t.follow.entityId))
+    .leftJoin(t.person, eq(t.person.entityId, t.entity.id))
+    .leftJoin(t.team, eq(t.team.entityId, t.entity.id))
     .where(and(eq(t.follow.userId, userId), isNull(t.entity.removedAt)))
     .orderBy(asc(t.entity.displayName));
+  return rows.map((row) => ({ ...row, country: withFlag(row.country) }));
 }
 
 // ---------------------------------------------------------------------------------------------

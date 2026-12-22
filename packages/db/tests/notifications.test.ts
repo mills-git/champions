@@ -9,6 +9,7 @@ import { runMigrations } from "../src/migrate";
 import {
   countUnread,
   fanOutEvents,
+  listFollows,
   listTrophyUpdates,
   markAllRead,
   sendDailyDigests,
@@ -197,6 +198,19 @@ describe("win notifications", () => {
     await fanOutEvents(db(), NOW);
     expect(await notificationsFor("ana")).toEqual([]);
     expect(await setFollow(db(), "ana", "nobody", true)).toEqual({ ok: false, reason: "unknown-champion" });
+  });
+});
+
+describe("listFollows", () => {
+  it("flags the country a player represents, or a team is from", async () => {
+    await addUser("ana");
+    await setFollow(db(), "ana", "fixture-transfer", true);
+    await setFollow(db(), "ana", "fixture-club", true);
+    const follows = await listFollows(db(), "ana");
+    expect(Object.fromEntries(follows.map((f) => [f.entityId, f.country]))).toEqual({
+      "fixture-transfer": { name: "England", code: "gb-eng" },
+      "fixture-club": { name: "Italy", code: "it" },
+    });
   });
 });
 
