@@ -32,10 +32,10 @@ def bounds(objects):
     return low, high
 
 
-def foot_radius(objects, centre, low, height):
-    """How far the base reaches from the middle, so the disc always shows around it."""
+def foot_radius(objects, low, height):
+    """How far the base reaches from the trophy's axis, so the disc always shows around it."""
     points = [obj.matrix_world @ v.co for obj in objects if obj.type == "MESH" for v in obj.data.vertices]
-    return max(math.hypot(p.x - centre.x, p.y - centre.y) for p in points if p.z <= low.z + height * 0.05)
+    return max(math.hypot(p.x, p.y) for p in points if p.z <= low.z + height * 0.05)
 
 
 def render(model, output):
@@ -46,12 +46,12 @@ def render(model, output):
     bpy.ops.import_scene.gltf(filepath=model)
     bpy.context.view_layer.update()
     low, high = bounds(scene.objects)
-    centre = (low + high) / 2
-    radius = foot_radius(scene.objects, centre, low, high.z - low.z) * 1.35
+    radius = foot_radius(scene.objects, low, high.z - low.z) * 1.35
 
     bpy.ops.mesh.primitive_circle_add(vertices=48, radius=radius, fill_type="NGON")
     disc = bpy.context.active_object
-    disc.location = (centre.x, centre.y, low.z - 0.005)
+    # Under the axis, not the middle of the bounds: a lopsided handle must not drag the disc off the base.
+    disc.location = (0, 0, low.z - 0.005)
     disc.data.materials.append(plinth_material())
     bpy.context.view_layer.update()
     low, high = bounds(scene.objects)

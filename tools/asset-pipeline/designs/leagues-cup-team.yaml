@@ -10,3 +10,5 @@ handles:
   count: 3
   radius: 0.011
   path: [[0.25, 0.48], [0.35, 0.48], [0.35, 0.38], [0.23, 0.31], [0.1, 0.25]]
+  # A quarter turn: one handle at the back, two to the front, the same on each side.
+  angle: 1.5708

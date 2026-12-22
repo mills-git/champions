@@ -442,35 +442,35 @@ assets:
       tool: Blender headless script
       licence: Original work
       commercialOk: true
-  - id: league-cup-team-79c044e76b3a
+  - id: league-cup-team-2324684a9f57
     design: league-cup-team
-    sha256: 79c044e76b3a1a1477ecf1d01737c5b7f3b9e5ccf15023791d943c224b284435
+    sha256: 2324684a9f57d49182a28c5fdfd88d51c0977b9ef451cc860ae97ff5356f85ff
     status: draft
     lod0:
-      key: trophies/league-cup-team.79c044e76b3a.lod0.glb
+      key: trophies/league-cup-team.2324684a9f57.lod0.glb
       triangles: 7216
-      bytes: 45896
+      bytes: 45916
     lod1:
-      key: trophies/league-cup-team.79c044e76b3a.lod1.glb
+      key: trophies/league-cup-team.2324684a9f57.lod1.glb
       triangles: 1140
-      bytes: 10716
+      bytes: 10740
     rights:
       origin: procedural
       tool: Blender headless script
       licence: Original work
       commercialOk: true
-  - id: leagues-cup-team-6d529a71f43e
+  - id: leagues-cup-team-083868daf021
     design: leagues-cup-team
-    sha256: 6d529a71f43e8fa25e84a1f5e110db1df674d93e7bc93215f0e486f2b002424e
+    sha256: 083868daf021447b79fa312239c35b19e6155b98e612dd764bea08c4d47969c7
     status: draft
     lod0:
-      key: trophies/leagues-cup-team.6d529a71f43e.lod0.glb
+      key: trophies/leagues-cup-team.083868daf021.lod0.glb
       triangles: 6816
-      bytes: 42964
+      bytes: 42984
     lod1:
-      key: trophies/leagues-cup-team.6d529a71f43e.lod1.glb
+      key: trophies/leagues-cup-team.083868daf021.lod1.glb
       triangles: 1032
-      bytes: 9092
+      bytes: 9108
     rights:
       origin: procedural
       tool: Blender headless script
