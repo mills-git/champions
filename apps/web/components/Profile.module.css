@@ -1,126 +1,175 @@
-.page {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 16px 16px 48px;
+/*
+ * The first screen is a showroom: trophy list, cabinet and identity side by side. Honours and
+ * sources follow at the same width. On narrow screens everything stacks in reading order.
+ */
+.showroom,
+.rest {
+  padding: 16px;
 }
 
-/* On wide screens the content stays centred and the contents sidebar sits in the right gutter. */
-@media (min-width: 1200px) {
-  .layout {
+.showroom {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The order when stacked: name, cabinet, trophy list, then the rest of the identity panel. */
+.identity {
+  display: contents;
+}
+
+.heading {
+  order: -3;
+}
+
+.stage {
+  order: -2;
+  min-width: 0;
+}
+
+.rail {
+  order: -1;
+}
+
+@media (min-width: 1100px) {
+  .showroom {
     display: grid;
-    grid-template-columns: 1fr minmax(0, 760px) 1fr;
+    grid-template-columns: 280px minmax(0, 1fr) 320px;
+    grid-template-areas: "rail stage identity";
+    height: calc(100dvh - 72px);
+    min-height: 560px;
+    --peek-height: max(420px, calc(100dvh - 220px));
   }
 
-  .hero {
-    grid-column: 1 / -1;
+  .rail {
+    grid-area: rail;
   }
 
-  .page {
-    grid-column: 2;
-    width: 100%;
+  .stage {
+    grid-area: stage;
+  }
+
+  .identity {
+    grid-area: identity;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .rail,
+  .identity {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--navy-900);
+    color-scheme: dark;
+  }
+
+  /* Keeps flex children from being squashed when the panel scrolls. */
+  .identity > * {
+    flex-shrink: 0;
+  }
+
+  /* A profile with no trophies has nothing to put beside the identity panel. */
+  .bare {
+    grid-template-columns: minmax(0, 480px);
+    grid-template-areas: "identity";
+    justify-content: center;
+    height: auto;
+    min-height: 0;
   }
 }
 
-.facts,
-.sources,
-.tier {
-  scroll-margin-top: 16px;
+.rest {
+  padding-bottom: 48px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html:has(.page) {
-    scroll-behavior: smooth;
-  }
+.portrait {
+  margin: 0;
 }
 
-.header {
-  margin-bottom: 32px;
+.portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-.title h1 {
+.portrait figcaption {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.name h1 {
   display: inline;
-  white-space: normal;
   margin: 0;
   font-size: inherit;
 }
 
-.hero {
-  background: linear-gradient(var(--navy-800), var(--navy-950));
+.name img {
+  width: 28px;
+  height: 21px;
+  margin-left: 8px;
 }
 
-.photo {
-  position: relative;
+.total {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.total strong {
+  color: var(--gold-400);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 40px;
+}
+
+.summary {
+  margin: 0;
+  color: var(--muted);
+}
+
+.actions {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  min-height: clamp(440px, 36vw, 560px);
+  align-items: flex-start;
+  gap: 8px;
 }
 
-.photo img:first-child {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Fades the foot of the photo into the page, so the name stays readable over it. */
-.photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 40%, var(--navy-950) 92%);
-}
-
-.photo .heroInner,
-.credit {
-  position: relative;
-  z-index: 1;
-}
-
-.photo .heroInner {
-  width: 100%;
-  text-shadow: 0 1px 8px var(--navy-950);
-}
-
-.credit {
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
   margin: 0;
-  padding: 4px 16px;
+}
+
+.facts dt {
   color: var(--muted);
-  font-size: 12px;
-  text-align: right;
+  font-size: 14px;
 }
 
-.heroInner {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: clamp(48px, 9vw, 96px) 16px 0;
+.facts dd {
+  margin: 0;
 }
 
-.heroInner .total {
-  margin: 8px 0 0;
-}
-
-/* The name and flag flow as text. No break between them, so the flag wraps with the last word. */
-.title {
-  white-space: nowrap;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(40px, 11vw, 64px);
-  line-height: 1.1;
-}
-
-/* Bigger than on the champion cards, to sit with the name. */
-.title img {
-  width: 36px;
-  height: 27px;
-  margin-left: 12px;
-  vertical-align: middle;
-}
-
-@media (max-width: 560px) {
-  .title img {
-    width: 28px;
-    height: 21px;
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.showroom) {
+    scroll-behavior: smooth;
   }
+}
+
+.showroom,
+.identity > *,
+.sources {
+  scroll-margin-top: 16px;
 }
 
 .sport {
@@ -129,30 +178,6 @@
   font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.summary {
-  margin: 12px 0 0;
-  color: var(--muted);
-  font-size: 18px;
-}
-
-.total {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 24px 0 16px;
-}
-
-.total strong {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 56px;
-  line-height: 1;
-  color: var(--gold-400);
-}
-
-.total span {
-  color: var(--muted);
 }
 
 .cabinet {
@@ -165,30 +190,6 @@
   color: var(--navy-950);
   font-weight: 600;
   text-decoration: none;
-}
-
-.summary + .cabinet {
-  margin-top: 24px;
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 16px;
-  margin: 0 0 32px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--navy-900);
-}
-
-.facts dt {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.facts dd {
-  margin: 0;
 }
 
 .wide {
@@ -237,11 +238,15 @@
   font-size: 14px;
 }
 
-.tier {
-  margin-bottom: 32px;
+.sources {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--navy-900);
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.tier h2,
 .sources h2 {
   margin: 0 0 12px;
   font-family: Georgia, "Times New Roman", serif;
@@ -249,76 +254,18 @@
   color: var(--gold-200);
 }
 
-.honour {
-  border-bottom: 1px solid var(--line);
-}
-
-.honour summary {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 56px;
-  cursor: pointer;
-}
-
-.count {
-  flex: 0 0 40px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 24px;
-  text-align: right;
-  color: var(--gold-400);
-}
-
-.honourName {
-  flex: 1;
-}
-
-.editions {
-  margin: 0;
-  padding: 0 0 16px 56px;
-  list-style: none;
-  color: var(--muted);
-}
-
-.editionLabel {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 3px;
-}
-
-.editionLabel:hover,
-.editionLabel:focus-visible {
-  color: var(--gold-400);
-  text-decoration-color: currentColor;
-}
-
-.editionDetail {
-  font-size: 14px;
-}
-
-.status {
-  color: var(--gold-200);
-  font-size: 14px;
-}
-
-.uncounted .editionLabel {
-  text-decoration: line-through;
-}
-
 .sources {
-  color: var(--muted);
-  font-size: 14px;
+  text-align: center;
 }
 
 .sources ul {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.sources li + li {
+  border-top: 1px solid var(--line);
 }
 
 .sources a {

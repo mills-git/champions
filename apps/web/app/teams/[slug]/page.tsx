@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getEntityProfile } from "@champions/db";
-import { CabinetPreview } from "@/components/CabinetPreview";
+import { getCabinet, getEntityProfile } from "@champions/db";
 import { Profile } from "@/components/Profile";
 import { getDb } from "@/lib/db";
 import { SITE_NAME } from "@/lib/site";
@@ -22,7 +21,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function TeamPage({ params }: Params) {
   const { slug } = await params;
-  const profile = await getEntityProfile(getDb(), slug, "team");
+  const [profile, cabinet] = await Promise.all([
+    getEntityProfile(getDb(), slug, "team"),
+    getCabinet(getDb(), slug, "team"),
+  ]);
   if (!profile || profile.kind !== "team") notFound();
 
   const { team, managers } = profile;
@@ -40,7 +42,7 @@ export default async function TeamPage({ params }: Params) {
       honours={profile.honours}
       sources={profile.sources}
       cabinetHref={`/teams/${slug}/cabinet`}
-      preview={<CabinetPreview id={slug} kind="team" />}
+      exhibits={cabinet?.exhibits ?? []}
       facts={[
         ...(founded ? [{ label: "Founded", value: founded }] : []),
         ...(team.city ? [{ label: "City", value: `${team.city}${team.country ? `, ${team.country}` : ""}` }] : []),

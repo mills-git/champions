@@ -1,16 +1,10 @@
-/* Wide screens show the sticky sidebar; narrow screens show the "Jump to" dropdown. */
-.aside {
-  display: none;
-}
-
-.sidebar ul,
+/* The "Jump to" dropdown, for narrow screens. On wide ones the cabinet and facts share the first screen. */
 .jump ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.sidebar a,
 .jump a {
   display: flex;
   align-items: center;
@@ -18,8 +12,6 @@
   text-decoration: none;
 }
 
-.sidebar a:hover,
-.sidebar a:focus-visible,
 .jump a:hover,
 .jump a:focus-visible {
   color: var(--gold-200);
@@ -50,27 +42,14 @@
   min-height: 44px;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1100px) {
   .jump {
     display: none;
   }
+}
 
-  .aside {
-    display: block;
-    align-self: start;
-    position: sticky;
-    top: 16px;
-    margin: 16px 0 0 32px;
-    max-width: 200px;
-  }
-
-  .sidebar {
-    padding-left: 16px;
-    border-left: 1px solid var(--line);
-  }
-
-  .sidebar a {
-    min-height: 32px;
-    font-size: 14px;
+@media (max-width: 1099px) {
+  .jump {
+    margin: 16px 16px 0;
   }
 }

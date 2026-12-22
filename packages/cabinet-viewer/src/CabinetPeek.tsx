@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
-import { Canvas, type ThreeEvent } from "@react-three/fiber";
+import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import {
   BASE,
@@ -45,19 +45,39 @@ function StandTarget({ exhibit, onPick }: { exhibit: PlacedExhibit; onPick: (des
   );
 }
 
+/** The canvas is blank until it has drawn. The second frame is the first taken from the chosen stand. */
+function FirstFrame({ onDrawn }: { onDrawn: () => void }) {
+  const frames = useRef(0);
+  useFrame(() => {
+    frames.current += 1;
+    if (frames.current === 3) onDrawn();
+  });
+  return null;
+}
+
 type Props = {
   layout: Layout;
   title: string;
   /** The full viewer's address, standing at a trophy when one is named. */
   fullViewerHref: (designId?: string) => string;
-  onClose: () => void;
+  /** Without it the window has no Close button. */
+  onClose?: () => void;
+  /** The trophy to stand at, when a list outside the window chooses it. */
+  selected?: string;
+  /** Told when the visitor steps to another trophy from inside the window. */
+  onSelect?: (designId: string) => void;
+  /** Off when the window opens by itself, so it doesn't take the keyboard unasked. */
+  autoFocus?: boolean;
+  /** Told once the room is on screen, so a still picture can make way for it. */
+  onReady?: () => void;
 };
 
 /**
  * A window into the cabinet for the middle of a page. It only takes the keyboard while it has
  * focus and never locks the mouse, so the page around it behaves as usual.
  */
-export function CabinetPeek({ layout, title, fullViewerHref, onClose }: Props) {
+export function CabinetPeek(props: Props) {
+  const { layout, title, fullViewerHref, onClose, selected, onSelect, autoFocus = true, onReady } = props;
   const tier = useMemo(readTier, []);
   const isTouch = useMemo(() => window.matchMedia("(pointer: coarse)").matches, []);
   const showStats = useMemo(() => new URLSearchParams(window.location.search).has("stats"), []);
@@ -87,22 +107,32 @@ export function CabinetPeek({ layout, title, fullViewerHref, onClose }: Props) {
       const { clientWidth, clientHeight } = surface.current;
       commands.teleport = standingSpot(layout.exhibits[wrapped]!, clientWidth < clientHeight);
       setTarget(wrapped);
+      return layout.exhibits[wrapped]!.designId;
     },
     [commands, layout],
   );
 
+  const step = (index: number) => {
+    const designId = goTo(index);
+    if (designId) onSelect?.(designId);
+  };
+
   // Open facing the first stand: from the entrance a narrow window shows mostly bare floor.
   useEffect(() => {
-    surface.current?.focus({ preventScroll: true });
-    goTo(0);
-  }, [goTo]);
+    if (autoFocus) surface.current?.focus({ preventScroll: true });
+  }, [autoFocus]);
+
+  useEffect(() => {
+    const index = layout.exhibits.findIndex((exhibit) => exhibit.designId === selected);
+    goTo(Math.max(0, index));
+  }, [goTo, layout, selected]);
 
   const open = useCallback((designId: string) => window.location.assign(fullViewerHref(designId)), [fullViewerHref]);
 
   const onKeyDown = (event: KeyboardEvent) => {
-    if (event.code === KEYS.back) onClose();
-    if (event.code === KEYS.next) goTo(target + 1);
-    if (event.code === KEYS.previous) goTo(target - 1);
+    if (event.code === KEYS.back) onClose?.();
+    if (event.code === KEYS.next) step(target + 1);
+    if (event.code === KEYS.previous) step(target - 1);
   };
 
   const focused = layout.exhibits[target];
@@ -134,6 +164,7 @@ export function CabinetPeek({ layout, title, fullViewerHref, onClose }: Props) {
             .map((exhibit) => (
               <StandTarget key={exhibit.designId} exhibit={exhibit} onPick={open} />
             ))}
+          {onReady && <FirstFrame onDrawn={onReady} />}
           {showStats && <StatsProbe tier={tier} output={stats} />}
         </Canvas>
         {isTouch && <TouchControls input={input} />}
@@ -151,16 +182,18 @@ export function CabinetPeek({ layout, title, fullViewerHref, onClose }: Props) {
       </p>
 
       <div className={styles.buttons}>
-        <button type="button" onClick={() => goTo(target - 1)}>
+        <button type="button" onClick={() => step(target - 1)}>
           Previous
         </button>
-        <button type="button" onClick={() => goTo(target + 1)}>
+        <button type="button" onClick={() => step(target + 1)}>
           Next
         </button>
         <a href={fullViewerHref(focused?.designId)}>Open full viewer</a>
-        <button type="button" onClick={onClose}>
-          Close
-        </button>
+        {onClose && (
+          <button type="button" onClick={onClose}>
+            Close
+          </button>
+        )}
       </div>
     </div>
   );

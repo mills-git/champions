@@ -1,0 +1,172 @@
+/* The trophy wall. Cards grow to share a row and short rows sit in the middle, so no side is left empty. */
+.tier {
+  margin-bottom: 32px;
+  scroll-margin-top: 16px;
+}
+
+.tier h2 {
+  margin: 0 0 12px;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  color: var(--gold-200);
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  flex: 1 1 240px;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--navy-900);
+  text-align: center;
+}
+
+.picture {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 180px;
+  border-bottom: 2px solid var(--gold-400);
+}
+
+.picture img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.picture svg {
+  height: 45%;
+  color: var(--muted);
+}
+
+/* Two lines are kept for the name, so counts line up along a row. */
+.name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3em;
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.count {
+  margin: 0;
+  color: var(--muted);
+}
+
+.count strong {
+  color: var(--gold-400);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 40px;
+}
+
+.years {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.all {
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+
+.all summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--gold-400);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Years sit side by side. One with a note or a status reads as its own sentence after the year. */
+.all ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+/* Read out, not shown: it tells screen reader users whose years each control opens. */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.editionLabel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.editionLabel:hover,
+.editionLabel:focus-visible {
+  color: var(--gold-400);
+  text-decoration-color: currentColor;
+}
+
+.editionDetail {
+  font-size: 14px;
+}
+
+.status {
+  color: var(--gold-200);
+  font-size: 14px;
+}
+
+.uncounted .editionLabel {
+  text-decoration: line-through;
+}
+
+/* Two to a row on phones, so a long career isn't an endless scroll. */
+@media (max-width: 560px) {
+  .grid {
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .card {
+    flex-basis: 140px;
+    padding: 8px;
+  }
+
+  .picture {
+    height: 120px;
+  }
+}

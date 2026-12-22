@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getEntityProfile } from "@champions/db";
-import { CabinetPreview } from "@/components/CabinetPreview";
+import { getCabinet, getEntityProfile } from "@champions/db";
 import { Profile } from "@/components/Profile";
 import { TeamList, type TeamSpell } from "@/components/TeamList";
 import { getDb } from "@/lib/db";
@@ -30,7 +29,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function PlayerPage({ params }: Params) {
   const { slug } = await params;
-  const profile = await getEntityProfile(getDb(), slug, "person");
+  const [profile, cabinet] = await Promise.all([
+    getEntityProfile(getDb(), slug, "person"),
+    getCabinet(getDb(), slug, "person"),
+  ]);
   if (!profile || profile.kind !== "person") notFound();
 
   const { person, memberships } = profile;
@@ -49,7 +51,6 @@ export default async function PlayerPage({ params }: Params) {
       name={profile.displayName}
       sport={profile.sportName}
       country={profile.country}
-      hero
       canBeIdol
       portrait={profile.portrait}
       summary={profile.summary}
@@ -57,7 +58,7 @@ export default async function PlayerPage({ params }: Params) {
       honours={profile.honours}
       sources={profile.sources}
       cabinetHref={`/players/${slug}/cabinet`}
-      preview={<CabinetPreview id={slug} kind="person" />}
+      exhibits={cabinet?.exhibits ?? []}
       facts={[
         { label: "Age", value: person.diedOn ? "Deceased" : ageOn(new Date(), person.bornOn) },
         { label: "Nationality", value: person.nationality },
