@@ -18,6 +18,7 @@ type Props = {
   hero?: boolean;
   /** Fills the hero band behind the name. */
   portrait?: Portrait | null;
+  canBeIdol?: boolean;
   summary: string | null;
   facts: { label: string; value: ReactNode; wide?: boolean }[];
   total: number;
@@ -37,7 +38,7 @@ function PhotoCredit({ portrait }: { portrait: Portrait }) {
 }
 
 export function Profile(props: Props) {
-  const { entityId, name, sport, country, hero, portrait, summary } = props;
+  const { entityId, name, sport, country, hero, portrait, canBeIdol = false, summary } = props;
   const { facts, total, honours, sources, cabinetHref } = props;
   const sections: TocEntry[] = [
     ...(facts.length > 0 ? [{ id: "facts", label: "Facts" }] : []),
@@ -70,7 +71,7 @@ export function Profile(props: Props) {
           Walk the trophy cabinet
         </Link>
       )}
-      <ProfileActions entityId={entityId} name={name} googleConfigured={googleConfigured} />
+      <ProfileActions entityId={entityId} name={name} canBeIdol={canBeIdol} googleConfigured={googleConfigured} />
     </>
   );
   return (

@@ -22,7 +22,8 @@ export default async function IdolsPage({ searchParams }: { searchParams: Promis
   const { sport } = await searchParams;
   const db = getDb();
   const [champions, user] = await Promise.all([getFeaturedEntities(db), currentUser()]);
-  const sports = [...new Map(champions.map((c) => [c.sportId, c.sportName]))].sort((a, b) => a[1].localeCompare(b[1]));
+  const players = champions.filter((c) => c.kind === "person");
+  const sports = [...new Map(players.map((c) => [c.sportId, c.sportName]))].sort((a, b) => a[1].localeCompare(b[1]));
   const sportId = sports.some(([id]) => id === sport) ? sport : undefined;
   const [ranking, myIdol] = await Promise.all([
     getIdolRankings(db, { sportId, rules: IDOL_RULES }),
@@ -35,12 +36,12 @@ export default async function IdolsPage({ searchParams }: { searchParams: Promis
       <SiteHeader />
       <main className={styles.page}>
         <h1>Sporting Idols</h1>
-        <p className={styles.intro}>Who people chose as their one Sporting Idol.</p>
+        <p className={styles.intro}>The players people chose as their one Sporting Idol.</p>
 
         <div className={styles.mine}>
           {!user ? (
             <>
-              <p>Sign in, then choose your idol from any champion&apos;s page.</p>
+              <p>Sign in, then choose your idol from any player&apos;s page.</p>
               <SignInButton googleConfigured={googleConfigured} className={styles.signIn} />
             </>
           ) : myIdol ? (
@@ -49,8 +50,8 @@ export default async function IdolsPage({ searchParams }: { searchParams: Promis
             </p>
           ) : (
             <p>
-              You haven&apos;t chosen a Sporting Idol yet. Open any <Link href="/#discover">champion&apos;s page</Link>{" "}
-              to choose one.
+              You haven&apos;t chosen a Sporting Idol yet. Open any <Link href="/#discover">player&apos;s page</Link> to
+              choose one.
             </p>
           )}
         </div>

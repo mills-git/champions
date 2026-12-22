@@ -57,6 +57,7 @@ export type ChooseIdolResult =
 
 /**
  * Sets a user's idol, or clears it when `entityId` is null. Every real change is logged.
+ * Only players can be idols; teams are followed instead.
  * Choosing for the first time is never limited; the cooldown applies to changes after that.
  */
 export async function chooseIdol(
@@ -73,7 +74,7 @@ export async function chooseIdol(
       const [target] = await tx
         .select({ id: t.entity.id })
         .from(t.entity)
-        .where(and(eq(t.entity.id, entityId), isNull(t.entity.removedAt)));
+        .where(and(eq(t.entity.id, entityId), eq(t.entity.kind, "person"), isNull(t.entity.removedAt)));
       if (!target) return { ok: false, reason: "unknown-champion" };
     }
 

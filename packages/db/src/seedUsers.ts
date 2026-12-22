@@ -17,8 +17,8 @@ import * as t from "./schema";
 export const SEED_EMAIL_DOMAIN = "seed.champions.test";
 
 /**
- * Fans per champion, in alphabetical order of champion. Deliberately includes ties, a champion
- * with one fan and champions with none, so every case shows up in the rankings.
+ * Fans per player, in alphabetical order of player. Deliberately includes ties, a player
+ * with one fan and players with none, so every case shows up in the rankings.
  */
 const FANS = [9, 7, 7, 5, 4, 4, 3, 2, 2, 1, 1];
 
@@ -37,7 +37,7 @@ export async function seedUsers(db: Db, now = new Date()) {
   const champions = await db
     .select({ id: t.entity.id })
     .from(t.entity)
-    .where(and(eq(t.entity.isFeatured, true), isNull(t.entity.removedAt)))
+    .where(and(eq(t.entity.kind, "person"), eq(t.entity.isFeatured, true), isNull(t.entity.removedAt)))
     .orderBy(asc(t.entity.displayName));
 
   let fan = 0;

@@ -402,7 +402,7 @@ export const verification = pgTable(
   (t) => [index("verification_identifier_idx").on(t.identifier)],
 );
 
-/** Each user's one Sporting Idol. Choosing another replaces the row. */
+/** Each user's one Sporting Idol, always a player. Choosing another replaces the row. */
 export const idolChoice = pgTable(
   "idol_choice",
   {

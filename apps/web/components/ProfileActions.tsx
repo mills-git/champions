@@ -21,16 +21,19 @@ function idolFailure(result: SetIdolResult): string | null {
 }
 
 /**
- * Follow and Sporting Idol controls for one champion. The profile page itself is pre-built, so
- * who is signed in, and what they've chosen, is fetched here after it loads.
+ * Follow and, for players, Sporting Idol controls for one champion. The profile page itself is
+ * pre-built, so who is signed in, and what they've chosen, is fetched here after it loads.
  */
 export function ProfileActions({
   entityId,
   name,
+  canBeIdol,
   googleConfigured,
 }: {
   entityId: string;
   name: string;
+  /** Only players can be idols; teams are just followed. */
+  canBeIdol: boolean;
   googleConfigured: boolean;
 }) {
   const [state, setState] = useState<ProfileState | null>(null);
@@ -93,7 +96,7 @@ export function ProfileActions({
       <SignInButton
         googleConfigured={googleConfigured}
         className={styles.action}
-        label="Sign in to follow or choose your Sporting Idol"
+        label={canBeIdol ? "Sign in to follow or choose your Sporting Idol" : "Sign in to follow"}
       />
     );
   } else {
@@ -109,7 +112,7 @@ export function ProfileActions({
         >
           {state.following ? "Following" : "Follow"}
         </button>
-        {isIdol ? (
+        {!canBeIdol ? null : isIdol ? (
           <>
             <p className={styles.current}>
               <span aria-hidden>★</span> Your Sporting Idol
@@ -123,7 +126,9 @@ export function ProfileActions({
             Make {name} your Sporting Idol
           </button>
         )}
-        {!isIdol && state.idol && <p className={styles.note}>Replaces {state.idol.displayName} as your idol</p>}
+        {canBeIdol && !isIdol && state.idol && (
+          <p className={styles.note}>Replaces {state.idol.displayName} as your idol</p>
+        )}
       </>
     );
   }

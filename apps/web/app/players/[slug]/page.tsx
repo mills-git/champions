@@ -49,6 +49,7 @@ export default async function PlayerPage({ params }: Params) {
       sport={profile.sportName}
       country={profile.country}
       hero
+      canBeIdol
       portrait={profile.portrait}
       summary={profile.summary}
       total={profile.total}

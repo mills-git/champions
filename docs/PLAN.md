@@ -13,7 +13,7 @@ The starting point is `the project overview`. Nothing has been built, and the co
 | Area | Decision |
 |---|---|
 | Ambition | Private build first, focused on features and functionality. Going public stays possible but undecided |
-| Profiles | Curated professional players and teams only; users follow and idolise |
+| Profiles | Curated professional players and teams only; users follow them, and can choose a player as their idol |
 | 3D experience | Free-walk first person, on desktop and mobile |
 | Trophy models | "Inspired originals": our own designs evoking each trophy, no logos, labelled factually. Swappable if licences are secured later |
 | Modelling | AI generation plus scripts, run by Claude. No Blender skill required |

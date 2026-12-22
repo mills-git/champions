@@ -83,14 +83,14 @@ describe("chooseIdol", () => {
 
   it("replaces the idol and clears it, logging each change", async () => {
     await addFans({ ana: "fixture-golfer" });
-    await chooseIdol(db(), "ana", "fixture-club", { now: NOW });
-    expect((await getIdol(db(), "ana"))?.entityId).toBe("fixture-club");
+    await chooseIdol(db(), "ana", "fixture-darts", { now: NOW });
+    expect((await getIdol(db(), "ana"))?.entityId).toBe("fixture-darts");
     await chooseIdol(db(), "ana", null, { now: NOW });
     expect(await getIdol(db(), "ana")).toBeNull();
     expect(await changeLog("ana")).toEqual([
       { from: null, to: "fixture-golfer" },
-      { from: "fixture-golfer", to: "fixture-club" },
-      { from: "fixture-club", to: null },
+      { from: "fixture-golfer", to: "fixture-darts" },
+      { from: "fixture-darts", to: null },
     ]);
   });
 
@@ -102,16 +102,23 @@ describe("chooseIdol", () => {
     expect(await changeLog("ana")).toEqual([]);
   });
 
+  it("refuses teams, keeping the current idol", async () => {
+    await addFans({ ana: "fixture-golfer" });
+    expect(await chooseIdol(db(), "ana", "fixture-club")).toEqual({ ok: false, reason: "unknown-champion" });
+    expect((await getIdol(db(), "ana"))?.entityId).toBe("fixture-golfer");
+    expect(await changeLog("ana")).toHaveLength(1);
+  });
+
   it("with the public rules, allows one change every 30 days but never limits the first choice", async () => {
     await addUser("ana");
     const rules = PUBLIC_RULES;
     expect(await chooseIdol(db(), "ana", "fixture-golfer", { now: NOW, rules })).toEqual({ ok: true, changed: true });
-    expect(await chooseIdol(db(), "ana", "fixture-club", { now: daysLater(29), rules })).toEqual({
+    expect(await chooseIdol(db(), "ana", "fixture-darts", { now: daysLater(29), rules })).toEqual({
       ok: false,
       reason: "too-soon",
       nextChangeAt: daysLater(30),
     });
-    expect(await chooseIdol(db(), "ana", "fixture-club", { now: daysLater(30), rules })).toEqual({
+    expect(await chooseIdol(db(), "ana", "fixture-darts", { now: daysLater(30), rules })).toEqual({
       ok: true,
       changed: true,
     });
@@ -121,7 +128,7 @@ describe("chooseIdol", () => {
     await addFans({ ana: "fixture-golfer" });
     const later = { now: daysLater(31), rules: PUBLIC_RULES };
     const results = await Promise.all([
-      chooseIdol(db(), "ana", "fixture-club", later),
+      chooseIdol(db(), "ana", "fixture-darts", later),
       chooseIdol(db(), "ana", "fixture-chess", later),
     ]);
     // Both are 31 days after the first choice, but the second change is then only moments after the first.
@@ -142,8 +149,8 @@ describe("getIdolRankings", () => {
       a: "fixture-golfer",
       b: "fixture-golfer",
       c: "fixture-golfer",
-      d: "fixture-club",
-      e: "fixture-club",
+      d: "fixture-transfer",
+      e: "fixture-transfer",
       f: "fixture-chess",
       g: "fixture-chess",
       h: "fixture-darts",
@@ -152,29 +159,29 @@ describe("getIdolRankings", () => {
     expect(ranking.total).toBe(8);
     expect(ranking.rows.map((r) => [r.rank, r.entityId, r.count])).toEqual([
       [1, "fixture-golfer", 3],
-      // Equal counts are listed by name: Cal Chess before Fixture Club.
+      // Equal counts are listed by name: Cal Chess before Tess Transfer.
       [2, "fixture-chess", 2],
-      [2, "fixture-club", 2],
+      [2, "fixture-transfer", 2],
       [4, "fixture-darts", 1],
     ]);
   });
 
   it("ranks within one sport", async () => {
-    await addFans({ a: "fixture-golfer", b: "fixture-club", c: "fixture-rivals", d: "fixture-rivals" });
-    const football = await getIdolRankings(db(), { sportId: "football", now: NOW });
-    expect(football.rows.map((r) => [r.rank, r.entityId])).toEqual([
-      [1, "fixture-rivals"],
-      [2, "fixture-club"],
+    await addFans({ a: "fixture-golfer", b: "fixture-chess", c: "fixture-chess-rival", d: "fixture-chess-rival" });
+    const chess = await getIdolRankings(db(), { sportId: "chess", now: NOW });
+    expect(chess.rows.map((r) => [r.rank, r.entityId])).toEqual([
+      [1, "fixture-chess-rival"],
+      [2, "fixture-chess"],
     ]);
-    expect(football.total).toBe(3);
+    expect(chess.total).toBe(3);
   });
 
   it("follows a change of idol and leaves out removed champions", async () => {
-    await addFans({ a: "fixture-golfer", b: "fixture-golfer", c: "fixture-club" });
-    await chooseIdol(db(), "b", "fixture-club", { now: NOW });
+    await addFans({ a: "fixture-golfer", b: "fixture-golfer", c: "fixture-darts" });
+    await chooseIdol(db(), "b", "fixture-darts", { now: NOW });
     await db().update(t.entity).set({ removedAt: NOW }).where(eq(t.entity.id, "fixture-golfer"));
     const ranking = await getIdolRankings(db(), { now: NOW });
-    expect(ranking.rows.map((r) => [r.entityId, r.count])).toEqual([["fixture-club", 2]]);
+    expect(ranking.rows.map((r) => [r.entityId, r.count])).toEqual([["fixture-darts", 2]]);
   });
 
   it("with the public rules, counts only verified accounts at least a day old", async () => {
@@ -187,7 +194,7 @@ describe("getIdolRankings", () => {
   });
 
   it("with the public rules, stays hidden until there are 500 counted idols", async () => {
-    await addFans({ a: "fixture-golfer", b: "fixture-club" });
+    await addFans({ a: "fixture-golfer", b: "fixture-darts" });
     expect(await getIdolRankings(db(), { now: NOW, rules: PUBLIC_RULES })).toEqual({
       total: 2,
       shown: false,
@@ -199,12 +206,13 @@ describe("getIdolRankings", () => {
 });
 
 describe("seedUsers", () => {
-  it("gives the featured champions known fan counts, and removes only test fans", async () => {
+  it("gives the featured players known fan counts, and removes only test fans", async () => {
     await addFans({ real: "fixture-golfer" });
     const added = await seedUsers(db(), NOW);
     const ranking = await getIdolRankings(db(), { now: NOW });
     expect(ranking.total).toBe(added + 1);
     expect(ranking.rows[0]!.count).toBeGreaterThan(1);
+    expect(ranking.rows.filter((r) => r.kind === "team")).toEqual([]);
 
     expect(await removeSeedUsers(db())).toBe(added);
     const after = await getIdolRankings(db(), { now: NOW });
