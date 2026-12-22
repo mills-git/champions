@@ -4,9 +4,11 @@ import { PerformanceMonitor } from "@react-three/drei";
 import {
   describeLabels,
   findExhibit,
+  firstExhibitIn,
   inspectPoseFor,
   isAtStand,
   nearestExhibit,
+  roomEntrance,
   standingSpot,
   type Layout,
 } from "@champions/cabinet-layout";
@@ -18,6 +20,7 @@ import { InspectCard } from "./InspectCard";
 import { createPlayerInput } from "./input";
 import type { PlayerCommands } from "./PlayerControls";
 import { createPointerLockMemory } from "./pointerLock";
+import { RoomList } from "./RoomList";
 import { StatsProbe } from "./StatsProbe";
 import { readTier, TIER_BUDGETS } from "@champions/cabinet-layout";
 import { TouchControls } from "./TouchControls";
@@ -63,6 +66,10 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
   const [target, setTarget] = useState(-1);
   const [listOpen, setListOpen] = useState(false);
   const [inspecting, setInspecting] = useState(false);
+  const [roomsOpen, setRoomsOpen] = useState(false);
+  /** Set after a jump to a room: N goes to the stand at this index, B to the one before. */
+  const [arrival, setArrival] = useState<{ room: number; next: number } | null>(null);
+  const hasRooms = layout.rooms.length > 1;
   // New visitors get the controls up front; after that it is a button away.
   const [helpOpen, setHelpOpen] = useState(() => !helpSeen());
   const pointerLock = useMemo(() => createPointerLockMemory(document), []);
@@ -81,6 +88,30 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
       commands.teleport = standingSpot(layout.exhibits[wrapped]!, window.innerWidth < window.innerHeight);
       stopInspecting();
       setTarget(wrapped);
+      setArrival(null);
+    },
+    [commands, layout, stopInspecting],
+  );
+
+  const openRooms = useCallback(() => {
+    if (!hasRooms) return;
+    pointerLock.release();
+    setRoomsOpen(true);
+  }, [hasRooms, pointerLock]);
+
+  const closeRooms = useCallback(() => {
+    setRoomsOpen(false);
+    // A close-up keeps the mouse free until it is left.
+    if (!commands.inspect) pointerLock.restore();
+  }, [commands, pointerLock]);
+
+  const goToRoom = useCallback(
+    (index: number) => {
+      commands.teleport = roomEntrance(layout, index);
+      stopInspecting();
+      setRoomsOpen(false);
+      setTarget(-1);
+      setArrival({ room: index, next: firstExhibitIn(layout, index) });
     },
     [commands, layout, stopInspecting],
   );
@@ -102,6 +133,7 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
     /** A locked mouse makes the browser swallow the first Esc, and looking is frozen here anyway. */
     pointerLock.release();
     setTarget(index);
+    setArrival(null);
     setInspecting(true);
   }, [commands, goTo, layout, pointerLock, target]);
 
@@ -114,21 +146,34 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
   const toggleHelp = useCallback(() => setHelpOpen((open) => !open), []);
   const closeHelp = useCallback(() => setHelpOpen(false), []);
 
-  // The camera stays put behind the dialog, and closing it counts as having seen the controls.
+  // The camera stays put behind a dialog.
   useEffect(() => {
-    commands.paused = helpOpen;
+    commands.paused = helpOpen || roomsOpen;
+  }, [commands, helpOpen, roomsOpen]);
+
+  // Closing the controls dialog counts as having seen them.
+  useEffect(() => {
     if (!helpOpen) rememberHelpSeen();
-  }, [commands, helpOpen]);
+  }, [helpOpen]);
+
+  const nextStand = arrival ? arrival.next : target + 1;
+  const previousStand = arrival ? arrival.next - 1 : target - 1;
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.target instanceof HTMLInputElement) return;
+      // The room list closes itself on Esc. Its own key closes it too, and nothing else gets through.
+      if (roomsOpen) {
+        if (event.code === KEYS.rooms && !event.repeat) closeRooms();
+        return;
+      }
       // Holding the key down must not flicker the dialog.
       if (isHelpKey(event) && !event.repeat) toggleHelp();
       // The dialog closes itself on Esc, and no other key reaches the room behind it.
       if (helpOpen) return;
-      if (event.code === KEYS.next) goTo(target + 1);
-      if (event.code === KEYS.previous) goTo(target - 1);
+      if (event.code === KEYS.next) goTo(nextStand);
+      if (event.code === KEYS.previous) goTo(previousStand);
+      if (event.code === KEYS.rooms && !event.repeat) openRooms();
       if (event.code === KEYS.list) setListOpen((open) => !open);
       if (event.code === KEYS.inspect && !event.repeat) {
         if (inspecting) stopInspecting();
@@ -140,12 +185,26 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [goTo, helpOpen, inspecting, startInspecting, stopInspecting, target, toggleHelp]);
+  }, [
+    closeRooms,
+    goTo,
+    helpOpen,
+    inspecting,
+    nextStand,
+    openRooms,
+    previousStand,
+    roomsOpen,
+    startInspecting,
+    stopInspecting,
+    toggleHelp,
+  ]);
 
   const focused = layout.exhibits[target];
   const announcement = focused
     ? `${focused.honourName}: ${focused.count} ${focused.count === 1 ? "title" : "titles"}, ${describeLabels(focused.labels)}`
-    : "";
+    : arrival
+      ? (layout.rooms[arrival.room]?.title ?? "")
+      : "";
 
   return (
     <div className={styles.stage}>
@@ -167,17 +226,29 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
         <a className={styles.back} href={backHref}>
           ← {title}
         </a>
-        <p className={styles.room}>{layout.rooms[room]?.title}</p>
+        {hasRooms ? (
+          <button
+            type="button"
+            className={`${styles.room} ${styles.roomButton}`}
+            aria-keyshortcuts="R"
+            aria-haspopup="dialog"
+            onClick={openRooms}
+          >
+            {layout.rooms[room]?.title} {!isTouch && <kbd>R</kbd>}
+          </button>
+        ) : (
+          <p className={styles.room}>{layout.rooms[room]?.title}</p>
+        )}
         {layout.exhibits.length === 0 && <p className={styles.room}>No honours on record yet.</p>}
       </div>
 
       <div className={styles.nav}>
         {layout.exhibits.length > 0 && (
           <>
-            <button type="button" aria-keyshortcuts="B" onClick={() => goTo(target - 1)}>
+            <button type="button" aria-keyshortcuts="B" onClick={() => goTo(previousStand)}>
               Previous trophy {!isTouch && <kbd>B</kbd>}
             </button>
-            <button type="button" aria-keyshortcuts="N" onClick={() => goTo(target + 1)}>
+            <button type="button" aria-keyshortcuts="N" onClick={() => goTo(nextStand)}>
               Next trophy {!isTouch && <kbd>N</kbd>}
             </button>
             <button type="button" aria-keyshortcuts="E" onClick={inspecting ? stopInspecting : startInspecting}>
@@ -212,6 +283,7 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
       />
       {inspecting && focused && <InspectCard exhibit={focused} touch={isTouch} onClose={stopInspecting} />}
 
+      {roomsOpen && <RoomList layout={layout} current={room} onSelect={goToRoom} onClose={closeRooms} />}
       {helpOpen && <ControlsHelp touch={isTouch} onClose={closeHelp} />}
 
       <p className={styles.announce} aria-live="polite">

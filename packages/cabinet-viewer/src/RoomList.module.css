@@ -1,0 +1,97 @@
+.dialog {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  padding: 0;
+  border: 1px solid rgba(232, 184, 74, 0.5);
+  border-radius: 8px;
+  background: rgba(5, 11, 28, 0.96);
+  color: #f3efe3;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+
+.dialog::backdrop {
+  background: rgba(3, 7, 20, 0.6);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(232, 184, 74, 0.3);
+}
+
+.header h2 {
+  margin: 0;
+  font:
+    20px Georgia,
+    "Times New Roman",
+    serif;
+}
+
+.close {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: #e8b84a;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.list {
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: rgba(232, 184, 74, 0.12);
+}
+
+.item[aria-current] {
+  background: rgba(232, 184, 74, 0.18);
+}
+
+.item:focus-visible,
+.close:focus-visible {
+  outline: 3px solid #e8b84a;
+  outline-offset: 2px;
+}
+
+.name {
+  display: block;
+  font-size: 16px;
+}
+
+.meta {
+  display: block;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.here {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e8b84a;
+}

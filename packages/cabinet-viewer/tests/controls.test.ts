@@ -16,6 +16,7 @@ describe("controls", () => {
       "drag to look",
       "next or previous trophy",
       "list",
+      "rooms",
       "look closer",
       "all controls",
     ]);

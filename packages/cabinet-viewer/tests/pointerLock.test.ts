@@ -25,6 +25,15 @@ describe("pointer lock memory", () => {
     expect(requestPointerLock).not.toHaveBeenCalled();
   });
 
+  it("remembers the mouse was held through a second release", () => {
+    const { memory, doc, requestPointerLock } = setup();
+    memory.release();
+    doc.pointerLockElement = null;
+    memory.release();
+    memory.restore();
+    expect(requestPointerLock).toHaveBeenCalledOnce();
+  });
+
   it("can be told not to take it back", () => {
     const { memory, requestPointerLock } = setup();
     memory.release();

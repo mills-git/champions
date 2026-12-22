@@ -56,6 +56,7 @@ const WALL_GAP = 0.1;
 const VIEWING_DISTANCE = 2.4;
 const REPEAT_SCALE = 0.5;
 const PORTRAIT_STEP_BACK = 1.6;
+const DOORWAY_INSET = 1.5;
 
 const TIER_TITLES: Record<number, string> = {
   1: "Major honours",
@@ -172,7 +173,7 @@ export function buildLayout(input: ExhibitInput[]): Layout {
     rooms,
     exhibits,
     segments,
-    spawn: { x: 0, z: -1.5, yaw: 0 },
+    spawn: { x: 0, z: -DOORWAY_INSET, yaw: 0 },
   };
 }
 
@@ -180,6 +181,16 @@ export function roomAt(layout: Layout, z: number): number {
   const index = layout.rooms.findIndex((room) => z <= room.zFrom && z > room.zTo);
   if (index >= 0) return index;
   return z > 0 ? 0 : layout.rooms.length - 1;
+}
+
+/** Just inside a room's doorway, looking down it. The first room's is the spawn point. */
+export function roomEntrance(layout: Layout, room: number): Waypoint {
+  return { x: 0, z: layout.rooms[room]!.zFrom - DOORWAY_INSET, yaw: 0 };
+}
+
+/** The index in `layout.exhibits` of a room's first stand, or -1. Exhibits are stored in room order. */
+export function firstExhibitIn(layout: Layout, room: number): number {
+  return layout.exhibits.findIndex((exhibit) => exhibit.roomIndex === room);
 }
 
 /** "2009, 2011, 2015" for a few, "1955–56 to 2023–24" for many. */

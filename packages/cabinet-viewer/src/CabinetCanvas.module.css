@@ -44,6 +44,21 @@
   text-shadow: 0 1px 4px #000;
 }
 
+.roomButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(232, 184, 74, 0.5);
+  border-radius: 6px;
+  background: rgba(5, 11, 28, 0.75);
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
 .nav {
   right: 16px;
   bottom: 16px;
@@ -64,6 +79,10 @@
 
 .nav kbd {
   margin-left: 6px;
+}
+
+.nav kbd,
+.roomButton kbd {
   padding: 0 6px;
   border: 1px solid rgba(232, 184, 74, 0.7);
   border-radius: 4px;
@@ -72,7 +91,8 @@
   font-size: 13px;
 }
 
-.nav button:focus-visible {
+.nav button:focus-visible,
+.roomButton:focus-visible {
   outline: 3px solid #e8b84a;
   outline-offset: 2px;
 }

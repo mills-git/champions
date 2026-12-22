@@ -5,12 +5,14 @@ import {
   buildLayout,
   describeLabels,
   findExhibit,
+  firstExhibitIn,
   groupExhibitsByRoom,
   inspectPoseFor,
   isAtStand,
   MAX_SHOWN,
   nearestExhibit,
   roomAt,
+  roomEntrance,
   standingSpot,
   type ExhibitInput,
   type Layout,
@@ -206,5 +208,23 @@ describe("jumping to a stand", () => {
     expect(wide).toEqual(stand.waypoint);
     expect(Math.abs(tall.x - stand.base.x)).toBeGreaterThan(Math.abs(wide.x - stand.base.x));
     expect(tall.z).toBeCloseTo(wide.z);
+  });
+});
+
+describe("jumping to a room", () => {
+  it.each(cases)("stands just inside each room, clear of walls and stands, in %s", (_, layout) => {
+    for (const room of layout.rooms) {
+      const point = roomEntrance(layout, room.index);
+      expect(roomAt(layout, point.z)).toBe(room.index);
+      expect(resolveCircle(point, PLAYER_RADIUS, layout.segments)).toEqual({ x: point.x, z: point.z });
+    }
+    expect(roomEntrance(layout, 0)).toEqual(layout.spawn);
+  });
+
+  it.each(cases)("knows each room's first stand in %s", (_, layout) => {
+    for (const { room, exhibits } of groupExhibitsByRoom(layout)) {
+      expect(firstExhibitIn(layout, room.index)).toBe(exhibits[0]!.index);
+    }
+    expect(firstExhibitIn(buildLayout([]), 0)).toBe(-1);
   });
 });

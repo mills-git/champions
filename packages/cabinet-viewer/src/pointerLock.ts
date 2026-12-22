@@ -5,7 +5,8 @@ export function createPointerLockMemory(doc: LockDocument) {
   let held: Element | null = null;
   return {
     release() {
-      held = doc.pointerLockElement;
+      /** A second release, with the mouse already free, must not forget it was held. */
+      held = doc.pointerLockElement ?? held;
       doc.exitPointerLock?.();
     },
     /** Needs no new click, because the browser allows it after a page lets go by itself. */
