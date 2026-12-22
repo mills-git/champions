@@ -14,8 +14,8 @@ import styles from "./CountryFlag.module.css";
 
 type Country = NonNullable<ChampionSummary["country"]>;
 
-/** Imported one by one to ship only these, each as its URL. Typed so a new country needs a flag to compile. */
-const FLAGS: Record<Country["code"], string> = {
+/** Imported one by one to ship only these. Typed so a new country needs a flag to compile. */
+const FLAGS: Record<Country["code"], typeof ar> = {
   ar,
   ch,
   es,
@@ -31,10 +31,13 @@ const FLAGS: Record<Country["code"], string> = {
 
 /** An image rather than an emoji, because Windows shows flag emoji as two letters. */
 export function CountryFlag({ country }: { country: Country }) {
+  const image = FLAGS[country.code];
+  // Next 16.4 gave a server component the URL itself, and 16.5 gives an object that holds it.
+  const src = typeof image === "string" ? image : image.src;
   return (
     <img
       className={styles.flag}
-      src={FLAGS[country.code]}
+      src={src}
       alt={country.name}
       title={country.name}
       width={20}
