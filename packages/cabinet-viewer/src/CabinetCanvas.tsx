@@ -17,6 +17,7 @@ import { ControlsHint } from "./ControlsHint";
 import { InspectCard } from "./InspectCard";
 import { createPlayerInput } from "./input";
 import type { PlayerCommands } from "./PlayerControls";
+import { createPointerLockMemory } from "./pointerLock";
 import { StatsProbe } from "./StatsProbe";
 import { readTier, TIER_BUDGETS } from "@champions/cabinet-layout";
 import { TouchControls } from "./TouchControls";
@@ -64,23 +65,25 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
   const [inspecting, setInspecting] = useState(false);
   // New visitors get the controls up front; after that it is a button away.
   const [helpOpen, setHelpOpen] = useState(() => !helpSeen());
+  const pointerLock = useMemo(() => createPointerLockMemory(document), []);
+
+  const stopInspecting = useCallback(() => {
+    commands.inspect = null;
+    setInspecting(false);
+    pointerLock.restore();
+  }, [commands, pointerLock]);
+
   const goTo = useCallback(
     (index: number) => {
       const count = layout.exhibits.length;
       if (count === 0) return;
       const wrapped = (index + count) % count;
       commands.teleport = standingSpot(layout.exhibits[wrapped]!, window.innerWidth < window.innerHeight);
-      commands.inspect = null;
-      setInspecting(false);
+      stopInspecting();
       setTarget(wrapped);
     },
-    [commands, layout],
+    [commands, layout, stopInspecting],
   );
-
-  const stopInspecting = useCallback(() => {
-    commands.inspect = null;
-    setInspecting(false);
-  }, [commands]);
 
   const startInspecting = useCallback(() => {
     if (layout.exhibits.length === 0) return;
@@ -97,10 +100,10 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
     }
     commands.inspect = inspectPoseFor(layout.exhibits[index]!);
     /** A locked mouse makes the browser swallow the first Esc, and looking is frozen here anyway. */
-    document.exitPointerLock?.();
+    pointerLock.release();
     setTarget(index);
     setInspecting(true);
-  }, [commands, goTo, layout, target]);
+  }, [commands, goTo, layout, pointerLock, target]);
 
   // A link from a profile names the trophy to start at. An unknown one starts at the entrance.
   useEffect(() => {
@@ -127,7 +130,7 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
       if (event.code === KEYS.next) goTo(target + 1);
       if (event.code === KEYS.previous) goTo(target - 1);
       if (event.code === KEYS.list) setListOpen((open) => !open);
-      if (event.code === KEYS.inspect) {
+      if (event.code === KEYS.inspect && !event.repeat) {
         if (inspecting) stopInspecting();
         else startInspecting();
       }
@@ -200,6 +203,8 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
         current={target}
         open={listOpen}
         onSelect={(index) => {
+          // The list is still in use, so the cursor stays.
+          pointerLock.forget();
           goTo(index);
           if (window.matchMedia("(max-width: 640px), (pointer: coarse)").matches) setListOpen(false);
         }}
