@@ -11,14 +11,14 @@ portraits:
     sourceUrl: https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Wimbledon_2011_semifinal_win_celebration.jpg
     focus: "50% 65%"
   - person: messi
-    file: portraits/messi.d99977669bc7.jpg
-    sha256: d99977669bc7dda8a4a655d5bbcf0e7c8ce6e5a0de6ada3ef5c87aa5c8be9d7d
-    alt: Lionel Messi celebrating with both arms raised, playing for Argentina against Egypt at the 2026 World Cup
-    author: Bryan Berlin
-    licence: CC BY-SA 4.0
-    licenceUrl: https://creativecommons.org/licenses/by-sa/4.0
-    sourceUrl: https://commons.wikimedia.org/wiki/File:Lionel_Messi_Argentina_v_Egypt_7_July_2026-287.jpg
-    focus: "50% 20%"
+    file: portraits/messi.6f09ca90e7d6.jpg
+    sha256: 6f09ca90e7d6c7782afb747b25102c4bb7ff46a646e28c32e38e5302815b78d5
+    alt: Lionel Messi running with arms outstretched after scoring for Barcelona against Granada in 2014
+    author: L. F. Salas
+    licence: CC BY 2.0
+    licenceUrl: https://creativecommons.org/licenses/by/2.0
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Leo_Messi_v_Granada_2014.jpg
+    focus: "35% 20%"
   - person: federer
     file: portraits/federer.cf43f60ea83b.jpg
     sha256: cf43f60ea83b525d5ffe1611a066604143be3ff1a7cd2fa8380f5aaafb824257
