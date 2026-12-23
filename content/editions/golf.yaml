@@ -43,3 +43,10 @@ editions:
       "2014": 2014-07-20
     sources:
       - { source: wikipedia-open-championship-years, role: independent, locator: "Final round heading and infobox dates in each year's article" }
+
+  - honour: race-to-dubai
+    dates:
+      # A season ranking is dated to the last day of the season.
+      "2026": 2026-11-15
+    sources:
+      - { source: wikipedia-2026-european-tour, role: independent, locator: "Last day of the season in the infobox dates" }

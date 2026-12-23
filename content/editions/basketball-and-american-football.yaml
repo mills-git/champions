@@ -58,3 +58,40 @@ editions:
       "2020": 2021-02-07
     sources:
       - { source: wikipedia-super-bowl-games, role: independent, locator: "Infobox date in each game's article, such as \"Super Bowl XXIII\"" }
+
+  - honour: nba-finals-mvp
+    dates:
+      "1998": 1998-06-14
+    sources:
+      - { source: wikipedia-1998-nba-finals, role: independent, locator: "Game 6 in the series table" }
+
+  - honour: nba-mvp
+    dates:
+      # An award for a season is dated to the last day of the regular season.
+      "1998": 1998-04-19
+    sources:
+      - { source: wikipedia-1997-98-nba-season, role: independent, locator: "Last day of the regular season" }
+
+  - honour: nba-all-star-mvp
+    dates:
+      "1998": 1998-02-08
+    sources:
+      - { source: wikipedia-1998-nba-all-star-game, role: independent, locator: "Infobox date" }
+
+  - honour: nba-cup
+    dates:
+      "2023": 2023-12-09
+    sources:
+      - { source: wikipedia-2023-nba-in-season-tournament, role: independent, locator: "Date of the championship game" }
+
+  - honour: olympic-basketball-mvp
+    dates:
+      "2024": 2024-08-10
+    sources:
+      - { source: wikipedia-2024-olympic-basketball-men, role: independent, locator: "Last day of the tournament, when the gold medal game was played" }
+
+  - honour: super-bowl-mvp
+    dates:
+      "2020": 2021-02-07
+    sources:
+      - { source: wikipedia-super-bowl-lv, role: independent, locator: "Date of the game" }

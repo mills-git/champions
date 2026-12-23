@@ -1,5 +1,7 @@
 # The day each edition was decided: the final, or the ceremony for an award.
 # Labels match the wins files. Only editions some champion won need a date.
+# A league title, and a season award such as a top scorer, is dated to the last day of the season,
+# not the day it was clinched.
 editions:
   - honour: european-cup
     dates:
@@ -141,3 +143,116 @@ editions:
       "2026": 2026-10-26
     sources:
       - { source: wikipedia-ballon-dor-ceremonies, role: independent, locator: "Infobox date in each year's article, such as \"2010 FIFA Ballon d'Or\"" }
+
+  - honour: premier-league
+    dates:
+      2024-25: 2025-05-25
+      2025-26: 2026-05-24
+    sources:
+      - { source: wikipedia-2024-25-premier-league, role: independent, locator: "Last day of the season in the infobox dates" }
+      - { source: wikipedia-2025-26-premier-league, role: independent, locator: "Last day of the season in the infobox dates" }
+
+  - honour: la-liga
+    dates:
+      2023-24: 2024-05-26
+      2025-26: 2026-05-24
+    sources:
+      - { source: wikipedia-2023-24-la-liga, role: independent, locator: "Last day of the season in the infobox dates" }
+      - { source: wikipedia-2025-26-la-liga, role: independent, locator: "Last day of the season in the infobox dates" }
+
+  - honour: bundesliga
+    dates:
+      2025-26: 2026-05-16
+    sources:
+      - { source: wikipedia-2025-26-bundesliga, role: independent, locator: "Last day of the season in the infobox dates" }
+
+  - honour: ligue-1
+    dates:
+      2025-26: 2026-05-17
+    sources:
+      - { source: wikipedia-2025-26-ligue-1, role: independent, locator: "Last day of the season in the infobox dates" }
+
+  - honour: saudi-pro-league
+    dates:
+      2025-26: 2026-05-21
+    sources:
+      - { source: wikipedia-2025-26-saudi-pro-league, role: independent, locator: "Last day of the season in the infobox dates" }
+
+  - honour: fa-cup
+    dates:
+      2023-24: 2024-05-25
+      2025-26: 2026-05-16
+    sources:
+      - { source: wikipedia-2023-24-fa-cup, role: independent, locator: "Date of the final" }
+      - { source: wikipedia-2025-26-fa-cup, role: independent, locator: "Date of the final" }
+
+  - honour: league-cup
+    dates:
+      2025-26: 2026-03-22
+    sources:
+      - { source: wikipedia-2025-26-efl-cup, role: independent, locator: "Date of the final" }
+
+  - honour: community-shield
+    dates:
+      "2026": 2026-08-16
+    sources:
+      - { source: wikipedia-2026-community-shield, role: independent, locator: "Match details" }
+
+  - honour: dfb-pokal
+    dates:
+      2025-26: 2026-05-23
+    sources:
+      - { source: wikipedia-2025-26-dfb-pokal, role: independent, locator: "Date of the final" }
+
+  - honour: german-super-cup
+    dates:
+      "2026": 2026-08-22
+    sources:
+      - { source: wikipedia-2026-franz-beckenbauer-supercup, role: independent, locator: "Match details" }
+
+  - honour: supercopa-de-espana
+    dates:
+      "2024": 2024-01-14
+      "2026": 2026-01-11
+    sources:
+      - { source: wikipedia-2024-supercopa, role: independent, locator: "Date of the final" }
+      - { source: wikipedia-2026-supercopa, role: independent, locator: "Date of the final" }
+
+  - honour: uefa-conference-league
+    dates:
+      2024-25: 2025-05-28
+    sources:
+      - { source: wikipedia-2024-25-conference-league, role: independent, locator: "Last day of the competition dates, which end with the final" }
+
+  - honour: uefa-cup
+    dates:
+      2024-25: 2025-05-21
+    sources:
+      - { source: wikipedia-2025-europa-league-final, role: independent, locator: "Infobox date" }
+
+  - honour: uefa-super-cup
+    dates:
+      "2024": 2024-08-14
+      "2026": 2026-08-12
+    sources:
+      - { source: wikipedia-2024-uefa-super-cup, role: independent, locator: "Infobox date" }
+      - { source: wikipedia-2026-uefa-super-cup, role: independent, locator: "Infobox date" }
+
+  - honour: campeones-cup
+    dates:
+      "2026": 2026-09-16
+    sources:
+      - { source: wikipedia-2026-campeones-cup, role: independent, locator: "Infobox date" }
+
+  - honour: bundesliga-top-scorer
+    dates:
+      2025-26: 2026-05-16
+    sources:
+      - { source: wikipedia-2025-26-bundesliga, role: independent, locator: "Last day of the season in the infobox dates" }
+
+  - honour: european-golden-shoe
+    dates:
+      # An award for a season is dated to its last day.
+      2025-26: 2026-05-16
+    sources:
+      - { source: wikipedia-2025-26-bundesliga, role: independent, locator: "Last day of the Bundesliga season, the league of the winner" }

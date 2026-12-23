@@ -483,6 +483,22 @@ describe("highlights", () => {
   });
 });
 
+/** A profile can only name the last thing someone won if every win in their latest year has its day. */
+describe("latest wins", () => {
+  const featured = [...real.people, ...real.teams].filter((entity) => entity.featured);
+
+  it.each(featured.map((entity) => entity.id))("dates every win in the latest year of %s", (id) => {
+    const won = real.wins.filter(
+      (win) =>
+        (win.recipient === id || win.participants.some((p) => p.person === id)) &&
+        countsTowardTotal(win) &&
+        win.result === "winner",
+    );
+    const latest = Math.max(...won.map((win) => win.year));
+    expect(won.filter((win) => win.year === latest && !win.endOn).map((win) => win.editionId)).toEqual([]);
+  });
+});
+
 describe("portraits", () => {
   const { portraits } = real;
 

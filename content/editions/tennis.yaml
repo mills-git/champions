@@ -112,3 +112,41 @@ editions:
     sources:
       - { source: wikipedia-olympic-tennis-2024, role: independent, locator: "Last day of the event's dates, when the gold medal match was played" }
   # The 2008 Olympic doubles gold is left undated for the same reason.
+
+  - honour: indian-wells
+    dates:
+      "2026": 2026-03-15
+    sources:
+      - { source: wikipedia-2026-indian-wells, role: independent, locator: "Last day of the tournament dates" }
+
+  - honour: miami-open
+    dates:
+      "2019": 2019-03-31
+      "2026": 2026-03-29
+    sources:
+      - { source: wikipedia-2019-miami-open, role: independent, locator: "Last day of the tournament dates" }
+      - { source: wikipedia-2026-miami-open, role: independent, locator: "Last day of the tournament dates" }
+
+  - honour: monte-carlo-masters
+    dates:
+      "2026": 2026-04-12
+    sources:
+      - { source: wikipedia-2026-monte-carlo-masters, role: independent, locator: "Last day of the tournament dates" }
+
+  - honour: madrid-open
+    dates:
+      "2026": 2026-05-03
+    sources:
+      - { source: wikipedia-2026-madrid-open, role: independent, locator: "Last day of the tournament dates" }
+
+  - honour: italian-open
+    dates:
+      "2026": 2026-05-17
+    sources:
+      - { source: wikipedia-2026-italian-open, role: independent, locator: "Last day of the tournament dates" }
+
+  - honour: paris-masters
+    dates:
+      "2026": 2026-11-08
+    sources:
+      - { source: wikipedia-2026-paris-masters, role: independent, locator: "Last day of the tournament dates" }
