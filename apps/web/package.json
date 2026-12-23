@@ -13,7 +13,7 @@
     "@champions/cabinet-layout": "workspace:*",
     "@champions/cabinet-viewer": "workspace:*",
     "@champions/db": "workspace:*",
-    "better-auth": "1.7.15",
+    "better-auth": "1.7.31",
     "drizzle-orm": "0.45.4",
     "flag-icons": "7.9.0",
     "next": "16.5.1",
