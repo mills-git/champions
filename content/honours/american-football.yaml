@@ -4,6 +4,7 @@ honours:
   # Teams get the trophy and players get a ring.
   - id: super-bowl
     sport: american-football
+    region: united-states
     category: team
     tier: 1
     names: [{ name: Super Bowl }]
@@ -13,6 +14,8 @@ honours:
 
   - id: super-bowl-mvp
     sport: american-football
+    region: united-states
+    kind: award
     category: individual
     tier: 1
     names: [{ name: Super Bowl MVP }]
@@ -22,6 +25,8 @@ honours:
   # The Associated Press award, which is the one usually meant by NFL MVP.
   - id: nfl-mvp
     sport: american-football
+    region: united-states
+    kind: award
     category: individual
     tier: 1
     names: [{ name: NFL Most Valuable Player }]
@@ -31,6 +36,8 @@ honours:
   # A separate award from the Pro Football Writers of America, kept apart from the AP award.
   - id: pfwa-mvp
     sport: american-football
+    region: united-states
+    kind: award
     category: individual
     tier: 2
     names: [{ name: PFWA NFL MVP }]
@@ -39,6 +46,8 @@ honours:
 
   - id: nfl-offensive-player
     sport: american-football
+    region: united-states
+    kind: award
     category: individual
     tier: 2
     names: [{ name: NFL Offensive Player of the Year }]
@@ -47,6 +56,8 @@ honours:
 
   - id: nfl-comeback-player
     sport: american-football
+    region: united-states
+    kind: award
     category: individual
     tier: 3
     names: [{ name: NFL Comeback Player of the Year }]

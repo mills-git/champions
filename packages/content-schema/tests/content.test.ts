@@ -513,3 +513,32 @@ describe("portraits", () => {
     expect(portraitSchema.safeParse({ ...portraits[0], licence: "CC BY-NC 2.0" }).success).toBe(false);
   });
 });
+
+describe("honour region and kind", () => {
+  const honour = (id: string) => real.honours.find((h) => h.id === id)!;
+
+  it("tells an event a player wins apart from an award", () => {
+    expect(honour("wimbledon").kind).toBe("competition");
+    expect(honour("ballon-dor").kind).toBe("award");
+  });
+
+  it("places a competition by who can enter it, not where it is played", () => {
+    expect(honour("fa-cup").region).toBe("england");
+    expect(honour("wimbledon").region).toBe("world");
+    expect(honour("european-cup").region).toBe("europe");
+  });
+
+  it("keeps an old competition in the same region as the one it became", () => {
+    for (const from of real.honours) {
+      for (const link of from.lineage.filter((l) => l.countsToward)) {
+        expect(from.region, from.id).toBe(honour(link.to).region);
+      }
+    }
+  });
+
+  it("refuses a team award", () => {
+    const broken = structuredClone(fixtures);
+    broken.honours.find((h) => h.category === "team")!.kind = "award";
+    expect(errors(broken).map((e) => e.message)).toContain("an award must be individual");
+  });
+});

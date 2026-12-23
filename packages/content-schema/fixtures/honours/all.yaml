@@ -3,6 +3,7 @@ honours:
   # A jacket, not a trophy.
   - id: fixture-masters
     sport: golf
+    region: world
     category: individual
     tier: 1
     names: [{ name: Fixture Masters }]
@@ -12,6 +13,7 @@ honours:
   # One win gives the team a trophy and each player a ring.
   - id: fixture-bowl
     sport: american-football
+    region: world
     category: team
     tier: 1
     names: [{ name: Fixture Bowl }]
@@ -22,6 +24,7 @@ honours:
   # Renamed mid-history, and redesigned once.
   - id: fixture-continental
     sport: football
+    region: world
     category: team
     tier: 1
     names:
@@ -34,6 +37,7 @@ honours:
   # An old league whose titles count toward the league that replaced it.
   - id: fixture-first-division
     sport: football
+    region: world
     category: team
     tier: 1
     names: [{ name: Fixture First Division }]
@@ -42,6 +46,7 @@ honours:
       - { id: fixture-first-division-team, name: Old league trophy, recipientKind: team, objectKind: cup }
   - id: fixture-premier-league
     sport: football
+    region: world
     category: team
     tier: 1
     names: [{ name: Fixture Premier League }]
@@ -50,6 +55,7 @@ honours:
 
   - id: fixture-award
     sport: football
+    region: world
     category: individual
     tier: 1
     names: [{ name: Fixture Player of the Year }]
@@ -58,6 +64,7 @@ honours:
 
   - id: fixture-rugby-world-cup
     sport: rugby-union
+    region: world
     category: team
     tier: 1
     names: [{ name: Fixture Rugby World Cup }]
@@ -66,6 +73,7 @@ honours:
 
   - id: fixture-darts-world
     sport: darts
+    region: world
     category: individual
     tier: 1
     names: [{ name: Fixture Darts World Championship }]
@@ -74,6 +82,7 @@ honours:
 
   - id: fixture-chess-world
     sport: chess
+    region: world
     category: individual
     tier: 1
     names: [{ name: Fixture World Chess Championship }]

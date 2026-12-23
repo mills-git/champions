@@ -3,6 +3,7 @@ honours:
   # A jacket rather than a trophy.
   - id: masters
     sport: golf
+    region: world
     category: individual
     tier: 1
     names: [{ name: Masters Tournament }]
@@ -11,6 +12,7 @@ honours:
 
   - id: pga-championship
     sport: golf
+    region: world
     category: individual
     tier: 1
     names: [{ name: PGA Championship }]
@@ -19,6 +21,7 @@ honours:
 
   - id: us-open-golf
     sport: golf
+    region: world
     category: individual
     tier: 1
     names: [{ name: U.S. Open }]
@@ -27,6 +30,7 @@ honours:
 
   - id: open-championship
     sport: golf
+    region: world
     category: individual
     tier: 1
     names: [{ name: The Open Championship }]
@@ -35,6 +39,7 @@ honours:
 
   - id: players-championship
     sport: golf
+    region: world
     category: individual
     tier: 2
     names: [{ name: The Players Championship }]
@@ -43,6 +48,7 @@ honours:
 
   - id: fedex-cup
     sport: golf
+    region: world
     category: individual
     tier: 2
     names: [{ name: FedEx Cup }]
@@ -51,6 +57,7 @@ honours:
 
   - id: race-to-dubai
     sport: golf
+    region: europe
     category: individual
     tier: 2
     names:
@@ -62,6 +69,7 @@ honours:
   # The team wins, and each player shares the team's trophy.
   - id: ryder-cup
     sport: golf
+    region: world
     category: team
     tier: 2
     names: [{ name: Ryder Cup }]
@@ -70,6 +78,8 @@ honours:
 
   - id: pga-tour-player-of-the-year
     sport: golf
+    region: world
+    kind: award
     category: individual
     tier: 3
     names: [{ name: PGA Tour Player of the Year }]

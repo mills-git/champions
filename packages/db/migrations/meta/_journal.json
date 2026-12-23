@@ -71,6 +71,13 @@
       "when": 1797942619097,
       "tag": "0009_calm_tarot",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798029354040,
+      "tag": "0010_warm_changeling",
+      "breakpoints": true
     }
   ]
 }

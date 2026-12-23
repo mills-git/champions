@@ -40,6 +40,26 @@ export const OBJECT_KINDS = [
   "plaque",
 ] as const;
 
+/** Where a competition belongs, set by who can enter it rather than where it is played. */
+export const REGIONS = [
+  "world",
+  "europe",
+  "south-america",
+  "north-america",
+  "arab-world",
+  "england",
+  "spain",
+  "germany",
+  "france",
+  "italy",
+  "portugal",
+  "saudi-arabia",
+  "united-states",
+] as const;
+
+/** An award or ranking goes to a player who was picked or placed, rather than to the winner of an event. */
+export const HONOUR_KINDS = ["competition", "award"] as const;
+
 export const designSchema = z.strictObject({
   id: slug,
   name: z.string().min(1),
@@ -53,6 +73,8 @@ export const designSchema = z.strictObject({
 export const honourSchema = z.strictObject({
   id: slug,
   sport: slug,
+  region: z.enum(REGIONS),
+  kind: z.enum(HONOUR_KINDS).default("competition"),
   category: z.enum(["team", "individual"]),
   /** 1 is the highest honour in the sport. Cabinets use this to decide what makes the shelf. */
   tier: z.number().int().min(1).max(3),

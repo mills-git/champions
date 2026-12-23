@@ -208,7 +208,15 @@ export async function syncContent(
     await upsert(
       tx,
       t.honour,
-      honours.map((h) => ({ id: h.id, sportId: h.sport, category: h.category, tier: h.tier, removedAt: null })),
+      honours.map((h) => ({
+        id: h.id,
+        sportId: h.sport,
+        category: h.category,
+        tier: h.tier,
+        region: h.region,
+        kind: h.kind,
+        removedAt: null,
+      })),
     );
     await tombstoneMissing(tx, t.honour, t.honour.id, t.honour.removedAt, honourIds);
     await upsert(tx, t.trophyDesign, designs);

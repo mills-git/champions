@@ -75,6 +75,7 @@ export function validateContent(content: Content): Issue[] {
     for (const link of honour.lineage) {
       if (!honours.has(link.to)) error(honour.id, `lineage points to unknown honour "${link.to}"`);
     }
+    if (honour.kind === "award" && honour.category !== "individual") error(honour.id, "an award must be individual");
     if (honour.designs.length === 0) warn(honour.id, "has no trophy design");
   }
 

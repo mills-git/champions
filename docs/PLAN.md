@@ -98,7 +98,7 @@ The private build can run at close to zero cost, plus Meshy in active months. A 
 The core idea is to separate five things: the honour (identity), the design (physical object), the edition (occurrence), the win (fact) and the participant.
 
 - **Entities:** `sport`, `entity` (person or team, with `is_featured`), `person`, `team`, `team_name_period`, `team_manager_period`, `membership`. Context teams such as PSG or Argentina exist without being featured.
-- **Honours:** `honour`, `honour_name_period` (European Cup to Champions League), `honour_lineage` (rename, merge, split, and what counts toward totals), `edition`.
+- **Honours:** `honour`, `honour_name_period` (European Cup to Champions League), `honour_lineage` (rename, merge, split, and what counts toward totals), `edition`. Each honour has a `region` (who can enter it) and a `kind` (a competition, or an award given to a player).
 - **Objects:** `trophy_design` with recipient kind, object kind and valid dates. One Super Bowl gives a team a Lombardi and a person a ring. The green jacket is an object kind. A redesign is a new dated row.
 - **Facts:** `win` (edition, recipient, status of valid, vacated, disputed or shared, plus `representing_team` for individual awards), `win_participant` (how players inherit team trophies), `win_status_event` (append-only). Vacated wins leave the shelf and the counts but stay listed in neutral wording. Real Madrid's 15 European Cups are 15 `win` rows with one instanced design.
 - **Provenance:** every fact links through `fact_source` to a `source`. Publishing needs one primary source plus one independent source.

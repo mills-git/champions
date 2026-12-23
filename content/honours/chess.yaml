@@ -7,6 +7,7 @@ honours:
   # titles were reunited in 2006.
   - id: world-chess-championship
     sport: chess
+    region: world
     category: individual
     tier: 1
     names:
@@ -18,6 +19,7 @@ honours:
 
   - id: world-rapid-chess-championship
     sport: chess
+    region: world
     category: individual
     tier: 1
     names: [{ name: World Rapid Chess Championship }]
@@ -26,6 +28,7 @@ honours:
 
   - id: world-blitz-chess-championship
     sport: chess
+    region: world
     category: individual
     tier: 1
     names: [{ name: World Blitz Chess Championship }]
@@ -34,6 +37,7 @@ honours:
 
   - id: chess-olympiad
     sport: chess
+    region: world
     category: team
     tier: 2
     names: [{ name: Chess Olympiad }]
@@ -43,6 +47,8 @@ honours:
   # Medals for the best score on each board, apart from the team result.
   - id: chess-olympiad-board
     sport: chess
+    region: world
+    kind: award
     category: individual
     tier: 2
     names: [{ name: Chess Olympiad board medal }]
@@ -53,6 +59,7 @@ honours:
 
   - id: fide-world-cup
     sport: chess
+    region: world
     category: individual
     tier: 2
     names: [{ name: FIDE World Cup }]
@@ -61,6 +68,7 @@ honours:
 
   - id: candidates-tournament
     sport: chess
+    region: world
     category: individual
     tier: 2
     names: [{ name: Candidates Tournament }]
@@ -70,6 +78,8 @@ honours:
   # Voted by chess journalists as the player of the year.
   - id: chess-oscar
     sport: chess
+    region: world
+    kind: award
     category: individual
     tier: 2
     names: [{ name: Chess Oscar }]
@@ -78,6 +88,7 @@ honours:
 
   - id: world-junior-chess-championship
     sport: chess
+    region: world
     category: individual
     tier: 2
     names: [{ name: World Junior Chess Championship }]
@@ -88,6 +99,7 @@ honours:
   # Corus, and Tata Steel from 2011.
   - id: tata-steel-chess
     sport: chess
+    region: world
     category: individual
     tier: 2
     names:
@@ -99,6 +111,7 @@ honours:
 
   - id: linares-chess
     sport: chess
+    region: world
     category: individual
     tier: 2
     names: [{ name: Linares International Chess Tournament }]
@@ -107,6 +120,7 @@ honours:
 
   - id: norway-chess
     sport: chess
+    region: world
     category: individual
     tier: 2
     names: [{ name: Norway Chess }]

@@ -18,6 +18,7 @@ import {
 export const entityKind = pgEnum("entity_kind", ["person", "team"]);
 export const teamKind = pgEnum("team_kind", ["club", "national", "franchise", "composite"]);
 export const honourCategory = pgEnum("honour_category", ["team", "individual"]);
+export const honourKind = pgEnum("honour_kind", ["competition", "award"]);
 export const lineageKind = pgEnum("lineage_kind", ["rename", "merge", "split"]);
 export const objectKind = pgEnum("object_kind", [
   "cup",
@@ -126,6 +127,9 @@ export const honour = pgTable("honour", {
     .references(() => sport.id),
   category: honourCategory().notNull(),
   tier: integer().notNull(),
+  /** A region id from the content schema. The default only covers rows that predate the column, until sync runs. */
+  region: text().notNull().default("world"),
+  kind: honourKind().notNull().default("competition"),
   removedAt: timestamp({ withTimezone: true }),
 });
 

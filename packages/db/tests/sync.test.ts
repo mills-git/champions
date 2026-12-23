@@ -46,6 +46,15 @@ describe("syncContent", () => {
     expect(await rowCount(t.win)).toBe(fixtures.wins.length);
   });
 
+  it("writes each honour's region and kind, and updates them", async () => {
+    const [first, ...rest] = fixtures.honours;
+    const moved = { ...first!, region: "europe" as const };
+    await syncContent(handle.db, { ...fixtures, honours: [moved, ...rest] });
+    const [row] = await handle.db.select().from(t.honour).where(eq(t.honour.id, moved.id));
+    expect(row).toMatchObject({ region: "europe", kind: moved.kind });
+    await syncContent(handle.db, fixtures);
+  });
+
   it("changes nothing when run twice", async () => {
     const before = {
       wins: await rowCount(t.win),

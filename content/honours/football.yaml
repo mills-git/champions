@@ -2,6 +2,7 @@
 honours:
   - id: fifa-world-cup
     sport: football
+    region: world
     category: team
     tier: 1
     names: [{ name: FIFA World Cup }]
@@ -10,6 +11,7 @@ honours:
 
   - id: european-cup
     sport: football
+    region: europe
     category: team
     tier: 1
     names:
@@ -20,6 +22,7 @@ honours:
 
   - id: copa-america
     sport: football
+    region: south-america
     category: team
     tier: 1
     names: [{ name: Copa América }]
@@ -28,6 +31,7 @@ honours:
 
   - id: olympic-football
     sport: football
+    region: world
     category: team
     tier: 1
     names: [{ name: Olympic Games football tournament }]
@@ -36,6 +40,7 @@ honours:
 
   - id: fifa-club-world-cup
     sport: football
+    region: world
     category: team
     tier: 1
     names: [{ name: FIFA Club World Cup }]
@@ -44,6 +49,7 @@ honours:
 
   - id: intercontinental-cup
     sport: football
+    region: world
     category: team
     tier: 1
     names: [{ name: Intercontinental Cup }]
@@ -52,6 +58,7 @@ honours:
 
   - id: fifa-intercontinental-cup
     sport: football
+    region: world
     category: team
     tier: 1
     names: [{ name: FIFA Intercontinental Cup }]
@@ -60,6 +67,7 @@ honours:
 
   - id: la-liga
     sport: football
+    region: spain
     category: team
     tier: 1
     names: [{ name: La Liga }]
@@ -68,6 +76,7 @@ honours:
 
   - id: ligue-1
     sport: football
+    region: france
     category: team
     tier: 1
     names: [{ name: Ligue 1 }]
@@ -76,6 +85,7 @@ honours:
 
   - id: mls-cup
     sport: football
+    region: united-states
     category: team
     tier: 1
     names: [{ name: MLS Cup }]
@@ -84,6 +94,7 @@ honours:
 
   - id: uefa-cup
     sport: football
+    region: europe
     category: team
     tier: 2
     names:
@@ -94,6 +105,7 @@ honours:
 
   - id: uefa-super-cup
     sport: football
+    region: europe
     category: team
     tier: 2
     names: [{ name: UEFA Super Cup }]
@@ -102,6 +114,7 @@ honours:
 
   - id: copa-del-rey
     sport: football
+    region: spain
     category: team
     tier: 2
     names:
@@ -114,6 +127,7 @@ honours:
 
   - id: finalissima
     sport: football
+    region: world
     category: team
     tier: 2
     names: [{ name: Finalissima }]
@@ -122,6 +136,7 @@ honours:
 
   - id: fifa-u20-world-cup
     sport: football
+    region: world
     category: team
     tier: 2
     names: [{ name: FIFA U-20 World Cup }]
@@ -130,6 +145,7 @@ honours:
 
   - id: supporters-shield
     sport: football
+    region: united-states
     category: team
     tier: 2
     names: [{ name: Supporters' Shield }]
@@ -138,6 +154,7 @@ honours:
 
   - id: leagues-cup
     sport: football
+    region: north-america
     category: team
     tier: 2
     names: [{ name: Leagues Cup }]
@@ -146,6 +163,7 @@ honours:
 
   - id: latin-cup
     sport: football
+    region: europe
     category: team
     tier: 2
     names: [{ name: Latin Cup }]
@@ -154,6 +172,7 @@ honours:
 
   - id: ibero-american-cup
     sport: football
+    region: world
     category: team
     tier: 2
     names: [{ name: Ibero-American Cup }]
@@ -162,6 +181,7 @@ honours:
 
   - id: supercopa-de-espana
     sport: football
+    region: spain
     category: team
     tier: 3
     names: [{ name: Supercopa de España }]
@@ -170,6 +190,7 @@ honours:
 
   - id: copa-de-la-liga
     sport: football
+    region: spain
     category: team
     tier: 3
     names: [{ name: Copa de la Liga }]
@@ -178,6 +199,7 @@ honours:
 
   - id: copa-eva-duarte
     sport: football
+    region: spain
     category: team
     tier: 3
     names: [{ name: Copa Eva Duarte }]
@@ -186,6 +208,7 @@ honours:
 
   - id: trophee-des-champions
     sport: football
+    region: france
     category: team
     tier: 3
     names: [{ name: Trophée des Champions }]
@@ -194,6 +217,7 @@ honours:
 
   - id: campeones-cup
     sport: football
+    region: north-america
     category: team
     tier: 3
     names: [{ name: Campeones Cup }]
@@ -202,6 +226,8 @@ honours:
 
   - id: ballon-dor
     sport: football
+    region: world
+    kind: award
     category: individual
     tier: 1
     names:
@@ -213,6 +239,8 @@ honours:
 
   - id: fifa-world-player
     sport: football
+    region: world
+    kind: award
     category: individual
     tier: 1
     names: [{ name: FIFA World Player of the Year }]
@@ -221,6 +249,8 @@ honours:
 
   - id: the-best-fifa-player
     sport: football
+    region: world
+    kind: award
     category: individual
     tier: 1
     names: [{ name: The Best FIFA Men's Player }]
@@ -229,6 +259,8 @@ honours:
 
   - id: world-cup-golden-ball
     sport: football
+    region: world
+    kind: award
     category: individual
     tier: 2
     names: [{ name: FIFA World Cup Golden Ball }]
@@ -237,6 +269,8 @@ honours:
 
   - id: european-golden-shoe
     sport: football
+    region: europe
+    kind: award
     category: individual
     tier: 2
     names: [{ name: European Golden Shoe }]
@@ -245,6 +279,8 @@ honours:
 
   - id: golden-boy
     sport: football
+    region: europe
+    kind: award
     category: individual
     tier: 3
     names: [{ name: Golden Boy }]
