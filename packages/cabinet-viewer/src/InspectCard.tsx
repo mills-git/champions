@@ -108,7 +108,10 @@ export function InspectCard({ exhibit, wins, slots, touch, shift, onClose }: Pro
         {win && <WinDetails win={win} slots={slots} onLeave={() => rememberStand(exhibit.designId)} />}
       </div>
       <button type="button" className={styles.close} onClick={onClose}>
-        Back to the cabinet{!touch && " (Esc)"}
+        <span className={styles.closeText}>Back to the cabinet{!touch && " (Esc)"}</span>
+        <span className={styles.closeIcon} aria-hidden>
+          ✕
+        </span>
       </button>
     </aside>
   );

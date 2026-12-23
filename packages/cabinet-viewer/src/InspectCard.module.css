@@ -111,6 +111,10 @@
   cursor: pointer;
 }
 
+.closeIcon {
+  display: none;
+}
+
 .card button:focus-visible,
 .card a:focus-visible {
   outline: 3px solid #e8b84a;
@@ -133,8 +137,10 @@
     width: auto;
     height: 55vh;
   }
+}
 
-  /* One row that swipes, so the chosen year's details stay in view under it. */
+/* Where height is short, on a phone either way up: one row that swipes, so the year's details stay in view. */
+@media (max-width: 640px), (orientation: landscape) and (max-height: 500px) {
   .years {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -142,5 +148,51 @@
 
   .years li {
     flex: none;
+  }
+}
+
+/* A phone held sideways: every pixel of height goes to the highlights, so Back becomes a corner cross. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 641px) {
+  .card {
+    top: 8px;
+    bottom: 8px;
+    padding: 8px 12px;
+  }
+
+  /* Leaves the corner to the close button. */
+  .card h2,
+  .card .design {
+    margin-right: 48px;
+  }
+
+  .card h2 {
+    font-size: 18px;
+  }
+
+  .card .design {
+    margin-top: 0;
+    font-size: 13px;
+  }
+
+  .body {
+    margin: 6px 0 0;
+  }
+
+  .close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 44px;
+  }
+
+  /* Still the button's accessible name. */
+  .closeText {
+    position: absolute;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .closeIcon {
+    display: inline;
   }
 }
