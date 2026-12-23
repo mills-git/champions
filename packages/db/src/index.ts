@@ -1,5 +1,6 @@
 export * from "./cabinet";
 export * from "./client";
+export * from "./competitions";
 export * from "./idols";
 export * from "./latestWin";
 export * from "./digestEmail";

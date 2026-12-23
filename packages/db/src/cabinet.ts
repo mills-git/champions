@@ -25,7 +25,7 @@ export function chooseDesign(
 }
 
 /** Every design's usable models, best first. */
-function loadModels(db: Db) {
+export function loadModels(db: Db) {
   return db
     .select({
       designId: t.designAsset.designId,

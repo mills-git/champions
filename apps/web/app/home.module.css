@@ -381,3 +381,10 @@
     scroll-behavior: smooth;
   }
 }
+
+/* Narrow phones can have a two-row header, which the hero text must clear. */
+@media (max-width: 420px) {
+  .heroText {
+    padding-top: max(14vh, 112px);
+  }
+}

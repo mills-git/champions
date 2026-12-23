@@ -1,0 +1,72 @@
+.heading {
+  margin: 0 0 4px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.group + .group {
+  margin-top: 24px;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.countries {
+  margin-left: 10px;
+  border-left: 1px solid var(--line);
+  padding-left: 6px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.option:hover {
+  background: var(--navy-800);
+}
+
+.option[aria-current="page"] {
+  background: var(--gold-400);
+  color: var(--navy-950);
+  font-weight: 600;
+}
+
+.option:focus-visible {
+  outline: 3px solid var(--gold-200);
+  outline-offset: -3px;
+}
+
+.option[aria-current="page"]:focus-visible {
+  outline-color: var(--text);
+}
+
+.count {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.option[aria-current="page"] .count {
+  color: inherit;
+}
+
+/* Fingers need taller targets than a pointer does. */
+@media (pointer: coarse) {
+  .option {
+    min-height: 44px;
+  }
+}

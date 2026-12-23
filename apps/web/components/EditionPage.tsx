@@ -30,7 +30,9 @@ export function EditionPage({ edition }: { edition: Edition }) {
       <SiteHeader />
       <main className={styles.page}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>{honourName}</p>
+          <p className={styles.eyebrow}>
+            <Link href={`/competitions/${encodeURIComponent(edition.honourId)}`}>{honourName}</Link>
+          </p>
           <h1>{displayLabel(label)}</h1>
           {endOn && <p className={styles.date}>Decided on {formatDate(endOn)}</p>}
         </header>

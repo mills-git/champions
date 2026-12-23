@@ -68,6 +68,19 @@
   line-height: 1.5;
 }
 
+.name a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.name a:hover,
+.name a:focus-visible {
+  color: var(--gold-400);
+  text-decoration-color: currentColor;
+}
+
 .count {
   margin: 0;
   color: var(--muted);

@@ -55,7 +55,9 @@ function HonourCard({ group, exhibit }: { group: HonourGroup; exhibit: ExhibitIn
       <div className={styles.picture}>
         <TrophyStill exhibit={exhibit} />
       </div>
-      <h3 className={styles.name}>{group.name}</h3>
+      <h3 className={styles.name}>
+        <Link href={`/competitions/${encodeURIComponent(group.honourId)}`}>{group.name}</Link>
+      </h3>
       <p className={styles.count}>
         <strong>{group.count}</strong> {group.count === 1 ? "title" : "titles"}
       </p>

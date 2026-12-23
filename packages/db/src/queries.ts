@@ -102,7 +102,7 @@ export function groupHonours(rows: WinRow[], meta: HonourMeta): HonourGroup[] {
   return [...groups.values()].sort((a, b) => a.tier - b.tier || b.count - a.count || a.name.localeCompare(b.name));
 }
 
-async function loadHonourMeta(db: Db): Promise<HonourMeta> {
+export async function loadHonourMeta(db: Db): Promise<HonourMeta> {
   const [lineage, namePeriods, designs] = await Promise.all([
     db.select().from(t.honourLineage),
     db.select().from(t.honourNamePeriod),

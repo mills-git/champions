@@ -23,6 +23,13 @@
   text-transform: uppercase;
 }
 
+.eyebrow a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: inherit;
+}
+
 .date {
   margin: 12px 0 0;
   color: var(--muted);

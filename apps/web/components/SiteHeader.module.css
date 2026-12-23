@@ -1,5 +1,7 @@
 .header {
   display: flex;
+  /* On a narrow phone the account links drop to their own row instead of pushing off the screen. */
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -46,6 +48,11 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--gold-400) !important;
+}
+
+/* Stays on the right when it wraps, signed in or out. */
+.header > :last-child {
+  margin-left: auto;
 }
 
 .account {

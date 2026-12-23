@@ -1,0 +1,140 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 16px 72px;
+}
+
+.page h1,
+.page h2 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(32px, 8vw, 52px);
+  line-height: 1.1;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--gold-400);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.former,
+.note {
+  color: var(--muted);
+}
+
+.picture {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  width: 140px;
+  height: 180px;
+  border-bottom: 2px solid var(--gold-400);
+}
+
+.picture img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.picture svg {
+  height: 45%;
+  color: var(--muted);
+}
+
+.page h2 {
+  margin: 0;
+  color: var(--gold-200);
+  font-size: 24px;
+}
+
+.note {
+  margin: 4px 0 12px;
+  font-size: 14px;
+}
+
+.editions,
+.winners {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.edition {
+  display: grid;
+  grid-template-columns: 9ch 1fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.when {
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+}
+
+.page a {
+  color: var(--gold-400);
+}
+
+.when a,
+.winnerName a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page a:hover,
+.page a:focus-visible {
+  text-decoration: underline;
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--gold-200);
+  outline-offset: 3px;
+}
+
+.winnerName {
+  display: inline-block;
+  min-height: 32px;
+  align-content: center;
+  font-size: 18px;
+}
+
+.detail,
+.players {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status {
+  color: var(--gold-200);
+  font-size: 14px;
+}
+
+/* Phones: the trophy sits above the name. */
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}

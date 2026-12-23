@@ -12,6 +12,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         <Link href="/" className={styles.home}>
           {SITE_NAME}
         </Link>
+        <Link href="/competitions">Competitions</Link>
         <Link href="/idols">
           <span className={styles.wide}>Sporting </span>Idols
         </Link>

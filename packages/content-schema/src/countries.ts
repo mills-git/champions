@@ -9,6 +9,7 @@ export const FLAG_CODES = {
   Norway: "no",
   Portugal: "pt",
   Russia: "ru",
+  "Saudi Arabia": "sa",
   Serbia: "rs",
   Spain: "es",
   Switzerland: "ch",

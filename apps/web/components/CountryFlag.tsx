@@ -10,6 +10,7 @@ import no from "flag-icons/flags/4x3/no.svg";
 import pt from "flag-icons/flags/4x3/pt.svg";
 import rs from "flag-icons/flags/4x3/rs.svg";
 import ru from "flag-icons/flags/4x3/ru.svg";
+import sa from "flag-icons/flags/4x3/sa.svg";
 import us from "flag-icons/flags/4x3/us.svg";
 import type { ChampionSummary } from "@champions/db";
 import styles from "./CountryFlag.module.css";
@@ -30,6 +31,7 @@ const FLAGS: Record<Country["code"], typeof ar> = {
   pt,
   rs,
   ru,
+  sa,
   us,
 };
 
