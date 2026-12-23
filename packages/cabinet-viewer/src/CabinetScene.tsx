@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type RefObject } from "react";
-import { roomAt, visibleRooms, type Layout, type Tier } from "@champions/cabinet-layout";
+import { roomAt, visibleRooms, type Layout, type Tier, type Waypoint } from "@champions/cabinet-layout";
 import { Exhibits } from "./Exhibits";
 import type { PlayerInput } from "./input";
 import { PlayerControls, type PlayerCommands } from "./PlayerControls";
@@ -32,32 +32,51 @@ export function usePlayerRoom(layout: Layout) {
 
 type Props = {
   layout: Layout;
+  /** The cabinet owner's name, for the sign at the entrance. */
+  title: string;
+  /** Where the camera begins. Left out, just inside the first room. */
+  start?: Waypoint;
   room: number;
   tier: Tier;
   input: PlayerInput;
   commands: PlayerCommands;
   onMove: (x: number, z: number) => void;
+  onGlide?: (progress: number) => void;
   keyTarget?: RefObject<HTMLElement | null>;
   pointerLock?: boolean;
 };
 
 /** The walkable room itself, shared by the full viewer and the window on a profile. */
-export function CabinetScene({ layout, room, tier, input, commands, onMove, keyTarget, pointerLock }: Props) {
+export function CabinetScene(props: Props) {
+  const {
+    layout,
+    title,
+    start = layout.spawn,
+    room,
+    tier,
+    input,
+    commands,
+    onMove,
+    onGlide,
+    keyTarget,
+    pointerLock,
+  } = props;
   return (
     <>
       <color attach="background" args={["#030714"]} />
       <StudioEnvironment />
       <ambientLight intensity={0.35} color="#8ea6e8" />
-      <RoomShells layout={layout} rooms={visibleRooms(layout, room, tier).shells} />
+      <RoomShells layout={layout} rooms={visibleRooms(layout, room, tier).shells} title={title} />
       <Exhibits layout={layout} current={room} tier={tier} />
       <PlayerControls
-        start={layout.spawn}
+        start={start}
         eyeHeight={EYE_HEIGHT}
         radius={PLAYER_RADIUS}
         segments={layout.segments}
         input={input}
         commands={commands}
         onMove={onMove}
+        onGlide={onGlide}
         keyTarget={keyTarget}
         pointerLock={pointerLock}
       />

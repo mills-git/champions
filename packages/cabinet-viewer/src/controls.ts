@@ -193,3 +193,11 @@ export function canvasLabel(title: string): string {
 export function isHelpKey(event: { code: string; key: string }): boolean {
   return event.code === KEYS.help || event.key === "?";
 }
+
+/** Keys that are only part of a shortcut or are moving focus, so they are not a press to skip with. */
+const NOT_A_PRESS = /^(Tab|Shift|Control|Alt|AltGraph|Meta|CapsLock|F\d{1,2})$/;
+
+/** True for the keys that end the opening walk-in: any of them, short of a browser shortcut. */
+export function skipsIntro(event: { key: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean }): boolean {
+  return !(event.ctrlKey || event.metaKey || event.altKey) && !NOT_A_PRESS.test(event.key);
+}

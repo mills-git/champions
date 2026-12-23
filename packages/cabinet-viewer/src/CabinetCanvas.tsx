@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import {
+  cabinetSummary,
   describeLabels,
+  describeSummary,
   findExhibit,
   firstExhibitIn,
   inspectPoseFor,
@@ -13,11 +15,12 @@ import {
   type Layout,
 } from "@champions/cabinet-layout";
 import { CabinetScene, usePlayerRoom } from "./CabinetScene";
-import { canvasLabel, isHelpKey, KEYS } from "./controls";
+import { canvasLabel, isHelpKey, KEYS, skipsIntro } from "./controls";
 import { ControlsHelp } from "./ControlsHelp";
 import { ControlsHint } from "./ControlsHint";
 import { InspectCard } from "./InspectCard";
 import { createPlayerInput } from "./input";
+import { IntroOverlay } from "./IntroOverlay";
 import type { PlayerCommands } from "./PlayerControls";
 import { createPointerLockMemory } from "./pointerLock";
 import { RoomList } from "./RoomList";
@@ -59,7 +62,16 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
   const isTouch = useMemo(() => window.matchMedia("(pointer: coarse)").matches, []);
   const showStats = useMemo(() => new URLSearchParams(window.location.search).has("stats"), []);
   const input = useMemo(createPlayerInput, []);
-  const commands = useMemo<PlayerCommands>(() => ({ teleport: null, inspect: null, paused: false }), []);
+  const commands = useMemo<PlayerCommands>(() => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /** A link to a trophy goes straight there. Decided now so the intro never flashes up first. */
+    const linked = findExhibit(layout, new URLSearchParams(window.location.search).get("trophy")) >= 0;
+    const glide = still || linked ? null : { from: layout.foyer.start, to: layout.spawn, elapsed: 0, skip: false };
+    return { teleport: null, inspect: null, paused: false, glide };
+  }, [layout]);
+  const [hasIntro] = useState(() => commands.glide !== null);
+  const [intro, setIntro] = useState(hasIntro);
+  const progress = useRef<HTMLSpanElement>(null);
   const stats = useRef<HTMLPreElement>(null);
   const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, TIER_BUDGETS[tier].dpr));
   const { room, position, onMove } = usePlayerRoom(layout);
@@ -143,13 +155,25 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
     if (index >= 0) goTo(index);
   }, [goTo, layout]);
 
+  const skipIntro = useCallback(() => {
+    if (commands.glide) commands.glide.skip = true;
+  }, [commands]);
+
+  const onGlide = useCallback((done: number) => {
+    if (progress.current) progress.current.style.transform = `scaleX(${Math.min(done, 1)})`;
+    if (done >= 1) setIntro(false);
+  }, []);
+
   const toggleHelp = useCallback(() => setHelpOpen((open) => !open), []);
   const closeHelp = useCallback(() => setHelpOpen(false), []);
 
+  /** First-time visitors are shown the controls once they have arrived. */
+  const showHelp = helpOpen && !intro;
+
   // The camera stays put behind a dialog.
   useEffect(() => {
-    commands.paused = helpOpen || roomsOpen;
-  }, [commands, helpOpen, roomsOpen]);
+    commands.paused = showHelp || roomsOpen;
+  }, [commands, showHelp, roomsOpen]);
 
   // Closing the controls dialog counts as having seen them.
   useEffect(() => {
@@ -162,6 +186,12 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.target instanceof HTMLInputElement) return;
+      // During the intro a press only skips it, apart from walk keys, which carry on walking.
+      if (intro) {
+        const followingLink = event.code === "Enter" && event.target instanceof HTMLAnchorElement;
+        if (skipsIntro(event) && !followingLink) skipIntro();
+        return;
+      }
       // The room list closes itself on Esc. Its own key closes it too, and nothing else gets through.
       if (roomsOpen) {
         if (event.code === KEYS.rooms && !event.repeat) closeRooms();
@@ -190,10 +220,12 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
     goTo,
     helpOpen,
     inspecting,
+    intro,
     nextStand,
     openRooms,
     previousStand,
     roomsOpen,
+    skipIntro,
     startInspecting,
     stopInspecting,
     toggleHelp,
@@ -204,7 +236,7 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
     ? `${focused.honourName}: ${focused.count} ${focused.count === 1 ? "title" : "titles"}, ${describeLabels(focused.labels)}`
     : arrival
       ? (layout.rooms[arrival.room]?.title ?? "")
-      : "";
+      : `Welcome to the ${title} cabinet: ${describeSummary(cabinetSummary(layout))}`;
 
   return (
     <div className={styles.stage}>
@@ -215,78 +247,97 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
         aria-label={canvasLabel(title)}
       >
         <PerformanceMonitor onDecline={() => setDpr((value) => Math.max(1, value - DPR_STEP))} />
-        <CabinetScene layout={layout} room={room} tier={tier} input={input} commands={commands} onMove={onMove} />
+        <CabinetScene
+          layout={layout}
+          title={title}
+          start={layout.foyer.start}
+          room={room}
+          tier={tier}
+          input={input}
+          commands={commands}
+          onMove={onMove}
+          onGlide={onGlide}
+        />
         {showStats && <StatsProbe tier={tier} output={stats} />}
       </Canvas>
 
       {isTouch && <TouchControls input={input} />}
-      <ControlsHint touch={isTouch} inspecting={inspecting} />
+      {!intro && <ControlsHint touch={isTouch} inspecting={inspecting} />}
+      {hasIntro && <IntroOverlay touch={isTouch} done={!intro} progress={progress} onSkip={skipIntro} />}
 
       <div className={styles.hud}>
         <a className={styles.back} href={backHref}>
           ← {title}
         </a>
-        {hasRooms ? (
-          <button
-            type="button"
-            className={`${styles.room} ${styles.roomButton}`}
-            aria-keyshortcuts="R"
-            aria-haspopup="dialog"
-            onClick={openRooms}
-          >
-            {layout.rooms[room]?.title} {!isTouch && <kbd>R</kbd>}
-          </button>
-        ) : (
-          <p className={styles.room}>{layout.rooms[room]?.title}</p>
-        )}
-        {layout.exhibits.length === 0 && <p className={styles.room}>No honours on record yet.</p>}
-      </div>
-
-      <div className={styles.nav}>
-        {layout.exhibits.length > 0 && (
+        {!intro && (
           <>
-            <button type="button" aria-keyshortcuts="B" onClick={() => goTo(previousStand)}>
-              Previous trophy {!isTouch && <kbd>B</kbd>}
-            </button>
-            <button type="button" aria-keyshortcuts="N" onClick={() => goTo(nextStand)}>
-              Next trophy {!isTouch && <kbd>N</kbd>}
-            </button>
-            <button type="button" aria-keyshortcuts="E" onClick={inspecting ? stopInspecting : startInspecting}>
-              {inspecting ? "Back" : "Look closer"} {!isTouch && <kbd>E</kbd>}
-            </button>
-            <button
-              type="button"
-              aria-keyshortcuts="L"
-              aria-expanded={listOpen}
-              onClick={() => setListOpen((open) => !open)}
-            >
-              Trophy list {!isTouch && <kbd>L</kbd>}
-            </button>
+            {hasRooms ? (
+              <button
+                type="button"
+                className={`${styles.room} ${styles.roomButton}`}
+                aria-keyshortcuts="R"
+                aria-haspopup="dialog"
+                onClick={openRooms}
+              >
+                {layout.rooms[room]?.title} {!isTouch && <kbd>R</kbd>}
+              </button>
+            ) : (
+              <p className={styles.room}>{layout.rooms[room]?.title}</p>
+            )}
+            {layout.exhibits.length === 0 && <p className={styles.room}>No honours on record yet.</p>}
           </>
         )}
-        <button type="button" aria-keyshortcuts="H" aria-haspopup="dialog" onClick={toggleHelp}>
-          Controls {!isTouch && <kbd>?</kbd>}
-        </button>
       </div>
 
-      <TrophyList
-        layout={layout}
-        current={target}
-        open={listOpen}
-        onSelect={(index) => {
-          // The list is still in use, so the cursor stays.
-          pointerLock.forget();
-          goTo(index);
-          if (window.matchMedia("(max-width: 640px), (pointer: coarse)").matches) setListOpen(false);
-        }}
-        onClose={() => setListOpen(false)}
-      />
+      {!intro && (
+        <>
+          <div className={styles.nav}>
+            {layout.exhibits.length > 0 && (
+              <>
+                <button type="button" aria-keyshortcuts="B" onClick={() => goTo(previousStand)}>
+                  Previous trophy {!isTouch && <kbd>B</kbd>}
+                </button>
+                <button type="button" aria-keyshortcuts="N" onClick={() => goTo(nextStand)}>
+                  Next trophy {!isTouch && <kbd>N</kbd>}
+                </button>
+                <button type="button" aria-keyshortcuts="E" onClick={inspecting ? stopInspecting : startInspecting}>
+                  {inspecting ? "Back" : "Look closer"} {!isTouch && <kbd>E</kbd>}
+                </button>
+                <button
+                  type="button"
+                  aria-keyshortcuts="L"
+                  aria-expanded={listOpen}
+                  onClick={() => setListOpen((open) => !open)}
+                >
+                  Trophy list {!isTouch && <kbd>L</kbd>}
+                </button>
+              </>
+            )}
+            <button type="button" aria-keyshortcuts="H" aria-haspopup="dialog" onClick={toggleHelp}>
+              Controls {!isTouch && <kbd>?</kbd>}
+            </button>
+          </div>
+
+          <TrophyList
+            layout={layout}
+            current={target}
+            open={listOpen}
+            onSelect={(index) => {
+              // The list is still in use, so the cursor stays.
+              pointerLock.forget();
+              goTo(index);
+              if (window.matchMedia("(max-width: 640px), (pointer: coarse)").matches) setListOpen(false);
+            }}
+            onClose={() => setListOpen(false)}
+          />
+        </>
+      )}
       {inspecting && focused && <InspectCard exhibit={focused} touch={isTouch} onClose={stopInspecting} />}
 
       {roomsOpen && <RoomList layout={layout} current={room} onSelect={goToRoom} onClose={closeRooms} />}
-      {helpOpen && <ControlsHelp touch={isTouch} onClose={closeHelp} />}
+      {showHelp && <ControlsHelp touch={isTouch} onClose={closeHelp} />}
 
-      <p className={styles.announce} aria-live="polite">
+      <p className={intro ? `${styles.announce} ${styles.unseen}` : styles.announce} aria-live="polite">
         {announcement}
       </p>
       {showStats && <pre ref={stats} className={styles.stats} />}

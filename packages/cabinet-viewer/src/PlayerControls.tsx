@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import {
+  GLIDE_SECONDS,
+  glidePose,
   moveWithCollision,
   speedFor,
   STANDING,
@@ -16,6 +18,7 @@ const MOUSE_SENSITIVITY = 0.0022;
 const TOUCH_SENSITIVITY = 0.005;
 const MAX_PITCH = 1.3;
 const MAX_FRAME_SECONDS = 0.05;
+const MAX_GLIDE_FRAME_SECONDS = 0.5;
 /** Looking slightly down after a jump frames a trophy on its stand. */
 const VIEWING_PITCH = -0.18;
 
@@ -37,8 +40,14 @@ const JUMP_KEY = "Space";
  * Set `teleport` and the next frame moves the player there. While `inspect` is set the camera
  * eases to that close-up pose and walking is paused; clear it and the camera eases back.
  * While `paused` is set, walking and looking are ignored, for when a dialog covers the view.
+ * While `glide` is set the player is carried from one spot to another, until `skip` jumps it to the end.
  */
-export type PlayerCommands = { teleport: Waypoint | null; inspect: InspectPose | null; paused: boolean };
+export type PlayerCommands = {
+  teleport: Waypoint | null;
+  inspect: InspectPose | null;
+  paused: boolean;
+  glide: { from: Waypoint; to: Waypoint; elapsed: number; skip: boolean } | null;
+};
 
 /** Higher is snappier. */
 const EASE_RATE = 7;
@@ -56,13 +65,15 @@ type Props = {
   input: PlayerInput;
   commands: PlayerCommands;
   onMove: (x: number, z: number) => void;
+  /** How far through the glide is, from 0 to 1. It reports 1 once, however the glide ends. */
+  onGlide?: (progress: number) => void;
   /** Only keys pressed inside this element walk. Left out, the whole window listens. */
   keyTarget?: RefObject<HTMLElement | null>;
   pointerLock?: boolean;
 };
 
 export function PlayerControls(props: Props) {
-  const { start, eyeHeight, radius, segments, input, commands, onMove, keyTarget, pointerLock = true } = props;
+  const { start, eyeHeight, radius, segments, input, commands, onMove, onGlide, keyTarget, pointerLock = true } = props;
   const camera = useThree((state) => state.camera);
   const canvas = useThree((state) => state.gl.domElement);
   // Where presses arrive. With an `eventSource` set, the canvas itself ignores the mouse.
@@ -148,7 +159,22 @@ export function PlayerControls(props: Props) {
       yaw.current = commands.teleport.yaw;
       pitch.current = VIEWING_PITCH;
       commands.teleport = null;
+      if (commands.glide) onGlide?.(1);
+      commands.glide = null;
       jump.current = STANDING;
+    }
+
+    const glide = commands.glide;
+    if (glide && !commands.paused) {
+      /** Timed by the clock rather than the walking cap, so a slow device still gets in on time. */
+      glide.elapsed += Math.min(delta, MAX_GLIDE_FRAME_SECONDS);
+      const { waypoint, done } = glidePose(glide.from, glide.to, glide.skip ? Infinity : glide.elapsed);
+      position.current = { x: waypoint.x, z: waypoint.z };
+      yaw.current = waypoint.yaw;
+      /** The press that skipped is spent, so Space doesn't also hop. */
+      if (glide.skip) jumpQueued.current = false;
+      if (done) commands.glide = null;
+      onGlide?.(done ? 1 : glide.elapsed / GLIDE_SECONDS);
     }
 
     const frozen = !!inspecting || commands.paused;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canvasLabel, CONTROLS, groupedControls, hintFor, isHelpKey, KEYS } from "../src/controls";
+import { canvasLabel, CONTROLS, groupedControls, hintFor, isHelpKey, KEYS, skipsIntro } from "../src/controls";
 
 describe("controls", () => {
   it("documents every key the viewer binds", () => {
@@ -47,5 +47,22 @@ describe("controls", () => {
     expect(isHelpKey({ code: "KeyH", key: "h" })).toBe(true);
     expect(isHelpKey({ code: "Slash", key: "?" })).toBe(true);
     expect(isHelpKey({ code: "KeyN", key: "n" })).toBe(false);
+  });
+});
+
+describe("skipping the intro", () => {
+  const press = (key: string, held: Partial<Record<"ctrlKey" | "metaKey" | "altKey", boolean>> = {}) =>
+    skipsIntro({ key, ctrlKey: false, metaKey: false, altKey: false, ...held });
+
+  it("takes any ordinary key", () => {
+    for (const key of ["w", "n", " ", "Enter", "Escape", "ArrowUp", "?", "7"]) expect(press(key)).toBe(true);
+  });
+
+  it("leaves shortcuts, focus and lone modifiers to the browser", () => {
+    for (const key of ["Tab", "Shift", "Control", "Alt", "Meta", "CapsLock", "F5", "F12"])
+      expect(press(key)).toBe(false);
+    expect(press("r", { ctrlKey: true })).toBe(false);
+    expect(press("r", { metaKey: true })).toBe(false);
+    expect(press("ArrowLeft", { altKey: true })).toBe(false);
   });
 });

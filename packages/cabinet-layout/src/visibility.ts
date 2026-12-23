@@ -34,6 +34,12 @@ export function estimateLoad(layout: Layout, current: number, tier: Tier): Load 
   let drawCalls = SHARED_DRAWS + shells.length * (SHELL_DRAWS + 1);
   let triangles = shells.length * SHELL_TRIANGLES;
 
+  /** The welcome hall is drawn with the first room: one more shell and its sign. */
+  if (shells.includes(0)) {
+    drawCalls += SHELL_DRAWS + 1;
+    triangles += SHELL_TRIANGLES;
+  }
+
   for (const exhibit of layout.exhibits) {
     if (shells.includes(exhibit.roomIndex)) triangles += PLINTH_TRIANGLES;
     if (!exhibitRooms.includes(exhibit.roomIndex)) continue;

@@ -136,3 +136,8 @@
     line-height: 1.2;
   }
 }
+
+/* Kept for screen readers while the intro's sign already says it. */
+.unseen {
+  clip-path: inset(50%);
+}

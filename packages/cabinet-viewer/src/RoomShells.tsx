@@ -1,9 +1,9 @@
 import { useEffect, useMemo } from "react";
-import { BoxGeometry, DoubleSide, Matrix4, PlaneGeometry, type BufferGeometry } from "three";
+import { BoxGeometry, DoubleSide, Matrix4, PlaneGeometry, type BufferGeometry, type Texture } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { DOOR_HALF_WIDTH, DOOR_HEIGHT, type Layout, type Room } from "@champions/cabinet-layout";
+import { cabinetSummary, describeSummary, DOOR_HALF_WIDTH, DOOR_HEIGHT, type Layout } from "@champions/cabinet-layout";
 import { gold } from "./materials";
-import { labelTexture, wallTexture } from "./textures";
+import { entranceTexture, labelTexture, wallTexture } from "./textures";
 
 const lightmap = wallTexture();
 
@@ -23,17 +23,30 @@ function endWall(width: number, height: number, z: number, yaw: number, withDoor
   ];
 }
 
-function Shell({ layout, room, nextTitle }: { layout: Layout; room: Room; nextTitle?: string }) {
-  const { width, height } = layout;
-  const length = room.zFrom - room.zTo;
-  const centreZ = (room.zFrom + room.zTo) / 2;
+type EndWall = "solid" | "door" | "open";
+
+type ShellProps = {
+  width: number;
+  height: number;
+  zFrom: number;
+  zTo: number;
+  /** The wall nearest the entrance, and the far one. "open" leaves it to the neighbour that shares it. */
+  near: EndWall;
+  far: EndWall;
+  /** Hangs over the far doorway. */
+  sign?: { texture: Texture; width: number; height: number };
+};
+
+function Shell({ width, height, zFrom, zTo, near, far, sign }: ShellProps) {
+  const length = zFrom - zTo;
+  const centreZ = (zFrom + zTo) / 2;
 
   const geometry = useMemo(() => {
     const walls = mergeGeometries([
       plane(length, height, -width / 2, height / 2, centreZ, Math.PI / 2),
       plane(length, height, width / 2, height / 2, centreZ, -Math.PI / 2),
-      ...endWall(width, height, room.zTo, 0, nextTitle !== undefined),
-      ...(room.index === 0 ? endWall(width, height, room.zFrom, Math.PI, false) : []),
+      ...(far === "open" ? [] : endWall(width, height, zTo, 0, far === "door")),
+      ...(near === "open" ? [] : endWall(width, height, zFrom, Math.PI, near === "door")),
     ])!;
     const trims = mergeGeometries(
       [0.09, height - 0.28].flatMap((y) =>
@@ -45,17 +58,16 @@ function Shell({ layout, room, nextTitle }: { layout: Layout; room: Room; nextTi
       ),
     )!;
     return { walls, trims };
-  }, [width, height, length, centreZ, room, nextTitle]);
+  }, [width, height, length, zFrom, zTo, centreZ, near, far]);
 
-  const sign = useMemo(() => (nextTitle ? labelTexture(`NEXT: ${nextTitle.toUpperCase()}`, []) : null), [nextTitle]);
   useEffect(
     () => () => {
       geometry.walls.dispose();
       geometry.trims.dispose();
-      sign?.dispose();
     },
-    [geometry, sign],
+    [geometry],
   );
+  useEffect(() => () => sign?.texture.dispose(), [sign]);
 
   return (
     <group>
@@ -72,20 +84,64 @@ function Shell({ layout, room, nextTitle }: { layout: Layout; room: Room; nextTi
         <meshBasicMaterial color="#0d1a40" />
       </mesh>
       {sign && (
-        <mesh position={[0, (DOOR_HEIGHT + height) / 2, room.zTo + 0.02]}>
-          <planeGeometry args={[2.4, 0.6]} />
-          <meshBasicMaterial map={sign} toneMapped={false} />
+        <mesh position={[0, (DOOR_HEIGHT + height) / 2, zTo + 0.02]}>
+          <planeGeometry args={[sign.width, sign.height]} />
+          <meshBasicMaterial map={sign.texture} toneMapped={false} />
         </mesh>
       )}
     </group>
   );
 }
 
-export function RoomShells({ layout, rooms }: { layout: Layout; rooms: number[] }) {
+function RoomShell({ layout, index }: { layout: Layout; index: number }) {
+  const room = layout.rooms[index]!;
+  const nextTitle = layout.rooms[index + 1]?.title;
+  const sign = useMemo(
+    () =>
+      nextTitle
+        ? { texture: labelTexture(`NEXT: ${nextTitle.toUpperCase()}`, []), width: 2.4, height: 0.6 }
+        : undefined,
+    [nextTitle],
+  );
+  return (
+    <Shell
+      width={layout.width}
+      height={layout.height}
+      zFrom={room.zFrom}
+      zTo={room.zTo}
+      near={index === 0 ? "door" : "open"}
+      far={nextTitle ? "door" : "solid"}
+      sign={sign}
+    />
+  );
+}
+
+/** The welcome hall, with the name over the first doorway. The first room draws that wall. */
+function FoyerShell({ layout, title }: { layout: Layout; title: string }) {
+  /** Narrow enough for a portrait phone to read the whole of it from the start point. */
+  const sign = useMemo(
+    () => ({ texture: entranceTexture(title, describeSummary(cabinetSummary(layout))), width: 3, height: 0.75 }),
+    [layout, title],
+  );
+  return (
+    <Shell
+      width={layout.width}
+      height={layout.height}
+      zFrom={layout.foyer.zFrom}
+      zTo={0}
+      near="solid"
+      far="open"
+      sign={sign}
+    />
+  );
+}
+
+export function RoomShells({ layout, rooms, title }: { layout: Layout; rooms: number[]; title: string }) {
   return (
     <>
+      {rooms.includes(0) && <FoyerShell layout={layout} title={title} />}
       {rooms.map((index) => (
-        <Shell key={index} layout={layout} room={layout.rooms[index]!} nextTitle={layout.rooms[index + 1]?.title} />
+        <RoomShell key={index} layout={layout} index={index} />
       ))}
     </>
   );

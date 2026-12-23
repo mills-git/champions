@@ -32,12 +32,16 @@ export type PlacedExhibit = ExhibitInput & {
 export type Room = { index: number; title: string; zFrom: number; zTo: number };
 export type Waypoint = { x: number; z: number; yaw: number };
 
+/** The welcome hall in front of the first room. It reaches from z = zFrom to the first doorway at z = 0. */
+export type Foyer = { zFrom: number; start: Waypoint };
+
 export type Layout = {
   width: number;
   height: number;
   rooms: Room[];
   exhibits: PlacedExhibit[];
   segments: Segment[];
+  foyer: Foyer;
   spawn: Waypoint;
 };
 
@@ -57,6 +61,9 @@ const VIEWING_DISTANCE = 2.4;
 const REPEAT_SCALE = 0.5;
 const PORTRAIT_STEP_BACK = 1.6;
 const DOORWAY_INSET = 1.5;
+const FOYER_LENGTH = 6;
+/** How far in front of the back wall a visitor starts. */
+const FOYER_START_INSET = 1;
 
 const TIER_TITLES: Record<number, string> = {
   1: "Major honours",
@@ -127,7 +134,14 @@ export function buildLayout(input: ExhibitInput[]): Layout {
       { a: { x: ROOM_WIDTH / 2, z: zFrom }, b: { x: ROOM_WIDTH / 2, z: zTo } },
       ...endWall(zTo, index < planned.length - 1),
     );
-    if (index === 0) segments.push(...endWall(zFrom, false));
+    if (index === 0) {
+      segments.push(
+        ...endWall(zFrom, true),
+        { a: { x: -ROOM_WIDTH / 2, z: FOYER_LENGTH }, b: { x: -ROOM_WIDTH / 2, z: zFrom } },
+        { a: { x: ROOM_WIDTH / 2, z: FOYER_LENGTH }, b: { x: ROOM_WIDTH / 2, z: zFrom } },
+        ...endWall(FOYER_LENGTH, false),
+      );
+    }
 
     plan.exhibits.forEach((exhibit, slot) => {
       const onLeft = slot % 2 === 0;
@@ -173,6 +187,7 @@ export function buildLayout(input: ExhibitInput[]): Layout {
     rooms,
     exhibits,
     segments,
+    foyer: { zFrom: FOYER_LENGTH, start: { x: 0, z: FOYER_LENGTH - FOYER_START_INSET, yaw: 0 } },
     spawn: { x: 0, z: -DOORWAY_INSET, yaw: 0 },
   };
 }

@@ -1,0 +1,82 @@
+/* Above the touch overlay, so a tap skips rather than starting the joystick. */
+.intro {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f3efe3;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  cursor: pointer;
+}
+
+.top,
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  background: #02050e;
+  transition: transform 0.5s ease;
+}
+
+.top {
+  height: 68px;
+}
+
+.bottom {
+  gap: 10px;
+  padding: 16px 16px 20px;
+}
+
+.title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+}
+
+.track {
+  width: min(240px, 100%);
+  height: 3px;
+  background: rgba(232, 184, 74, 0.25);
+}
+
+.progress {
+  display: block;
+  height: 100%;
+  background: #e8b84a;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.how {
+  color: #e8b84a;
+  font-size: 15px;
+}
+
+.intro:focus-visible .how {
+  outline: 3px solid #e8b84a;
+  outline-offset: 4px;
+}
+
+/* Hidden only once the bars have gone. */
+.done {
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s 0.5s;
+}
+
+.done .top {
+  transform: translateY(-100%);
+}
+
+.done .bottom {
+  transform: translateY(100%);
+}

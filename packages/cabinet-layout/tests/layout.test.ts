@@ -107,14 +107,14 @@ describe("buildLayout", () => {
       x: w.x + Math.sin(w.yaw) * 1.6,
       z: w.z + Math.cos(w.yaw) * 1.6,
     }));
-    for (const point of [layout.spawn, ...layout.exhibits.map((e) => e.waypoint), ...portrait]) {
+    for (const point of [layout.foyer.start, layout.spawn, ...layout.exhibits.map((e) => e.waypoint), ...portrait]) {
       expect(resolveCircle(point, PLAYER_RADIUS, layout.segments)).toEqual({ x: point.x, z: point.z });
     }
   });
 
   it.each(cases)("lets you walk from the entrance to the last room in %s", (_, layout) => {
     const last = layout.rooms[layout.rooms.length - 1]!;
-    let position = { x: layout.spawn.x, z: layout.spawn.z };
+    let position = { x: layout.foyer.start.x, z: layout.foyer.start.z };
     for (let step = 0; step < 2000 && roomAt(layout, position.z) < last.index; step++) {
       position = moveWithCollision(position, { x: 0, z: -0.1 }, PLAYER_RADIUS, layout.segments);
     }
@@ -126,7 +126,7 @@ describe("buildLayout", () => {
     for (let step = 0; step < 400; step++) {
       position = moveWithCollision(position, { x: 0, z: 0.1 }, PLAYER_RADIUS, layout.segments);
     }
-    expect(position.z).toBeLessThan(0);
+    expect(position.z).toBeLessThan(layout.foyer.zFrom);
   });
 
   it.each(cases)("never overlaps two stands in %s", (_, layout) => {

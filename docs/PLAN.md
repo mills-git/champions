@@ -121,6 +121,7 @@ Federer has about 103 titles and Real Madrid has well over 100 trophies, so room
 - **Collision:** 2D circle against wall segments at a fixed eye height, with no physics engine.
 - **Lighting:** lightmaps are baked per kit module. Gold relies on a high-contrast studio environment map and baked contact shadows, with no realtime shadows or transmission glass.
 - **Controls:** Pointer Lock and WASD on desktop, with a drag-look fallback. Left joystick and right-side look on touch. A "next trophy" teleport for keyboard users. No head bob.
+- **Entrance:** a welcome hall in front of the first room carries the name and totals over its doorway. The camera holds on it, then walks in, framed by cinema bars that say so. Any key, click or tap skips this and does nothing else, and the normal controls appear on arrival. Reduced-motion visitors and trophy links get no intro.
 - **Fallback:** the honours list is canonical HTML on every profile, and 3D is an enhancement.
 - **Bundles:** three.js loads on the cabinet pages, and on a profile only when the visitor asks to look inside; until then profiles show still pictures. On the homepage an AVIF poster is the LCP element, the canvas loads after idle on capable devices, and low-tier devices get video.
 

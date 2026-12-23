@@ -82,7 +82,7 @@ export function CabinetPeek(props: Props) {
   const isTouch = useMemo(() => window.matchMedia("(pointer: coarse)").matches, []);
   const showStats = useMemo(() => new URLSearchParams(window.location.search).has("stats"), []);
   const input = useMemo(createPlayerInput, []);
-  const commands = useMemo<PlayerCommands>(() => ({ teleport: null, inspect: null, paused: false }), []);
+  const commands = useMemo<PlayerCommands>(() => ({ teleport: null, inspect: null, paused: false, glide: null }), []);
   const stats = useRef<HTMLPreElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const surface = useRef<HTMLDivElement>(null);
@@ -151,6 +151,7 @@ export function CabinetPeek(props: Props) {
           <PerformanceMonitor onDecline={() => setDpr((value) => Math.max(1, value - DPR_STEP))} />
           <CabinetScene
             layout={layout}
+            title={title}
             room={room}
             tier={tier}
             input={input}

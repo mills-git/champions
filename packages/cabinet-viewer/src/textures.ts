@@ -48,6 +48,24 @@ function fitText(
   }
 }
 
+/** The name over the first doorway, with the cabinet's totals under it. */
+export function entranceTexture(name: string, line: string) {
+  return canvasTexture(1024, 256, (context) => {
+    context.fillStyle = "#060d20";
+    context.fillRect(0, 0, 1024, 256);
+    context.strokeStyle = "#e9b949";
+    context.lineWidth = 6;
+    context.strokeRect(12, 12, 1000, 232);
+    context.textAlign = "center";
+    context.fillStyle = "#e9b949";
+    fitText(context, name, (size) => `600 ${size}px Georgia, serif`, 104, 940);
+    context.fillText(name, 512, 138);
+    context.fillStyle = "#c9c4b4";
+    fitText(context, line, (size) => `${size}px system-ui, sans-serif`, 48, 940);
+    context.fillText(line, 512, 208);
+  });
+}
+
 export function labelTexture(title: string, lines: string[]) {
   return canvasTexture(512, 128, (context) => {
     context.fillStyle = "#060d20";
