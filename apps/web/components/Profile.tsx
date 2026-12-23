@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { ExhibitInput } from "@champions/cabinet-layout";
-import type { ChampionSummary, HonourGroup, Portrait } from "@champions/db";
+import { latestWin, type ChampionSummary, type HonourGroup, type Portrait } from "@champions/db";
 import { googleConfigured } from "@/lib/auth";
 import { CabinetProvider, CabinetWindow, SelectedTrophy, TrophyRail } from "./CabinetStage";
 import { CountryFlag } from "./CountryFlag";
 import { Honours, TIER_TITLES, tiersOf } from "./Honours";
+import { LatestWin } from "./LatestWin";
 import { ProfileActions } from "./ProfileActions";
 import { ProfileJumpTo, type TocEntry } from "./ProfileToc";
 import { SiteHeader } from "./SiteHeader";
@@ -45,6 +46,7 @@ export function Profile(props: Props) {
   const { entityId, name, sport, country, portrait, canBeIdol = false, summary } = props;
   const { facts, total, honours, sources, cabinetHref, exhibits } = props;
   const hasCabinet = exhibits.length > 0;
+  const latest = latestWin(honours);
   const sections: TocEntry[] = [
     ...(hasCabinet ? [{ id: "cabinet", label: "Cabinet" }] : []),
     ...(facts.length > 0 ? [{ id: "facts", label: "Facts" }] : []),
@@ -67,6 +69,10 @@ export function Profile(props: Props) {
             <strong>{total}</strong> honours
           </p>
         </header>
+        {latest && (
+          // A redesigned trophy has several stands: the last is the one presented most recently.
+          <LatestWin win={latest} exhibit={exhibits.filter((e) => e.honourName === latest.honour.name).at(-1)} />
+        )}
         {summary && <p className={styles.summary}>{summary}</p>}
         <div className={styles.actions}>
           {total > 0 && (

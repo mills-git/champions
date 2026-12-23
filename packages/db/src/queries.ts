@@ -16,6 +16,8 @@ export type HonourEdition = {
   honourId: string;
   label: string;
   year: number;
+  /** The day it was decided, as an ISO date, where known. */
+  endOn: string | null;
   /** The name at the time, such as "European Cup" for a 1956 win. */
   nameAtTime: string;
   status: (typeof t.winStatus.enumValues)[number];
@@ -44,6 +46,7 @@ export type WinRow = {
   category: HonourGroup["category"];
   label: string;
   year: number;
+  endOn: string | null;
   status: HonourEdition["status"];
   result: string;
   note: string | null;
@@ -83,6 +86,7 @@ export function groupHonours(rows: WinRow[], meta: HonourMeta): HonourGroup[] {
       honourId: row.honourId,
       label: row.label,
       year: row.year,
+      endOn: row.endOn,
       nameAtTime: honourNameAt(ownNames, row.year),
       status: row.status,
       result: row.result,
@@ -172,6 +176,7 @@ export async function getChampionSummaries(db: Db): Promise<ChampionSummary[]> {
     category: t.honour.category,
     label: t.edition.label,
     year: t.edition.year,
+    endOn: t.edition.endOn,
     status: t.win.status,
     result: t.win.result,
     note: t.win.note,
@@ -260,6 +265,7 @@ export async function getEntityProfile(db: Db, id: string, kind: "person" | "tea
       category: t.honour.category,
       label: t.edition.label,
       year: t.edition.year,
+      endOn: t.edition.endOn,
       status: t.win.status,
       result: t.win.result,
       note: t.win.note,

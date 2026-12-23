@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { getEditionPage } from "@champions/db";
+import { formatDate } from "@/lib/format-date";
 import { displayLabel } from "./Honours";
 import { SiteHeader } from "./SiteHeader";
 import { TrophyCard } from "./TrophyCard";
@@ -12,10 +13,6 @@ type Named = { id: string; name: string; kind: "person" | "team"; linkable: bool
 function EntityName({ entity }: { entity: Named }) {
   if (!entity.linkable) return <>{entity.name}</>;
   return <Link href={`/${entity.kind === "person" ? "players" : "teams"}/${entity.id}`}>{entity.name}</Link>;
-}
-
-function formatDate(day: string) {
-  return new Date(day).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
 /** The same neutral wording the honours list uses: a placing or a non-standard status is shown, never hidden. */
