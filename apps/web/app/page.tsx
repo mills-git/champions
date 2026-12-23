@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import Form from "next/form";
 import Link from "next/link";
 import { HERO_POSTER_PATH, HERO_POSTER_SIZE } from "@champions/cabinet-layout";
 import {
@@ -15,6 +16,7 @@ import {
 import { CountryFlag } from "@/components/CountryFlag";
 import { FollowButton } from "@/components/FollowButton";
 import { HeroCanvasLoader, type HeroPoster } from "@/components/HeroCanvasLoader";
+import { SearchInput } from "@/components/SearchInput";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
 import { filterChampions, parseKind } from "@/lib/champion-filter";
@@ -181,13 +183,13 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
       <section id="discover" className={styles.discover} aria-labelledby="discover-title">
         <h2 id="discover-title">Discover the champions</h2>
-        <form method="get" action="/#discover" role="search" className={styles.search}>
+        {/* The hash is for visitors without JavaScript, whose search reloads the page. */}
+        <Form action="/#discover" scroll={false} role="search" className={styles.search}>
           <label htmlFor="discover-search">Search champions</label>
-          <input
+          <SearchInput
             id="discover-search"
-            type="search"
             name="q"
-            defaultValue={q}
+            query={q ?? ""}
             placeholder="Name or sport"
             maxLength={100}
             autoComplete="off"
@@ -195,24 +197,37 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           {kind && <input type="hidden" name="kind" value={kind} />}
           {sport && <input type="hidden" name="sport" value={sport} />}
           <button type="submit">Search</button>
-        </form>
+        </Form>
         <nav aria-label="Filter by type" className={styles.filters}>
-          <Link href={discoverHref({ q, sport })} aria-current={!kind ? "page" : undefined}>
+          <Link href={discoverHref({ q, sport })} scroll={false} aria-current={!kind ? "page" : undefined}>
             Players and teams
           </Link>
-          <Link href={discoverHref({ q, sport, kind: "player" })} aria-current={kind === "player" ? "page" : undefined}>
+          <Link
+            href={discoverHref({ q, sport, kind: "player" })}
+            scroll={false}
+            aria-current={kind === "player" ? "page" : undefined}
+          >
             Players
           </Link>
-          <Link href={discoverHref({ q, sport, kind: "team" })} aria-current={kind === "team" ? "page" : undefined}>
+          <Link
+            href={discoverHref({ q, sport, kind: "team" })}
+            scroll={false}
+            aria-current={kind === "team" ? "page" : undefined}
+          >
             Teams
           </Link>
         </nav>
         <nav aria-label="Filter by sport" className={styles.filters}>
-          <Link href={discoverHref({ q, kind })} aria-current={!sport ? "page" : undefined}>
+          <Link href={discoverHref({ q, kind })} scroll={false} aria-current={!sport ? "page" : undefined}>
             All sports
           </Link>
           {sports.map(([id, name]) => (
-            <Link key={id} href={discoverHref({ q, kind, sport: id })} aria-current={sport === id ? "page" : undefined}>
+            <Link
+              key={id}
+              href={discoverHref({ q, kind, sport: id })}
+              scroll={false}
+              aria-current={sport === id ? "page" : undefined}
+            >
               {name}
             </Link>
           ))}
@@ -222,7 +237,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           {filtered && (
             <>
               {" "}
-              <Link href="/#discover">Clear filters</Link>
+              <Link href="/#discover" scroll={false}>
+                Clear filters
+              </Link>
             </>
           )}
         </p>

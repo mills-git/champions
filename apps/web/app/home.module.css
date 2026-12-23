@@ -143,6 +143,8 @@
 
 /* Discovery */
 .discover {
+  /** Keeps a screenful below the search, so a search with few results doesn't shift the page. */
+  min-height: 100vh;
   max-width: 1120px;
   margin: 0 auto;
   padding: 72px 16px 96px;
