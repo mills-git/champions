@@ -1,10 +1,11 @@
 .card {
   position: fixed;
   z-index: 3;
-  left: 16px;
+  top: 16px;
+  right: 16px;
   bottom: 76px;
-  width: min(340px, calc(100vw - 32px));
-  max-height: 55vh;
+  /* Grows with the screen so highlights are big enough to watch, leaving over half of it to the trophy. */
+  width: clamp(min(380px, 45vw), 44vw, 820px);
   display: flex;
   flex-direction: column;
   padding: 12px 16px;
@@ -19,33 +20,88 @@
     sans-serif;
 }
 
-.card h2 {
+.card h2,
+.card h3 {
   margin: 0;
-  font:
-    22px Georgia,
-    "Times New Roman",
-    serif;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
 }
 
-.design,
-.count {
-  margin: 2px 0 0;
+.card h2 {
+  font-size: 22px;
+}
+
+.card h3 {
+  font-size: 20px;
+  color: #e8b84a;
+}
+
+.card p {
+  margin: 4px 0 0;
   font-size: 14px;
+}
+
+.card .design {
   opacity: 0.8;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  margin: 10px 0;
+  overflow-y: auto;
 }
 
 .years {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 10px;
-  margin: 10px 0;
-  padding: 0;
-  overflow-y: auto;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 3px;
   list-style: none;
+}
+
+.years button {
+  min-width: 64px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid rgba(232, 184, 74, 0.4);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.years button[aria-pressed="true"] {
+  border-color: #e8b84a;
+  background: #e8b84a;
+  color: #050b1c;
+}
+
+.card .note {
+  color: #e8b84a;
+}
+
+.video {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.video a,
+.more {
+  color: #e8b84a;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 14px;
 }
 
-.card button {
+.close {
   min-height: 44px;
   border: 1px solid #e8b84a;
   border-radius: 6px;
@@ -55,14 +111,36 @@
   cursor: pointer;
 }
 
-.card button:focus-visible {
+.card button:focus-visible,
+.card a:focus-visible {
   outline: 3px solid #e8b84a;
   outline-offset: 2px;
 }
 
-@media (max-width: 640px), (pointer: coarse) {
+@media (pointer: coarse) {
+  .years button {
+    min-height: 44px;
+  }
+}
+
+/* A bottom sheet on a phone, over the button bar, with the trophy in the space above. */
+@media (max-width: 640px) {
   .card {
+    top: auto;
     left: 8px;
-    max-height: 40vh;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    height: 55vh;
+  }
+
+  /* One row that swipes, so the chosen year's details stay in view under it. */
+  .years {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .years li {
+    flex: none;
   }
 }

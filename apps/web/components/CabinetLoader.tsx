@@ -2,7 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
-import type { Layout } from "@champions/cabinet-viewer";
+import type { ExhibitWin, Layout, WinSlots } from "@champions/cabinet-viewer";
+import { formatDate } from "@/lib/format-date";
+import { PanelVideo } from "./PanelVideo";
 
 // three.js stays out of the server render and out of every other route's bundle.
 const CabinetCanvas = dynamic(() => import("@champions/cabinet-viewer").then((m) => m.CabinetCanvas), {
@@ -18,9 +20,15 @@ export function hasWebGl() {
   }
 }
 
-type Props = { layout: Layout; title: string; backHref: string };
+const SLOTS: WinSlots = {
+  renderVideo: (video) => <PanelVideo {...video} />,
+  winHref: (win) => `/honours/${encodeURIComponent(win.honourId)}/${encodeURIComponent(win.label)}`,
+  formatDate,
+};
 
-export function CabinetLoader({ layout, title, backHref }: Props) {
+type Props = { layout: Layout; title: string; backHref: string; wins: Record<string, ExhibitWin[]> };
+
+export function CabinetLoader({ layout, title, backHref, wins }: Props) {
   const supported = useSyncExternalStore(
     () => () => {},
     hasWebGl,
@@ -36,5 +44,5 @@ export function CabinetLoader({ layout, title, backHref }: Props) {
       </main>
     );
   }
-  return <CabinetCanvas layout={layout} title={title} backHref={backHref} />;
+  return <CabinetCanvas layout={layout} title={title} backHref={backHref} wins={wins} slots={SLOTS} />;
 }

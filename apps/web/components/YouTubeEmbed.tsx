@@ -1,4 +1,4 @@
-type Props = { youtubeId: string; title: string; channel: string };
+type Props = { youtubeId: string; title: string; channel: string; autoPlay?: boolean };
 
 /**
  * The privacy-enhanced YouTube player, loaded lazily. The ID is validated as 11 characters of
@@ -6,14 +6,14 @@ type Props = { youtubeId: string; title: string; channel: string };
  * when the owner removes the video or turns embedding off. Swap in a click-to-load facade here
  * if the site later needs to avoid contacting YouTube until someone presses play.
  */
-export function YouTubeEmbed({ youtubeId, title, channel }: Props) {
+export function YouTubeEmbed({ youtubeId, title, channel, autoPlay }: Props) {
   return (
     <figure style={{ margin: 0 }}>
       <iframe
-        src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+        src={`https://www.youtube-nocookie.com/embed/${youtubeId}${autoPlay ? "?autoplay=1" : ""}`}
         title={`${title} (${channel})`}
         loading="lazy"
-        allow="encrypted-media; picture-in-picture; fullscreen"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         allowFullScreen
         referrerPolicy="strict-origin-when-cross-origin"
         style={{ width: "100%", aspectRatio: "16 / 9", border: 0, borderRadius: 8 }}

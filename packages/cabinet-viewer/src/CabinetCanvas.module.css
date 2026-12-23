@@ -137,6 +137,19 @@
   }
 }
 
+/* The close-up panel names the trophy, so the line is only for screen readers while it is open. */
+.closeUp .announce {
+  clip-path: inset(50%);
+}
+
+/* On a phone the panel is a bottom sheet in place of the buttons, and the trophy needs the top. */
+@media (max-width: 640px) {
+  .closeUp .nav,
+  .closeUp .room {
+    display: none;
+  }
+}
+
 /* Kept for screen readers while the intro's sign already says it. */
 .unseen {
   clip-path: inset(50%);

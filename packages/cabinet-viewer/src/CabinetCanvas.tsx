@@ -12,13 +12,14 @@ import {
   nearestExhibit,
   roomEntrance,
   standingSpot,
+  type ExhibitWin,
   type Layout,
 } from "@champions/cabinet-layout";
 import { CabinetScene, usePlayerRoom } from "./CabinetScene";
 import { canvasLabel, isHelpKey, KEYS, skipsIntro } from "./controls";
 import { ControlsHelp } from "./ControlsHelp";
 import { ControlsHint } from "./ControlsHint";
-import { InspectCard } from "./InspectCard";
+import { InspectCard, type WinSlots } from "./InspectCard";
 import { createPlayerInput } from "./input";
 import { IntroOverlay } from "./IntroOverlay";
 import type { PlayerCommands } from "./PlayerControls";
@@ -28,6 +29,7 @@ import { StatsProbe } from "./StatsProbe";
 import { readTier, TIER_BUDGETS } from "@champions/cabinet-layout";
 import { TouchControls } from "./TouchControls";
 import { TrophyList } from "./TrophyList";
+import { ShiftView } from "./ShiftView";
 import styles from "./CabinetCanvas.module.css";
 
 const DPR_STEP = 0.25;
@@ -55,9 +57,19 @@ function rememberHelpSeen() {
 
 const WALK_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
 
-type Props = { layout: Layout; title: string; backHref: string };
+/** Keys that move around the close-up panel, so pressing them there isn't walking away. */
+const PANEL_KEYS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
 
-export function CabinetCanvas({ layout, title, backHref }: Props) {
+type Props = {
+  layout: Layout;
+  title: string;
+  backHref: string;
+  /** Each stand's wins, keyed by design, for the close-up. */
+  wins: Record<string, ExhibitWin[]>;
+  slots: WinSlots;
+};
+
+export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
   const tier = useMemo(readTier, []);
   const isTouch = useMemo(() => window.matchMedia("(pointer: coarse)").matches, []);
   const showStats = useMemo(() => new URLSearchParams(window.location.search).has("stats"), []);
@@ -73,6 +85,7 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
   const [intro, setIntro] = useState(hasIntro);
   const progress = useRef<HTMLSpanElement>(null);
   const stats = useRef<HTMLPreElement>(null);
+  const shift = useRef({ x: 0, y: 0 });
   const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, TIER_BUDGETS[tier].dpr));
   const { room, position, onMove } = usePlayerRoom(layout);
   const [target, setTarget] = useState(-1);
@@ -141,11 +154,12 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
         return;
       }
     }
-    commands.inspect = inspectPoseFor(layout.exhibits[index]!);
+    commands.inspect = inspectPoseFor(layout.exhibits[index]!, window.innerWidth < window.innerHeight);
     /** A locked mouse makes the browser swallow the first Esc, and looking is frozen here anyway. */
     pointerLock.release();
     setTarget(index);
     setArrival(null);
+    setListOpen(false);
     setInspecting(true);
   }, [commands, goTo, layout, pointerLock, target]);
 
@@ -204,14 +218,19 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
       if (event.code === KEYS.next) goTo(nextStand);
       if (event.code === KEYS.previous) goTo(previousStand);
       if (event.code === KEYS.rooms && !event.repeat) openRooms();
-      if (event.code === KEYS.list) setListOpen((open) => !open);
+      if (event.code === KEYS.list) {
+        // The list and the close-up panel share the right of the screen.
+        if (inspecting) stopInspecting();
+        setListOpen((open) => !open);
+      }
       if (event.code === KEYS.inspect && !event.repeat) {
         if (inspecting) stopInspecting();
         else startInspecting();
       }
       if (event.code === KEYS.back && inspecting) stopInspecting();
       // Walking away leaves the close-up.
-      if (inspecting && WALK_KEYS.has(event.code)) stopInspecting();
+      const inPanel = event.target instanceof Element && event.target.closest("[data-inspect-panel]");
+      if (inspecting && WALK_KEYS.has(event.code) && !(inPanel && PANEL_KEYS.has(event.code))) stopInspecting();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -239,7 +258,7 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
       : `Welcome to the ${title} cabinet: ${describeSummary(cabinetSummary(layout))}`;
 
   return (
-    <div className={styles.stage}>
+    <div className={inspecting ? `${styles.stage} ${styles.closeUp}` : styles.stage}>
       <Canvas
         dpr={dpr}
         gl={{ antialias: tier !== "low", powerPreference: "high-performance" }}
@@ -258,6 +277,7 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
           onMove={onMove}
           onGlide={onGlide}
         />
+        <ShiftView target={shift} />
         {showStats && <StatsProbe tier={tier} output={stats} />}
       </Canvas>
 
@@ -307,7 +327,10 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
                   type="button"
                   aria-keyshortcuts="L"
                   aria-expanded={listOpen}
-                  onClick={() => setListOpen((open) => !open)}
+                  onClick={() => {
+                    if (inspecting) stopInspecting();
+                    setListOpen((open) => !open);
+                  }}
                 >
                   Trophy list {!isTouch && <kbd>L</kbd>}
                 </button>
@@ -332,7 +355,17 @@ export function CabinetCanvas({ layout, title, backHref }: Props) {
           />
         </>
       )}
-      {inspecting && focused && <InspectCard exhibit={focused} touch={isTouch} onClose={stopInspecting} />}
+      {inspecting && focused && (
+        <InspectCard
+          key={focused.designId}
+          exhibit={focused}
+          wins={wins[focused.designId] ?? []}
+          slots={slots}
+          touch={isTouch}
+          shift={shift}
+          onClose={stopInspecting}
+        />
+      )}
 
       {roomsOpen && <RoomList layout={layout} current={room} onSelect={goToRoom} onClose={closeRooms} />}
       {showHelp && <ControlsHelp touch={isTouch} onClose={closeHelp} />}

@@ -35,14 +35,6 @@
   text-align: center;
 }
 
-/* The close-up card takes the bottom-left corner, so the strip moves out of its way. */
-.aside {
-  top: 12px;
-  bottom: auto;
-  left: auto;
-  right: 16px;
-}
-
 @keyframes settle {
   to {
     opacity: 0.6;
@@ -61,12 +53,17 @@
     justify-content: center;
   }
 
+  /* Keeps clear of the close-up panel on the right. */
   .aside {
-    top: auto;
-    left: auto;
-    right: 16px;
-    bottom: 132px;
-    justify-content: flex-end;
+    right: calc(min(380px, 45vw) + 32px);
+    bottom: 76px;
+  }
+}
+
+/* The close-up bottom sheet has its own Back button. */
+@media (max-width: 640px) {
+  .aside {
+    display: none;
   }
 }
 

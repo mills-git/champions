@@ -1,5 +1,5 @@
 import { and, asc, eq, inArray, isNull, notInArray, or, sql } from "drizzle-orm";
-import { trophyStillKey, type ExhibitInput } from "@champions/cabinet-layout";
+import { trophyStillKey, type ExhibitInput, type ExhibitWin } from "@champions/cabinet-layout";
 import { countsTowardTotal, honourNameAt } from "@champions/content-schema";
 import type { Db } from "./client";
 import * as t from "./schema";
@@ -77,7 +77,8 @@ export async function getEditionTrophy(db: Db, honourId: string, year: number, w
   };
 }
 
-export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
+/** The wins that stand on a cabinet's shelves, each with the design whose stand it is on. */
+async function loadShelf(db: Db, id: string, kind: "person" | "team") {
   const [entity] = await db
     .select({ displayName: t.entity.displayName })
     .from(t.entity)
@@ -88,17 +89,24 @@ export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
 
   const wins = await db
     .select({
+      winId: t.win.id,
       honourId: t.honour.id,
       tier: t.honour.tier,
+      editionId: t.edition.id,
       label: t.edition.label,
       year: t.edition.year,
+      endOn: t.edition.endOn,
       status: t.win.status,
       result: t.win.result,
+      note: t.win.note,
       supersededByWinId: t.win.supersededByWinId,
+      recipientId: t.win.recipientEntityId,
+      recipientName: t.entity.displayName,
     })
     .from(t.win)
     .innerJoin(t.edition, eq(t.edition.id, t.win.editionId))
     .innerJoin(t.honour, eq(t.honour.id, t.edition.honourId))
+    .innerJoin(t.entity, eq(t.entity.id, t.win.recipientEntityId))
     .leftJoin(t.winParticipant, and(eq(t.winParticipant.winId, t.win.id), eq(t.winParticipant.personId, id)))
     .where(
       and(isNull(t.win.removedAt), or(eq(t.win.recipientEntityId, id), sql`${t.winParticipant.personId} is not null`)),
@@ -106,40 +114,53 @@ export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
     .orderBy(asc(t.edition.year));
 
   // Vacated and superseded wins stay on the profile list but never reach the shelf.
-  const shelf = wins.filter((w) =>
+  const counted = wins.filter((w) =>
     countsTowardTotal({ status: w.status, supersededBy: w.supersededByWinId ?? undefined }),
   );
-  const honourIds = [...new Set(shelf.map((w) => w.honourId))];
-  if (honourIds.length === 0) return { displayName: entity.displayName, exhibits: [] };
+  const honourIds = [...new Set(counted.map((w) => w.honourId))];
+  if (honourIds.length === 0) return { displayName: entity.displayName, wins: [], names: [] };
 
-  const [designs, names, models] = await Promise.all([
+  const [designs, names] = await Promise.all([
     db
       .select()
       .from(t.trophyDesign)
       .where(and(inArray(t.trophyDesign.honourId, honourIds), isNull(t.trophyDesign.removedAt))),
     db.select().from(t.honourNamePeriod).where(inArray(t.honourNamePeriod.honourId, honourIds)),
-    loadModels(db),
   ]);
 
+  return {
+    displayName: entity.displayName,
+    names,
+    wins: counted.map((win) => {
+      const design = chooseDesign(
+        designs.filter((d) => d.honourId === win.honourId),
+        kind,
+        win.year,
+        win.result,
+      );
+      return { ...win, design, standId: design?.id ?? `${win.honourId}:no-design` };
+    }),
+  };
+}
+
+export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
+  const shelf = await loadShelf(db, id, kind);
+  if (!shelf) return null;
+
+  const models = shelf.wins.length > 0 ? await loadModels(db) : [];
   const currentYear = new Date().getFullYear();
   const exhibits = new Map<string, ExhibitInput>();
-  for (const win of shelf) {
-    const design = chooseDesign(
-      designs.filter((d) => d.honourId === win.honourId),
-      kind,
-      win.year,
-      win.result,
-    );
-    const key = design?.id ?? `${win.honourId}:no-design`;
-    const existing = exhibits.get(key);
+  for (const win of shelf.wins) {
+    const { design, standId } = win;
+    const existing = exhibits.get(standId);
     if (existing) {
       existing.labels.push(win.label);
       continue;
     }
     const model = design ? models.find((m) => m.designId === design.id) : undefined;
-    const honourNames = names.filter((n) => n.honourId === win.honourId);
-    exhibits.set(key, {
-      designId: key,
+    const honourNames = shelf.names.filter((n) => n.honourId === win.honourId);
+    exhibits.set(standId, {
+      designId: standId,
       honourName: honourNames.length > 0 ? honourNameAt(honourNames, currentYear) : win.honourId,
       designName: design?.name ?? "Trophy",
       tier: win.tier,
@@ -156,5 +177,59 @@ export async function getCabinet(db: Db, id: string, kind: "person" | "team") {
     });
   }
 
-  return { displayName: entity.displayName, exhibits: [...exhibits.values()] };
+  return { displayName: shelf.displayName, exhibits: [...exhibits.values()] };
+}
+
+/** What the close-up shows for each win, keyed by stand and in the same order as the stand's labels. */
+export async function getCabinetWins(db: Db, id: string, kind: "person" | "team") {
+  const byStand: Record<string, ExhibitWin[]> = {};
+  const shelf = await loadShelf(db, id, kind);
+  if (!shelf || shelf.wins.length === 0) return byStand;
+
+  const [highlights, players] = await Promise.all([
+    db
+      .select()
+      .from(t.editionHighlight)
+      .where(
+        inArray(
+          t.editionHighlight.editionId,
+          shelf.wins.map((w) => w.editionId),
+        ),
+      )
+      .orderBy(asc(t.editionHighlight.title)),
+    // A player's own cabinet names their team instead.
+    kind === "team"
+      ? db
+          .select({ winId: t.winParticipant.winId, name: t.entity.displayName })
+          .from(t.winParticipant)
+          .innerJoin(t.entity, eq(t.entity.id, t.winParticipant.personId))
+          .where(
+            inArray(
+              t.winParticipant.winId,
+              shelf.wins.map((w) => w.winId),
+            ),
+          )
+          .orderBy(asc(t.entity.displayName))
+      : [],
+  ]);
+
+  for (const win of shelf.wins) {
+    const names = shelf.names.filter((n) => n.honourId === win.honourId);
+    (byStand[win.standId] ??= []).push({
+      winId: win.winId,
+      honourId: win.honourId,
+      label: win.label,
+      nameAtTime: names.length > 0 ? honourNameAt(names, win.year) : win.honourId,
+      endOn: win.endOn,
+      result: win.result,
+      status: win.status,
+      note: win.note,
+      through: win.recipientId === id ? null : win.recipientName,
+      players: players.filter((p) => p.winId === win.winId).map((p) => p.name),
+      highlights: highlights
+        .filter((h) => h.editionId === win.editionId)
+        .map(({ youtubeId, title, channel }) => ({ youtubeId, title, channel })),
+    });
+  }
+  return byStand;
 }

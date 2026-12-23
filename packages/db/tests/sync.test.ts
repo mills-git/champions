@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadContent, type Content, type TrophyAsset } from "@champions/content-schema";
 import { createDb, databaseUrl } from "../src/client";
 import { runMigrations } from "../src/migrate";
-import { chooseDesign, getCabinet } from "../src/cabinet";
+import { chooseDesign, getCabinet, getCabinetWins } from "../src/cabinet";
 import { getChampionSummaries, getEditionPage, getEntityProfile, getFeaturedEntities } from "../src/queries";
 import * as t from "../src/schema";
 import { syncContent } from "../src/sync";
@@ -226,6 +226,33 @@ describe("getCabinet", () => {
 
   it("only builds cabinets for featured entities", async () => {
     expect(await getCabinet(handle.db, "fixture-darts", "person")).toBeNull();
+  });
+});
+
+describe("getCabinetWins", () => {
+  it("lists each stand's wins in the order of its labels", async () => {
+    const club = await getCabinet(handle.db, "fixture-club", "team");
+    const wins = await getCabinetWins(handle.db, "fixture-club", "team");
+    expect(Object.keys(wins).sort()).toEqual(club!.exhibits.map((e) => e.designId).sort());
+    for (const exhibit of club!.exhibits) {
+      expect(wins[exhibit.designId]?.map((w) => w.label)).toEqual(exhibit.labels);
+    }
+  });
+
+  it("attaches videos and the team's players to their year", async () => {
+    const wins = await getCabinetWins(handle.db, "fixture-club", "team");
+    const [league] = Object.values(wins)
+      .flat()
+      .filter((w) => w.honourId === "fixture-premier-league");
+    expect(league?.players).toHaveLength(1);
+    expect(league?.highlights.map((h) => h.youtubeId)).toEqual(["fixture_001"]);
+    expect(league?.through).toBeNull();
+  });
+
+  it("names a player's team and leaves out vacated wins", async () => {
+    const wins = await getCabinetWins(handle.db, "fixture-transfer", "person");
+    expect(wins["fixture-premier-league-team"]?.map((w) => w.through !== null)).toEqual([true, true]);
+    expect(wins["fixture-award-person"]?.map((w) => w.label)).toEqual(["2014"]);
   });
 });
 

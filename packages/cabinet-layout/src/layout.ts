@@ -232,19 +232,24 @@ export function groupExhibitsByRoom(layout: Layout): RoomGroup[] {
 export type InspectPose = { x: number; y: number; z: number; yaw: number; pitch: number };
 
 const INSPECT_DISTANCE = 0.95;
+const INSPECT_PORTRAIT_SCALE = 2.2;
 const INSPECT_EYE_RISE = 0.3;
 const INSPECT_LOOK_RISE = 0.22;
+/** Aimed higher on a tall view, so the tallest cups keep their tops above the bottom sheet. */
+const INSPECT_PORTRAIT_LOOK_RISE = 0.38;
 
 /** A close-up camera pose in front of an exhibit's hero trophy, looking at it. */
-export function inspectPoseFor(exhibit: PlacedExhibit): InspectPose {
+export function inspectPoseFor(exhibit: PlacedExhibit, portrait = false): InspectPose {
   const { x, y, z, yaw } = exhibit.hero;
+  /** A tall, narrow view sees less sideways, and the panel takes its lower half, so it stands off. */
+  const distance = INSPECT_DISTANCE * (portrait ? INSPECT_PORTRAIT_SCALE : 1);
   const camera = {
-    x: x + Math.sin(yaw) * INSPECT_DISTANCE,
+    x: x + Math.sin(yaw) * distance,
     y: y + INSPECT_EYE_RISE,
-    z: z + Math.cos(yaw) * INSPECT_DISTANCE,
+    z: z + Math.cos(yaw) * distance,
   };
-  const drop = y + INSPECT_LOOK_RISE - camera.y;
-  return { ...camera, yaw, pitch: Math.atan2(drop, INSPECT_DISTANCE) };
+  const drop = y + (portrait ? INSPECT_PORTRAIT_LOOK_RISE : INSPECT_LOOK_RISE) - camera.y;
+  return { ...camera, yaw, pitch: Math.atan2(drop, distance) };
 }
 
 /** The index of a design's stand in `layout.exhibits`, or -1. Links name a trophy by its design. */
