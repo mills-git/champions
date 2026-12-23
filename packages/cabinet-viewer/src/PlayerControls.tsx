@@ -7,6 +7,7 @@ import {
   speedFor,
   STANDING,
   stepJump,
+  turnTrophy,
   type InspectPose,
   type JumpState,
   type Segment,
@@ -41,12 +42,14 @@ const JUMP_KEY = "Space";
  * eases to that close-up pose and walking is paused; clear it and the camera eases back.
  * While `paused` is set, walking and looking are ignored, for when a dialog covers the view.
  * While `glide` is set the player is carried from one spot to another, until `skip` jumps it to the end.
+ * While `turn` is set, dragging and the left and right arrows turn that stand's trophy.
  */
 export type PlayerCommands = {
   teleport: Waypoint | null;
   inspect: InspectPose | null;
   paused: boolean;
   glide: { from: Waypoint; to: Waypoint; elapsed: number; skip: boolean } | null;
+  turn: { designId: string; angle: number } | null;
 };
 
 /** Higher is snappier. */
@@ -103,6 +106,9 @@ export function PlayerControls(props: Props) {
         return;
       }
       if (!(event.code in KEY_AXES) && !RUN_KEYS.includes(event.code)) return;
+      // In the close-up panel the arrows belong to the panel, which may need to scroll.
+      const inPanel = event.target instanceof Element && event.target.closest("[data-inspect-panel]");
+      if (inPanel && event.code.startsWith("Arrow")) return;
       event.preventDefault();
       keys.add(event.code);
     };
@@ -175,6 +181,11 @@ export function PlayerControls(props: Props) {
       if (glide.skip) jumpQueued.current = false;
       if (done) commands.glide = null;
       onGlide?.(done ? 1 : glide.elapsed / GLIDE_SECONDS);
+    }
+
+    if (commands.turn && !commands.paused) {
+      const arrows = keys.has("ArrowRight") ? 1 : keys.has("ArrowLeft") ? -1 : 0;
+      commands.turn.angle = turnTrophy(commands.turn.angle, input.lookX, arrows, seconds);
     }
 
     const frozen = !!inspecting || commands.paused;

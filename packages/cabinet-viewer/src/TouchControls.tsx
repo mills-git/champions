@@ -16,8 +16,8 @@ const knobStyle = {
   pointerEvents: "none",
 } as const;
 
-/** Left half of the view is a floating joystick, right half is look. */
-export function TouchControls({ input }: { input: PlayerInput }) {
+/** Left half of the view is a floating joystick, right half is look. With `lookOnly`, it is all look. */
+export function TouchControls({ input, lookOnly }: { input: PlayerInput; lookOnly?: boolean }) {
   const stick = useRef<{ id: number; x: number; y: number; left: number; top: number } | null>(null);
   const look = useRef<{ id: number; x: number; y: number } | null>(null);
   const knob = useRef<HTMLDivElement>(null);
@@ -34,7 +34,7 @@ export function TouchControls({ input }: { input: PlayerInput }) {
     event.currentTarget.setPointerCapture(id);
     // The view may sit part way down a page, so the knob is placed within it, not on the screen.
     const box = event.currentTarget.getBoundingClientRect();
-    if (x - box.left < box.width / 2) {
+    if (!lookOnly && x - box.left < box.width / 2) {
       if (stick.current) return;
       stick.current = { id, x, y, left: box.left, top: box.top };
       moveKnob(x - box.left, y - box.top, true);

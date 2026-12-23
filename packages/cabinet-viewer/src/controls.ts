@@ -120,6 +120,15 @@ export const CONTROLS: readonly Control[] = [
   },
   {
     group: "Close-up",
+    keys: ["Drag", "←", "→"],
+    join: "or",
+    action: "Turn the trophy by dragging, or with the left and right arrow keys",
+    short: "turn the trophy",
+    device: "keyboard",
+    state: "inspecting",
+  },
+  {
+    group: "Close-up",
     keys: ["W", "A", "S", "D"],
     join: "set",
     action: "Walk away from the close-up",
@@ -155,6 +164,15 @@ export const CONTROLS: readonly Control[] = [
     device: "touch",
     state: "walking",
   },
+  {
+    group: "Close-up",
+    keys: ["Drag"],
+    join: "or",
+    action: "When looking closely at a trophy, drag to turn it",
+    short: "turn the trophy",
+    device: "touch",
+    state: "inspecting",
+  },
 ];
 
 export type Situation = { touch: boolean; inspecting: boolean };
@@ -166,7 +184,7 @@ export function hintFor({ touch, inspecting }: Situation): Control[] {
   return CONTROLS.filter((c) => c.device === device && c.state === state && c.short);
 }
 
-/** Every control for a device, grouped for the panel. The close-up entries only make sense on a keyboard. */
+/** Every control for a device, grouped for the panel. */
 export function groupedControls(touch: boolean): { group: ControlGroup; controls: Control[] }[] {
   const device = touch ? "touch" : "keyboard";
   const groups = new Map<ControlGroup, Control[]>();

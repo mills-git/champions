@@ -55,10 +55,11 @@ function rememberHelpSeen() {
   }
 }
 
-const WALK_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+/** Keys that leave a close-up by walking away. Left and right turn the trophy instead. */
+const WALK_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown"]);
 
 /** Keys that move around the close-up panel, so pressing them there isn't walking away. */
-const PANEL_KEYS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+const PANEL_KEYS = new Set(["ArrowUp", "ArrowDown"]);
 
 type Props = {
   layout: Layout;
@@ -79,7 +80,7 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
     /** A link to a trophy goes straight there. Decided now so the intro never flashes up first. */
     const linked = findExhibit(layout, new URLSearchParams(window.location.search).get("trophy")) >= 0;
     const glide = still || linked ? null : { from: layout.foyer.start, to: layout.spawn, elapsed: 0, skip: false };
-    return { teleport: null, inspect: null, paused: false, glide };
+    return { teleport: null, inspect: null, paused: false, glide, turn: null };
   }, [layout]);
   const [hasIntro] = useState(() => commands.glide !== null);
   const [intro, setIntro] = useState(hasIntro);
@@ -101,6 +102,7 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
 
   const stopInspecting = useCallback(() => {
     commands.inspect = null;
+    commands.turn = null;
     setInspecting(false);
     pointerLock.restore();
   }, [commands, pointerLock]);
@@ -155,6 +157,7 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
       }
     }
     commands.inspect = inspectPoseFor(layout.exhibits[index]!, window.innerWidth < window.innerHeight);
+    commands.turn = { designId: layout.exhibits[index]!.designId, angle: 0 };
     /** A locked mouse makes the browser swallow the first Esc, and looking is frozen here anyway. */
     pointerLock.release();
     setTarget(index);
@@ -281,7 +284,7 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
         {showStats && <StatsProbe tier={tier} output={stats} />}
       </Canvas>
 
-      {isTouch && <TouchControls input={input} />}
+      {isTouch && <TouchControls input={input} lookOnly={inspecting} />}
       {!intro && <ControlsHint touch={isTouch} inspecting={inspecting} />}
       {hasIntro && <IntroOverlay touch={isTouch} done={!intro} progress={progress} onSkip={skipIntro} />}
 

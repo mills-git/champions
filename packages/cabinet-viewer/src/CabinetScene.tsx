@@ -67,7 +67,7 @@ export function CabinetScene(props: Props) {
       <StudioEnvironment />
       <ambientLight intensity={0.35} color="#8ea6e8" />
       <RoomShells layout={layout} rooms={visibleRooms(layout, room, tier).shells} title={title} />
-      <Exhibits layout={layout} current={room} tier={tier} />
+      <Exhibits layout={layout} current={room} tier={tier} commands={commands} />
       <PlayerControls
         start={start}
         eyeHeight={EYE_HEIGHT}

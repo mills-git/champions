@@ -1,5 +1,6 @@
-import { Suspense, useEffect, useMemo } from "react";
-import { AdditiveBlending, BoxGeometry, Matrix4, MeshBasicMaterial, PlaneGeometry } from "three";
+import { Suspense, useEffect, useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { AdditiveBlending, BoxGeometry, Matrix4, MeshBasicMaterial, PlaneGeometry, type Group } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import {
   BASE,
@@ -13,6 +14,7 @@ import {
 } from "@champions/cabinet-layout";
 import { InstancedParts } from "./InstancedParts";
 import { gold, plinth } from "./materials";
+import type { PlayerCommands } from "./PlayerControls";
 import { useModelParts, type Part } from "./parts";
 import { standInParts, type Lod } from "./standIns";
 import { labelTexture, radialTexture } from "./textures";
@@ -70,7 +72,34 @@ function Copies({ exhibit, lod, transforms }: { exhibit: PlacedExhibit; lod: Lod
   );
 }
 
-function ExhibitCopies({ exhibit, near, shown }: { exhibit: PlacedExhibit; near: boolean; shown: number }) {
+/** Higher is snappier. */
+const TURN_EASE_RATE = 12;
+
+/** The front trophy of a stand, in a group of its own so it can be turned while looked at closely. */
+function Hero({ exhibit, commands }: { exhibit: PlacedExhibit; commands: PlayerCommands }) {
+  const group = useRef<Group>(null);
+  const { x, y, z, yaw, scale } = exhibit.hero;
+  const transforms = useMemo(() => [{ x: 0, y: 0, z: 0, yaw, scale }], [yaw, scale]);
+
+  useFrame((_, delta) => {
+    if (!group.current) return;
+    const goal = commands.turn?.designId === exhibit.designId ? commands.turn.angle : 0;
+    const current = group.current.rotation.y;
+    // The short way round, so leaving after several spins doesn't unwind them all.
+    const gap = Math.atan2(Math.sin(goal - current), Math.cos(goal - current));
+    group.current.rotation.y = current + gap * (1 - Math.exp(-TURN_EASE_RATE * Math.min(delta, 0.1)));
+  });
+
+  return (
+    <group ref={group} position={[x, y, z]}>
+      <Copies exhibit={exhibit} lod={0} transforms={transforms} />
+    </group>
+  );
+}
+
+type CopiesProps = { exhibit: PlacedExhibit; near: boolean; shown: number; commands: PlayerCommands };
+
+function ExhibitCopies({ exhibit, near, shown, commands }: CopiesProps) {
   const copies = useMemo(
     () => [exhibit.hero, ...exhibit.repeats].slice(0, Math.max(1, Math.min(shown, exhibit.count))),
     [exhibit, shown],
@@ -78,7 +107,7 @@ function ExhibitCopies({ exhibit, near, shown }: { exhibit: PlacedExhibit; near:
   if (!near) return <Copies exhibit={exhibit} lod={1} transforms={copies.slice(0, 1)} />;
   return (
     <>
-      <Copies exhibit={exhibit} lod={0} transforms={copies.slice(0, 1)} />
+      <Hero exhibit={exhibit} commands={commands} />
       <Copies exhibit={exhibit} lod={1} transforms={copies.slice(1)} />
     </>
   );
@@ -102,7 +131,9 @@ function Plaque({ exhibit }: { exhibit: PlacedExhibit }) {
   );
 }
 
-export function Exhibits({ layout, current, tier }: { layout: Layout; current: number; tier: Tier }) {
+type Props = { layout: Layout; current: number; tier: Tier; commands: PlayerCommands };
+
+export function Exhibits({ layout, current, tier, commands }: Props) {
   const { shells, exhibitRooms } = visibleRooms(layout, current, tier);
   const structural = useMemo(
     () => layout.exhibits.filter((e) => shells.includes(e.roomIndex)).map(baseTransform),
@@ -122,6 +153,7 @@ export function Exhibits({ layout, current, tier }: { layout: Layout; current: n
             exhibit={exhibit}
             near={exhibit.roomIndex === current}
             shown={SHOWN_PER_EXHIBIT[tier]}
+            commands={commands}
           />
         ))}
       {layout.exhibits

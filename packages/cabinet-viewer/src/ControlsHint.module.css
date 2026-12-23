@@ -60,10 +60,11 @@
   }
 }
 
-/* The close-up bottom sheet has its own Back button. */
+/* Above the close-up bottom sheet. */
 @media (max-width: 640px) {
   .aside {
-    display: none;
+    right: 16px;
+    bottom: calc(55vh + 16px);
   }
 }
 
