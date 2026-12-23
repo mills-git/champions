@@ -663,3 +663,25 @@ sources:
     url: https://en.wikipedia.org/wiki/Super_Bowl_LV
     retrievedOn: 2026-12-23
     licence: CC BY-SA 4.0
+  - id: wikipedia-nadal
+    publisher: Wikipedia
+    title: Rafael Nadal (revision 1392998307)
+    url: https://en.wikipedia.org/wiki/Rafael_Nadal
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-murray
+    publisher: Wikipedia
+    title: Andy Murray (revision 1392996855)
+    url: https://en.wikipedia.org/wiki/Andy_Murray
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: atp-nadal-grand-slams
+    publisher: ATP Tour
+    title: Rafael Nadal's Grand Slam Greatness
+    url: https://www.atptour.com/en/news/rafael-nadal-retirement-grand-slam-greatness
+    retrievedOn: 2026-12-23
+  - id: wimbledon-history-2010s
+    publisher: Wimbledon
+    title: History 2010s
+    url: https://www.wimbledon.com/en_GB/about/history/2010s
+    retrievedOn: 2026-12-23

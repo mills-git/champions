@@ -53,3 +53,26 @@ people:
     summary: Winner of 5 Grand Slam singles titles and 10 Masters 1000 titles, a former world No. 1 who led Italy to the Davis Cup in 2023 and 2024.
     sources:
       - { source: wikipedia-sinner, role: independent, locator: Infobox and lead }
+
+  # Nadal and Murray have no profile: only their Wimbledon titles are recorded, so those editions have a winner.
+  - id: nadal
+    displayName: Rafael Nadal
+    fullName: Rafael Nadal Parera
+    sport: tennis
+    bornOn: 1986-06-03
+    nationality: Spanish
+    represents: Spain
+    retired: true
+    sources:
+      - { source: wikipedia-nadal, role: independent, locator: Infobox and lead }
+
+  - id: murray
+    displayName: Andy Murray
+    fullName: Andrew Barron Murray
+    sport: tennis
+    bornOn: 1987-05-15
+    nationality: British
+    represents: United Kingdom
+    retired: true
+    sources:
+      - { source: wikipedia-murray, role: independent, locator: Infobox and lead }

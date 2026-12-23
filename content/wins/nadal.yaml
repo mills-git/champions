@@ -1,0 +1,8 @@
+# Only the Wimbledon titles, so those editions have a winner. Nadal has no profile.
+wins:
+  - honour: wimbledon
+    recipient: nadal
+    editions: ["2008", "2010"]
+    sources:
+      - { source: atp-nadal-grand-slams, role: primary, locator: Wimbledon section }
+      - { source: wikipedia-nadal, role: independent, locator: Grand Slam row of the infobox }

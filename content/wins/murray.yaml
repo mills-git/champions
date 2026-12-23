@@ -1,0 +1,8 @@
+# Only the Wimbledon titles, so those editions have a winner. Murray has no profile.
+wins:
+  - honour: wimbledon
+    recipient: murray
+    editions: ["2013", "2016"]
+    sources:
+      - { source: wimbledon-history-2010s, role: primary, locator: "\"2013: Andy Murray\" and \"2016: Andy Murray wins again\"" }
+      - { source: wikipedia-murray, role: independent, locator: Grand Slam row of the infobox }
