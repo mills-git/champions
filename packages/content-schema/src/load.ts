@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { parse } from "yaml";
+import { isNode, LineCounter, parseDocument, type Document } from "yaml";
 import type { z } from "zod";
 import {
   assetsFileSchema,
@@ -106,13 +106,58 @@ function yamlFiles(path: string): string[] {
     });
 }
 
-function readAll<S extends z.ZodType>(root: string, path: string, schema: S): z.output<S>[] {
-  return yamlFiles(join(root, path)).map((file) => {
-    const parsed = schema.safeParse(parse(readFileSync(file, "utf8")));
-    if (parsed.success) return parsed.data;
-    const details = parsed.error.issues.map((i) => `  ${i.path.join(".")}: ${i.message}`).join("\n");
-    throw new Error(`${relative(root, file)} is invalid:\n${details}`);
-  });
+/** Something wrong with one file, named relative to the content folder. */
+export type FileError = { file: string; line?: number; message: string };
+
+/** Every invalid file at once, so a contributor doesn't have to fix them one run at a time. */
+export class ContentLoadError extends Error {
+  constructor(readonly errors: FileError[]) {
+    super(errors.map((e) => `${e.file}${e.line ? `:${e.line}` : ""}: ${e.message}`).join("\n"));
+    this.name = "ContentLoadError";
+  }
+}
+
+type SchemaIssue = z.core.$ZodIssue;
+
+/** A union only says "Invalid input", so report the problems of the option that has the value's type. */
+function unpackUnion(issue: SchemaIssue): SchemaIssue[] {
+  if (issue.code !== "invalid_union") return [issue];
+  const sameType = issue.errors.find((option) => !option.some((i) => i.code === "invalid_type" && !i.path.length));
+  if (!sameType) return [issue];
+  return sameType.flatMap((inner) => unpackUnion({ ...inner, path: [...issue.path, ...inner.path] }));
+}
+
+/** The line a schema issue points at, or its parent's when the field itself is missing. */
+function lineOf(document: Document, lines: LineCounter, path: PropertyKey[]): number | undefined {
+  for (let depth = path.length; depth >= 0; depth--) {
+    const node = depth ? document.getIn(path.slice(0, depth), true) : document.contents;
+    if (isNode(node) && node.range) return lines.linePos(node.range[0]).line;
+  }
+  return undefined;
+}
+
+/** Parses and checks one file. Problems are added to `errors` and the file is left out. */
+function readOne<S extends z.ZodType>(root: string, file: string, schema: S, errors: FileError[]): z.output<S>[] {
+  const name = relative(root, file).replaceAll("\\", "/");
+  const lines = new LineCounter();
+  const document = parseDocument(readFileSync(file, "utf8"), { lineCounter: lines, prettyErrors: false });
+  if (document.errors.length) {
+    for (const { pos, message } of document.errors) {
+      errors.push({ file: name, line: lines.linePos(pos[0]).line, message });
+    }
+    return [];
+  }
+  const parsed = schema.safeParse(document.toJS());
+  if (parsed.success) return [parsed.data];
+  for (const issue of parsed.error.issues.flatMap(unpackUnion)) {
+    const message = issue.path.length ? `${issue.path.join(".")}: ${issue.message}` : issue.message;
+    errors.push({ file: name, line: lineOf(document, lines, issue.path), message });
+  }
+  return [];
+}
+
+function readAll<S extends z.ZodType>(root: string, path: string, schema: S, errors: FileError[]): z.output<S>[] {
+  return yamlFiles(join(root, path)).flatMap((file) => readOne(root, file, schema, errors));
 }
 
 function mergeSources(into: FactSource[], from: FactSource[]) {
@@ -186,21 +231,37 @@ export function applyEditionDates(wins: Win[], dates: EditionDate[]): Win[] {
 }
 
 export function loadContent(root: string): Content {
-  const editionDates = expandEditionDates(readAll(root, "editions", editionsFileSchema).flatMap((f) => f.editions));
-  const winsFiles = readAll(root, "wins", winsFileSchema);
+  const errors: FileError[] = [];
+  const read = <S extends z.ZodType>(path: string, schema: S) => readAll(root, path, schema, errors);
+  const files = {
+    sports: read("sports.yaml", sportsFileSchema),
+    sources: read("sources", sourcesFileSchema),
+    honours: read("honours", honoursFileSchema),
+    people: read("people", peopleFileSchema),
+    teams: read("teams", teamsFileSchema),
+    wins: read("wins", winsFileSchema),
+    editions: read("editions", editionsFileSchema),
+    highlights: read("highlights", highlightsFileSchema),
+    assets: read("assets", assetsFileSchema),
+    portraits: read("portraits.yaml", portraitsFileSchema),
+  };
+  // Cross-checking half-loaded content would report references as unknown when their file is merely broken.
+  if (errors.length) throw new ContentLoadError(errors);
+
+  const editionDates = expandEditionDates(files.editions.flatMap((f) => f.editions));
   return {
-    sports: readAll(root, "sports.yaml", sportsFileSchema).flatMap((f) => f.sports),
-    sources: readAll(root, "sources", sourcesFileSchema).flatMap((f) => f.sources),
-    honours: readAll(root, "honours", honoursFileSchema).flatMap((f) => f.honours),
-    people: readAll(root, "people", peopleFileSchema).flatMap((f) => f.people),
-    teams: readAll(root, "teams", teamsFileSchema).flatMap((f) => f.teams),
-    wins: applyEditionDates(expandWins(winsFiles.flatMap((f) => f.wins)), editionDates),
-    totals: winsFiles.flatMap((f) => f.totals),
+    sports: files.sports.flatMap((f) => f.sports),
+    sources: files.sources.flatMap((f) => f.sources),
+    honours: files.honours.flatMap((f) => f.honours),
+    people: files.people.flatMap((f) => f.people),
+    teams: files.teams.flatMap((f) => f.teams),
+    wins: applyEditionDates(expandWins(files.wins.flatMap((f) => f.wins)), editionDates),
+    totals: files.wins.flatMap((f) => f.totals),
     editionDates,
-    highlights: readAll(root, "highlights", highlightsFileSchema)
+    highlights: files.highlights
       .flatMap((f) => f.highlights)
       .map((h) => ({ ...h, editionId: editionId(h.honour, h.label) })),
-    assets: readAll(root, "assets", assetsFileSchema).flatMap((f) => f.assets),
-    portraits: readAll(root, "portraits.yaml", portraitsFileSchema).flatMap((f) => f.portraits),
+    assets: files.assets.flatMap((f) => f.assets),
+    portraits: files.portraits.flatMap((f) => f.portraits),
   };
 }

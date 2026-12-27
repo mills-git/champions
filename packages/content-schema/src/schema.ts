@@ -142,8 +142,11 @@ export const teamSchema = z.strictObject({
 
 export const WIN_STATUSES = ["valid", "vacated", "disputed", "shared"] as const;
 
+/** A year or a season. Anything else has no year to order wins by. */
+const editionLabel = z.string().regex(/^\d{4}([-/]\d{2})?$/, 'expected an edition label like "2009" or "2004-05"');
+
 const editionDetail = z.strictObject({
-  label: z.string().min(1),
+  label: editionLabel,
   startOn: isoDate.optional(),
   endOn: isoDate.optional(),
   result: z.string().default("winner"),
@@ -170,7 +173,7 @@ export const winGroupSchema = z.strictObject({
       }),
     )
     .default([]),
-  editions: z.array(z.union([z.string().min(1), editionDetail])).min(1),
+  editions: z.array(z.union([editionLabel, editionDetail])).min(1),
   sources: z.array(factSourceSchema).default([]),
 });
 
