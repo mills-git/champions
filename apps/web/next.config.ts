@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { isSitePublic } from "./lib/site-access";
 
 const nextConfig: NextConfig = {
   transpilePackages: [
@@ -12,9 +13,10 @@ const nextConfig: NextConfig = {
   // its own copy of the file, not only the one the CDN serves.
   outputFileTracingIncludes: { "/": ["./public/hero/**"] },
   async headers() {
-    // The site is private, so keep it out of search engines at every level.
+    // While the site is private, keep it out of search engines at every level.
+    const noIndex = { source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] };
     return [
-      { source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      ...(isSitePublic() ? [] : [noIndex]),
       // Model files are named after their content, so a given name never changes.
       {
         source: "/trophies/:file*.glb",

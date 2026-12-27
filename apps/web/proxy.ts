@@ -1,7 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ACCESS_COOKIE, accessToken, safeEqual } from "./lib/access";
+import { isSitePublic } from "./lib/site-access";
 
 export async function proxy(request: NextRequest) {
+  if (isSitePublic()) return NextResponse.next();
+
   const password = process.env.SITE_PASSWORD;
 
   if (!password) {

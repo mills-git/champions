@@ -102,6 +102,17 @@ Vercel lists the job under **Observability → Schedules → Cron Jobs**, the ne
 
 Then tell Claude the address, and it can check the live site.
 
+## Opening the site to the public
+
+The site stays private until `SITE_PUBLIC` is exactly `true`. That skips the site password and stops telling search engines to stay away. Signing in still works as before, including Google's test-user list.
+
+1. In Vercel, add `SITE_PUBLIC` with the value `true`, for the **Production** environment only.
+2. Redeploy. Pages and headers can be fixed when the site is built, so the change isn't complete until then.
+
+To close it again, remove the variable and redeploy.
+
+Preview deployments stay behind the password even if the variable reaches them. The site tells them apart by `VERCEL_ENV`, which Vercel provides while **Automatically expose System Environment Variables** is on, under **Settings → Environment Variables**. Scoping `SITE_PUBLIC` to Production covers you if it is ever off.
+
 ## Automatic content sync
 
 A GitHub Actions workflow, `.github/workflows/content-sync.yml`, loads the content into the hosted database whenever a change to `content/` (or the code that loads it) reaches `main`. It checks the content first, applies any new database migrations, then syncs. Followers are notified of new wins, as with a normal sync. Two merges in quick succession queue rather than overlap.
