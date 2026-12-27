@@ -9,7 +9,7 @@ import { SITE_NAME } from "@/lib/site";
 import { DigestToggle, MarkInboxRead, SignOutButton } from "./InboxControls";
 import styles from "./inbox.module.css";
 
-export const metadata: Metadata = { title: `Inbox | ${SITE_NAME}` };
+export const metadata: Metadata = { title: `Inbox | ${SITE_NAME}`, robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {

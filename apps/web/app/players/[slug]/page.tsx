@@ -5,6 +5,7 @@ import { Profile } from "@/components/Profile";
 import { TeamList, type TeamSpell } from "@/components/TeamList";
 import { getDb } from "@/lib/db";
 import { SITE_NAME } from "@/lib/site";
+import { profileDescription } from "@/lib/sharing";
 
 export const revalidate = 3600;
 
@@ -24,7 +25,8 @@ function ageOn(today: Date, bornOn: string) {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const profile = await getEntityProfile(getDb(), slug, "person");
-  return { title: profile ? `${profile.displayName} | ${SITE_NAME}` : SITE_NAME };
+  if (!profile) return { title: SITE_NAME };
+  return { title: `${profile.displayName} | ${SITE_NAME}`, description: profileDescription(profile) };
 }
 
 export default async function PlayerPage({ params }: Params) {

@@ -17,7 +17,10 @@ import { getDb } from "@/lib/db";
 import { SITE_NAME } from "@/lib/site";
 import styles from "./competitions.module.css";
 
-export const metadata: Metadata = { title: `Competitions | ${SITE_NAME}` };
+export const metadata: Metadata = {
+  title: `Competitions | ${SITE_NAME}`,
+  description: "The competitions and awards behind the trophies, by sport and region.",
+};
 
 // The sport filter is read from the address, and a build never needs a database.
 export const dynamic = "force-dynamic";

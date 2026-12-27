@@ -17,7 +17,9 @@ type Params = { params: Promise<{ honour: string; edition: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { honour, edition } = await params;
   const page = await getEditionPage(getDb(), honour, decodeURIComponent(edition));
-  return { title: page ? `${page.honourName} ${displayLabel(page.label)} | ${SITE_NAME}` : SITE_NAME };
+  if (!page) return { title: SITE_NAME };
+  const name = `${page.honourName} ${displayLabel(page.label)}`;
+  return { title: `${name} | ${SITE_NAME}`, description: `${name}: who won it, with sources.` };
 }
 
 export default async function EditionRoute({ params }: Params) {

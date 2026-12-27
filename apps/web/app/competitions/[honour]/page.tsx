@@ -15,7 +15,11 @@ type Params = { params: Promise<{ honour: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const competition = await getCompetition(getDb(), (await params).honour);
-  return { title: competition && "name" in competition ? `${competition.name} | ${SITE_NAME}` : SITE_NAME };
+  if (!competition || !("name" in competition)) return { title: SITE_NAME };
+  return {
+    title: `${competition.name} | ${SITE_NAME}`,
+    description: `${competition.name}: the recorded editions and who won them.`,
+  };
 }
 
 export default async function CompetitionRoute({ params }: Params) {

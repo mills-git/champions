@@ -10,7 +10,7 @@ import { SITE_NAME } from "@/lib/site";
 import { FollowChip, FollowGroup } from "./FollowingControls";
 import styles from "./following.module.css";
 
-export const metadata: Metadata = { title: `Following | ${SITE_NAME}` };
+export const metadata: Metadata = { title: `Following | ${SITE_NAME}`, robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 /** `filter` is the home page's `?kind=` value, which says "player" where the database says "person". */

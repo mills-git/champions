@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CabinetPage } from "@/components/CabinetPage";
-import { SITE_NAME } from "@/lib/site";
+import { cabinetMetadata } from "@/lib/cabinet-metadata";
 
 export const revalidate = 3600;
 
@@ -10,7 +10,9 @@ export function generateStaticParams() {
 
 type Params = { params: Promise<{ slug: string }> };
 
-export const metadata: Metadata = { title: `Trophy cabinet | ${SITE_NAME}` };
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  return cabinetMetadata((await params).slug, "team");
+}
 
 export default async function TeamCabinetPage({ params }: Params) {
   const { slug } = await params;

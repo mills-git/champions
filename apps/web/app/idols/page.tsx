@@ -9,7 +9,10 @@ import { IDOL_RULES } from "@/lib/idols";
 import { SITE_NAME } from "@/lib/site";
 import styles from "./idols.module.css";
 
-export const metadata: Metadata = { title: `Sporting Idols | ${SITE_NAME}` };
+export const metadata: Metadata = {
+  title: `Sporting Idols | ${SITE_NAME}`,
+  description: "The players people chose as their one Sporting Idol.",
+};
 
 // Counts change whenever someone chooses, and the visitor's own idol is shown.
 export const dynamic = "force-dynamic";

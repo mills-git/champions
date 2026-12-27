@@ -111,6 +111,8 @@ The site stays private until `SITE_PUBLIC` is exactly `true`. That skips the sit
 
 To close it again, remove the variable and redeploy.
 
+The same switch decides what search engines see. Once it is on, `robots.txt` lets them in and `sitemap.xml` lists the profiles, competitions and editions; while it is off, `robots.txt` turns them away and the sitemap is empty. Share images are only reachable on a public site. Links in all of these start with `BETTER_AUTH_URL` (or `SITE_URL`, if set), so update it when the address changes, for instance to your own domain, and redeploy.
+
 Preview deployments stay behind the password even if the variable reaches them. The site tells them apart by `VERCEL_ENV`, which Vercel provides while **Automatically expose System Environment Variables** is on, under **Settings → Environment Variables**. Scoping `SITE_PUBLIC` to Production covers you if it is ever off.
 
 ## Automatic content sync

@@ -25,5 +25,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // The cron route has its own secret, since Vercel's scheduler can't type the site password.
-  matcher: ["/((?!unlock|api/cron|_next/static|_next/image|favicon.ico|icon.svg).*)"],
+  // Crawlers must be able to read robots.txt, which tells them to stay out of a private site.
+  matcher: ["/((?!unlock|api/cron|_next/static|_next/image|favicon.ico|icon.svg|robots\\.txt).*)"],
 };

@@ -5,7 +5,7 @@ import { googleConfigured } from "@/lib/auth";
 import { SITE_NAME } from "@/lib/site";
 import styles from "./sign-in.module.css";
 
-export const metadata: Metadata = { title: `Sign in | ${SITE_NAME}` };
+export const metadata: Metadata = { title: `Sign in | ${SITE_NAME}`, robots: { index: false } };
 
 const MESSAGES: Record<string, string> = {
   access_denied: "Sign-in was cancelled.",

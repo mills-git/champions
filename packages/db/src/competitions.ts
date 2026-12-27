@@ -140,7 +140,7 @@ export function competitionFilterOptions(sports: CompetitionSport[], filter: Com
 export type CompetitionFilterOptions = ReturnType<typeof competitionFilterOptions>;
 
 /** Honours still in the content, each with the honour its wins count toward. */
-async function loadHonours(db: Db) {
+export async function loadHonours(db: Db) {
   const [honours, meta] = await Promise.all([
     db
       .select({
