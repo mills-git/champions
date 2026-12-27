@@ -9,7 +9,7 @@ This file holds the decisions and the brief for each session. It doesn't record 
 | Topic | Decision |
 |---|---|
 | Launch | Repo and site open together, with accounts |
-| Licences | MIT for code; CC BY-SA 4.0 for content and our trophy models. Portraits keep their own |
+| Licences | MIT for code and trophy design files; CC BY-SA 4.0 for content and our built trophy models. Portraits keep their own |
 | Sourcing | One citable source is enough; a second is encouraged |
 | History | A fresh repo with the same name and URL and a cleaned history. The current one becomes a private archive |
 | Phase notes | Move the useful parts of `docs/phase-*-status.md`, then delete them |

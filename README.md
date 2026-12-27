@@ -37,3 +37,7 @@ The database tests need the local Postgres (`pnpm db:up`). The same checks (cont
 ```bash
 pnpm typecheck
 ```
+
+## Licence
+
+The code is [MIT](LICENSE). The content and trophy models are [CC BY-SA 4.0](content/LICENSE). Portraits and other third-party work keep their own terms: [NOTICE.md](NOTICE.md) says what covers what.
