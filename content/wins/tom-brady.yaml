@@ -1,5 +1,9 @@
 # Pro Bowls, All-Pro selections and statistical titles are left out until each sport has
 # cabinet inclusion rules.
+totals:
+  - { who: tom-brady, honour: super-bowl, count: 7, source: wikipedia-tom-brady }
+  - { who: tom-brady, honour: super-bowl-mvp, count: 5, source: wikipedia-tom-brady }
+  - { who: tom-brady, honour: nfl-mvp, count: 3, source: wikipedia-tom-brady }
 wins:
   - honour: super-bowl
     recipient: new-england-patriots

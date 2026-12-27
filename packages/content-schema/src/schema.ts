@@ -180,7 +180,8 @@ export const TOTAL_COUNTING = ["all", "direct", "played-in"] as const;
 /** A figure a source states, checked against the wins so that a missing or doubled row shows up. */
 export const totalSchema = z.strictObject({
   who: slug,
-  honour: slug.optional(),
+  /** One honour, or several counted together, such as the four golf majors. */
+  honour: z.union([slug, z.array(slug).min(2)]).optional(),
   counting: z.enum(TOTAL_COUNTING).default("all"),
   count: z.number().int().min(0),
   source: slug,

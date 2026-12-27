@@ -1,4 +1,8 @@
 # Other tour wins are left out until each sport has cabinet inclusion rules.
+totals:
+  - { who: rory-mcilroy, honour: [masters, pga-championship, us-open-golf, open-championship], count: 6, source: wikipedia-rory-mcilroy }
+  - { who: rory-mcilroy, honour: ryder-cup, count: 6, source: wikipedia-rory-mcilroy }
+  - { who: rory-mcilroy, honour: race-to-dubai, count: 8, source: wikipedia-rory-mcilroy }
 wins:
   - honour: masters
     recipient: rory-mcilroy

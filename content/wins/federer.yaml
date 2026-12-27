@@ -1,5 +1,9 @@
 # 20 Grand Slams, 6 ATP Finals and 28 Masters 1000 titles, matching the totals the source states.
 # ATP 500 and 250 titles are left out until each sport has cabinet inclusion rules.
+totals:
+  - { who: federer, honour: [australian-open, french-open, wimbledon, us-open], count: 20, source: wikipedia-federer-stats }
+  - { who: federer, honour: [indian-wells, miami-open, monte-carlo-masters, hamburg-masters, madrid-open, italian-open, canadian-open, cincinnati-open, shanghai-masters, paris-masters], count: 28, source: wikipedia-federer-stats }
+  - { who: federer, honour: atp-finals, count: 6, source: wikipedia-federer-stats }
 wins:
   - honour: australian-open
     recipient: federer

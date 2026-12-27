@@ -1,5 +1,9 @@
 # Pro Bowls, All-Pro selections and statistical titles are left out until each sport has
 # cabinet inclusion rules. Sporting News and NEA MVP awards are left out with them.
+totals:
+  - { who: jerry-rice, honour: super-bowl, count: 3, source: wikipedia-jerry-rice }
+  - { who: jerry-rice, honour: super-bowl-mvp, count: 1, source: wikipedia-jerry-rice }
+  - { who: jerry-rice, honour: nfl-offensive-player, count: 2, source: wikipedia-jerry-rice }
 wins:
   - honour: super-bowl
     recipient: san-francisco-49ers

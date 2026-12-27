@@ -1,5 +1,8 @@
 # The Bulls' championships also appear in their own file. Rows for the same win are merged.
 # Pan American Games and Tournament of the Americas golds are left out, with other non-Olympic events.
+totals:
+  - { who: michael-jordan, honour: nba-finals-mvp, count: 6, source: wikipedia-michael-jordan }
+  - { who: michael-jordan, honour: nba-mvp, count: 5, source: wikipedia-michael-jordan }
 wins:
   - honour: nba-championship
     recipient: chicago-bulls

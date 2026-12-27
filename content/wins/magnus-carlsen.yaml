@@ -1,6 +1,13 @@
 # Counts match the totals his article states: five world titles, six rapid, nine blitz, eight
 # Tata Steel and seven Norway Chess. Tata Steel's lower groups and Norway Chess's separate blitz
 # event aren't counted.
+totals:
+  - { who: magnus-carlsen, honour: world-chess-championship, count: 5, source: wikipedia-magnus-carlsen }
+  - { who: magnus-carlsen, honour: world-rapid-chess-championship, count: 6, source: wikipedia-magnus-carlsen }
+  - { who: magnus-carlsen, honour: world-blitz-chess-championship, count: 9, source: wikipedia-magnus-carlsen }
+  - { who: magnus-carlsen, honour: tata-steel-chess, count: 8, source: wikipedia-magnus-carlsen }
+  - { who: magnus-carlsen, honour: norway-chess, count: 7, source: wikipedia-magnus-carlsen }
+  - { who: magnus-carlsen, honour: chess-oscar, count: 5, source: wikipedia-chess-oscar }
 wins:
   - honour: world-chess-championship
     recipient: magnus-carlsen

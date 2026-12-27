@@ -1,6 +1,12 @@
 # Counts match what his article states: team gold at all eight Olympiads he played, eleven Chess
 # Oscars, and nine Linares wins. Left out pending a clearer source: his 1999 and 2001 rapid
 # titles (the list says one wasn't recognised by FIDE) and the GMA World Cup.
+totals:
+  - { who: garry-kasparov, honour: world-chess-championship, count: 6, source: wikipedia-garry-kasparov }
+  - { who: garry-kasparov, honour: chess-olympiad, count: 8, source: wikipedia-garry-kasparov }
+  - { who: garry-kasparov, honour: chess-oscar, count: 11, source: wikipedia-garry-kasparov }
+  - { who: garry-kasparov, honour: linares-chess, count: 9, source: wikipedia-garry-kasparov }
+  - { who: garry-kasparov, honour: tata-steel-chess, count: 3, source: wikipedia-garry-kasparov }
 wins:
   # 1985–1990 were the undisputed title; 1993 and 1995 the classical title after the split.
   # 1987 was a drawn match, which kept the title.

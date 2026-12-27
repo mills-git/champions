@@ -1,5 +1,7 @@
 # 17 BAA and NBA championships, plus the 1948 NBL title the source lists separately.
 # Conference and division titles are left out until each sport has cabinet inclusion rules.
+totals:
+  - { who: los-angeles-lakers, honour: nba-championship, count: 17, source: wikipedia-lakers }
 wins:
   - honour: nba-championship
     recipient: los-angeles-lakers

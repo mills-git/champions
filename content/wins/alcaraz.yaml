@@ -2,6 +2,10 @@
 # The source is current through the 2026 Davis Cup Finals. ATP 500 and 250 titles are left out until
 # each sport has cabinet inclusion rules, as is the 2021 Next Gen ATP Finals. Spain's Davis Cup titles
 # aren't stated on his pages, so none are listed.
+totals:
+  - { who: alcaraz, honour: [australian-open, french-open, wimbledon, us-open], count: 7, source: wikipedia-alcaraz-stats }
+  - { who: alcaraz, honour: [indian-wells, miami-open, monte-carlo-masters, hamburg-masters, madrid-open, italian-open, canadian-open, cincinnati-open, shanghai-masters, paris-masters], count: 9, source: wikipedia-alcaraz-stats }
+  - { who: alcaraz, honour: atp-finals, count: 1, source: wikipedia-alcaraz-stats }
 wins:
   - honour: australian-open
     recipient: alcaraz

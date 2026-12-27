@@ -1,4 +1,6 @@
 # Conference and division titles are left out until each sport has cabinet inclusion rules.
+totals:
+  - { who: chicago-bulls, honour: nba-championship, count: 6, source: wikipedia-bulls }
 wins:
   - honour: nba-championship
     recipient: chicago-bulls

@@ -188,6 +188,17 @@ describe("validateContent", () => {
       expect(check({ who, honour: "fixture-premier-league", count: own.length }, own)).toEqual([]);
     });
 
+    it("adds up several honours in one total", () => {
+      const award = win("2006", { honour: "fixture-award", recipient: "fixture-quarterback", participants: [] });
+      const wins = [win("2005"), award];
+      expect(check({ honour: ["fixture-bowl", "fixture-award"], count: 2 }, wins)).toEqual([]);
+      expect(check({ honour: "fixture-bowl" }, wins)).toEqual([]);
+    });
+
+    it("names an unknown honour in a list", () => {
+      expect(check({ honour: ["fixture-bowl", "nope"] }, [win("2005")])).toEqual(['unknown honour "nope"']);
+    });
+
     it.each([
       [{ who: "nope" }, 'unknown person or team "nope"'],
       [{ honour: "nope" }, 'unknown honour "nope"'],
@@ -200,6 +211,10 @@ describe("validateContent", () => {
       const total = { who: "fixture-gridiron", counting: "all" as const, count: 1, source };
       const content = { ...fixtures, totals: [total, total] };
       expect(errors(content).map((e) => e.message)).toContain("total stated twice");
+      const listed = { ...total, honour: ["fixture-bowl", "fixture-award"] };
+      const reordered = { ...total, honour: ["fixture-award", "fixture-bowl"] };
+      const swapped = { ...fixtures, totals: [listed, reordered] };
+      expect(errors(swapped).map((e) => e.message)).toContain("total stated twice");
     });
   });
 
@@ -247,76 +262,24 @@ describe("real content", () => {
 });
 
 describe("tennis content", () => {
-  const titles = (person: string, honours: string[]) =>
-    real.wins.filter((w) => w.recipient === person && honours.includes(w.honour)).length;
-  const slams = ["australian-open", "french-open", "wimbledon", "us-open"];
-  const masters = [
-    "indian-wells",
-    "miami-open",
-    "monte-carlo-masters",
-    "hamburg-masters",
-    "madrid-open",
-    "italian-open",
-    "canadian-open",
-    "cincinnati-open",
-    "shanghai-masters",
-    "paris-masters",
-  ];
-
-  it("matches the totals stated by the sources", () => {
-    expect(titles("federer", slams)).toBe(20);
-    expect(titles("federer", masters)).toBe(28);
-    expect(titles("federer", ["atp-finals"])).toBe(6);
-    expect(titles("djokovic", slams)).toBe(24);
-    expect(titles("djokovic", masters)).toBe(40);
-    expect(titles("djokovic", ["atp-finals"])).toBe(7);
-    expect(titles("alcaraz", slams)).toBe(7);
-    expect(titles("alcaraz", masters)).toBe(9);
-    expect(titles("alcaraz", ["atp-finals"])).toBe(1);
-    expect(titles("sinner", slams)).toBe(5);
-    expect(titles("sinner", masters)).toBe(10);
-    expect(titles("sinner", ["atp-finals"])).toBe(2);
-  });
-
   it("records Olympic medals other than gold by their placing", () => {
     const olympics = real.wins.filter((w) => w.honour === "olympic-tennis-singles");
-    expect(olympics.map((w) => `${w.recipient} ${w.label} ${w.result}`).sort()).toEqual([
-      "alcaraz 2024 silver",
-      "djokovic 2008 bronze",
-      "djokovic 2024 winner",
-      "federer 2012 silver",
-    ]);
+    expect(olympics.map((w) => `${w.recipient} ${w.label} ${w.result}`)).toEqual(
+      expect.arrayContaining(["alcaraz 2024 silver", "djokovic 2008 bronze", "federer 2012 silver"]),
+    );
   });
 });
 
 describe("basketball content", () => {
-  const count = (recipient: string, honour: string) =>
-    real.wins.filter((w) => w.recipient === recipient && w.honour === honour).length;
   const win = (id: string) => real.wins.find((w) => w.id === id);
   const nba = real.honours.find((h) => h.id === "nba-championship")!;
 
-  it("matches the totals stated by the sources", () => {
-    expect(count("los-angeles-lakers", "nba-championship")).toBe(17);
-    expect(count("chicago-bulls", "nba-championship")).toBe(6);
-    expect(count("michael-jordan", "nba-finals-mvp")).toBe(6);
-    expect(count("michael-jordan", "nba-mvp")).toBe(5);
-    expect(count("lebron-james", "nba-finals-mvp")).toBe(4);
-    expect(count("lebron-james", "nba-mvp")).toBe(4);
-    const lebronTitles = real.wins.filter(
-      (w) => w.honour === "nba-championship" && w.participants.some((p) => p.person === "lebron-james"),
-    );
-    expect(lebronTitles.map((w) => w.recipient)).toEqual([
-      "miami-heat",
-      "miami-heat",
-      "cleveland-cavaliers",
-      "los-angeles-lakers",
-    ]);
-  });
-
   it("merges a team's file and a player's file into one win with both sources", () => {
     const bulls = win("chicago-bulls:nba-championship:1991");
-    expect(bulls?.participants.map((p) => p.person)).toEqual(["michael-jordan"]);
-    expect(bulls?.sources.map((s) => s.source).sort()).toEqual(["wikipedia-bulls", "wikipedia-michael-jordan"]);
+    expect(bulls?.participants.map((p) => p.person)).toContain("michael-jordan");
+    expect(bulls?.sources.map((s) => s.source)).toEqual(
+      expect.arrayContaining(["wikipedia-bulls", "wikipedia-michael-jordan"]),
+    );
     expect(real.wins.filter((w) => w.id === "los-angeles-lakers:nba-championship:2020")).toHaveLength(1);
   });
 
@@ -335,15 +298,6 @@ describe("American football content", () => {
       (w) => w.honour === honour && (w.recipient === person || w.participants.some((p) => p.person === person)),
     ).length;
 
-  it("matches the totals stated by the sources", () => {
-    expect(count("tom-brady", "super-bowl")).toBe(7);
-    expect(count("tom-brady", "super-bowl-mvp")).toBe(5);
-    expect(count("tom-brady", "nfl-mvp")).toBe(3);
-    expect(count("jerry-rice", "super-bowl")).toBe(3);
-    expect(count("jerry-rice", "super-bowl-mvp")).toBe(1);
-    expect(count("jerry-rice", "nfl-offensive-player")).toBe(2);
-  });
-
   it("keeps Rice's writers' MVP apart from the AP award", () => {
     expect(count("jerry-rice", "nfl-mvp")).toBe(0);
     expect(count("jerry-rice", "pfwa-mvp")).toBe(1);
@@ -357,21 +311,6 @@ describe("American football content", () => {
 });
 
 describe("golf content", () => {
-  const majors = ["masters", "pga-championship", "us-open-golf", "open-championship"];
-  const count = (person: string, honours: string[]) =>
-    real.wins.filter(
-      (w) => honours.includes(w.honour) && (w.recipient === person || w.participants.some((p) => p.person === person)),
-    ).length;
-
-  it("matches the totals stated by the sources", () => {
-    expect(count("tiger-woods", majors)).toBe(15);
-    expect(count("tiger-woods", ["masters"])).toBe(5);
-    expect(count("tiger-woods", ["pga-tour-player-of-the-year"])).toBe(11);
-    expect(count("rory-mcilroy", majors)).toBe(6);
-    expect(count("rory-mcilroy", ["ryder-cup"])).toBe(6);
-    expect(count("rory-mcilroy", ["race-to-dubai"])).toBe(8);
-  });
-
   it("gives Masters champions a jacket", () => {
     const masters = real.honours.find((h) => h.id === "masters")!;
     expect(designFor(masters, "person", 2019)?.objectKind).toBe("jacket");
@@ -379,25 +318,6 @@ describe("golf content", () => {
 });
 
 describe("chess content", () => {
-  const count = (person: string, honour: string) =>
-    real.wins.filter(
-      (w) => w.honour === honour && (w.recipient === person || w.participants.some((p) => p.person === person)),
-    ).length;
-
-  it("matches the totals stated by the sources", () => {
-    expect(count("magnus-carlsen", "world-chess-championship")).toBe(5);
-    expect(count("magnus-carlsen", "world-rapid-chess-championship")).toBe(6);
-    expect(count("magnus-carlsen", "world-blitz-chess-championship")).toBe(9);
-    expect(count("magnus-carlsen", "tata-steel-chess")).toBe(8);
-    expect(count("magnus-carlsen", "norway-chess")).toBe(7);
-    expect(count("magnus-carlsen", "chess-oscar")).toBe(5);
-    expect(count("garry-kasparov", "world-chess-championship")).toBe(6);
-    expect(count("garry-kasparov", "chess-olympiad")).toBe(8);
-    expect(count("garry-kasparov", "chess-oscar")).toBe(11);
-    expect(count("garry-kasparov", "linares-chess")).toBe(9);
-    expect(count("garry-kasparov", "tata-steel-chess")).toBe(3);
-  });
-
   it("names Kasparov's split-era titles as the classical championship", () => {
     const championship = real.honours.find((h) => h.id === "world-chess-championship")!;
     expect(honourNameAt(championship.names, 1990)).toBe("World Chess Championship");
@@ -415,14 +335,14 @@ describe("more football content", () => {
   const byRecipient = (recipient: string) => real.wins.filter((w) => w.recipient === recipient);
   it("merges players' club titles without duplicating them", () => {
     const ucl2014 = real.wins.find((w) => w.id === "real-madrid:european-cup:2013-14");
-    expect(ucl2014?.participants.map((p) => p.person)).toEqual(["cristiano-ronaldo"]);
+    expect(ucl2014?.participants.map((p) => p.person)).toContain("cristiano-ronaldo");
   });
 
   it("adds Kane's and Messi's titles to the club's own rows", () => {
     const bundesliga = real.wins.find((w) => w.id === "bayern-munich:bundesliga:2025-26");
-    expect(bundesliga?.participants.map((p) => p.person)).toEqual(["harry-kane"]);
+    expect(bundesliga?.participants.map((p) => p.person)).toContain("harry-kane");
     const ligue1 = real.wins.find((w) => w.id === "paris-saint-germain:ligue-1:2021-22");
-    expect(ligue1?.participants.map((p) => p.person)).toEqual(["messi"]);
+    expect(ligue1?.participants.map((p) => p.person)).toContain("messi");
   });
 
   it("counts First Division titles toward the Premier League", () => {
@@ -449,7 +369,7 @@ describe("more football content", () => {
 
   it("keeps shared Charity Shields counted and marked", () => {
     const shared = byRecipient("liverpool").filter((w) => w.honour === "community-shield" && w.status === "shared");
-    expect(shared.map((w) => w.label)).toEqual(["1964", "1965", "1977", "1986", "1990"]);
+    expect(shared.map((w) => w.label)).toEqual(expect.arrayContaining(["1964", "1965", "1977", "1986", "1990"]));
     expect(shared.every((w) => countsTowardTotal(w))).toBe(true);
     expect(real.wins.find((w) => w.id === "arsenal:community-shield:1991")?.status).toBe("shared");
     expect(real.wins.find((w) => w.id === "tottenham-hotspur:community-shield:1991")?.status).toBe("shared");

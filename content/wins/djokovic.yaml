@@ -1,6 +1,10 @@
 # 24 Grand Slams, 7 ATP Finals and 40 Masters 1000 titles, matching the totals the source states.
 # The source is current through the 2026 Paris Masters. His one 2026 title couldn't be confirmed,
 # and ATP 500 and 250 titles are left out until each sport has cabinet inclusion rules.
+totals:
+  - { who: djokovic, honour: [australian-open, french-open, wimbledon, us-open], count: 24, source: wikipedia-djokovic-stats }
+  - { who: djokovic, honour: [indian-wells, miami-open, monte-carlo-masters, hamburg-masters, madrid-open, italian-open, canadian-open, cincinnati-open, shanghai-masters, paris-masters], count: 40, source: wikipedia-djokovic-stats }
+  - { who: djokovic, honour: atp-finals, count: 7, source: wikipedia-djokovic-stats }
 wins:
   - honour: australian-open
     recipient: djokovic

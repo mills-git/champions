@@ -1,5 +1,9 @@
 # World Golf Championships and other PGA Tour events are left out until each sport has
 # cabinet inclusion rules. Ryder Cups other than 1999 aren't confirmed by the source.
+totals:
+  - { who: tiger-woods, honour: [masters, pga-championship, us-open-golf, open-championship], count: 15, source: wikipedia-tiger-woods }
+  - { who: tiger-woods, honour: masters, count: 5, source: wikipedia-tiger-woods }
+  - { who: tiger-woods, honour: pga-tour-player-of-the-year, count: 11, source: wikipedia-tiger-woods }
 wins:
   - honour: masters
     recipient: tiger-woods

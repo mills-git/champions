@@ -1,5 +1,9 @@
 # The 2020 Lakers title and 2023 NBA Cup also appear in the Lakers' file. Rows for the same win are merged.
 # FIBA World Championship and FIBA Americas medals are left out, with other non-Olympic events.
+totals:
+  - { who: lebron-james, honour: nba-championship, counting: played-in, count: 4, source: wikipedia-lebron-james }
+  - { who: lebron-james, honour: nba-finals-mvp, count: 4, source: wikipedia-lebron-james }
+  - { who: lebron-james, honour: nba-mvp, count: 4, source: wikipedia-lebron-james }
 wins:
   - honour: nba-championship
     recipient: miami-heat

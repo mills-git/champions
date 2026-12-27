@@ -2,6 +2,10 @@
 # The source is current through the 2026 Wimbledon Championships, so later 2026 titles may be missing.
 # ATP 500 and 250 titles are left out until each sport has cabinet inclusion rules, as is the 2019
 # Next Gen ATP Finals. Italy's 2025 Davis Cup isn't covered by his pages, so only 2023 and 2024 are listed.
+totals:
+  - { who: sinner, honour: [australian-open, french-open, wimbledon, us-open], count: 5, source: wikipedia-sinner-stats }
+  - { who: sinner, honour: [indian-wells, miami-open, monte-carlo-masters, hamburg-masters, madrid-open, italian-open, canadian-open, cincinnati-open, shanghai-masters, paris-masters], count: 10, source: wikipedia-sinner-stats }
+  - { who: sinner, honour: atp-finals, count: 2, source: wikipedia-sinner-stats }
 wins:
   - honour: australian-open
     recipient: sinner
