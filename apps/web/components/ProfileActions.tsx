@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { getProfileState, setFollowing, setMyIdol, type ProfileState, type SetIdolResult } from "@/app/actions/profile";
 import { authClient } from "@/lib/auth-client";
+import { changeLimitNote, tooSoonMessage } from "@/lib/idol-messages";
 import { markFollowToggled } from "@/lib/use-follow";
 import { SignInButton } from "./SignInButton";
 import styles from "./ProfileActions.module.css";
@@ -17,7 +18,7 @@ function idolFailure(result: SetIdolResult): string | null {
     case "unknown-champion":
       return "This champion can't be chosen right now.";
     case "too-soon":
-      return `You can change your idol again on ${result.nextChangeAt.toLocaleDateString("en-GB", { dateStyle: "long" })}.`;
+      return tooSoonMessage(result.nextChangeAt);
   }
 }
 
@@ -105,6 +106,7 @@ export function ProfileActions({
     );
   } else {
     const isIdol = state.idol?.entityId === entityId;
+    const limit = changeLimitNote(state.changeCooldownDays);
     body = (
       <>
         <button
@@ -133,6 +135,7 @@ export function ProfileActions({
         {canBeIdol && !isIdol && state.idol && (
           <p className={styles.note}>Replaces {state.idol.displayName} as your idol</p>
         )}
+        {canBeIdol && !isIdol && limit && <p className={styles.note}>{limit}</p>}
       </>
     );
   }

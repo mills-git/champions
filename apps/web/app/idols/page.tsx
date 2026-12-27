@@ -5,6 +5,7 @@ import { SignInButton } from "@/components/SignInButton";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { newAccountNote } from "@/lib/idol-messages";
 import { IDOL_RULES } from "@/lib/idols";
 import { SITE_NAME } from "@/lib/site";
 import styles from "./idols.module.css";
@@ -39,7 +40,9 @@ export default async function IdolsPage({ searchParams }: { searchParams: Promis
       <SiteHeader />
       <main className={styles.page}>
         <h1>Sporting Idols</h1>
-        <p className={styles.intro}>The players people chose as their one Sporting Idol.</p>
+        <p className={styles.intro}>
+          The players people chose as their one Sporting Idol. {newAccountNote(IDOL_RULES.minAccountAgeHours)}
+        </p>
 
         <div className={styles.mine}>
           {!user ? (
@@ -73,7 +76,7 @@ export default async function IdolsPage({ searchParams }: { searchParams: Promis
         {!ranking.shown ? (
           <p>Rankings appear once enough people have chosen an idol.</p>
         ) : ranking.rows.length === 0 ? (
-          <p>No one has chosen an idol {sportId ? "in this sport " : ""}yet.</p>
+          <p>No choices have been counted {sportId ? "in this sport " : ""}yet.</p>
         ) : (
           <ol className={styles.ranking}>
             {ranking.rows.map((row) => (

@@ -3,8 +3,8 @@ import type { Db } from "./client";
 import * as t from "./schema";
 
 /**
- * Rules that protect idol rankings from manipulation. All are off while the site is private,
- * where they would only get in the way of testing. The public values come from the plan.
+ * Rules that protect idol rankings from manipulation. The site uses the public values, which
+ * come from the plan. The private ones switch every rule off, and are the default for scripts and tests.
  */
 export type IdolRules = {
   /** Only accounts with a verified email count. */
@@ -27,8 +27,8 @@ export const PRIVATE_RULES: IdolRules = {
 export const PUBLIC_RULES: IdolRules = {
   verifiedOnly: true,
   minAccountAgeHours: 24,
-  changeCooldownDays: 30,
-  minVotesToShow: 500,
+  changeCooldownDays: 3,
+  minVotesToShow: 0,
 };
 
 const HOUR = 60 * 60 * 1000;

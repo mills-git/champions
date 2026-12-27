@@ -150,8 +150,8 @@ This file holds the decisions and the brief for each session. It doesn't record 
 
 ### C5: Turn on the public idol rules
 
-- **Do:** switch `apps/web/lib/idols.ts` to `PUBLIC_RULES`, and check the messages for a hidden ranking and for changing idol too soon.
-- **Done when:** rankings say there aren't enough votes yet below 500.
+- **Do:** switch `apps/web/lib/idols.ts` to `PUBLIC_RULES`, with a 3-day wait between changes and no minimum number of votes, and check what people are told.
+- **Done when:** the rules are in force, rankings show from the first counted vote, and people are told about the 3-day and 24-hour rules.
 - **Needs:** nothing.
 
 ### C6: Make digests reliable

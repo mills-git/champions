@@ -7,7 +7,13 @@ import { getDb } from "@/lib/db";
 import { IDOL_RULES } from "@/lib/idols";
 
 export type ProfileState =
-  { signedIn: false } | { signedIn: true; idol: { entityId: string; displayName: string } | null; following: boolean };
+  | { signedIn: false }
+  | {
+      signedIn: true;
+      idol: { entityId: string; displayName: string } | null;
+      following: boolean;
+      changeCooldownDays: number;
+    };
 
 /** What the signed-in visitor has chosen about one champion, for its profile page. */
 export async function getProfileState(entityId: string): Promise<ProfileState> {
@@ -15,7 +21,12 @@ export async function getProfileState(entityId: string): Promise<ProfileState> {
   if (!user) return { signedIn: false };
   const db = getDb();
   const [idol, following] = await Promise.all([getIdol(db, user.id), isFollowing(db, user.id, String(entityId))]);
-  return { signedIn: true, idol: idol && { entityId: idol.entityId, displayName: idol.displayName }, following };
+  return {
+    signedIn: true,
+    idol: idol && { entityId: idol.entityId, displayName: idol.displayName },
+    following,
+    changeCooldownDays: IDOL_RULES.changeCooldownDays,
+  };
 }
 
 /** The ids the signed-in visitor follows, or null when nobody is signed in. */

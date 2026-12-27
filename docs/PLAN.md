@@ -198,7 +198,7 @@ Going public has its own plan, in [launch-plan.md](launch-plan.md).
 - **Children:** require 13+ at signup, keep private defaults and run no behavioural ads. Check the Children's Code at the time.
 - **Online Safety Act:** stay read-only with no public usernames. Adding comments likely brings the site into scope.
 - **Corrections:** add an error-report link and a correction log.
-- **Idol manipulation:** count verified accounts older than 24 hours, allow one change every 30 days, update tallies hourly, rank by sport and hide rankings until 500 votes.
+- **Idol manipulation:** count verified accounts older than 24 hours, allow one change every 3 days, update tallies hourly and rank by sport. Rankings show from the first counted vote.
 - **Cost:** move to Vercel Pro if needed, set a spend cap and keep manifests static.
 - **Licensed data:** check the licences on anything added in Phase 7, such as a fixture feed.
 - **Outsider test:** 4 of 5 people outside the project call the cabinet premium, and first load is under 10s on 4G.

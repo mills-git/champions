@@ -109,16 +109,16 @@ describe("chooseIdol", () => {
     expect(await changeLog("ana")).toHaveLength(1);
   });
 
-  it("with the public rules, allows one change every 30 days but never limits the first choice", async () => {
+  it("with the public rules, allows one change every 3 days but never limits the first choice", async () => {
     await addUser("ana");
     const rules = PUBLIC_RULES;
     expect(await chooseIdol(db(), "ana", "fixture-golfer", { now: NOW, rules })).toEqual({ ok: true, changed: true });
-    expect(await chooseIdol(db(), "ana", "fixture-darts", { now: daysLater(29), rules })).toEqual({
+    expect(await chooseIdol(db(), "ana", "fixture-darts", { now: daysLater(2), rules })).toEqual({
       ok: false,
       reason: "too-soon",
-      nextChangeAt: daysLater(30),
+      nextChangeAt: daysLater(3),
     });
-    expect(await chooseIdol(db(), "ana", "fixture-darts", { now: daysLater(30), rules })).toEqual({
+    expect(await chooseIdol(db(), "ana", "fixture-darts", { now: daysLater(3), rules })).toEqual({
       ok: true,
       changed: true,
     });
@@ -126,12 +126,12 @@ describe("chooseIdol", () => {
 
   it("lets only one of two simultaneous changes through the cooldown", async () => {
     await addFans({ ana: "fixture-golfer" });
-    const later = { now: daysLater(31), rules: PUBLIC_RULES };
+    const later = { now: daysLater(4), rules: PUBLIC_RULES };
     const results = await Promise.all([
       chooseIdol(db(), "ana", "fixture-darts", later),
       chooseIdol(db(), "ana", "fixture-chess", later),
     ]);
-    // Both are 31 days after the first choice, but the second change is then only moments after the first.
+    // Both are 4 days after the first choice, but the second change is then only moments after the first.
     expect(results.filter((r) => r.ok)).toHaveLength(1);
     expect(await changeLog("ana")).toHaveLength(2);
   });
@@ -193,15 +193,19 @@ describe("getIdolRankings", () => {
     expect((await getIdolRankings(db(), { now: NOW, rules: PRIVATE_RULES })).total).toBe(3);
   });
 
-  it("with the public rules, stays hidden until there are 500 counted idols", async () => {
+  it("with the public rules, shows a ranking from the first counted idol", async () => {
+    await addFans({ a: "fixture-golfer" });
+    const ranking = await getIdolRankings(db(), { now: NOW, rules: PUBLIC_RULES });
+    expect(ranking.shown).toBe(true);
+    expect(ranking.rows.map((r) => r.entityId)).toEqual(["fixture-golfer"]);
+  });
+
+  it("stays hidden until there are enough counted idols for the threshold", async () => {
     await addFans({ a: "fixture-golfer", b: "fixture-darts" });
-    expect(await getIdolRankings(db(), { now: NOW, rules: PUBLIC_RULES })).toEqual({
-      total: 2,
-      shown: false,
-      rows: [],
-    });
-    const nearlyEnough = { ...PUBLIC_RULES, minVotesToShow: 2 };
-    expect((await getIdolRankings(db(), { now: NOW, rules: nearlyEnough })).shown).toBe(true);
+    const rules = { ...PUBLIC_RULES, minVotesToShow: 3 };
+    expect(await getIdolRankings(db(), { now: NOW, rules })).toEqual({ total: 2, shown: false, rows: [] });
+    const enough = { ...PUBLIC_RULES, minVotesToShow: 2 };
+    expect((await getIdolRankings(db(), { now: NOW, rules: enough })).shown).toBe(true);
   });
 });
 
