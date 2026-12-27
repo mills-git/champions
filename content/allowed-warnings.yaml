@@ -1,0 +1,10 @@
+# The warnings `pnpm content:check` lets through. Any other warning fails it, and so does a line
+# here that no longer happens. Write each one as the check prints it, and say why it's acceptable.
+allowed:
+  # National and doubles teams have no membership recorded for every year a player turned out.
+  - "serbia-tennis:davis-cup:2010: djokovic has no membership of serbia-tennis in 2010"
+  - "serbia-tennis:atp-cup:2020: djokovic has no membership of serbia-tennis in 2020"
+  - "federer-wawrinka:olympic-tennis-doubles:2008: federer has no membership of federer-wawrinka in 2008"
+  - "switzerland-tennis:davis-cup:2014: federer has no membership of switzerland-tennis in 2014"
+  - "italy-tennis:davis-cup:2023: sinner has no membership of italy-tennis in 2023"
+  - "italy-tennis:davis-cup:2024: sinner has no membership of italy-tennis in 2024"

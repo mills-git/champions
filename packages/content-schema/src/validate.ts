@@ -229,5 +229,14 @@ export function validateContent(content: Content): Issue[] {
     }
   }
 
+  const cited = new Set(
+    [...content.people, ...content.teams, ...content.wins, ...content.editionDates]
+      .flatMap((fact) => fact.sources.map((ref) => ref.source))
+      .concat(content.totals.map((total) => total.source)),
+  );
+  for (const source of content.sources) {
+    if (!cited.has(source.id)) warn(source.id, "source that nothing cites");
+  }
+
   return issues;
 }

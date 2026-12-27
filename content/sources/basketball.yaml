@@ -35,12 +35,6 @@ sources:
     url: https://en.wikipedia.org/wiki/List_of_Chicago_Bulls_head_coaches
     retrievedOn: 2026-11-08
     licence: CC BY-SA 4.0
-  - id: wikipedia-nba-trophy
-    publisher: Wikipedia
-    title: Larry O'Brien Championship Trophy
-    url: https://en.wikipedia.org/wiki/Larry_O%27Brien_Championship_Trophy
-    retrievedOn: 2026-11-08
-    licence: CC BY-SA 4.0
   - id: wikipedia-nba-finals
     publisher: Wikipedia
     title: NBA and BAA Finals (one article per year)

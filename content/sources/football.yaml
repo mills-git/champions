@@ -197,12 +197,6 @@ sources:
     url: https://en.wikipedia.org/wiki/2025%E2%80%9326_Bundesliga
     retrievedOn: 2026-12-23
     licence: CC BY-SA 4.0
-  - id: wikipedia-european-golden-shoe
-    publisher: Wikipedia
-    title: "European Golden Shoe"
-    url: https://en.wikipedia.org/wiki/European_Golden_Shoe
-    retrievedOn: 2026-12-23
-    licence: CC BY-SA 4.0
   - id: wikipedia-2025-26-dfb-pokal
     publisher: Wikipedia
     title: "2025–26 DFB-Pokal"

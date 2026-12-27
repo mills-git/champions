@@ -275,6 +275,8 @@ export const sourcesFileSchema = z.strictObject({ sources: z.array(sourceSchema)
 export const honoursFileSchema = z.strictObject({ honours: z.array(honourSchema) });
 export const peopleFileSchema = z.strictObject({ people: z.array(personSchema) });
 export const teamsFileSchema = z.strictObject({ teams: z.array(teamSchema) });
+/** The warnings `content:check` lets through, each written as it prints them. */
+export const allowedWarningsFileSchema = z.strictObject({ allowed: z.array(z.string().min(1)) });
 export const winsFileSchema = z.strictObject({
   totals: z.array(totalSchema).default([]),
   wins: z.array(winGroupSchema),

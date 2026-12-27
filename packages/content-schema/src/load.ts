@@ -3,6 +3,7 @@ import { join, relative } from "node:path";
 import { isNode, LineCounter, parseDocument, type Document } from "yaml";
 import type { z } from "zod";
 import {
+  allowedWarningsFileSchema,
   assetsFileSchema,
   editionsFileSchema,
   highlightsFileSchema,
@@ -228,6 +229,14 @@ export function applyEditionDates(wins: Win[], dates: EditionDate[]): Win[] {
   return wins.map((win) =>
     win.endOn || !byEdition.has(win.editionId) ? win : { ...win, endOn: byEdition.get(win.editionId) },
   );
+}
+
+/** A missing file allows nothing. */
+export function loadAllowedWarnings(root: string): string[] {
+  const errors: FileError[] = [];
+  const files = readAll(root, "allowed-warnings.yaml", allowedWarningsFileSchema, errors);
+  if (errors.length) throw new ContentLoadError(errors);
+  return files.flatMap((f) => f.allowed);
 }
 
 export function loadContent(root: string): Content {

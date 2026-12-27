@@ -1,5 +1,6 @@
 import { join, relative, resolve } from "node:path";
-import { ContentLoadError, loadContent, type Content } from "./load";
+import { compareWarnings, issueLine } from "./allowance";
+import { ContentLoadError, loadAllowedWarnings, loadContent } from "./load";
 import { annotation } from "./report";
 import { validateContent } from "./validate";
 
@@ -9,9 +10,9 @@ const inActions = Boolean(process.env.GITHUB_ACTIONS);
 const inRepo = (file: string) =>
   relative(process.env.GITHUB_WORKSPACE ?? process.cwd(), join(root, file)).replaceAll("\\", "/");
 
-function load(): Content {
+function load() {
   try {
-    return loadContent(root);
+    return { content: loadContent(root), allowed: loadAllowedWarnings(root) };
   } catch (error) {
     if (!(error instanceof ContentLoadError)) throw error;
     for (const { file, line, message } of error.errors) {
@@ -23,17 +24,30 @@ function load(): Content {
   }
 }
 
-const content = load();
+const { content, allowed } = load();
 const issues = validateContent(content);
+const { added, stale } = compareWarnings(issues, allowed);
 
 for (const issue of issues) {
-  console.log(`${issue.severity.toUpperCase()}  ${issue.where}: ${issue.message}`);
-  if (inActions && issue.severity === "error") console.log(annotation({ message: `${issue.where}: ${issue.message}` }));
+  const line = issueLine(issue);
+  const isNew = added.includes(line);
+  console.log(`${isNew ? "NEW " : ""}${issue.severity.toUpperCase()}  ${line}`);
+  if (inActions && (issue.severity === "error" || isNew)) console.log(annotation({ message: line }));
+}
+
+for (const line of stale) {
+  const message = `no longer a warning, so delete it: ${line}`;
+  console.log(`STALE  allowed-warnings.yaml: ${message}`);
+  if (inActions) console.log(annotation({ file: inRepo("allowed-warnings.yaml"), message }));
+}
+
+if (added.length > 0) {
+  console.log("Fix new warnings. If one is expected, copy it into content/allowed-warnings.yaml and say why.");
 }
 
 const errors = issues.filter((issue) => issue.severity === "error").length;
 console.log(
   `${content.people.length} people, ${content.teams.length} teams, ${content.honours.length} honours, ` +
-    `${content.wins.length} wins. ${errors} errors, ${issues.length - errors} warnings.`,
+    `${content.wins.length} wins. ${errors} errors, ${issues.length - errors} warnings (${added.length} new).`,
 );
-process.exit(errors > 0 ? 1 : 0);
+process.exit(errors + added.length + stale.length > 0 ? 1 : 0);
