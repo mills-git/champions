@@ -103,7 +103,7 @@ The core idea is to separate five things: the honour (identity), the design (phy
 - **Honours:** `honour`, `honour_name_period` (European Cup to Champions League), `honour_lineage` (rename, merge, split, and what counts toward totals), `edition`. Each honour has a `region` (who can enter it) and a `kind` (a competition, or an award given to a player).
 - **Objects:** `trophy_design` with recipient kind, object kind and valid dates. One Super Bowl gives a team a Lombardi and a person a ring. The green jacket is an object kind. A redesign is a new dated row.
 - **Facts:** `win` (edition, recipient, status of valid, vacated, disputed or shared, plus `representing_team` for individual awards), `win_participant` (how players inherit team trophies), `win_status_event` (append-only). Vacated wins leave the shelf and the counts but stay listed in neutral wording. Real Madrid's 15 European Cups are 15 `win` rows with one instanced design.
-- **Provenance:** every fact links through `fact_source` to a `source`. Publishing needs one primary source plus one independent source.
+- **Provenance:** every fact links through `fact_source` to a `source`. Publishing needs at least one citable source, and a second, independent one is encouraged. The `primary` and `independent` roles are kept as information only.
 - **Rights:** `asset` (draft, approved, retired, takedown), `asset_rights` (origin, tool, plan, terms snapshot, prompt, licence, attribution, expiry), `design_asset` (priority, so licensed models outrank inspired ones and a takedown falls back to a generic archetype), `entity_image`.
 - **Users:** `idol_choice` (one per user), `idol_change_log`, `follow`, `domain_event`, `notification`, `notification_pref`, and `external_ref` for future data providers.
 

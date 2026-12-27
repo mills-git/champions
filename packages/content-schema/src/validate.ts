@@ -24,11 +24,6 @@ export function designFor(honour: Honour, recipientKind: Design["recipientKind"]
   );
 }
 
-/** A fact is ready to show publicly once two separate kinds of source back it. */
-export function isFullySourced(sources: Win["sources"]): boolean {
-  return sources.some((s) => s.role === "primary") && sources.some((s) => s.role === "independent");
-}
-
 export function validateContent(content: Content): Issue[] {
   const issues: Issue[] = [];
   const error = (where: string, message: string) => issues.push({ severity: "error", where, message });
@@ -86,9 +81,7 @@ export function validateContent(content: Content): Issue[] {
     for (const membership of person.memberships) {
       if (!teams.has(membership.team)) error(person.id, `unknown team "${membership.team}"`);
     }
-    if (person.featured && !isFullySourced(person.sources)) {
-      warn(person.id, "featured person lacks a primary and an independent source");
-    }
+    if (person.featured && person.sources.length === 0) error(person.id, "featured, so it needs a source");
   }
 
   for (const team of content.teams) {
@@ -96,9 +89,7 @@ export function validateContent(content: Content): Issue[] {
     checkSources(team.id, team.sources);
     checkFlag(team, "country", team.country);
     if (team.foundedOn && team.foundedYear) error(team.id, "give foundedOn or foundedYear, not both");
-    if (team.featured && !isFullySourced(team.sources)) {
-      warn(team.id, "featured team lacks a primary and an independent source");
-    }
+    if (team.featured && team.sources.length === 0) error(team.id, "featured, so it needs a source");
   }
 
   const designs = new Set(content.honours.flatMap((h) => h.designs.map((d) => d.id)));
@@ -199,11 +190,7 @@ export function validateContent(content: Content): Issue[] {
     }
 
     checkSources(win.id, win.sources);
-    if (win.sources.length === 0) {
-      error(win.id, "has no source");
-    } else if (!isFullySourced(win.sources)) {
-      warn(win.id, "lacks a primary and an independent source");
-    }
+    if (win.sources.length === 0) error(win.id, "has no source");
   }
 
   return issues;

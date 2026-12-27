@@ -44,10 +44,10 @@ Keep each layer to its job: logic lives in plain modules in a package, and compo
 
 ## Content
 
-- Every fact goes in `content/` as YAML and in `content/sources.yaml`. A published fact needs a primary source plus an independent one. Don't scrape in bulk.
+- Every fact goes in `content/` as YAML and in `content/sources.yaml`. A published fact needs at least one citable source, and a second, independent one is encouraged. Don't scrape in bulk.
 - Content changes arrive as pull requests, reviewed like code. CI must pass, and a change shouldn't add `content:check` warnings. Don't put unsourced or remembered figures in `content/`; cite where each one comes from.
 - Contribute only what you have the right to: facts with a citation, never text copied from a source, and portraits only from Wikimedia Commons with their licence and attribution recorded.
-- Run `pnpm content:check` after any content edit. A single-source warning is expected until a second source is added.
+- Run `pnpm content:check` after any content edit.
 - Word vacated, shared or disputed titles neutrally. Show them with a note rather than hiding them.
 - Sync never touches user tables, and it tombstones removed rows rather than deleting them. Back-fill history with `pnpm content:sync --quiet` so nobody is notified about it. On `main`, `.github/workflows/content-sync.yml` syncs the hosted database when content changes.
 

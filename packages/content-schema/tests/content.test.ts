@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { countsTowardTotal, honourNameAt, resolveHonourFamily } from "../src/honours";
 import { applyEditionDates, editionYear, expandEditionDates, expandWins, loadContent } from "../src/load";
 import { highlightSchema, portraitSchema, type WinGroup } from "../src/schema";
-import { designFor, isFullySourced, validateContent } from "../src/validate";
+import { designFor, validateContent } from "../src/validate";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixtures = loadContent(resolve(here, "../fixtures"));
@@ -140,14 +140,36 @@ describe("validateContent", () => {
     expect(errors(withCountry("Narnia")).map((e) => e.message)).toEqual(['no flag for "Narnia"']);
   });
 
-  it("warns when a fact has only one kind of source", () => {
-    expect(isFullySourced([{ source: "a", role: "independent" }])).toBe(false);
-    expect(
-      isFullySourced([
-        { source: "a", role: "independent" },
-        { source: "b", role: "primary" },
-      ]),
-    ).toBe(true);
+  describe("sources", () => {
+    type Sources = (typeof fixtures.wins)[number]["sources"];
+    const person = fixtures.people.find((p) => p.featured)!;
+    const team = fixtures.teams.find((t) => t.featured)!;
+    const withPerson = (change: Partial<typeof person>) => ({
+      ...fixtures,
+      people: fixtures.people.map((p) => (p.id === person.id ? { ...p, ...change } : p)),
+    });
+    const withTeam = (change: Partial<typeof team>) => ({
+      ...fixtures,
+      teams: fixtures.teams.map((t) => (t.id === team.id ? { ...t, ...change } : t)),
+    });
+
+    it.each(["primary", "independent"] as const)("accepts a single %s source", (role) => {
+      const sources: Sources = [{ source: fixtures.sources[0]!.id, role }];
+      const [first, ...rest] = fixtures.wins;
+      expect(validateContent({ ...fixtures, wins: [{ ...first!, sources }, ...rest] })).toEqual([]);
+      expect(validateContent(withPerson({ sources }))).toEqual([]);
+      expect(validateContent(withTeam({ sources }))).toEqual([]);
+    });
+
+    it("needs a source for every featured champion", () => {
+      const message = "featured, so it needs a source";
+      expect(validateContent(withPerson({ sources: [] }))).toEqual([{ severity: "error", where: person.id, message }]);
+      expect(validateContent(withTeam({ sources: [] }))).toEqual([{ severity: "error", where: team.id, message }]);
+    });
+
+    it("lets a person who isn't featured go without a source", () => {
+      expect(validateContent(withPerson({ featured: false, sources: [] }))).toEqual([]);
+    });
   });
 });
 
