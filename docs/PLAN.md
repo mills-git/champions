@@ -6,13 +6,15 @@ Champions is a brand-new web app: a social-style platform that showcases the tro
 
 The starting point is `the project overview`. Nothing has been built, and the code will live in the current working directory (empty, not yet a git repo). The aim of this plan is to turn the overview into a long-lived roadmap that one person can build part-time.
 
-**Updated 2026-11-01:** the app is now built privately first, to see how far the features and functionality can go. Going public is a later, deliberate decision rather than a phase on the way. See [Building privately](#building-privately).
+**Updated 2026-11-01:** the app is now built privately first, to see how far the features and functionality can go. See [Building privately](#building-privately).
+
+**Updated 2026-12-27:** the repo and the site will open to the public together. The decisions and the work are in [launch-plan.md](launch-plan.md), which wins wherever this plan disagrees with it.
 
 ### Decisions made
 
 | Area | Decision |
 |---|---|
-| Ambition | Private build first, focused on features and functionality. Going public stays possible but undecided |
+| Ambition | Built privately first. Now preparing to go public, with contributors adding to the content |
 | Profiles | Curated professional players and teams only; users follow them, and can choose a player as their idol |
 | 3D experience | Free-walk first person, on desktop and mobile |
 | Trophy models | "Inspired originals": our own designs evoking each trophy, no logos, labelled factually. Swappable if licences are secured later |
@@ -170,7 +172,7 @@ Each phase ends in something usable. Phase 0 tests the riskiest assumption first
 
 That is about 22 weeks to the end of Phase 6, or about 5 months at 10 hours a week. Expect slippage, since curation hours are unmeasured until Phase 1.
 
-Going public isn't a phase. If you ever choose to, the [before going public](#before-going-public) list is the gate.
+Going public has its own plan, in [launch-plan.md](launch-plan.md).
 
 **Deferred beyond this plan:** comments, user-made content, a native app, an admin UI, bespoke rooms and live data.
 

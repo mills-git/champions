@@ -1,8 +1,8 @@
 # Champions
 
-A multi-sport platform showing the trophies of famous players and teams, with a walkable 3D cabinet for each. It is currently a private build: the hosted site sits behind a password and out of search engines, and features come before launch and compliance work. It may later open up, with the content maintained by a community of contributors. Write code, content and docs so that a newcomer could follow them without knowing the history, and keep personal details, credentials and machine-specific paths out of the repo.
+A multi-sport platform showing the trophies of famous players and teams, with a walkable 3D cabinet for each. It is preparing to go public, with the content maintained by a community of contributors. Until then the hosted site sits behind a password and out of search engines. Write code, content and docs so that a newcomer could follow them without knowing the history, and keep personal details, credentials and machine-specific paths out of the repo.
 
-The roadmap, decisions, data model and cabinet design are in [docs/PLAN.md](docs/PLAN.md). Progress is in `docs/phase-N-status.md`. Hosting is in [docs/deployment.md](docs/deployment.md). Read these rather than guessing; this file only holds what they don't.
+The roadmap, decisions, data model and cabinet design are in [docs/PLAN.md](docs/PLAN.md). The work to open up is in [docs/launch-plan.md](docs/launch-plan.md), as small sessions tracked on the Trello board. Earlier progress is in `docs/phase-N-status.md`. Hosting is in [docs/deployment.md](docs/deployment.md). Read these rather than guessing; this file only holds what they don't.
 
 ## Commands
 
