@@ -1,3 +1,6 @@
+totals:
+  - { who: fixture-club, honour: fixture-premier-league, count: 3, source: fixture-primary }
+  - { who: fixture-transfer, counting: played-in, count: 2, source: fixture-independent }
 wins:
   - honour: fixture-masters
     recipient: fixture-golfer

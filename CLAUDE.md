@@ -38,7 +38,7 @@ Keep each layer to its job: logic lives in plain modules in a package, and compo
 - This is Next.js 16 and React 19. Check `apps/web/node_modules/next/dist/docs` before using an API from memory.
 - Style with a CSS Module beside its component (`Foo.module.css`). Shared colours are CSS variables in `app/globals.css`. There is no CSS framework.
 - Keep functions small. Comment the why, in one `/** */` line, on anything non-obvious (see `lib/access.ts`). Don't add comments that restate the code.
-- Tests use Vitest and are not colocated with the code. Put them in `tests/` at the package root (`packages/db/tests/sync.test.ts`) and import from `../src/...`. Test logic and content invariants, such as a profile's counts matching the figures its source states. Database tests build their own throwaway `champions_test` database.
+- Tests use Vitest and are not colocated with the code. Put them in `tests/` at the package root (`packages/db/tests/sync.test.ts`) and import from `../src/...`. Test logic and content invariants. Figures a source states go in the content's `totals:`, not in tests. Database tests build their own throwaway `champions_test` database.
 - The honours list is plain HTML on every profile and the 3D cabinet is an enhancement on top. Keep a keyboard path and labelled navigation.
 - Match the plain UK-English prose of the docs and the UI copy.
 
@@ -47,6 +47,7 @@ Keep each layer to its job: logic lives in plain modules in a package, and compo
 - Every fact goes in `content/` as YAML and in `content/sources.yaml`. A published fact needs at least one citable source, and a second, independent one is encouraged. Don't scrape in bulk.
 - Content changes arrive as pull requests, reviewed like code. CI must pass, and a change shouldn't add `content:check` warnings. Don't put unsourced or remembered figures in `content/`; cite where each one comes from.
 - Contribute only what you have the right to: facts with a citation, never text copied from a source, and portraits only from Wikimedia Commons with their licence and attribution recorded.
+- A figure a source states, such as a champion's title count, goes under `totals:` in their wins file, not in a test. `content:check` compares it with the wins.
 - Run `pnpm content:check` after any content edit.
 - Word vacated, shared or disputed titles neutrally. Show them with a note rather than hiding them.
 - Sync never touches user tables, and it tombstones removed rows rather than deleting them. Back-fill history with `pnpm content:sync --quiet` so nobody is notified about it. On `main`, `.github/workflows/content-sync.yml` syncs the hosted database when content changes.

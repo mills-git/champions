@@ -22,6 +22,7 @@ import {
   type Source,
   type Sport,
   type Team,
+  type Total,
   type TrophyAsset,
   type WinGroup,
 } from "./schema";
@@ -64,6 +65,7 @@ export type Content = {
   people: Person[];
   teams: Team[];
   wins: Win[];
+  totals: Total[];
   editionDates: EditionDate[];
   highlights: (Highlight & { editionId: string })[];
   assets: TrophyAsset[];
@@ -185,13 +187,15 @@ export function applyEditionDates(wins: Win[], dates: EditionDate[]): Win[] {
 
 export function loadContent(root: string): Content {
   const editionDates = expandEditionDates(readAll(root, "editions", editionsFileSchema).flatMap((f) => f.editions));
+  const winsFiles = readAll(root, "wins", winsFileSchema);
   return {
     sports: readAll(root, "sports.yaml", sportsFileSchema).flatMap((f) => f.sports),
     sources: readAll(root, "sources.yaml", sourcesFileSchema).flatMap((f) => f.sources),
     honours: readAll(root, "honours", honoursFileSchema).flatMap((f) => f.honours),
     people: readAll(root, "people", peopleFileSchema).flatMap((f) => f.people),
     teams: readAll(root, "teams", teamsFileSchema).flatMap((f) => f.teams),
-    wins: applyEditionDates(expandWins(readAll(root, "wins", winsFileSchema).flatMap((f) => f.wins)), editionDates),
+    wins: applyEditionDates(expandWins(winsFiles.flatMap((f) => f.wins)), editionDates),
+    totals: winsFiles.flatMap((f) => f.totals),
     editionDates,
     highlights: readAll(root, "highlights", highlightsFileSchema)
       .flatMap((f) => f.highlights)

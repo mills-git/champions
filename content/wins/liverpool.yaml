@@ -1,6 +1,9 @@
 # Senior men's titles. Minor and regional trophies, such as the 1906 Sheriff of London Charity
 # Shield, are left out. The source's prose and table disagree on how many Charity Shields
 # were shared, so the table is used.
+totals:
+  - { who: liverpool, count: 73, source: wikipedia-liverpool }
+  - { who: liverpool, honour: premier-league, count: 20, source: wikipedia-liverpool }
 wins:
   - honour: first-division
     recipient: liverpool

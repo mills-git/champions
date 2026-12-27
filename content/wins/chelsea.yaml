@@ -1,4 +1,7 @@
 # Senior men's titles, as listed in the source's honours table.
+totals:
+  - { who: chelsea, count: 38, source: wikipedia-chelsea }
+  - { who: chelsea, honour: premier-league, count: 6, source: wikipedia-chelsea }
 wins:
   - honour: first-division
     recipient: chelsea

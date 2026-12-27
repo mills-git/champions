@@ -1,5 +1,8 @@
 # Senior men's titles. Ronaldo's file also lists some of these, and rows for the same win are
 # merged. The 1886 Manchester Cup and other minor honours are left out.
+totals:
+  - { who: manchester-united, count: 70, source: wikipedia-manchester-united }
+  - { who: manchester-united, honour: premier-league, count: 20, source: wikipedia-manchester-united }
 wins:
   - honour: first-division
     recipient: manchester-united

@@ -1,5 +1,8 @@
-# The 35 senior team trophies match the total stated by the source. His Manchester United and
-# Real Madrid titles also appear in those clubs' files, and rows for the same win are merged.
+# His Manchester United and Real Madrid titles also appear in those clubs' files, and rows for the
+# same win are merged.
+totals:
+  - { who: cristiano-ronaldo, counting: played-in, count: 35, source: wikipedia-ronaldo-achievements }
+  - { who: cristiano-ronaldo, honour: ballon-dor, count: 5, source: wikipedia-ronaldo-achievements }
 wins:
   - honour: supertaca
     recipient: sporting-cp

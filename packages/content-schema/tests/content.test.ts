@@ -140,6 +140,69 @@ describe("validateContent", () => {
     expect(errors(withCountry("Narnia")).map((e) => e.message)).toEqual(['no flag for "Narnia"']);
   });
 
+  describe("totals", () => {
+    const win = (label: string, over: Partial<(typeof fixtures.wins)[number]> = {}) => ({
+      ...fixtures.wins.find((w) => w.honour === "fixture-bowl")!,
+      id: `fixture-gridiron:fixture-bowl:${label}`,
+      editionId: `fixture-bowl:${label}`,
+      label,
+      ...over,
+    });
+    const source = fixtures.sources[0]!.id;
+    const check = (total: Partial<(typeof fixtures.totals)[number]>, wins = fixtures.wins) =>
+      errors({
+        ...fixtures,
+        wins,
+        editionDates: [],
+        highlights: [],
+        totals: [{ who: "fixture-quarterback", counting: "all", count: 1, source, ...total }],
+      }).map((e) => e.message);
+
+    it("says what it expected and what it found", () => {
+      expect(check({ count: 2 }, [win("2005")])).toEqual(["expected 2, found 1; update the total or check the win"]);
+    });
+
+    it("tells wins received apart from wins played in", () => {
+      expect(check({ counting: "played-in" }, [win("2005")])).toEqual([]);
+      expect(check({ counting: "direct", count: 0 }, [win("2005")])).toEqual([]);
+      expect(check({ who: "fixture-gridiron", counting: "direct" }, [win("2005")])).toEqual([]);
+    });
+
+    it("leaves out vacated, superseded and medal placings, and keeps shared titles", () => {
+      const wins = [
+        win("2005", { status: "shared" }),
+        win("2006", { status: "vacated", statusEvents: [{ status: "vacated", on: "2007-01-01", reason: "x" }] }),
+        win("2007", { supersededBy: "fixture-gridiron:fixture-bowl:2005" }),
+        win("2008", { result: "silver" }),
+      ];
+      expect(check({}, wins)).toEqual([]);
+    });
+
+    it("counts an older honour toward the one that replaced it", () => {
+      const league = fixtures.wins.filter((w) =>
+        ["fixture-first-division", "fixture-premier-league"].includes(w.honour),
+      );
+      const who = league[0]!.recipient;
+      const own = league.filter((w) => w.recipient === who);
+      expect(own.some((w) => w.honour === "fixture-first-division")).toBe(true);
+      expect(check({ who, honour: "fixture-premier-league", count: own.length }, own)).toEqual([]);
+    });
+
+    it.each([
+      [{ who: "nope" }, 'unknown person or team "nope"'],
+      [{ honour: "nope" }, 'unknown honour "nope"'],
+      [{ source: "nope" }, 'unknown source "nope"'],
+    ])("rejects %o", (total, message) => {
+      expect(check(total, [win("2005")])).toContain(message);
+    });
+
+    it("refuses the same total twice", () => {
+      const total = { who: "fixture-gridiron", counting: "all" as const, count: 1, source };
+      const content = { ...fixtures, totals: [total, total] };
+      expect(errors(content).map((e) => e.message)).toContain("total stated twice");
+    });
+  });
+
   describe("sources", () => {
     type Sources = (typeof fixtures.wins)[number]["sources"];
     const person = fixtures.people.find((p) => p.featured)!;
@@ -174,18 +237,8 @@ describe("validateContent", () => {
 });
 
 describe("real content", () => {
-  const winsOf = (recipient: string) => real.wins.filter((w) => w.recipient === recipient);
-  const messiTeamWins = real.wins.filter((w) => w.participants.some((p) => p.person === "messi"));
-
   it("has no content errors", () => {
     expect(errors(real)).toEqual([]);
-  });
-
-  it("matches the totals stated by the sources", () => {
-    expect(winsOf("real-madrid")).toHaveLength(106);
-    expect(messiTeamWins).toHaveLength(47);
-    expect(winsOf("real-madrid").filter((w) => w.honour === "european-cup")).toHaveLength(15);
-    expect(winsOf("messi").filter((w) => w.honour === "ballon-dor")).toHaveLength(8);
   });
 
   it("gives every win a source", () => {
@@ -360,26 +413,7 @@ describe("chess content", () => {
 
 describe("more football content", () => {
   const byRecipient = (recipient: string) => real.wins.filter((w) => w.recipient === recipient);
-  const withPlayer = (person: string) => real.wins.filter((w) => w.participants.some((p) => p.person === person));
-
-  it("matches the totals stated by the sources", () => {
-    expect(byRecipient("barcelona")).toHaveLength(104);
-    expect(byRecipient("liverpool")).toHaveLength(73);
-    expect(byRecipient("manchester-united")).toHaveLength(70);
-    expect(byRecipient("manchester-city")).toHaveLength(45);
-    expect(byRecipient("arsenal")).toHaveLength(51);
-    expect(byRecipient("chelsea")).toHaveLength(38);
-    expect(byRecipient("tottenham-hotspur")).toHaveLength(27);
-    expect(byRecipient("bayern-munich")).toHaveLength(88);
-    expect(byRecipient("paris-saint-germain")).toHaveLength(62);
-    expect(withPlayer("cristiano-ronaldo")).toHaveLength(35);
-    expect(byRecipient("cristiano-ronaldo").filter((w) => w.honour === "ballon-dor")).toHaveLength(5);
-    expect(withPlayer("harry-kane")).toHaveLength(5);
-  });
-
   it("merges players' club titles without duplicating them", () => {
-    expect(byRecipient("real-madrid")).toHaveLength(106);
-    expect(byRecipient("barcelona").filter((w) => w.honour === "la-liga")).toHaveLength(29);
     const ucl2014 = real.wins.find((w) => w.id === "real-madrid:european-cup:2013-14");
     expect(ucl2014?.participants.map((p) => p.person)).toEqual(["cristiano-ronaldo"]);
   });
@@ -389,7 +423,6 @@ describe("more football content", () => {
     expect(bundesliga?.participants.map((p) => p.person)).toEqual(["harry-kane"]);
     const ligue1 = real.wins.find((w) => w.id === "paris-saint-germain:ligue-1:2021-22");
     expect(ligue1?.participants.map((p) => p.person)).toEqual(["messi"]);
-    expect(byRecipient("paris-saint-germain").filter((w) => w.honour === "ligue-1")).toHaveLength(14);
   });
 
   it("counts First Division titles toward the Premier League", () => {
@@ -397,19 +430,9 @@ describe("more football content", () => {
       h.lineage.map((l) => ({ from: h.id, to: l.to, countsToward: l.countsToward })),
     );
     expect(resolveHonourFamily("first-division", lineage)).toBe("premier-league");
-    const league = (club: string) =>
-      byRecipient(club).filter((w) => ["first-division", "premier-league"].includes(w.honour));
-    expect(league("liverpool")).toHaveLength(20);
-    expect(league("manchester-united")).toHaveLength(20);
-    expect(league("manchester-city")).toHaveLength(10);
-    expect(league("arsenal")).toHaveLength(14);
-    expect(league("chelsea")).toHaveLength(6);
-    expect(league("tottenham-hotspur")).toHaveLength(2);
   });
 
   it("counts the pre-Bundesliga German title toward the Bundesliga", () => {
-    const titles = byRecipient("bayern-munich").filter((w) => ["german-championship", "bundesliga"].includes(w.honour));
-    expect(titles).toHaveLength(35);
     const lineage = real.honours.flatMap((h) =>
       h.lineage.map((l) => ({ from: h.id, to: l.to, countsToward: l.countsToward })),
     );

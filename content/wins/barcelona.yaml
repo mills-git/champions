@@ -1,6 +1,9 @@
-# Senior men's titles: 82 domestic and 22 international, matching the source's own totals.
+# Senior men's titles. The source splits the total into 82 domestic and 22 international.
 # Messi's file also lists many of these, and rows for the same win are merged.
 # Regional, friendly and invitational trophies are left out.
+totals:
+  - { who: barcelona, count: 104, source: wikipedia-barcelona-records }
+  - { who: barcelona, honour: la-liga, count: 29, source: wikipedia-barcelona-records }
 wins:
   - honour: la-liga
     recipient: barcelona

@@ -1,5 +1,8 @@
-# Senior men's titles. The 106 here match the club's 71 domestic and 35 international titles.
+# Senior men's titles. The source splits the total into 71 domestic and 35 international titles.
 # Regional honours such as the Campeonato de Madrid are left out.
+totals:
+  - { who: real-madrid, count: 106, source: wikipedia-real-madrid }
+  - { who: real-madrid, honour: european-cup, count: 15, source: wikipedia-real-madrid }
 wins:
   - honour: european-cup
     recipient: real-madrid

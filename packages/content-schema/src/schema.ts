@@ -174,6 +174,19 @@ export const winGroupSchema = z.strictObject({
   sources: z.array(factSourceSchema).default([]),
 });
 
+/** `all` counts wins received or played in; `direct` only those received, `played-in` only those played in. */
+export const TOTAL_COUNTING = ["all", "direct", "played-in"] as const;
+
+/** A figure a source states, checked against the wins so that a missing or doubled row shows up. */
+export const totalSchema = z.strictObject({
+  who: slug,
+  honour: slug.optional(),
+  counting: z.enum(TOTAL_COUNTING).default("all"),
+  count: z.number().int().min(0),
+  source: slug,
+});
+export type Total = z.output<typeof totalSchema>;
+
 const assetFile = z.strictObject({
   key: z.string().min(1),
   triangles: z.number().int().positive(),
@@ -258,7 +271,10 @@ export const sourcesFileSchema = z.strictObject({ sources: z.array(sourceSchema)
 export const honoursFileSchema = z.strictObject({ honours: z.array(honourSchema) });
 export const peopleFileSchema = z.strictObject({ people: z.array(personSchema) });
 export const teamsFileSchema = z.strictObject({ teams: z.array(teamSchema) });
-export const winsFileSchema = z.strictObject({ wins: z.array(winGroupSchema) });
+export const winsFileSchema = z.strictObject({
+  totals: z.array(totalSchema).default([]),
+  wins: z.array(winGroupSchema),
+});
 
 export type Sport = z.output<typeof sportSchema>;
 export type Source = z.output<typeof sourceSchema>;

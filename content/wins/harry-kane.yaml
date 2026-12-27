@@ -1,5 +1,7 @@
 # Runner-up and third-place finishes are left out, as are team-of-the-season selections and
 # monthly awards.
+totals:
+  - { who: harry-kane, counting: played-in, count: 5, source: wikipedia-harry-kane }
 wins:
   - honour: bundesliga
     recipient: bayern-munich

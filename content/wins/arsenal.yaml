@@ -1,4 +1,7 @@
 # Senior men's titles. County cups, wartime competitions and friendly trophies are left out.
+totals:
+  - { who: arsenal, count: 51, source: wikipedia-arsenal }
+  - { who: arsenal, honour: premier-league, count: 14, source: wikipedia-arsenal }
 wins:
   - honour: first-division
     recipient: arsenal

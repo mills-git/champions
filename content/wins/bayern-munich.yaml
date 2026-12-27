@@ -1,4 +1,7 @@
 # Senior men's titles, as listed in the source's honours table.
+totals:
+  - { who: bayern-munich, count: 88, source: wikipedia-bayern-munich }
+  - { who: bayern-munich, honour: bundesliga, count: 35, source: wikipedia-bayern-munich }
 wins:
   - { honour: german-championship, recipient: bayern-munich, editions: ["1932"], sources: &fcb [{ source: wikipedia-bayern-munich, role: independent, locator: Honours }] }
   - honour: bundesliga

@@ -1,5 +1,8 @@
 # Senior men's major titles. The Anglo-Italian League Cup-Winners' Cup and the regional, wartime
 # and friendly trophies on the club's page are left out.
+totals:
+  - { who: tottenham-hotspur, count: 27, source: wikipedia-tottenham-hotspur }
+  - { who: tottenham-hotspur, honour: premier-league, count: 2, source: wikipedia-tottenham-hotspur }
 wins:
   - honour: first-division
     recipient: tottenham-hotspur

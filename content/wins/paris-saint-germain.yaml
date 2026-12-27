@@ -1,4 +1,7 @@
 # Senior men's titles, as listed in the source's honours table.
+totals:
+  - { who: paris-saint-germain, count: 62, source: wikipedia-paris-saint-germain }
+  - { who: paris-saint-germain, honour: ligue-1, count: 14, source: wikipedia-paris-saint-germain }
 wins:
   - honour: ligue-1
     recipient: paris-saint-germain

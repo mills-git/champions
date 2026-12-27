@@ -1,5 +1,8 @@
 # Senior men's titles. The regional Manchester Cups won before 1904 are left out. City's 2001-02
 # second-tier title was called the First Division, but it isn't a top-flight title.
+totals:
+  - { who: manchester-city, count: 45, source: wikipedia-manchester-city }
+  - { who: manchester-city, honour: premier-league, count: 10, source: wikipedia-manchester-city }
 wins:
   - honour: first-division
     recipient: manchester-city

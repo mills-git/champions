@@ -1,4 +1,6 @@
-# The 47 team wins here match the total stated by the source.
+totals:
+  - { who: messi, counting: played-in, count: 47, source: wikipedia-messi-achievements }
+  - { who: messi, honour: ballon-dor, count: 8, source: wikipedia-messi }
 wins:
   - honour: la-liga
     recipient: barcelona

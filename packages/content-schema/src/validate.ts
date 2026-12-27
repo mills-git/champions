@@ -1,6 +1,7 @@
 import { flagCode } from "./countries";
+import { countsTowardTotal, resolveHonourFamily } from "./honours";
 import type { Content, Win } from "./load";
-import type { Design, Honour } from "./schema";
+import type { Design, Honour, Total } from "./schema";
 
 export type Issue = { severity: "error" | "warning"; where: string; message: string };
 
@@ -22,6 +23,19 @@ export function designFor(honour: Honour, recipientKind: Design["recipientKind"]
       (design.validFrom === undefined || design.validFrom <= year) &&
       (design.validTo === undefined || year <= design.validTo),
   );
+}
+
+/** The titles a total covers. Its honour includes older ones that count toward it, as profiles do. */
+function titlesFor(total: Total, content: Content): Win[] {
+  const lineage = content.honours.flatMap((h) => h.lineage.map((l) => ({ from: h.id, ...l })));
+  return content.wins.filter((win) => {
+    const received = win.recipient === total.who;
+    const played = win.participants.some((p) => p.person === total.who);
+    const theirs = { all: received || played, direct: received, "played-in": played }[total.counting];
+    const honoured =
+      !total.honour || win.honour === total.honour || resolveHonourFamily(win.honour, lineage) === total.honour;
+    return theirs && honoured && win.result === "winner" && countsTowardTotal(win);
+  });
 }
 
 export function validateContent(content: Content): Issue[] {
@@ -191,6 +205,22 @@ export function validateContent(content: Content): Issue[] {
 
     checkSources(win.id, win.sources);
     if (win.sources.length === 0) error(win.id, "has no source");
+  }
+
+  const totalId = (t: Total) =>
+    [t.who, t.honour, t.counting === "all" ? undefined : t.counting].filter(Boolean).join(":");
+  for (const id of duplicates(content.totals.map(totalId))) error(id, "total stated twice");
+  for (const total of content.totals) {
+    const where = `${totalId(total)} total`;
+    checkSources(where, [total]);
+    if (!people.has(total.who) && !teams.has(total.who)) error(where, `unknown person or team "${total.who}"`);
+    else if (total.honour && !honours.has(total.honour)) error(where, `unknown honour "${total.honour}"`);
+    else {
+      const found = titlesFor(total, content).length;
+      if (found !== total.count) {
+        error(where, `expected ${total.count}, found ${found}; update the total or check the win`);
+      }
+    }
   }
 
   return issues;
