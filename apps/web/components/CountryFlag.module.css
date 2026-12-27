@@ -1,8 +1,11 @@
 /* The outline keeps flags with dark or white edges visible on the card. Positioned so that it sits above
-   the card-wide link and its tooltip shows. */
-.flag {
+   the card-wide link and its tooltip shows. Both classes, so that the size wins over flag-icons' own .fi
+   whichever stylesheet loads last. */
+.flag:global(.fi) {
   position: relative;
   z-index: 1;
+  width: 20px;
+  height: 15px;
   margin-left: 8px;
   border: 1px solid var(--line);
   vertical-align: -2px;
