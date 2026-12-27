@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { usesPooler } from "../src/client";
 import { emailSettingsFromEnv, sendWithResend } from "../src/digestEmail";
+import { QuotaExceededError } from "../src/notifications";
 
 describe("usesPooler", () => {
   it("spots a pooled hosted address and leaves local ones alone", () => {
@@ -49,5 +50,27 @@ describe("sendWithResend", () => {
       vi.fn(async () => new Response("domain not verified", { status: 403 })),
     );
     await expect(sendWithResend(email, settings)).rejects.toThrow("403");
+  });
+
+  it("keeps email addresses out of the error", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(`{"message":"You can't send to ${email.to}"}`, { status: 403 })),
+    );
+    const error: Error = await sendWithResend(email, settings).then(
+      () => new Error("sent"),
+      (e) => e,
+    );
+    expect(error.message).toContain("You can't send to [email]");
+    expect(error.message).not.toContain("@");
+    expect(error).not.toBeInstanceOf(QuotaExceededError);
+  });
+
+  it.each(["daily_quota_exceeded", "monthly_quota_exceeded"])("says when the quota is used up: %s", async (name) => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(`{"name":"${name}"}`, { status: 429 })),
+    );
+    await expect(sendWithResend(email, settings)).rejects.toBeInstanceOf(QuotaExceededError);
   });
 });

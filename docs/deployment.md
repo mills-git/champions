@@ -80,6 +80,8 @@ Save. Your test-user list is still the guest list.
 
 Without this, the daily job still fills everyone's inbox on the site. Digests just wait, unsent and unmarked, until email is set up.
 
+The job sends at most 100 digests a day, the free plan's limit. Anyone left over, or whose email fails, is tried again on the next run; updates more than three days old stay in the inbox only.
+
 1. Sign up at [resend.com](https://resend.com) and create an API key with sending access.
 2. In Vercel, add `RESEND_API_KEY` (the key) and `DIGEST_FROM`, the sender, such as `Champions <you@yourdomain>`.
    - Sending to anyone needs a domain you own, verified in Resend. A `vercel.app` address can't be verified.

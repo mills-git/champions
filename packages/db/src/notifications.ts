@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, gt, inArray, isNull, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gt, gte, inArray, isNull, lte, min, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { honourNameAt } from "@champions/content-schema";
 import type { Db } from "./client";
@@ -231,72 +231,131 @@ export async function setDailyDigest(db: Db, userId: string, dailyDigest: boolea
 const HOUR = 60 * 60 * 1000;
 /** At most one digest a day, even if the job runs more often. */
 const DIGEST_GAP_HOURS = 20;
-/** Turning the digest back on doesn't send a backlog of old updates. */
-const DIGEST_LOOKBACK_HOURS = 48;
+/** No backlog after turning the digest back on, but long enough for tomorrow's run to retry today's. */
+const DIGEST_LOOKBACK_HOURS = 72;
+/** Resend's free plan. */
+const DAILY_EMAIL_LIMIT = 100;
 
 export type DigestBatch = { userId: string; name: string; email: string; updates: TrophyUpdate[] };
 
+export type DigestResult = {
+  sent: number;
+  failed: { userId: string; reason: string }[];
+  /** Left for a later run, because of the email quota. */
+  deferred: number;
+};
+
+/** The email service won't take any more for now, so trying the rest is pointless. */
+export class QuotaExceededError extends Error {}
+
+/** Error messages end up in logs, which mustn't hold anyone's address. */
+export function redactEmails(text: string): string {
+  return text.replace(/[^\s"'<>()]+@[^\s"'<>()]+/g, "[email]");
+}
+
 /**
  * Collects each opted-in user's trophy updates since their last digest, and marks them as sent.
- * `send` runs inside the same transaction, so if sending fails, nothing is marked and the next
- * run tries again.
+ * `send` runs inside the same transaction, so if sending fails, nothing is marked for that user
+ * and the next run tries again. Everyone else still gets theirs, up to the daily limit.
  */
 export async function sendDailyDigests(
   db: Db,
   send: (batch: DigestBatch) => Promise<void>,
   now = new Date(),
-): Promise<number> {
+  { dailyLimit = DAILY_EMAIL_LIMIT }: { dailyLimit?: number } = {},
+): Promise<DigestResult> {
   const since = new Date(now.getTime() - DIGEST_LOOKBACK_HOURS * HOUR);
+  const unsent = and(isNull(t.notification.digestedAt), gt(t.notification.createdAt, since));
+  // Longest waiting first, so whoever was left out last time goes first.
   const pending = await db
-    .selectDistinct({ userId: t.notification.userId })
+    .select({ userId: t.notification.userId })
     .from(t.notification)
-    .where(and(isNull(t.notification.digestedAt), gt(t.notification.createdAt, since)));
+    .leftJoin(t.notificationPref, eq(t.notificationPref.userId, t.notification.userId))
+    .where(
+      and(
+        unsent,
+        or(isNull(t.notificationPref.userId), eq(t.notificationPref.dailyDigest, true)),
+        or(
+          isNull(t.notificationPref.lastDigestAt),
+          lte(t.notificationPref.lastDigestAt, new Date(now.getTime() - DIGEST_GAP_HOURS * HOUR)),
+        ),
+      ),
+    )
+    .groupBy(t.notification.userId)
+    .orderBy(asc(min(t.notification.createdAt)), asc(t.notification.userId));
 
-  let sent = 0;
-  for (const { userId } of pending) {
-    const didSend = await db.transaction(async (tx) => {
-      // Locks the user's preference row, so two runs can't both send.
-      await tx.insert(t.notificationPref).values({ userId, updatedAt: now }).onConflictDoNothing();
-      const [pref] = await tx
-        .select()
-        .from(t.notificationPref)
-        .where(eq(t.notificationPref.userId, userId))
-        .for("update");
-      if (!pref?.dailyDigest) return false;
-      if (pref.lastDigestAt && now.getTime() - pref.lastDigestAt.getTime() < DIGEST_GAP_HOURS * HOUR) return false;
+  const midnight = new Date(now);
+  midnight.setUTCHours(0, 0, 0, 0);
+  const [today] = await db
+    .select({ value: count() })
+    .from(t.notificationPref)
+    .where(gte(t.notificationPref.lastDigestAt, midnight));
+  const budget = dailyLimit - (today?.value ?? 0);
 
-      const ids = await tx
-        .select({ id: t.notification.id })
-        .from(t.notification)
-        .where(
-          and(
-            eq(t.notification.userId, userId),
-            isNull(t.notification.digestedAt),
-            gt(t.notification.createdAt, since),
-          ),
-        );
-      if (ids.length === 0) return false;
-      const [person] = await tx
-        .select({ name: t.user.name, email: t.user.email })
-        .from(t.user)
-        .where(eq(t.user.id, userId));
-      if (!person) return false;
-
-      const updates = await listTrophyUpdates(tx, userId, { onlyIds: ids.map((r) => r.id), limit: 200 });
-      await send({ userId, name: person.name, email: person.email, updates });
-      await tx
-        .update(t.notification)
-        .set({ digestedAt: now })
-        .where(
-          inArray(
-            t.notification.id,
-            ids.map((r) => r.id),
-          ),
-        );
-      await tx.update(t.notificationPref).set({ lastDigestAt: now }).where(eq(t.notificationPref.userId, userId));
-      return true;
-    });
-    if (didSend) sent++;
+  const result: DigestResult = { sent: 0, failed: [], deferred: 0 };
+  for (const [index, { userId }] of pending.entries()) {
+    if (result.sent >= budget) {
+      result.deferred = pending.length - index;
+      break;
+    }
+    try {
+      if (await sendDigest(db, userId, send, since, now)) result.sent++;
+    } catch (error) {
+      if (error instanceof QuotaExceededError) {
+        result.deferred = pending.length - index;
+        break;
+      }
+      const reason = error instanceof Error ? error.message : String(error);
+      result.failed.push({ userId, reason: redactEmails(reason) });
+    }
   }
-  return sent;
+  return result;
+}
+
+/** One user's digest, in its own transaction. False if there turns out to be nothing to send. */
+async function sendDigest(
+  db: Db,
+  userId: string,
+  send: (batch: DigestBatch) => Promise<void>,
+  since: Date,
+  now: Date,
+): Promise<boolean> {
+  return db.transaction(async (tx) => {
+    // Locks the user's preference row, so two runs can't both send.
+    await tx.insert(t.notificationPref).values({ userId, updatedAt: now }).onConflictDoNothing();
+    const [pref] = await tx
+      .select()
+      .from(t.notificationPref)
+      .where(eq(t.notificationPref.userId, userId))
+      .for("update");
+    if (!pref?.dailyDigest) return false;
+    if (pref.lastDigestAt && now.getTime() - pref.lastDigestAt.getTime() < DIGEST_GAP_HOURS * HOUR) return false;
+
+    const ids = await tx
+      .select({ id: t.notification.id })
+      .from(t.notification)
+      .where(
+        and(eq(t.notification.userId, userId), isNull(t.notification.digestedAt), gt(t.notification.createdAt, since)),
+      );
+    if (ids.length === 0) return false;
+    const [person] = await tx
+      .select({ name: t.user.name, email: t.user.email })
+      .from(t.user)
+      .where(eq(t.user.id, userId));
+    if (!person) return false;
+
+    const updates = await listTrophyUpdates(tx, userId, { onlyIds: ids.map((r) => r.id), limit: 200 });
+    await send({ userId, name: person.name, email: person.email, updates });
+    await tx
+      .update(t.notification)
+      .set({ digestedAt: now })
+      .where(
+        inArray(
+          t.notification.id,
+          ids.map((r) => r.id),
+        ),
+      );
+    await tx.update(t.notificationPref).set({ lastDigestAt: now }).where(eq(t.notificationPref.userId, userId));
+    return true;
+  });
 }

@@ -37,11 +37,16 @@ export async function GET(request: Request) {
     const digests = settings
       ? await sendDailyDigests(db, (batch) => sendWithResend(renderDigest(batch, siteUrl), settings), now)
       : null;
+    for (const { userId, reason } of digests?.failed ?? []) {
+      console.error(`[notifications] digest for user ${userId} failed: ${reason}`);
+    }
 
     const result = {
       events: fanned.events,
       notifications: fanned.notifications,
-      digests: digests ?? "email not set up",
+      digests: digests
+        ? { sent: digests.sent, failed: digests.failed.length, deferred: digests.deferred }
+        : "email not set up",
     };
     console.log(`[notifications] run by ${caller} in ${Date.now() - started}ms: ${JSON.stringify(result)}`);
     return Response.json(result);

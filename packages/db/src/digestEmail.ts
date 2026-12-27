@@ -1,4 +1,4 @@
-import type { DigestBatch, TrophyUpdate } from "./notifications";
+import { QuotaExceededError, redactEmails, type DigestBatch, type TrophyUpdate } from "./notifications";
 
 const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escape = (text: string) => text.replace(/[&<>"']/g, (c) => ENTITIES[c]!);
@@ -101,7 +101,7 @@ export function emailSettingsFromEnv(env: Record<string, string | undefined> = p
 
 /**
  * Sends one email through Resend's API. Throws if Resend refuses it, so the digest isn't marked
- * as sent and the next run tries again.
+ * as sent and the next run tries again. The error never names the recipient.
  */
 export async function sendWithResend(email: DigestEmail, settings: EmailSettings): Promise<void> {
   const response = await fetch("https://api.resend.com/emails", {
@@ -116,8 +116,10 @@ export async function sendWithResend(email: DigestEmail, settings: EmailSettings
     }),
   });
   if (!response.ok) {
-    throw new Error(
-      `Resend refused the digest for ${email.to}: ${response.status} ${(await response.text()).slice(0, 300)}`,
-    );
+    const reply = await response.text();
+    // Redacted before it's cut short, so half an address can't slip through.
+    const message = `Resend refused the digest: ${response.status} ${redactEmails(reply).slice(0, 300)}`;
+    if (/(daily|monthly)_quota_exceeded/.test(reply)) throw new QuotaExceededError(message);
+    throw new Error(message);
   }
 }

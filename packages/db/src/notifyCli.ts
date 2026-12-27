@@ -23,7 +23,7 @@ const settings = emailSettingsFromEnv();
 const { db, sql } = createDb();
 try {
   const fanned = await fanOutEvents(db, now);
-  const sent = await sendDailyDigests(
+  const { sent, failed, deferred } = await sendDailyDigests(
     db,
     async (batch) => {
       const email = renderDigest(batch, siteUrl);
@@ -35,6 +35,9 @@ try {
   );
   console.log(`Fan-out: ${fanned.events} new events, ${fanned.notifications} notifications.`);
   console.log(settings ? `Digests: ${sent} emailed.` : `Digests: ${sent} written to outbox/${day}/`);
+  if (deferred) console.log(`${deferred} left for a later run by the email limit.`);
+  for (const { userId, reason } of failed) console.error(`Digest for user ${userId} failed: ${reason}`);
+  if (failed.length) process.exitCode = 1;
 } finally {
   await sql.end();
 }

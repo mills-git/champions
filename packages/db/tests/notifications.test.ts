@@ -12,6 +12,7 @@ import {
   listFollows,
   listTrophyUpdates,
   markAllRead,
+  QuotaExceededError,
   sendDailyDigests,
   setDailyDigest,
   setFollow,
@@ -231,34 +232,65 @@ describe("sendDailyDigests", () => {
     const sent: DigestBatch[] = [];
     const send = async (batch: DigestBatch) => void sent.push(batch);
 
-    expect(await sendDailyDigests(db(), send, hoursLater(1))).toBe(1);
+    expect(await sendDailyDigests(db(), send, hoursLater(1))).toMatchObject({ sent: 1 });
     expect(sent.map((b) => [b.email, b.updates.length])).toEqual([["ana@example.test", 1]]);
-    expect(await sendDailyDigests(db(), send, hoursLater(30))).toBe(0);
+    expect(await sendDailyDigests(db(), send, hoursLater(30))).toMatchObject({ sent: 0 });
   });
 
   it("sends at most one digest a day", async () => {
     await newWinFor("ana");
     const send = async () => {};
-    expect(await sendDailyDigests(db(), send, hoursLater(1))).toBe(1);
+    expect(await sendDailyDigests(db(), send, hoursLater(1))).toMatchObject({ sent: 1 });
 
     await syncContent(db(), withWins(bowlWin("2026"), bowlWin("2025")), { now: hoursLater(2) });
     await fanOutEvents(db(), hoursLater(2));
-    expect(await sendDailyDigests(db(), send, hoursLater(3))).toBe(0);
-    expect(await sendDailyDigests(db(), send, hoursLater(22))).toBe(1);
+    expect(await sendDailyDigests(db(), send, hoursLater(3))).toMatchObject({ sent: 0, deferred: 0 });
+    expect(await sendDailyDigests(db(), send, hoursLater(22))).toMatchObject({ sent: 1 });
   });
 
-  it("tries again next time if sending fails", async () => {
-    await newWinFor("ana");
-    await expect(
-      sendDailyDigests(
-        db(),
-        async () => {
-          throw new Error("mail server down");
-        },
-        hoursLater(1),
-      ),
-    ).rejects.toThrow("mail server down");
-    expect(await sendDailyDigests(db(), async () => {}, hoursLater(2))).toBe(1);
+  /** Records who was tried, and throws for the chosen attempt (counting from 1). */
+  function sender(failOn = 0, error = new Error("mail server down")) {
+    const tried: string[] = [];
+    const send = async (batch: DigestBatch) => {
+      if (tried.push(batch.userId) === failOn) throw error;
+    };
+    return { tried, send };
+  }
+
+  it("carries on past a failure, and tries only that user next time", async () => {
+    await newWinFor("ana", "ben", "cal");
+    const first = sender(2, new Error("refused ben@example.test"));
+    expect(await sendDailyDigests(db(), first.send, hoursLater(1))).toEqual({
+      sent: 2,
+      failed: [{ userId: "ben", reason: "refused [email]" }],
+      deferred: 0,
+    });
+    expect(first.tried).toEqual(["ana", "ben", "cal"]);
+
+    const second = sender();
+    expect(await sendDailyDigests(db(), second.send, hoursLater(2))).toMatchObject({ sent: 1, failed: [] });
+    expect(second.tried).toEqual(["ben"]);
+  });
+
+  it("stops at the daily limit, and sends the rest the next day", async () => {
+    await newWinFor("ana", "ben", "cal");
+    const { tried, send } = sender();
+    const limit = { dailyLimit: 2 };
+    expect(await sendDailyDigests(db(), send, hoursLater(1), limit)).toMatchObject({ sent: 2, deferred: 1 });
+    expect(await sendDailyDigests(db(), send, hoursLater(2), limit)).toMatchObject({ sent: 0, deferred: 1 });
+    expect(await sendDailyDigests(db(), send, hoursLater(25), limit)).toMatchObject({ sent: 1, deferred: 0 });
+    expect(tried).toEqual(["ana", "ben", "cal"]);
+  });
+
+  it("stops trying once the email service says the quota is used up", async () => {
+    await newWinFor("ana", "ben", "cal");
+    const first = sender(2, new QuotaExceededError("quota used up"));
+    expect(await sendDailyDigests(db(), first.send, hoursLater(1))).toEqual({ sent: 1, failed: [], deferred: 2 });
+    expect(first.tried).toEqual(["ana", "ben"]);
+
+    const second = sender();
+    expect(await sendDailyDigests(db(), second.send, hoursLater(25))).toMatchObject({ sent: 2 });
+    expect(second.tried).toEqual(["ben", "cal"]);
   });
 
   it("doesn't send a backlog to someone who turns the digest back on", async () => {
@@ -266,7 +298,7 @@ describe("sendDailyDigests", () => {
     await setDailyDigest(db(), "ana", false);
     await sendDailyDigests(db(), async () => {}, hoursLater(1));
     await setDailyDigest(db(), "ana", true);
-    expect(await sendDailyDigests(db(), async () => {}, hoursLater(72))).toBe(0);
+    expect(await sendDailyDigests(db(), async () => {}, hoursLater(72))).toMatchObject({ sent: 0 });
   });
 });
 
