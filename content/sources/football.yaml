@@ -1,0 +1,319 @@
+sources:
+  - id: wikipedia-real-madrid
+    publisher: Wikipedia
+    title: Real Madrid CF
+    url: https://en.wikipedia.org/wiki/Real_Madrid_CF
+    retrievedOn: 2026-11-01
+    licence: CC BY-SA 4.0
+  - id: wikipedia-messi
+    publisher: Wikipedia
+    title: Lionel Messi
+    url: https://en.wikipedia.org/wiki/Lionel_Messi
+    retrievedOn: 2026-11-01
+    licence: CC BY-SA 4.0
+  - id: wikipedia-messi-achievements
+    publisher: Wikipedia
+    title: List of career achievements by Lionel Messi
+    url: https://en.wikipedia.org/wiki/List_of_career_achievements_by_Lionel_Messi
+    retrievedOn: 2026-11-01
+    licence: CC BY-SA 4.0
+  - id: arab-news-mourinho-2026
+    publisher: Arab News
+    title: Mourinho named Real Madrid coach on three-year deal
+    url: https://www.arabnews.com/node/2646821/amp
+    retrievedOn: 2026-11-01
+  - id: wikipedia-cristiano-ronaldo
+    publisher: Wikipedia
+    title: Cristiano Ronaldo (revision 1385564068)
+    url: https://en.wikipedia.org/wiki/Cristiano_Ronaldo
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-ronaldo-achievements
+    publisher: Wikipedia
+    title: List of career achievements by Cristiano Ronaldo (revision 1385669158)
+    url: https://en.wikipedia.org/wiki/List_of_career_achievements_by_Cristiano_Ronaldo
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-harry-kane
+    publisher: Wikipedia
+    title: Harry Kane
+    url: https://en.wikipedia.org/wiki/Harry_Kane
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-barcelona
+    publisher: Wikipedia
+    title: FC Barcelona (revision 1385542631)
+    url: https://en.wikipedia.org/wiki/FC_Barcelona
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-barcelona-records
+    publisher: Wikipedia
+    title: List of FC Barcelona records and statistics (revision 1384848199)
+    url: https://en.wikipedia.org/wiki/List_of_FC_Barcelona_records_and_statistics
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-liverpool
+    publisher: Wikipedia
+    title: Liverpool F.C.
+    url: https://en.wikipedia.org/wiki/Liverpool_F.C.
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-manchester-united
+    publisher: Wikipedia
+    title: Manchester United F.C.
+    url: https://en.wikipedia.org/wiki/Manchester_United_F.C.
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-manchester-city
+    publisher: Wikipedia
+    title: Manchester City F.C. (revision 1392742337)
+    url: https://en.wikipedia.org/wiki/Manchester_City_F.C.
+    retrievedOn: 2026-12-21
+    licence: CC BY-SA 4.0
+  - id: wikipedia-arsenal
+    publisher: Wikipedia
+    title: Arsenal F.C. (revision 1392668730)
+    url: https://en.wikipedia.org/wiki/Arsenal_F.C.
+    retrievedOn: 2026-12-21
+    licence: CC BY-SA 4.0
+  - id: wikipedia-chelsea
+    publisher: Wikipedia
+    title: Chelsea F.C. (revision 1392274170)
+    url: https://en.wikipedia.org/wiki/Chelsea_F.C.
+    retrievedOn: 2026-12-21
+    licence: CC BY-SA 4.0
+  - id: wikipedia-tottenham-hotspur
+    publisher: Wikipedia
+    title: Tottenham Hotspur F.C. (revision 1392382881)
+    url: https://en.wikipedia.org/wiki/Tottenham_Hotspur_F.C.
+    retrievedOn: 2026-12-21
+    licence: CC BY-SA 4.0
+  - id: tottenham-hotspur-honours
+    publisher: Tottenham Hotspur
+    title: Club Honours
+    url: https://www.tottenhamhotspur.com/the-club/history/club-honours/
+    retrievedOn: 2026-12-21
+  - id: wikipedia-bayern-munich
+    publisher: Wikipedia
+    title: FC Bayern Munich (revision 1392843813)
+    url: https://en.wikipedia.org/wiki/FC_Bayern_Munich
+    retrievedOn: 2026-12-22
+    licence: CC BY-SA 4.0
+  - id: wikipedia-paris-saint-germain
+    publisher: Wikipedia
+    title: Paris Saint-Germain FC (revision 1392843169)
+    url: https://en.wikipedia.org/wiki/Paris_Saint-Germain_FC
+    retrievedOn: 2026-12-22
+    licence: CC BY-SA 4.0
+  - id: uefa-champions-league-2002-03
+    publisher: UEFA
+    title: Season 2002/03 | UEFA Champions League
+    url: https://www.uefa.com/uefachampionsleague/history/seasons/2002/
+    retrievedOn: 2026-12-22
+  - id: uefa-champions-league-2003-04
+    publisher: UEFA
+    title: Season 2003/04 | UEFA Champions League
+    url: https://www.uefa.com/uefachampionsleague/history/seasons/2003/
+    retrievedOn: 2026-12-22
+  - id: uefa-champions-league-2006-07
+    publisher: UEFA
+    title: Season 2006/07 | UEFA Champions League
+    url: https://www.uefa.com/uefachampionsleague/history/seasons/2006/
+    retrievedOn: 2026-12-22
+  - id: uefa-champions-league-2009-10
+    publisher: UEFA
+    title: Season 2009/10 | UEFA Champions League
+    url: https://www.uefa.com/uefachampionsleague/history/seasons/2009/
+    retrievedOn: 2026-12-22
+  - id: wikipedia-european-cup-finals
+    publisher: Wikipedia
+    title: European Cup and UEFA Champions League finals (one article per final)
+    url: https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-club-world-cup-finals
+    publisher: Wikipedia
+    title: FIFA Club World Cup finals (one article per final)
+    url: https://en.wikipedia.org/wiki/List_of_FIFA_Club_World_Cup_finals
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-intercontinental-cup
+    publisher: Wikipedia
+    title: Intercontinental Cup (1960–2004)
+    url: https://en.wikipedia.org/wiki/Intercontinental_Cup_(1960%E2%80%932004)
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2024-fifa-intercontinental-cup
+    publisher: Wikipedia
+    title: 2024 FIFA Intercontinental Cup
+    url: https://en.wikipedia.org/wiki/2024_FIFA_Intercontinental_Cup
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2025-fifa-intercontinental-cup-final
+    publisher: Wikipedia
+    title: 2025 FIFA Intercontinental Cup final
+    url: https://en.wikipedia.org/wiki/2025_FIFA_Intercontinental_Cup_final
+    retrievedOn: 2026-12-22
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-fifa-intercontinental-cup-final
+    publisher: Wikipedia
+    title: 2026 FIFA Intercontinental Cup final
+    url: https://en.wikipedia.org/wiki/2026_FIFA_Intercontinental_Cup_final
+    retrievedOn: 2026-12-22
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2022-world-cup-final
+    publisher: Wikipedia
+    title: 2022 FIFA World Cup final
+    url: https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-euro-2016-final
+    publisher: Wikipedia
+    title: UEFA Euro 2016 final
+    url: https://en.wikipedia.org/wiki/UEFA_Euro_2016_final
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-copa-america-finals
+    publisher: Wikipedia
+    title: 2021 and 2024 Copa América finals
+    url: https://en.wikipedia.org/wiki/2024_Copa_Am%C3%A9rica_final
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-olympic-football-2008
+    publisher: Wikipedia
+    title: "Football at the 2008 Summer Olympics – Men's tournament"
+    url: https://en.wikipedia.org/wiki/Football_at_the_2008_Summer_Olympics_%E2%80%93_Men%27s_tournament
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-ballon-dor-ceremonies
+    publisher: Wikipedia
+    title: "Ballon d'Or and FIFA Ballon d'Or (one article per year)"
+    url: https://en.wikipedia.org/wiki/Ballon_d%27Or
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2025-26-bundesliga
+    publisher: Wikipedia
+    title: "2025–26 Bundesliga"
+    url: https://en.wikipedia.org/wiki/2025%E2%80%9326_Bundesliga
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-european-golden-shoe
+    publisher: Wikipedia
+    title: "European Golden Shoe"
+    url: https://en.wikipedia.org/wiki/European_Golden_Shoe
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2025-26-dfb-pokal
+    publisher: Wikipedia
+    title: "2025–26 DFB-Pokal"
+    url: https://en.wikipedia.org/wiki/2025%E2%80%9326_DFB-Pokal
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-franz-beckenbauer-supercup
+    publisher: Wikipedia
+    title: "2026 Franz Beckenbauer Supercup"
+    url: https://en.wikipedia.org/wiki/2026_Franz_Beckenbauer_Supercup
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-campeones-cup
+    publisher: Wikipedia
+    title: "2026 Campeones Cup"
+    url: https://en.wikipedia.org/wiki/2026_Campeones_Cup
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-community-shield
+    publisher: Wikipedia
+    title: "2026 FA Community Shield"
+    url: https://en.wikipedia.org/wiki/2026_FA_Community_Shield
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2023-24-fa-cup
+    publisher: Wikipedia
+    title: "2023–24 FA Cup"
+    url: https://en.wikipedia.org/wiki/2023%E2%80%9324_FA_Cup
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2025-26-fa-cup
+    publisher: Wikipedia
+    title: "2025–26 FA Cup"
+    url: https://en.wikipedia.org/wiki/2025%E2%80%9326_FA_Cup
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2025-26-efl-cup
+    publisher: Wikipedia
+    title: "2025–26 EFL Cup"
+    url: https://en.wikipedia.org/wiki/2025%E2%80%9326_EFL_Cup
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2024-25-premier-league
+    publisher: Wikipedia
+    title: "2024–25 Premier League"
+    url: https://en.wikipedia.org/wiki/2024%E2%80%9325_Premier_League
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2025-26-premier-league
+    publisher: Wikipedia
+    title: "2025–26 Premier League"
+    url: https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2023-24-la-liga
+    publisher: Wikipedia
+    title: "2023–24 La Liga"
+    url: https://en.wikipedia.org/wiki/2023%E2%80%9324_La_Liga
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2025-26-la-liga
+    publisher: Wikipedia
+    title: "2025–26 La Liga"
+    url: https://en.wikipedia.org/wiki/2025%E2%80%9326_La_Liga
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2024-supercopa
+    publisher: Wikipedia
+    title: "2024 Supercopa de España"
+    url: https://en.wikipedia.org/wiki/2024_Supercopa_de_Espa%C3%B1a
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-supercopa
+    publisher: Wikipedia
+    title: "2026 Supercopa de España"
+    url: https://en.wikipedia.org/wiki/2026_Supercopa_de_Espa%C3%B1a
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2025-26-ligue-1
+    publisher: Wikipedia
+    title: "2025–26 Ligue 1"
+    url: https://en.wikipedia.org/wiki/2025%E2%80%9326_Ligue_1
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2025-26-saudi-pro-league
+    publisher: Wikipedia
+    title: "2025–26 Saudi Pro League"
+    url: https://en.wikipedia.org/wiki/2025%E2%80%9326_Saudi_Pro_League
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2024-25-conference-league
+    publisher: Wikipedia
+    title: "2024–25 UEFA Conference League"
+    url: https://en.wikipedia.org/wiki/2024%E2%80%9325_UEFA_Conference_League
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2025-europa-league-final
+    publisher: Wikipedia
+    title: "2025 UEFA Europa League final"
+    url: https://en.wikipedia.org/wiki/2025_UEFA_Europa_League_final
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2024-uefa-super-cup
+    publisher: Wikipedia
+    title: "2024 UEFA Super Cup"
+    url: https://en.wikipedia.org/wiki/2024_UEFA_Super_Cup
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-uefa-super-cup
+    publisher: Wikipedia
+    title: "2026 UEFA Super Cup"
+    url: https://en.wikipedia.org/wiki/2026_UEFA_Super_Cup
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0

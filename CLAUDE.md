@@ -44,7 +44,7 @@ Keep each layer to its job: logic lives in plain modules in a package, and compo
 
 ## Content
 
-- Every fact goes in `content/` as YAML and in `content/sources.yaml`. A published fact needs at least one citable source, and a second, independent one is encouraged. Don't scrape in bulk.
+- Every fact goes in `content/` as YAML, with its source in `content/sources/<sport>.yaml` (a source used by two sports goes in the file of the sport that added it first). A published fact needs at least one citable source, and a second, independent one is encouraged. Don't scrape in bulk.
 - Content changes arrive as pull requests, reviewed like code. CI must pass, and a change shouldn't add `content:check` warnings. Don't put unsourced or remembered figures in `content/`; cite where each one comes from.
 - Contribute only what you have the right to: facts with a citation, never text copied from a source, and portraits only from Wikimedia Commons with their licence and attribution recorded.
 - A figure a source states, such as a champion's title count, goes under `totals:` in their wins file, not in a test. `content:check` compares it with the wins.

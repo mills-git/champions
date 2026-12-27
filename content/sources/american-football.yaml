@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-tom-brady
+    publisher: Wikipedia
+    title: Tom Brady
+    url: https://en.wikipedia.org/wiki/Tom_Brady
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-jerry-rice
+    publisher: Wikipedia
+    title: Jerry Rice
+    url: https://en.wikipedia.org/wiki/Jerry_Rice
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-super-bowl-games
+    publisher: Wikipedia
+    title: Super Bowl games (one article per game)
+    url: https://en.wikipedia.org/wiki/List_of_Super_Bowl_champions
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-super-bowl-lv
+    publisher: Wikipedia
+    title: "Super Bowl LV"
+    url: https://en.wikipedia.org/wiki/Super_Bowl_LV
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0

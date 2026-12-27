@@ -1,0 +1,85 @@
+sources:
+  - id: wikipedia-michael-jordan
+    publisher: Wikipedia
+    title: Michael Jordan
+    url: https://en.wikipedia.org/wiki/Michael_Jordan
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-lebron-james
+    publisher: Wikipedia
+    title: LeBron James (revision 1384120181)
+    url: https://en.wikipedia.org/wiki/LeBron_James
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-lakers
+    publisher: Wikipedia
+    title: Los Angeles Lakers
+    url: https://en.wikipedia.org/wiki/Los_Angeles_Lakers
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-jj-redick
+    publisher: Wikipedia
+    title: JJ Redick
+    url: https://en.wikipedia.org/wiki/JJ_Redick
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-bulls
+    publisher: Wikipedia
+    title: Chicago Bulls
+    url: https://en.wikipedia.org/wiki/Chicago_Bulls
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-bulls-coaches
+    publisher: Wikipedia
+    title: List of Chicago Bulls head coaches
+    url: https://en.wikipedia.org/wiki/List_of_Chicago_Bulls_head_coaches
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-nba-trophy
+    publisher: Wikipedia
+    title: Larry O'Brien Championship Trophy
+    url: https://en.wikipedia.org/wiki/Larry_O%27Brien_Championship_Trophy
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-nba-finals
+    publisher: Wikipedia
+    title: NBA and BAA Finals (one article per year)
+    url: https://en.wikipedia.org/wiki/List_of_NBA_champions
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-olympic-basketball
+    publisher: Wikipedia
+    title: "Basketball at the Summer Olympics – Men's tournaments (one article per Games)"
+    url: https://en.wikipedia.org/wiki/Basketball_at_the_Summer_Olympics
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-1998-nba-all-star-game
+    publisher: Wikipedia
+    title: "1998 NBA All-Star Game"
+    url: https://en.wikipedia.org/wiki/1998_NBA_All-Star_Game
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-1998-nba-finals
+    publisher: Wikipedia
+    title: "1998 NBA Finals"
+    url: https://en.wikipedia.org/wiki/1998_NBA_Finals
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-1997-98-nba-season
+    publisher: Wikipedia
+    title: "1997–98 NBA season"
+    url: https://en.wikipedia.org/wiki/1997%E2%80%9398_NBA_season
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2023-nba-in-season-tournament
+    publisher: Wikipedia
+    title: "2023 NBA In-Season Tournament"
+    url: https://en.wikipedia.org/wiki/2023_NBA_In-Season_Tournament
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2024-olympic-basketball-men
+    publisher: Wikipedia
+    title: "Basketball at the 2024 Summer Olympics – Men's tournament"
+    url: https://en.wikipedia.org/wiki/Basketball_at_the_2024_Summer_Olympics_%E2%80%93_Men%27s_tournament
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0

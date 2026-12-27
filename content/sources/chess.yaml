@@ -1,0 +1,55 @@
+sources:
+  - id: wikipedia-magnus-carlsen
+    publisher: Wikipedia
+    title: Magnus Carlsen
+    url: https://en.wikipedia.org/wiki/Magnus_Carlsen
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-garry-kasparov
+    publisher: Wikipedia
+    title: Garry Kasparov
+    url: https://en.wikipedia.org/wiki/Garry_Kasparov
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-chess-oscar
+    publisher: Wikipedia
+    title: Chess Oscar
+    url: https://en.wikipedia.org/wiki/Chess_Oscar
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-linares-chess
+    publisher: Wikipedia
+    title: Linares International Chess Tournament
+    url: https://en.wikipedia.org/wiki/Linares_International_Chess_Tournament
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-world-chess-championship-matches
+    publisher: Wikipedia
+    title: World Chess Championship matches (one article per match)
+    url: https://en.wikipedia.org/wiki/World_Chess_Championship
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-linares-tournament
+    publisher: Wikipedia
+    title: "Linares International Chess Tournament"
+    url: https://en.wikipedia.org/wiki/Linares_International_Chess_Tournament
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-norway-chess-2025
+    publisher: Wikipedia
+    title: "Norway Chess 2025"
+    url: https://en.wikipedia.org/wiki/Norway_Chess_2025
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-world-rapid-2025
+    publisher: Wikipedia
+    title: "World Rapid Chess Championship 2025"
+    url: https://en.wikipedia.org/wiki/World_Rapid_Chess_Championship_2025
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-world-blitz-2025
+    publisher: Wikipedia
+    title: "World Blitz Chess Championship 2025"
+    url: https://en.wikipedia.org/wiki/World_Blitz_Chess_Championship_2025
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0

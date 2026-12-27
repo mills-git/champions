@@ -190,7 +190,7 @@ export function loadContent(root: string): Content {
   const winsFiles = readAll(root, "wins", winsFileSchema);
   return {
     sports: readAll(root, "sports.yaml", sportsFileSchema).flatMap((f) => f.sports),
-    sources: readAll(root, "sources.yaml", sourcesFileSchema).flatMap((f) => f.sources),
+    sources: readAll(root, "sources", sourcesFileSchema).flatMap((f) => f.sources),
     honours: readAll(root, "honours", honoursFileSchema).flatMap((f) => f.honours),
     people: readAll(root, "people", peopleFileSchema).flatMap((f) => f.people),
     teams: readAll(root, "teams", teamsFileSchema).flatMap((f) => f.teams),

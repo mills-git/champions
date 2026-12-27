@@ -1,0 +1,48 @@
+sources:
+  - id: wikipedia-tiger-woods
+    publisher: Wikipedia
+    title: Tiger Woods (revision 1384427082)
+    url: https://en.wikipedia.org/wiki/Tiger_Woods
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: wikipedia-rory-mcilroy
+    publisher: Wikipedia
+    title: Rory McIlroy
+    url: https://en.wikipedia.org/wiki/Rory_McIlroy
+    retrievedOn: 2026-11-15
+    licence: CC BY-SA 4.0
+  - id: olympics-ie-rory-mcilroy
+    publisher: Olympic Federation of Ireland
+    title: Rory McIlroy - Team Ireland
+    url: https://olympics.ie/athlete/rory-mcilroy/
+    retrievedOn: 2026-12-22
+  - id: wikipedia-masters-years
+    publisher: Wikipedia
+    title: Masters Tournament (one article per year)
+    url: https://en.wikipedia.org/wiki/Masters_Tournament
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-pga-championship-years
+    publisher: Wikipedia
+    title: PGA Championship (one article per year)
+    url: https://en.wikipedia.org/wiki/PGA_Championship
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-us-open-golf-years
+    publisher: Wikipedia
+    title: U.S. Open golf (one article per year)
+    url: https://en.wikipedia.org/wiki/U.S._Open_(golf)
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-open-championship-years
+    publisher: Wikipedia
+    title: The Open Championship (one article per year)
+    url: https://en.wikipedia.org/wiki/The_Open_Championship
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-european-tour
+    publisher: Wikipedia
+    title: 2026 European Tour
+    url: https://en.wikipedia.org/wiki/2026_European_Tour
+    retrievedOn: 2026-12-20
+    licence: CC BY-SA 4.0

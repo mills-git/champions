@@ -1,0 +1,149 @@
+sources:
+  - id: wikipedia-federer
+    publisher: Wikipedia
+    title: Roger Federer (revision 1384005766)
+    url: https://en.wikipedia.org/wiki/Roger_Federer
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-federer-stats
+    publisher: Wikipedia
+    title: Roger Federer career statistics (revision 1381952668)
+    url: https://en.wikipedia.org/wiki/Roger_Federer_career_statistics
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-djokovic
+    publisher: Wikipedia
+    title: Novak Djokovic
+    url: https://en.wikipedia.org/wiki/Novak_Djokovic
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-djokovic-stats
+    publisher: Wikipedia
+    title: Novak Djokovic career statistics
+    url: https://en.wikipedia.org/wiki/Novak_Djokovic_career_statistics
+    retrievedOn: 2026-11-08
+    licence: CC BY-SA 4.0
+  - id: wikipedia-australian-open-years
+    publisher: Wikipedia
+    title: Australian Open (one article per year)
+    url: https://en.wikipedia.org/wiki/Australian_Open
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-french-open-years
+    publisher: Wikipedia
+    title: French Open (one article per year)
+    url: https://en.wikipedia.org/wiki/French_Open
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-wimbledon-years
+    publisher: Wikipedia
+    title: Wimbledon Championships (one article per year)
+    url: https://en.wikipedia.org/wiki/The_Championships,_Wimbledon
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-us-open-years
+    publisher: Wikipedia
+    title: US Open tennis (one article per year)
+    url: https://en.wikipedia.org/wiki/US_Open_(tennis)
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-atp-finals-years
+    publisher: Wikipedia
+    title: ATP Finals and Tennis Masters Cup (one article per year)
+    url: https://en.wikipedia.org/wiki/ATP_Finals
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-olympic-tennis-2024
+    publisher: Wikipedia
+    title: "Tennis at the 2024 Summer Olympics – Men's singles"
+    url: https://en.wikipedia.org/wiki/Tennis_at_the_2024_Summer_Olympics_%E2%80%93_Men%27s_singles
+    retrievedOn: 2026-11-18
+    licence: CC BY-SA 4.0
+  - id: wikipedia-alcaraz
+    publisher: Wikipedia
+    title: Carlos Alcaraz (revision 1392355174)
+    url: https://en.wikipedia.org/wiki/Carlos_Alcaraz
+    retrievedOn: 2026-12-21
+    licence: CC BY-SA 4.0
+  - id: wikipedia-alcaraz-stats
+    publisher: Wikipedia
+    title: Carlos Alcaraz career statistics (revision 1392656541)
+    url: https://en.wikipedia.org/wiki/Carlos_Alcaraz_career_statistics
+    retrievedOn: 2026-12-21
+    licence: CC BY-SA 4.0
+  - id: wikipedia-sinner
+    publisher: Wikipedia
+    title: Jannik Sinner (revision 1392096819)
+    url: https://en.wikipedia.org/wiki/Jannik_Sinner
+    retrievedOn: 2026-12-21
+    licence: CC BY-SA 4.0
+  - id: wikipedia-sinner-stats
+    publisher: Wikipedia
+    title: Jannik Sinner career statistics (revision 1392656449)
+    url: https://en.wikipedia.org/wiki/Jannik_Sinner_career_statistics
+    retrievedOn: 2026-12-21
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-indian-wells
+    publisher: Wikipedia
+    title: "2026 BNP Paribas Open"
+    url: https://en.wikipedia.org/wiki/2026_BNP_Paribas_Open
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2019-miami-open
+    publisher: Wikipedia
+    title: "2019 Miami Open"
+    url: https://en.wikipedia.org/wiki/2019_Miami_Open
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-miami-open
+    publisher: Wikipedia
+    title: "2026 Miami Open"
+    url: https://en.wikipedia.org/wiki/2026_Miami_Open
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-monte-carlo-masters
+    publisher: Wikipedia
+    title: "2026 Monte-Carlo Masters"
+    url: https://en.wikipedia.org/wiki/2026_Monte-Carlo_Masters
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-madrid-open
+    publisher: Wikipedia
+    title: "2026 Mutua Madrid Open"
+    url: https://en.wikipedia.org/wiki/2026_Mutua_Madrid_Open
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-italian-open
+    publisher: Wikipedia
+    title: "2026 Italian Open"
+    url: https://en.wikipedia.org/wiki/2026_Italian_Open
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-paris-masters
+    publisher: Wikipedia
+    title: "2026 Rolex Paris Masters"
+    url: https://en.wikipedia.org/wiki/2026_Rolex_Paris_Masters
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-nadal
+    publisher: Wikipedia
+    title: Rafael Nadal (revision 1392998307)
+    url: https://en.wikipedia.org/wiki/Rafael_Nadal
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: wikipedia-murray
+    publisher: Wikipedia
+    title: Andy Murray (revision 1392996855)
+    url: https://en.wikipedia.org/wiki/Andy_Murray
+    retrievedOn: 2026-12-23
+    licence: CC BY-SA 4.0
+  - id: atp-nadal-grand-slams
+    publisher: ATP Tour
+    title: Rafael Nadal's Grand Slam Greatness
+    url: https://www.atptour.com/en/news/rafael-nadal-retirement-grand-slam-greatness
+    retrievedOn: 2026-12-23
+  - id: wimbledon-history-2010s
+    publisher: Wimbledon
+    title: History 2010s
+    url: https://www.wimbledon.com/en_GB/about/history/2010s
+    retrievedOn: 2026-12-23
