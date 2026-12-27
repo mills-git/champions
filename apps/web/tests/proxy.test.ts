@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ACCESS_COOKIE, accessToken } from "../lib/access";
-import { proxy } from "../proxy";
+import { config, proxy } from "../proxy";
 
 const visit = (cookie?: string) =>
   proxy(
@@ -53,5 +53,18 @@ describe("with SITE_PUBLIC=true", () => {
   it("still gates a preview deployment", async () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     expect((await visit()).status).toBe(307);
+  });
+});
+
+describe("the paths the password covers", () => {
+  const covered = (path: string) => new RegExp(`^${config.matcher[0]}$`).test(path);
+
+  it("leaves out the routes that check their own secret", () => {
+    expect(covered("/api/cron/notifications")).toBe(false);
+    expect(covered("/api/revalidate")).toBe(false);
+  });
+
+  it("includes ordinary pages", () => {
+    expect(covered("/players/tom-brady")).toBe(true);
   });
 });

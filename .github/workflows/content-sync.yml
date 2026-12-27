@@ -1,7 +1,7 @@
 name: Content sync
 
-# Loads the content/ folder into the hosted database. Runs when content (or the code that
-# loads it) changes on main, or by hand from the Actions tab.
+# Loads the content/ folder into the hosted database, then tells the site to refresh its pages. Runs when
+# content (or the code that loads it) changes on main, or by hand from the Actions tab.
 on:
   push:
     branches: [main]
@@ -67,3 +67,27 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           QUIET: ${{ inputs.quiet && '--quiet' || '' }}
         run: pnpm content:sync $QUIET
+
+      # Otherwise pages stay cached for up to an hour. Needs a 200: a redirect to the password page is a failure.
+      - name: Refresh the site's cached pages
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+        run: |
+          if [ -z "$SITE_URL" ] && [ -z "$REVALIDATE_SECRET" ]; then
+            echo "::warning::Pages not refreshed: set SITE_URL and REVALIDATE_SECRET on the 'production' environment."
+            exit 0
+          fi
+          if [ -z "$SITE_URL" ] || [ -z "$REVALIDATE_SECRET" ]; then
+            echo "::error::Set both the SITE_URL variable and the REVALIDATE_SECRET secret on the 'production' environment."
+            exit 1
+          fi
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --request POST --header "Authorization: Bearer $REVALIDATE_SECRET" \
+            --retry 3 --retry-all-errors --retry-delay 10 --max-time 30 \
+            "${SITE_URL%/}/api/revalidate") || true
+          if [ "$status" != "200" ]; then
+            echo "::error::The site didn't refresh its pages (HTTP $status). The content itself has synced."
+            exit 1
+          fi
+          echo "Cached pages cleared."

@@ -35,13 +35,13 @@ $env:DATABASE_URL = "<direct connection string>"; pnpm content:sync --quiet
 
 ## 3. Make the secrets
 
-Run this twice and keep both results somewhere safe, such as your password manager:
+Run this three times and keep all the results somewhere safe, such as your password manager:
 
 ```powershell
 node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
 ```
 
-One is the hosted site's `BETTER_AUTH_SECRET`; use a new one rather than your local one. The other is `CRON_SECRET`. Also choose a new, strong `SITE_PASSWORD` for the hosted site.
+One is the hosted site's `BETTER_AUTH_SECRET`; use a new one rather than your local one. The second is `CRON_SECRET`, and the third is `REVALIDATE_SECRET`, which lets [content sync](#automatic-content-sync) refresh the site. Also choose a new, strong `SITE_PASSWORD` for the hosted site.
 
 ## 4. Put the site on Vercel
 
@@ -60,6 +60,7 @@ One is the hosted site's `BETTER_AUTH_SECRET`; use a new one rather than your lo
    | `GOOGLE_CLIENT_ID` | The same as in your `.env.local` |
    | `GOOGLE_CLIENT_SECRET` | The same as in your `.env.local` |
    | `CRON_SECRET` | The second generated secret |
+   | `REVALIDATE_SECRET` | The third generated secret |
 
 6. Choose **Deploy**.
 7. Optional but worth it: in **Settings → Functions**, set the region to London if it's offered, or to whichever is nearest your Neon region. Then redeploy, so pages and the database talk over a short distance.
@@ -117,15 +118,18 @@ Preview deployments stay behind the password even if the variable reaches them. 
 
 ## Automatic content sync
 
-A GitHub Actions workflow, `.github/workflows/content-sync.yml`, loads the content into the hosted database whenever a change to `content/` (or the code that loads it) reaches `main`. It checks the content first, applies any new database migrations, then syncs. Followers are notified of new wins, as with a normal sync. Two merges in quick succession queue rather than overlap.
+A GitHub Actions workflow, `.github/workflows/content-sync.yml`, loads the content into the hosted database whenever a change to `content/` (or the code that loads it) reaches `main`. It checks the content first, applies any new database migrations, syncs, then tells the site to refresh its cached pages, so a new win shows within about a minute rather than an hour. Followers are notified of new wins, as with a normal sync. Two merges in quick succession queue rather than overlap.
 
 One-time setup, in your repository on GitHub:
 
 1. Go to **Settings → Environments → New environment** and create one called `production`.
 2. In that environment, under **Environment secrets**, add `DATABASE_URL` with Neon's **direct** connection string (the one your PC used in step 2). Paste it only into that field, never into a chat, a commit or an issue.
-3. Merge this workflow to `main`, then open **Actions → Content sync → Run workflow** and tick **quiet**. That loads everything as history without notifying anyone, and proves the secret works.
+3. In the same environment, add the secret `REVALIDATE_SECRET`, with the same value as in Vercel. Under **Environment variables**, add `SITE_URL` with the site's address, such as `https://<your address>.vercel.app`. If the site was deployed before it had `REVALIDATE_SECRET`, add it in Vercel too and redeploy.
+4. Merge this workflow to `main`, then open **Actions → Content sync → Run workflow** and tick **quiet**. That loads everything as history without notifying anyone, and proves the secret works.
 
-Afterwards, check the run's log: it should say "Migrations applied." and "Synced … entities and … wins." Running it again is safe and reports no new wins. If the secret is missing, the run stops with a clear error instead of touching anything.
+Afterwards, check the run's log: it should say "Migrations applied." and "Synced … entities and … wins." Running it again is safe and reports no new wins. If the database secret is missing, the run stops with a clear error instead of touching anything.
+
+The last step should say "Cached pages cleared." With neither `SITE_URL` nor `REVALIDATE_SECRET` set it only warns, and pages catch up within the hour. If it fails, the content has still synced: check that the two secrets match and `SITE_URL` is right, then run the workflow again. Syncing from your PC doesn't refresh the site.
 
 Migrations run here too, but Vercel deploys code separately, so a migration can land a little before or after the code that uses it. That's fine for additions. For anything destructive, such as dropping a column, plan the order by hand.
 

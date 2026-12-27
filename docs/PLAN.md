@@ -84,7 +84,7 @@ Raw 3D binaries live in object storage, not git.
 | Concern | Choice |
 |---|---|
 | Web | Next.js App Router, TypeScript |
-| Rendering | ISR for profiles with `revalidateTag` on publish, plus structured data for SEO |
+| Rendering | ISR for profiles, cleared by the content sync, plus structured data for SEO |
 | 3D | React Three Fiber on WebGLRenderer. Nothing here needs WebGPU |
 | Scroll | GSAP ScrollTrigger |
 | Database | PostgreSQL in Docker locally, Drizzle ORM. Neon (EU region) once it's hosted |
