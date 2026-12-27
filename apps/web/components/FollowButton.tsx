@@ -1,6 +1,7 @@
 "use client";
 
 import { useFollow } from "@/lib/use-follow";
+import { useFollowedIds } from "./FollowsProvider";
 import { SignInButton } from "./SignInButton";
 import styles from "./FollowButton.module.css";
 
@@ -8,17 +9,23 @@ type ToggleProps = { entityId: string; name: string; initiallyFollowing: boolean
 
 /** Follows or unfollows one champion from a list; signed-out visitors are offered sign-in instead. */
 export function FollowButton({
-  signedIn,
+  entityId,
+  name,
   googleConfigured,
-  ...champion
-}: ToggleProps & { signedIn: boolean; googleConfigured: boolean }) {
-  if (signedIn) return <FollowToggle {...champion} />;
+}: {
+  entityId: string;
+  name: string;
+  googleConfigured: boolean;
+}) {
+  const followed = useFollowedIds();
+  if (followed === undefined) return <span className={styles.placeholder} aria-hidden />;
+  if (followed) return <FollowToggle entityId={entityId} name={name} initiallyFollowing={followed.has(entityId)} />;
   return (
     <SignInButton
       googleConfigured={googleConfigured}
       className={styles.follow}
       label="Follow"
-      ariaLabel={`Follow ${champion.name}`}
+      ariaLabel={`Follow ${name}`}
     />
   );
 }

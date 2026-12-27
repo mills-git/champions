@@ -3,46 +3,27 @@ import { join } from "node:path";
 import Form from "next/form";
 import Link from "next/link";
 import { HERO_POSTER_PATH, HERO_POSTER_SIZE } from "@champions/cabinet-layout";
-import {
-  describeUpdate,
-  getAnniversaries,
-  getChampionSummaries,
-  listFollows,
-  profilePath,
-  type Anniversary,
-  type CalendarDay,
-  type ChampionSummary,
-} from "@champions/db";
+import { describeUpdate, profilePath, type Anniversary, type ChampionSummary } from "@champions/db";
 import { CountryFlag } from "@/components/CountryFlag";
 import { FollowButton } from "@/components/FollowButton";
+import { FollowsProvider } from "@/components/FollowsProvider";
 import { HeroCanvasLoader, type HeroPoster } from "@/components/HeroCanvasLoader";
 import { SearchInput } from "@/components/SearchInput";
 import { SiteHeader } from "@/components/SiteHeader";
-import { currentUser, googleConfigured } from "@/lib/auth";
+import { googleConfigured } from "@/lib/auth";
 import { filterChampions, parseKind } from "@/lib/champion-filter";
-import { getDb } from "@/lib/db";
+import { cachedAnniversaries, cachedChampionSummaries } from "@/lib/home-data";
+import { todayInLondon } from "@/lib/london-date";
 import { SITE_NAME } from "@/lib/site";
 import styles from "./home.module.css";
 
-// Reads the database per request, so a build never needs one.
+// Rendered per request, so a build never needs a database. The data it reads is cached.
 export const dynamic = "force-dynamic";
 
 /** The still the asset pipeline renders, if it has been run. */
 function heroPoster(): HeroPoster | undefined {
   if (!existsSync(join(process.cwd(), "public", HERO_POSTER_PATH))) return undefined;
   return { src: `/${HERO_POSTER_PATH}`, ...HERO_POSTER_SIZE };
-}
-
-/** Today's date in the UK, where Champions is run from. */
-function todayInLondon(): CalendarDay {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/London",
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-  }).formatToParts(new Date());
-  const part = (type: string) => Number(parts.find((p) => p.type === type)!.value);
-  return { year: part("year"), month: part("month"), day: part("day") };
 }
 
 const dayMonth = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
@@ -77,22 +58,7 @@ function profileHref(champion: ChampionSummary) {
   return `/${champion.kind === "person" ? "players" : "teams"}/${champion.id}`;
 }
 
-/** The ids the signed-in visitor follows, or null when nobody is signed in. */
-async function followedIds() {
-  const user = await currentUser();
-  if (!user) return null;
-  return new Set((await listFollows(getDb(), user.id)).map((follow) => follow.entityId));
-}
-
-function ChampionCard({
-  champion,
-  rank,
-  followed,
-}: {
-  champion: ChampionSummary;
-  rank: number;
-  followed: Set<string> | null;
-}) {
+function ChampionCard({ champion, rank }: { champion: ChampionSummary; rank: number }) {
   return (
     <li className={styles.card}>
       <p className={styles.cardSport}>
@@ -118,13 +84,7 @@ function ChampionCard({
         <Link href={`${profileHref(champion)}/cabinet`} className={styles.cabinetLink}>
           Walk the cabinet
         </Link>
-        <FollowButton
-          entityId={champion.id}
-          name={champion.displayName}
-          signedIn={followed !== null}
-          initiallyFollowing={followed?.has(champion.id) ?? false}
-          googleConfigured={googleConfigured}
-        />
+        <FollowButton entityId={champion.id} name={champion.displayName} googleConfigured={googleConfigured} />
       </div>
     </li>
   );
@@ -148,10 +108,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const { q: rawQ, kind: rawKind, sport: rawSport } = await searchParams;
   const q = rawQ?.trim().slice(0, 100) || undefined;
   const kind = parseKind(rawKind);
-  const [summaries, anniversaries, followed] = await Promise.all([
-    getChampionSummaries(getDb()),
-    getAnniversaries(getDb(), todayInLondon(), { days: 7, limit: 6 }),
-    followedIds(),
+  const [summaries, anniversaries] = await Promise.all([
+    cachedChampionSummaries(),
+    cachedAnniversaries(todayInLondon()),
   ]);
   const champions = summaries.sort((a, b) => b.total - a.total || a.displayName.localeCompare(b.displayName));
   const sports = [...new Map(champions.map((c) => [c.sportId, c.sportName]))].sort((a, b) => a[1].localeCompare(b[1]));
@@ -244,16 +203,13 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           )}
         </p>
         {shown.length > 0 ? (
-          <ol className={styles.grid}>
-            {shown.map((champion) => (
-              <ChampionCard
-                key={champion.id}
-                champion={champion}
-                rank={champions.indexOf(champion) + 1}
-                followed={followed}
-              />
-            ))}
-          </ol>
+          <FollowsProvider>
+            <ol className={styles.grid}>
+              {shown.map((champion) => (
+                <ChampionCard key={champion.id} champion={champion} rank={champions.indexOf(champion) + 1} />
+              ))}
+            </ol>
+          </FollowsProvider>
         ) : (
           <p>No champions match.</p>
         )}

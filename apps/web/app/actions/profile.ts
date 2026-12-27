@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { chooseIdol, getIdol, isFollowing, setFollow, type ChooseIdolResult } from "@champions/db";
+import { chooseIdol, getIdol, isFollowing, listFollows, setFollow, type ChooseIdolResult } from "@champions/db";
 import { currentUser } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { IDOL_RULES } from "@/lib/idols";
@@ -16,6 +16,13 @@ export async function getProfileState(entityId: string): Promise<ProfileState> {
   const db = getDb();
   const [idol, following] = await Promise.all([getIdol(db, user.id), isFollowing(db, user.id, String(entityId))]);
   return { signedIn: true, idol: idol && { entityId: idol.entityId, displayName: idol.displayName }, following };
+}
+
+/** The ids the signed-in visitor follows, or null when nobody is signed in. */
+export async function getFollowedIds(): Promise<string[] | null> {
+  const user = await currentUser();
+  if (!user) return null;
+  return (await listFollows(getDb(), user.id)).map((follow) => follow.entityId);
 }
 
 export type SetIdolResult = ChooseIdolResult | { ok: false; reason: "signed-out" };

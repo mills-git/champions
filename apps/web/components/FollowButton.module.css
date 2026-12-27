@@ -15,6 +15,14 @@
   cursor: pointer;
 }
 
+/* Holds the button's space until we know whether the visitor is signed in. */
+.placeholder {
+  display: inline-block;
+  min-width: 6.5em;
+  min-height: 44px;
+  font-weight: 600;
+}
+
 .follow[aria-pressed="true"] {
   background: var(--gold-400);
   color: var(--navy-950);
