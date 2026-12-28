@@ -83,6 +83,9 @@ export default async function InboxPage() {
           <p className={styles.account}>
             Signed in as {user.email}. <SignOutButton />
           </p>
+          <p>
+            <Link href="/account">Your account</Link>
+          </p>
         </section>
       </main>
     </>

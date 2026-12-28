@@ -1,0 +1,86 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 16px 72px;
+}
+
+.page h1 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 9vw, 56px);
+  color: var(--gold-200);
+}
+
+.page h2 {
+  margin: 36px 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+}
+
+.page li {
+  margin-bottom: 4px;
+}
+
+.muted,
+.status {
+  color: var(--muted);
+}
+
+.status:empty {
+  display: none;
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.confirm p {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 600;
+}
+
+.button,
+.danger,
+.signIn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.danger {
+  border-color: #ff8f85;
+  color: #ff8f85;
+}
+
+/* Either a button or, before Google is set up, a link. */
+.page .signIn {
+  border: 0;
+  background: var(--gold-400);
+  color: var(--navy-950);
+}
+
+.button:disabled,
+.danger:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.button:focus-visible,
+.danger:focus-visible,
+.signIn:focus-visible {
+  outline: 3px solid var(--gold-200);
+  outline-offset: 3px;
+}
