@@ -4,7 +4,7 @@ import { sql } from "drizzle-orm";
 import postgres from "postgres";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { loadContent } from "@champions/content-schema";
-import { deleteAccount } from "../src/account";
+import { deleteAccount, exportAccount } from "../src/account";
 import { createDb, databaseUrl } from "../src/client";
 import { runMigrations } from "../src/migrate";
 import * as t from "../src/schema";
@@ -39,10 +39,19 @@ async function addEverything({ id, name, email }: typeof ana) {
   await db().insert(t.user).values({ id, name, email });
   await db()
     .insert(t.session)
-    .values({ id: `session-${id}`, token: `token-${id}`, userId: id, expiresAt: NOW });
+    .values({ id: `session-${id}`, token: `secret-session-${id}`, userId: id, expiresAt: NOW });
   await db()
     .insert(t.account)
-    .values({ id: `account-${id}`, accountId: `google-${id}`, providerId: "google", userId: id });
+    .values({
+      id: `account-${id}`,
+      accountId: `google-${id}`,
+      providerId: "google",
+      userId: id,
+      accessToken: `secret-access-${id}`,
+      refreshToken: `secret-refresh-${id}`,
+      idToken: `secret-id-${id}`,
+      password: `secret-password-${id}`,
+    });
   await db().insert(t.idolChoice).values({ userId: id, entityId, chosenAt: NOW });
   await db().insert(t.idolChangeLog).values({ userId: id, toEntityId: entityId, changedAt: NOW });
   await db().insert(t.follow).values({ userId: id, entityId });
@@ -131,5 +140,26 @@ describe("deleteAccount", () => {
 
     expect(await tablesMentioning([ben.id])).toEqual(before);
     expect(await db().select().from(t.user)).toHaveLength(1);
+  });
+});
+
+describe("exportAccount", () => {
+  it("includes every table that refers to, or mentions, the user", async () => {
+    const data: Record<string, unknown[]> = await exportAccount(db(), ana.id);
+    const referring = (await userReferences()).map(({ table }) => table);
+    const mentioning = await tablesMentioning([ana.id, ana.name, ana.email]);
+
+    for (const table of ["user", ...referring, ...mentioning]) {
+      expect(data[table]?.length, `add ${table} to exportAccount`).toBeGreaterThan(0);
+    }
+  });
+
+  it("leaves out other people's data and every sign-in key", async () => {
+    const file = JSON.stringify(await exportAccount(db(), ana.id));
+
+    expect(file).toContain(ana.email);
+    expect(file).not.toContain(ben.id);
+    expect(file).not.toContain(ben.email);
+    expect(file).not.toContain("secret-");
   });
 });

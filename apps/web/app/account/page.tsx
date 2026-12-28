@@ -38,6 +38,17 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <h1>Your account</h1>
         <p className={styles.muted}>Signed in as {user.email}.</p>
 
+        <section aria-labelledby="download-title">
+          <h2 id="download-title">Download your data</h2>
+          <p>
+            A JSON file of what the site holds about you: your details, sign-ins, follows, Sporting Idol, inbox and
+            email settings. The keys that keep you signed in are left out.
+          </p>
+          <a href="/api/account/export" download className={styles.button}>
+            Download my data
+          </a>
+        </section>
+
         <section aria-labelledby="delete-title">
           <h2 id="delete-title">Delete your account</h2>
           <p>This removes everything the site holds about you:</p>
