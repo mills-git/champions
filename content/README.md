@@ -1,6 +1,6 @@
 # What goes in Champions
 
-This folder is the source of truth for every fact on the site. These rules say who and what belongs in it. If you're still unsure, open an issue before doing the work.
+This folder is the source of truth for every fact on the site. These rules say who and what belongs in it. If you're still unsure, open an issue before doing the work. [CONTRIBUTING.md](../CONTRIBUTING.md) shows how to make a change.
 
 ## What's here
 

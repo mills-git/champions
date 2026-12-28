@@ -1,0 +1,228 @@
+# Contributing to Champions
+
+Thank you for helping. You don't need to be a programmer to add a champion or a win, or to put a mistake right.
+
+## Before you start
+
+- Check that it belongs. [content/README.md](content/README.md) says who gets a profile, which honours are recorded and how shared or vacated titles are shown.
+- Find a source. Every fact needs at least one that anyone can open and check, and a second, independent one is welcome. Cite it, but don't copy its text.
+- For a new sport, honour or trophy model, open an issue before doing the work.
+
+There are three ways in:
+
+| Way | What you need |
+|---|---|
+| [Tell us](#1-tell-us) | A GitHub account |
+| [Edit the content](#2-edit-the-content) | Git, Node and pnpm |
+| [Run the whole site](#3-run-the-whole-site) | Git, Node, pnpm and Docker |
+
+## 1. Tell us
+
+[Open an issue](../../issues/new) with:
+
+- the player or team
+- the honour and the year or season, or what is wrong
+- a link to a source
+
+Someone else can then make the change.
+
+## 2. Edit the content
+
+You need [Git](https://git-scm.com/), [Node.js](https://nodejs.org/) (the current LTS version) and [pnpm](https://pnpm.io/installation) 10. You don't need Docker or a database.
+
+Fork the repository on GitHub, clone your fork, and in its folder run:
+
+```bash
+pnpm install
+```
+
+Everything on the site comes from the YAML files in `content/`:
+
+| File | Holds |
+|---|---|
+| `sources/<sport>.yaml` | Where the facts come from |
+| `people/<sport>.yaml`, `teams/<sport>.yaml` | Players and teams |
+| `wins/<champion>.yaml` | What each champion won |
+| `editions/*.yaml` | The day each edition was decided |
+| `honours/<sport>.yaml` | Competitions and awards. The ids here are what wins refer to |
+
+After editing, run both checks:
+
+```bash
+pnpm content:check
+```
+
+```bash
+pnpm --filter @champions/content-schema test
+```
+
+The first checks that the files are complete and agree with each other. The second also checks, among other things, that every win in a champion's latest year has its date.
+
+### Worked example: add a champion
+
+Alex Example is a made-up tennis player. Follow along to see how the pieces fit, then throw the changes away: **don't commit them.** For a real champion, use their details and a real source.
+
+First, record the source. Add this to the end of `content/sources/tennis.yaml`, keeping the indentation:
+
+<!-- example: content/sources/tennis.yaml -->
+
+```yaml
+  - id: example-alex-example
+    publisher: Example Publisher
+    title: Alex Example career record
+    url: https://example.com/alex-example
+    retrievedOn: 2026-01-31
+```
+
+Next, the player. Add this to the end of `content/people/tennis.yaml`:
+
+<!-- example: content/people/tennis.yaml -->
+
+```yaml
+  - id: alex-example
+    displayName: Alex Example
+    fullName: Alexandra Example
+    sport: tennis
+    bornOn: 1995-04-02
+    nationality: New Zealander
+    represents: New Zealand
+    featured: true
+    sources:
+      - { source: example-alex-example, role: independent, locator: Biography }
+```
+
+`featured: true` gives them a profile, and `represents` chooses its flag.
+
+Last, their first title. Create the file `content/wins/alex-example.yaml`:
+
+<!-- example: content/wins/alex-example.yaml -->
+
+```yaml
+wins:
+  - honour: australian-open
+    recipient: alex-example
+    editions: ["2018"]
+    sources:
+      - { source: example-alex-example, role: independent, locator: Grand Slam titles }
+```
+
+Run `pnpm content:check`. It should finish with `0 errors` and `(0 new)`. The warnings it lists as already allowed are fine.
+
+### Worked example: add a win
+
+Alex has now won Wimbledon too. Add this to the end of `content/wins/alex-example.yaml`:
+
+<!-- example: content/wins/alex-example.yaml -->
+
+```yaml
+  - honour: wimbledon
+    recipient: alex-example
+    editions: ["2019"]
+    sources:
+      - { source: example-alex-example, role: independent, locator: Grand Slam titles }
+```
+
+Run both checks again. When you've finished with the example, this shows what it changed:
+
+```bash
+git status
+```
+
+Undo the edits to the two existing files, and delete the new one. This also discards any other uncommitted changes in `content/`:
+
+```bash
+git restore content
+```
+
+```bash
+git clean -i content
+```
+
+### What a real change may also need
+
+- **More years of the same honour:** add them to the same row, such as `editions: ["2019", "2021"]`. A season is written `2004-05`.
+- **A date:** if the win is in the champion's latest year and `content/editions/` has no date for that edition, add it under the honour there, with its source.
+- **A total:** if the champion's wins file has `totals:`, update the figure to what its source now says. `content:check` compares it with the wins.
+- **A team's win:** name the players who took part under `participants`, and give each a `memberships` entry for that team and year.
+- **A shared, disputed or vacated title:** see [content/README.md](content/README.md#shared-disputed-and-vacated-titles).
+- **A photo:** only from Wikimedia Commons under a free licence, recorded in `content/portraits.yaml`. A profile works without one.
+
+The other files in the same folders are good models to copy from.
+
+## 3. Run the whole site
+
+To see your change on the site, or to work on the code, you also need [Docker](https://www.docker.com/). Copy `apps/web/.env.example` to `apps/web/.env.local`, which tells the site where the database is. Then start the database, create its tables and load the content:
+
+```bash
+pnpm db:up
+```
+
+```bash
+pnpm db:migrate
+```
+
+```bash
+pnpm content:sync
+```
+
+```bash
+pnpm dev
+```
+
+Then open <http://localhost:3100>. After editing content, run `pnpm content:sync` again.
+
+Every pull request is checked with these five commands, so run them first. The tests need the database (`pnpm db:up`).
+
+```bash
+pnpm format:check
+```
+
+```bash
+pnpm content:check
+```
+
+```bash
+pnpm typecheck
+```
+
+```bash
+pnpm test
+```
+
+```bash
+pnpm build
+```
+
+`pnpm format` fixes what `format:check` reports. [CLAUDE.md](CLAUDE.md) describes the layout of the code and how it is written.
+
+### Testing on a real phone
+
+Check anything visible on a phone as well as a desktop, especially the 3D cabinet. The development server doesn't work fully from another device, so build the site and run that instead.
+
+The built site also needs `BETTER_AUTH_SECRET` set in `apps/web/.env.local`. The file shows a command that makes one. Then, with the database running and loaded, on macOS or Linux:
+
+```bash
+SITE_PUBLIC=true pnpm build
+SITE_PUBLIC=true pnpm --filter @champions/web start
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:SITE_PUBLIC="true"
+pnpm build
+pnpm --filter @champions/web start
+```
+
+`SITE_PUBLIC=true` turns off the password gate, so only do this on a network you trust. Put the phone on the same Wi-Fi and open `http://<your computer's IP address>:3100`. You may need to allow Node through your firewall. Signing in doesn't work from the phone.
+
+## Pull requests
+
+- Keep each one small: one champion, one correction or one feature.
+- For content, link the sources in the description so a reviewer can check them.
+- Don't include passwords, keys or personal details.
+- A maintainer reviews and merges every pull request. This is a part-time project, so a reply may take a week.
+
+## Licensing your contribution
+
+By contributing, you agree that your work is shared under the project's licences: [CC BY-SA 4.0](content/LICENSE) for content and trophy models, and [MIT](LICENSE) for code and everything else. [NOTICE.md](NOTICE.md) says which covers what. Only contribute what you have the right to share.
