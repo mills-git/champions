@@ -9,12 +9,14 @@ import { runMigrations } from "../src/migrate";
 import {
   countUnread,
   fanOutEvents,
+  getDailyDigest,
   listFollows,
   listTrophyUpdates,
   markAllRead,
   QuotaExceededError,
   sendDailyDigests,
   setDailyDigest,
+  turnOffDigest,
   setFollow,
   type DigestBatch,
 } from "../src/notifications";
@@ -221,6 +223,7 @@ describe("sendDailyDigests", () => {
     for (const id of userIds) {
       await addUser(id);
       await setFollow(db(), id, "fixture-gridiron", true);
+      await setDailyDigest(db(), id, true);
     }
     await syncContent(db(), withWins(bowlWin("2026")), { now: NOW });
     await fanOutEvents(db(), NOW);
@@ -235,6 +238,26 @@ describe("sendDailyDigests", () => {
     expect(await sendDailyDigests(db(), send, hoursLater(1))).toMatchObject({ sent: 1 });
     expect(sent.map((b) => [b.email, b.updates.length])).toEqual([["ana@example.test", 1]]);
     expect(await sendDailyDigests(db(), send, hoursLater(30))).toMatchObject({ sent: 0 });
+  });
+
+  it("emails nobody who hasn't asked", async () => {
+    await addUser("ana");
+    await setFollow(db(), "ana", "fixture-gridiron", true);
+    await syncContent(db(), withWins(bowlWin("2026")), { now: NOW });
+    await fanOutEvents(db(), NOW);
+
+    const { tried, send } = sender();
+    expect(await getDailyDigest(db(), "ana")).toBe(false);
+    expect(await sendDailyDigests(db(), send, hoursLater(1))).toEqual({ sent: 0, failed: [], deferred: 0 });
+    expect(tried).toEqual([]);
+  });
+
+  it("stops once someone unsubscribes, and ignores a user who has gone", async () => {
+    await newWinFor("ana");
+    await turnOffDigest(db(), "ana");
+    await turnOffDigest(db(), "nobody");
+    expect(await getDailyDigest(db(), "ana")).toBe(false);
+    expect(await sendDailyDigests(db(), async () => {}, hoursLater(1))).toMatchObject({ sent: 0 });
   });
 
   it("sends at most one digest a day", async () => {

@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { usesPooler } from "../src/client";
-import { emailSettingsFromEnv, sendWithResend } from "../src/digestEmail";
+import { emailSettingsFromEnv, renderDigest, sendWithResend, toEml } from "../src/digestEmail";
 import { QuotaExceededError } from "../src/notifications";
+import { unsubscribeUrl, unsubscribeUserId } from "../src/unsubscribe";
 
 describe("usesPooler", () => {
   it("spots a pooled hosted address and leaves local ones alone", () => {
@@ -15,20 +16,57 @@ describe("usesPooler", () => {
 });
 
 describe("email settings", () => {
-  it("needs both the Resend key and a sender", () => {
+  it("needs the Resend key, a sender and a secret for unsubscribe links", () => {
     expect(emailSettingsFromEnv({})).toBeNull();
     expect(emailSettingsFromEnv({ RESEND_API_KEY: "re_test" })).toBeNull();
-    expect(emailSettingsFromEnv({ RESEND_API_KEY: "re_test", DIGEST_FROM: "Champions <a@b.test>" })).toEqual({
+    const env = { RESEND_API_KEY: "re_test", DIGEST_FROM: "Champions <a@b.test>" };
+    expect(emailSettingsFromEnv(env)).toBeNull();
+    expect(emailSettingsFromEnv({ ...env, BETTER_AUTH_SECRET: "s3cret" })).toEqual({
       resendApiKey: "re_test",
       from: "Champions <a@b.test>",
+      unsubscribeSecret: "s3cret",
     });
+  });
+});
+
+describe("unsubscribe links", () => {
+  const url = unsubscribeUrl("https://champions.test", "user 1", "s3cret");
+  const params = new URL(url).searchParams;
+
+  it("names the user it was signed for, and no address", () => {
+    expect(unsubscribeUserId(params, "s3cret")).toBe("user 1");
+    expect(url).not.toContain("@");
+  });
+
+  it("rejects a changed user, a missing signature and another secret", () => {
+    expect(unsubscribeUserId(new URLSearchParams({ u: "user 2", t: params.get("t")! }), "s3cret")).toBeNull();
+    expect(unsubscribeUserId(new URLSearchParams({ u: "user 1" }), "s3cret")).toBeNull();
+    expect(unsubscribeUserId(params, "other")).toBeNull();
+  });
+
+  it("goes in the email's body and headers", () => {
+    const batch = { userId: "user 1", name: "Ana Fan", email: "ana@example.test", updates: [] };
+    const email = renderDigest(batch, "https://champions.test", url);
+    expect(email.text).toContain(url);
+    expect(email.html).toContain(`href="${url.replace("&", "&amp;")}"`);
+    expect(email.headers).toEqual({
+      "List-Unsubscribe": `<${url}>`,
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    });
+    expect(toEml(email, "a@b.test", new Date(0))).toContain(`\r\nList-Unsubscribe: <${url}>\r\n`);
   });
 });
 
 describe("sendWithResend", () => {
   afterEach(() => vi.unstubAllGlobals());
-  const email = { to: "fan@example.test", subject: "1 trophy update", text: "Hi", html: "<p>Hi</p>" };
-  const settings = { resendApiKey: "re_test", from: "Champions <a@b.test>" };
+  const email = {
+    to: "fan@example.test",
+    subject: "1 trophy update",
+    text: "Hi",
+    html: "<p>Hi</p>",
+    headers: { "List-Unsubscribe": "<https://champions.test/stop>" },
+  };
+  const settings = { resendApiKey: "re_test", from: "Champions <a@b.test>", unsubscribeSecret: "s3cret" };
 
   it("posts the email to Resend", async () => {
     const fetchMock = vi.fn(async () => new Response("{}", { status: 200 }));
@@ -41,6 +79,7 @@ describe("sendWithResend", () => {
       to: ["fan@example.test"],
       from: settings.from,
       subject: email.subject,
+      headers: email.headers,
     });
   });
 

@@ -1,4 +1,11 @@
-import { emailSettingsFromEnv, fanOutEvents, renderDigest, sendDailyDigests, sendWithResend } from "@champions/db";
+import {
+  emailSettingsFromEnv,
+  fanOutEvents,
+  renderDigest,
+  sendDailyDigests,
+  sendWithResend,
+  unsubscribeUrl,
+} from "@champions/db";
 import { safeEqual } from "@/lib/access";
 import { getDb } from "@/lib/db";
 
@@ -35,7 +42,14 @@ export async function GET(request: Request) {
       "",
     );
     const digests = settings
-      ? await sendDailyDigests(db, (batch) => sendWithResend(renderDigest(batch, siteUrl), settings), now)
+      ? await sendDailyDigests(
+          db,
+          (batch) => {
+            const unsubscribe = unsubscribeUrl(siteUrl, batch.userId, settings.unsubscribeSecret);
+            return sendWithResend(renderDigest(batch, siteUrl, unsubscribe), settings);
+          },
+          now,
+        )
       : null;
     for (const { userId, reason } of digests?.failed ?? []) {
       console.error(`[notifications] digest for user ${userId} failed: ${reason}`);

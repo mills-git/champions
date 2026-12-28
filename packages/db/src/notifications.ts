@@ -214,8 +214,8 @@ export async function getDailyDigest(db: Db, userId: string): Promise<boolean> {
     .select({ dailyDigest: t.notificationPref.dailyDigest })
     .from(t.notificationPref)
     .where(eq(t.notificationPref.userId, userId));
-  // On unless turned off.
-  return row?.dailyDigest ?? true;
+  // Off until asked for.
+  return row?.dailyDigest ?? false;
 }
 
 export async function setDailyDigest(db: Db, userId: string, dailyDigest: boolean, now = new Date()) {
@@ -223,6 +223,14 @@ export async function setDailyDigest(db: Db, userId: string, dailyDigest: boolea
     .insert(t.notificationPref)
     .values({ userId, dailyDigest, updatedAt: now })
     .onConflictDoUpdate({ target: t.notificationPref.userId, set: { dailyDigest, updatedAt: now } });
+}
+
+/** For the unsubscribe link. An update, so a link that outlives its account does nothing. */
+export async function turnOffDigest(db: Db, userId: string, now = new Date()) {
+  await db
+    .update(t.notificationPref)
+    .set({ dailyDigest: false, updatedAt: now })
+    .where(eq(t.notificationPref.userId, userId));
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -270,11 +278,11 @@ export async function sendDailyDigests(
   const pending = await db
     .select({ userId: t.notification.userId })
     .from(t.notification)
-    .leftJoin(t.notificationPref, eq(t.notificationPref.userId, t.notification.userId))
+    .innerJoin(t.notificationPref, eq(t.notificationPref.userId, t.notification.userId))
     .where(
       and(
         unsent,
-        or(isNull(t.notificationPref.userId), eq(t.notificationPref.dailyDigest, true)),
+        eq(t.notificationPref.dailyDigest, true),
         or(
           isNull(t.notificationPref.lastDigestAt),
           lte(t.notificationPref.lastDigestAt, new Date(now.getTime() - DIGEST_GAP_HOURS * HOUR)),
@@ -322,7 +330,6 @@ async function sendDigest(
 ): Promise<boolean> {
   return db.transaction(async (tx) => {
     // Locks the user's preference row, so two runs can't both send.
-    await tx.insert(t.notificationPref).values({ userId, updatedAt: now }).onConflictDoNothing();
     const [pref] = await tx
       .select()
       .from(t.notificationPref)

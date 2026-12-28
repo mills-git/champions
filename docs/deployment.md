@@ -78,7 +78,9 @@ Save. Your test-user list is still the guest list.
 
 ## 6. Optional: email the daily digest
 
-Without this, the daily job still fills everyone's inbox on the site. Digests just wait, unsent and unmarked, until email is set up.
+The digest is off until someone turns it on in their inbox. Without this step, the daily job still fills everyone's inbox on the site, and digests just wait, unsent and unmarked, until email is set up.
+
+Every digest has an unsubscribe link that works without signing in or the site password. Links are signed with `BETTER_AUTH_SECRET`, so changing it breaks the ones in emails already sent.
 
 The job sends at most 100 digests a day, the free plan's limit. Anyone left over, or whose email fails, is tried again on the next run; updates more than three days old stay in the inbox only.
 

@@ -153,7 +153,7 @@ Glossy gold exposes lumpy AI meshes, and most trophies are lathe shapes, so AI g
 
 ### Notifications
 
-Publishing a win writes a `domain_event` in the same transaction. A cron job fans it out idempotently to followers, who get an in-app inbox and a daily digest. Historical imports set `suppress_notifications`. Updates depend on curation and may lag by days, so the product calls them "trophy updates".
+Publishing a win writes a `domain_event` in the same transaction. A cron job fans it out idempotently to followers, who get an in-app inbox and, if they ask for it, a daily digest with a one-click unsubscribe. Historical imports set `suppress_notifications`. Updates depend on curation and may lag by days, so the product calls them "trophy updates".
 
 ## Roadmap
 

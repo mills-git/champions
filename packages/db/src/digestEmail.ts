@@ -19,9 +19,15 @@ export function describeUpdate(update: Pick<TrophyUpdate, "honourName" | "label"
     : { who: update.winner, text: `${placing} the ${honour}` };
 }
 
-export type DigestEmail = { to: string; subject: string; text: string; html: string };
+export type DigestEmail = {
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  headers: Record<string, string>;
+};
 
-export function renderDigest(batch: DigestBatch, siteUrl: string): DigestEmail {
+export function renderDigest(batch: DigestBatch, siteUrl: string, unsubscribe: string): DigestEmail {
   const count = batch.updates.length;
   const subject = count === 1 ? "1 trophy update from Champions" : `${count} trophy updates from Champions`;
   const lines = batch.updates.map(describeUpdate);
@@ -35,7 +41,7 @@ export function renderDigest(batch: DigestBatch, siteUrl: string): DigestEmail {
     ...lines.map(({ who, text }) => `- ${who.displayName} ${text}`),
     "",
     `See them all: ${siteUrl}/inbox`,
-    `To stop these emails, turn off the daily digest at ${siteUrl}/inbox`,
+    `To stop these emails, unsubscribe: ${unsubscribe}`,
   ].join("\n");
 
   const items = lines
@@ -56,12 +62,15 @@ export function renderDigest(batch: DigestBatch, siteUrl: string): DigestEmail {
 ${items}
 </ul>
 <p><a href="${siteUrl}/inbox" style="color:#e8b84a">See them all in your inbox</a></p>
-<p style="color:#b4b9c9;font-size:13px">To stop these emails, turn off the daily digest in your <a href="${siteUrl}/inbox" style="color:#b4b9c9">inbox</a>.</p>
+<p style="color:#b4b9c9;font-size:13px"><a href="${escape(unsubscribe)}" style="color:#b4b9c9">Unsubscribe</a> from these emails.</p>
 </div>
 </body>
 </html>`;
 
-  return { to: batch.email, subject, text, html };
+  // Together these give mail apps their own one-click unsubscribe button (RFC 8058).
+  const headers = { "List-Unsubscribe": `<${unsubscribe}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
+
+  return { to: batch.email, subject, text, html, headers };
 }
 
 /** A complete .eml file, which Outlook, Apple Mail and Thunderbird open directly. */
@@ -73,6 +82,7 @@ export function toEml(email: DigestEmail, from: string, date: Date): string {
     `Subject: ${email.subject}`,
     `Date: ${date.toUTCString()}`,
     "MIME-Version: 1.0",
+    ...Object.entries(email.headers).map(([name, value]) => `${name}: ${value}`),
     `Content-Type: multipart/alternative; boundary="${boundary}"`,
     "",
     `--${boundary}`,
@@ -90,13 +100,14 @@ export function toEml(email: DigestEmail, from: string, date: Date): string {
   ].join("\r\n");
 }
 
-export type EmailSettings = { resendApiKey: string; from: string };
+export type EmailSettings = { resendApiKey: string; from: string; unsubscribeSecret: string };
 
-/** Email settings from the environment, or null when sending isn't set up. */
+/** Email settings from the environment, or null when sending, or signing unsubscribe links, isn't set up. */
 export function emailSettingsFromEnv(env: Record<string, string | undefined> = process.env): EmailSettings | null {
   const resendApiKey = env.RESEND_API_KEY;
   const from = env.DIGEST_FROM;
-  return resendApiKey && from ? { resendApiKey, from } : null;
+  const unsubscribeSecret = env.BETTER_AUTH_SECRET;
+  return resendApiKey && from && unsubscribeSecret ? { resendApiKey, from, unsubscribeSecret } : null;
 }
 
 /**
@@ -113,6 +124,7 @@ export async function sendWithResend(email: DigestEmail, settings: EmailSettings
       subject: email.subject,
       html: email.html,
       text: email.text,
+      headers: email.headers,
     }),
   });
   if (!response.ok) {

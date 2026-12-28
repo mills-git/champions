@@ -60,6 +60,7 @@ describe("the paths the password covers", () => {
   const covered = (path: string) => new RegExp(`^${config.matcher[0]}$`).test(path);
 
   it("leaves out the routes that check their own secret", () => {
+    expect(covered("/api/unsubscribe")).toBe(false);
     expect(covered("/api/cron/notifications")).toBe(false);
     expect(covered("/api/revalidate")).toBe(false);
   });

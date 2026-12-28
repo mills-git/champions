@@ -4,7 +4,7 @@
  *
  *   pnpm notifications:run
  *
- * With RESEND_API_KEY and DIGEST_FROM set, digests are emailed. Without them they go to outbox/
+ * With RESEND_API_KEY, DIGEST_FROM and BETTER_AUTH_SECRET set, digests are emailed. Without them they go to outbox/
  * at the repository root as .eml files, which open in any mail app.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -13,12 +13,15 @@ import { fileURLToPath } from "node:url";
 import { createDb } from "./client";
 import { emailSettingsFromEnv, renderDigest, sendWithResend, toEml } from "./digestEmail";
 import { fanOutEvents, sendDailyDigests } from "./notifications";
+import { unsubscribeUrl } from "./unsubscribe";
 
 const outbox = resolve(dirname(fileURLToPath(import.meta.url)), "../../../outbox");
 const siteUrl = (process.env.SITE_URL ?? process.env.BETTER_AUTH_URL ?? "http://localhost:3100").replace(/\/$/, "");
 const now = new Date();
 const day = now.toISOString().slice(0, 10);
 const settings = emailSettingsFromEnv();
+// Links in the outbox only need to work against a local site, which has the same secret if one is set.
+const secret = settings?.unsubscribeSecret ?? process.env.BETTER_AUTH_SECRET ?? "local-outbox-only";
 
 const { db, sql } = createDb();
 try {
@@ -26,7 +29,7 @@ try {
   const { sent, failed, deferred } = await sendDailyDigests(
     db,
     async (batch) => {
-      const email = renderDigest(batch, siteUrl);
+      const email = renderDigest(batch, siteUrl, unsubscribeUrl(siteUrl, batch.userId, secret));
       if (settings) return sendWithResend(email, settings);
       mkdirSync(join(outbox, day), { recursive: true });
       writeFileSync(join(outbox, day, `${batch.userId}.eml`), toEml(email, "Champions <digest@champions.test>", now));

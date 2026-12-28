@@ -8,4 +8,5 @@ export * from "./notifications";
 export * from "./onThisDay";
 export * from "./queries";
 export * from "./sitemap";
+export * from "./unsubscribe";
 export * as tables from "./schema";

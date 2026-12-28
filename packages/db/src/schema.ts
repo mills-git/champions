@@ -507,7 +507,8 @@ export const notificationPref = pgTable("notification_pref", {
   userId: text()
     .primaryKey()
     .references(() => user.id, { onDelete: "cascade" }),
-  dailyDigest: boolean().notNull().default(true),
+  /** Opt-in: nobody is emailed until they ask. */
+  dailyDigest: boolean().notNull().default(false),
   lastDigestAt: timestamp({ withTimezone: true }),
   updatedAt: updatedAt(),
 });
