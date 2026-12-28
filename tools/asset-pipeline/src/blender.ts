@@ -12,16 +12,29 @@ const scripts = resolve(here, "../blender");
 
 const DEFAULT_BLENDER = "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe";
 
-function blenderPath(): string {
-  const path = process.env.BLENDER_PATH ?? DEFAULT_BLENDER;
-  if (!existsSync(path)) throw new Error(`Blender not found at ${path}. Set BLENDER_PATH.`);
-  return path;
+/** Exported so the CLI can stop before doing any work when Blender is missing. */
+export function findBlender(env: NodeJS.ProcessEnv = process.env, exists = existsSync): string {
+  const path = env.BLENDER_PATH || DEFAULT_BLENDER;
+  if (exists(path)) return path;
+  const tried = env.BLENDER_PATH ? "the path in BLENDER_PATH" : "the default Windows path";
+  throw new Error(
+    [
+      `Blender not found at ${path} (${tried}).`,
+      "Install Blender 5.2, then set BLENDER_PATH to the full path of the program. It's usually:",
+      "  macOS:   /Applications/Blender.app/Contents/MacOS/Blender",
+      "  Linux:   /usr/bin/blender (run `which blender` to check)",
+      `  Windows: ${DEFAULT_BLENDER}`,
+      "See tools/asset-pipeline/README.md.",
+    ].join("\n"),
+  );
 }
 
 async function runScript(script: string, args: string[]) {
+  // Outside the try, or the "not found" message would be replaced with an empty Blender failure.
+  const blender = findBlender();
   try {
     await run(
-      blenderPath(),
+      blender,
       [
         "--background",
         "--factory-startup",

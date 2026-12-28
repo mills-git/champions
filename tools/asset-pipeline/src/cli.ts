@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parse, stringify } from "yaml";
 import { loadContent, type TrophyAsset } from "@champions/content-schema";
 import { HERO_LINEUP, HERO_POSTER_PATH, trophyStillKey } from "@champions/cabinet-layout";
-import { buildLathe, renderContactSheet, renderHeroPoster, renderTrophyStills } from "./blender";
+import { buildLathe, findBlender, renderContactSheet, renderHeroPoster, renderTrophyStills } from "./blender";
 import { loadDesigns, type TrophyDesign } from "./designs";
 import { checkDocument, countTriangles, validateGlb, type Lod } from "./gates";
 import { createIo, optimise } from "./optimise";
@@ -112,6 +112,12 @@ async function main() {
   const target = process.argv[2];
   if (!target) {
     console.error("Usage: pnpm asset <design-id> | pnpm asset --all | pnpm asset --stills");
+    process.exit(1);
+  }
+  try {
+    findBlender();
+  } catch (error) {
+    console.error((error as Error).message);
     process.exit(1);
   }
   if (target === "--stills") return renderStills(readManifest(), true);

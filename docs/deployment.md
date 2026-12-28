@@ -153,5 +153,5 @@ Before merging one of these pull requests:
 
 - **Code:** pushing to `main` deploys automatically, after the "Yes, update main" step you already use.
 - **Content:** merging a content change to `main` syncs it automatically and notifies followers. To load wins as history instead, run **Actions → Content sync → Run workflow** with **quiet** ticked. Syncing from your PC as in step 2 still works.
-- **Trophy models:** run `pnpm asset --all` as usual and commit the files it changes in `apps/web/public`. They're committed because the hosted site can't run Blender.
+- **Trophy models:** run `pnpm asset --all` as usual and commit the files it changes in `apps/web/public`. They're committed because the hosted site can't run Blender. [The asset pipeline README](../tools/asset-pipeline/README.md) says how to set it up.
 - **Preview deployments** of other branches get their own addresses. Google sign-in only works at the main address you registered.
