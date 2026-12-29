@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { listFollows, profilePath } from "@champions/db";
 import { CountryFlag } from "@/components/CountryFlag";
+import { AgeNote } from "@/components/AgeNote";
 import { SignInButton } from "@/components/SignInButton";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
@@ -29,6 +30,7 @@ export default async function FollowingPage() {
           <h1>Following</h1>
           <p>Sign in to follow champions and hear about their new trophies.</p>
           <SignInButton googleConfigured={googleConfigured} className={styles.signIn} />
+          <AgeNote />
         </main>
       </>
     );

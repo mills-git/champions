@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getFeaturedEntities, getIdol, getIdolRankings } from "@champions/db";
+import { AgeNote } from "@/components/AgeNote";
 import { SignInButton } from "@/components/SignInButton";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
@@ -49,6 +50,7 @@ export default async function IdolsPage({ searchParams }: { searchParams: Promis
             <>
               <p>Sign in, then choose your idol from any player&apos;s page.</p>
               <SignInButton googleConfigured={googleConfigured} className={styles.signIn} />
+              <AgeNote />
             </>
           ) : myIdol ? (
             <p>

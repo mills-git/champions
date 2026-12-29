@@ -1,0 +1,7 @@
+.note {
+  /* Takes its own row when the button sits in a wrapping flex container. */
+  flex-basis: 100%;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}

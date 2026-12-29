@@ -178,10 +178,10 @@ This file holds the decisions and the brief for each session. It doesn't record 
 - **Done when:** a test fails if a new user table is left out.
 - **Needs:** C8.
 
-### C10: Confirm age at first sign-in
+### C10: State the minimum age
 
-- **Do:** ask new and existing users to confirm they are 13 or over before their account can be used.
-- **Done when:** an unconfirmed account can't follow anyone or choose an idol.
+- **Do:** say at sign-in that users must be 13 or over, storing nothing.
+- **Done when:** the sign-in page and signed-out prompts say so.
 - **Needs:** nothing.
 
 ### C11: Keep less data
@@ -211,7 +211,7 @@ This file holds the decisions and the brief for each session. It doesn't record 
 
 ### C15: Write the privacy notice
 
-- **Do:** say what is stored, why, for how long, who else handles it, and how to download or delete it.
+- **Do:** say what is stored, why, for how long, who else handles it, how to download or delete it, and that users must be 13 or over.
 - **Done when:** it matches what the site really stores and sends.
 - **Needs:** C7 to C12, C14.
 

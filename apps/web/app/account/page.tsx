@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AgeNote } from "@/components/AgeNote";
 import { SignInButton } from "@/components/SignInButton";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
@@ -22,6 +23,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             <>
               <p>Sign in to manage your account.</p>
               <SignInButton googleConfigured={googleConfigured} className={styles.signIn} />
+              <AgeNote />
             </>
           ) : (
             <p role="status">Your account has been deleted.</p>

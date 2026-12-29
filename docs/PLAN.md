@@ -195,7 +195,7 @@ Going public has its own plan, in [launch-plan.md](launch-plan.md).
 - **Legal review:** evoking a distinctive sculptural trophy can still count as copying, and the World Cup and Ballon d'Or are the most exposed. Get a solicitor's review. Generic archetypes are the fallback.
 - **Name:** "Champions" is descriptive and sits close to UEFA's marks. No on-point dispute was found. Search UKIPO, EUIPO and USPTO, then check domains.
 - **Privacy (assumes a UK operator):** minimal data, EU hosting, DPIA, privacy notice, ICO fee, self-serve export and delete, PECR-compliant cookies and email. Consider a limited company.
-- **Children:** require 13+ at signup, keep private defaults and run no behavioural ads. Check the Children's Code at the time.
+- **Children:** state 13+ at sign-in, keep private defaults and run no behavioural ads. Check the Children's Code at the time.
 - **Online Safety Act:** stay read-only with no public usernames. Adding comments likely brings the site into scope.
 - **Corrections:** add an error-report link and a correction log.
 - **Idol manipulation:** count verified accounts older than 24 hours, allow one change every 3 days, update tallies hourly and rank by sport. Rankings show from the first counted vote.

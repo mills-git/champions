@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { describeUpdate, getDailyDigest, listTrophyUpdates, profilePath } from "@champions/db";
+import { AgeNote } from "@/components/AgeNote";
 import { SignInButton } from "@/components/SignInButton";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
@@ -29,6 +30,7 @@ export default async function InboxPage() {
           <h1>Inbox</h1>
           <p>Sign in to follow champions and hear about their new trophies.</p>
           <SignInButton googleConfigured={googleConfigured} className={styles.signIn} />
+          <AgeNote />
         </main>
       </>
     );

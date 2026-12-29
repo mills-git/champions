@@ -5,6 +5,7 @@ import { getProfileState, setFollowing, setMyIdol, type ProfileState, type SetId
 import { authClient } from "@/lib/auth-client";
 import { changeLimitNote, tooSoonMessage } from "@/lib/idol-messages";
 import { markFollowToggled } from "@/lib/use-follow";
+import { AgeNote } from "./AgeNote";
 import { SignInButton } from "./SignInButton";
 import styles from "./ProfileActions.module.css";
 
@@ -98,11 +99,14 @@ export function ProfileActions({
     body = <span className={styles.placeholder} aria-hidden />;
   } else if (!state.signedIn) {
     body = (
-      <SignInButton
-        googleConfigured={googleConfigured}
-        className={styles.action}
-        label={canBeIdol ? "Sign in to follow or choose your Sporting Idol" : "Sign in to follow"}
-      />
+      <>
+        <SignInButton
+          googleConfigured={googleConfigured}
+          className={styles.action}
+          label={canBeIdol ? "Sign in to follow or choose your Sporting Idol" : "Sign in to follow"}
+        />
+        <AgeNote />
+      </>
     );
   } else {
     const isIdol = state.idol?.entityId === entityId;

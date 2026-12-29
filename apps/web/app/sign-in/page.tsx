@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AgeNote } from "@/components/AgeNote";
 import { SignInButton } from "@/components/SignInButton";
 import { googleConfigured } from "@/lib/auth";
 import { SITE_NAME } from "@/lib/site";
@@ -23,7 +24,10 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
       <p>Sign in to choose your Sporting Idol.</p>
       {message && <p role="alert">{message}</p>}
       {googleConfigured ? (
-        <SignInButton googleConfigured className={styles.button} />
+        <>
+          <SignInButton googleConfigured className={styles.button} />
+          <AgeNote />
+        </>
       ) : (
         <p role="status">Google sign-in isn't set up yet. The steps are in docs/google-sign-in.md.</p>
       )}
