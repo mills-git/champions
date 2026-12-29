@@ -36,7 +36,9 @@ export function SignInButton({ googleConfigured, className, label = "Sign in wit
           errorCallbackURL: "/sign-in",
         });
         // On success the browser is already on its way to Google.
-        if (error) location.assign(`/sign-in?error=${encodeURIComponent(error.code ?? "unknown")}`);
+        if (!error) return;
+        const reason = error.status === 429 ? "too_many_requests" : (error.code ?? "unknown");
+        location.assign(`/sign-in?error=${encodeURIComponent(reason)}`);
       }}
     >
       {busy ? "Opening Google…" : label}

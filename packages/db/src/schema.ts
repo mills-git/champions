@@ -513,3 +513,10 @@ export const notificationPref = pgTable("notification_pref", {
   lastDigestAt: timestamp({ withTimezone: true }),
   updatedAt: updatedAt(),
 });
+
+/** Tries counted by the rate limiter. Keys are hashes, so no address or user is named here. */
+export const rateLimit = pgTable("rate_limit", {
+  key: text().primaryKey(),
+  count: integer().notNull(),
+  expiresAt: timestamp({ withTimezone: true }).notNull(),
+});

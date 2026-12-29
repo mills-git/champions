@@ -48,7 +48,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             A JSON file of what the site holds about you: your details, sign-ins, follows, Sporting Idol, inbox and
             email settings. The keys that keep you signed in are left out.
           </p>
-          <a href="/api/account/export" download className={styles.button}>
+          <a href="/api/account/export" className={styles.button}>
             Download my data
           </a>
         </section>

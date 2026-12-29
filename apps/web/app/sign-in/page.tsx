@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AgeNote } from "@/components/AgeNote";
 import { SignInButton } from "@/components/SignInButton";
 import { googleConfigured } from "@/lib/auth";
+import { TOO_MANY_TRIES } from "@/lib/rate-limit-message";
 import { SITE_NAME } from "@/lib/site";
 import { SiteFooter } from "@/components/SiteFooter";
 import styles from "./sign-in.module.css";
@@ -11,6 +12,7 @@ export const metadata: Metadata = { title: `Sign in | ${SITE_NAME}`, robots: { i
 
 const MESSAGES: Record<string, string> = {
   access_denied: "Sign-in was cancelled.",
+  too_many_requests: TOO_MANY_TRIES,
   state_mismatch: "Sign-in took too long or was opened in another tab. Please try again.",
   please_restart_the_process: "Sign-in took too long or was opened in another tab. Please try again.",
 };

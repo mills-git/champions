@@ -5,6 +5,7 @@ import { chooseIdol, getIdol, isFollowing, listFollows, setFollow, type ChooseId
 import { currentUser } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { IDOL_RULES } from "@/lib/idols";
+import { withinLimit } from "@/lib/rate-limit";
 
 export type ProfileState =
   | { signedIn: false }
@@ -36,23 +37,25 @@ export async function getFollowedIds(): Promise<string[] | null> {
   return (await listFollows(getDb(), user.id)).map((follow) => follow.entityId);
 }
 
-export type SetIdolResult = ChooseIdolResult | { ok: false; reason: "signed-out" };
+export type SetIdolResult = ChooseIdolResult | { ok: false; reason: "signed-out" | "too-many" };
 
 /** Makes a champion the signed-in user's idol, or clears it with null. */
 export async function setMyIdol(entityId: string | null): Promise<SetIdolResult> {
   if (entityId !== null && typeof entityId !== "string") return { ok: false, reason: "unknown-champion" };
   const user = await currentUser();
   if (!user) return { ok: false, reason: "signed-out" };
+  if (!(await withinLimit("follow", user.id))) return { ok: false, reason: "too-many" };
   const result = await chooseIdol(getDb(), user.id, entityId, { rules: IDOL_RULES });
   if (result.ok && result.changed) revalidatePath("/idols");
   return result;
 }
 
-export type SetFollowResult = { ok: true } | { ok: false; reason: "signed-out" | "unknown-champion" };
+export type SetFollowResult = { ok: true } | { ok: false; reason: "signed-out" | "unknown-champion" | "too-many" };
 
 export async function setFollowing(entityId: string, following: boolean): Promise<SetFollowResult> {
   if (typeof entityId !== "string") return { ok: false, reason: "unknown-champion" };
   const user = await currentUser();
   if (!user) return { ok: false, reason: "signed-out" };
+  if (!(await withinLimit("follow", user.id))) return { ok: false, reason: "too-many" };
   return setFollow(getDb(), user.id, entityId, following === true);
 }

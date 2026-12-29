@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { deleteMyAccount } from "@/app/actions/account";
 import { authClient } from "@/lib/auth-client";
+import { TOO_MANY_TRIES } from "@/lib/rate-limit-message";
 import styles from "./account.module.css";
 
 export function DeleteAccount() {
@@ -31,9 +32,11 @@ export function DeleteAccount() {
       const result = await deleteMyAccount().catch(() => null);
       if (!result?.ok) {
         setMessage(
-          result
-            ? "Your session has ended. Please sign in again."
-            : "Something went wrong, and your account has not been deleted. Please try again.",
+          !result
+            ? "Something went wrong, and your account has not been deleted. Please try again."
+            : result.reason === "too-many"
+              ? TOO_MANY_TRIES
+              : "Your session has ended. Please sign in again.",
         );
         return;
       }

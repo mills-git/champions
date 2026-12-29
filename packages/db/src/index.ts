@@ -8,6 +8,7 @@ export * from "./digestEmail";
 export * from "./notifications";
 export * from "./onThisDay";
 export * from "./queries";
+export * from "./rateLimit";
 export * from "./sessions";
 export * from "./sitemap";
 export * from "./unsubscribe";

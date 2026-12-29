@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import { getProfileState, setFollowing, setMyIdol, type ProfileState, type SetIdolResult } from "@/app/actions/profile";
 import { authClient } from "@/lib/auth-client";
 import { changeLimitNote, tooSoonMessage } from "@/lib/idol-messages";
+import { TOO_MANY_TRIES } from "@/lib/rate-limit-message";
 import { markFollowToggled } from "@/lib/use-follow";
 import { AgeNote } from "./AgeNote";
 import { SignInButton } from "./SignInButton";
@@ -16,6 +17,8 @@ function idolFailure(result: SetIdolResult): string | null {
   switch (result.reason) {
     case "signed-out":
       return SIGNED_OUT;
+    case "too-many":
+      return TOO_MANY_TRIES;
     case "unknown-champion":
       return "This champion can't be chosen right now.";
     case "too-soon":
@@ -89,6 +92,7 @@ export function ProfileActions({
           markFollowToggled(entityId);
           return null;
         }
+        if (result.reason === "too-many") return TOO_MANY_TRIES;
         return result.reason === "signed-out" ? SIGNED_OUT : "This champion can't be followed right now.";
       },
       follow ? `Following ${name}. New trophies will appear in your inbox.` : `You've stopped following ${name}.`,

@@ -9,6 +9,7 @@ vi.mock("@champions/db", async (importOriginal) => ({
 }));
 vi.mock("../lib/auth", () => ({ currentUser: vi.fn() }));
 vi.mock("../lib/db", () => ({ getDb: () => "db" }));
+vi.mock("../lib/rate-limit", () => ({ LIMITS: {}, withinLimit: async () => true }));
 
 beforeEach(() => vi.clearAllMocks());
 

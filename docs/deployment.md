@@ -67,7 +67,7 @@ One is the hosted site's `BETTER_AUTH_SECRET`; use a new one rather than your lo
 6. Choose **Deploy**.
 7. Optional but worth it: in **Settings → Functions**, set the region to London if it's offered, or to whichever is nearest your Neon region. Then redeploy, so pages and the database talk over a short distance.
 
-The daily job is set up automatically from `apps/web/vercel.json`. It sends notifications and deletes expired sign-in sessions. It runs once a day between 07:00 and 07:59 UTC, and you'll see it under **Settings → Cron Jobs**.
+The daily job is set up automatically from `apps/web/vercel.json`. It sends notifications, and deletes expired sign-in sessions and rate limit counts. It runs once a day between 07:00 and 07:59 UTC, and you'll see it under **Settings → Cron Jobs**.
 
 ## 5. Let Google sign people in there
 
@@ -103,7 +103,7 @@ The job sends at most 100 digests a day, the free plan's limit. Anyone left over
    Invoke-RestMethod https://<your address>.vercel.app/api/cron/notifications -Headers @{ Authorization = "Bearer <CRON_SECRET>" }
    ```
 
-   It should answer with the events, notifications and digests it handled, and the number of expired sessions it deleted. "Unauthorised" means the secret doesn't match the one in Vercel. A change to `CRON_SECRET` there only takes effect after a redeploy.
+   It should answer with the events, notifications and digests it handled, and the number of expired sessions and rate limit counts it deleted. "Unauthorised" means the secret doesn't match the one in Vercel. A change to `CRON_SECRET` there only takes effect after a redeploy.
 
 Vercel lists the job under **Observability → Schedules → Cron Jobs**, the new home of what used to be **Settings → Cron Jobs**. Its **View Logs** button opens the runtime logs filtered to the job's path. Every run writes one line starting `[notifications]`: who called, and either the result or why it was refused. Vercel only runs the job on the production deployment.
 

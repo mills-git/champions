@@ -4,6 +4,7 @@ import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
 import { tables } from "@champions/db";
 import { getDb } from "./db";
+import { consume, LIMITS } from "./rate-limit";
 import { storedDataHooks } from "./stored-data";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
@@ -35,6 +36,13 @@ export const auth = betterAuth({
     : {},
   emailAndPassword: { enabled: false },
   databaseHooks: storedDataHooks,
+  // Better Auth's own stores would keep counts in memory, or visitors' addresses in the database.
+  rateLimit: {
+    enabled: true,
+    customStorage: { consume },
+    // The session check runs on every page view, so counting it would write to the database each time.
+    customRules: { "/sign-in/*": LIMITS.signIn, "/get-session": false },
+  },
   // Sign-in failures land on our own page rather than Better Auth's default one.
   onAPIError: { errorURL: "/sign-in" },
   telemetry: { enabled: false },

@@ -1,5 +1,6 @@
 import { useEffect, useState, useTransition } from "react";
 import { getProfileState, setFollowing } from "@/app/actions/profile";
+import { TOO_MANY_TRIES } from "./rate-limit-message";
 
 /** Champions toggled since the page loaded, whose server-rendered state may be out of date after Back. */
 const toggled = new Set<string>();
@@ -34,11 +35,12 @@ export function useFollow(entityId: string, initiallyFollowing: boolean) {
       try {
         const result = await setFollowing(entityId, next);
         if (!result.ok) {
-          setProblem(
-            result.reason === "signed-out"
-              ? "Your session has ended. Please sign in again."
-              : "This champion can't be followed right now.",
-          );
+          const messages = {
+            "signed-out": "Your session has ended. Please sign in again.",
+            "too-many": TOO_MANY_TRIES,
+            "unknown-champion": "This champion can't be followed right now.",
+          };
+          setProblem(messages[result.reason]);
           return;
         }
         markFollowToggled(entityId);

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { markInboxRead, setDigest } from "@/app/actions/inbox";
 import { authClient } from "@/lib/auth-client";
+import { TOO_MANY_TRIES } from "@/lib/rate-limit-message";
 import styles from "./inbox.module.css";
 
 /** Tells the header's unread count to refresh. */
@@ -34,10 +35,12 @@ export function DigestToggle({ initial }: { initial: boolean }) {
             setOn(next);
             setMessage(null);
             startTransition(async () => {
-              const { ok } = await setDigest(next);
-              if (!ok) {
+              const result = await setDigest(next);
+              if (!result.ok) {
                 setOn(!next);
-                setMessage("Your session has ended. Please sign in again.");
+                setMessage(
+                  result.reason === "too-many" ? TOO_MANY_TRIES : "Your session has ended. Please sign in again.",
+                );
                 return;
               }
               setMessage(next ? "Daily digest on." : "Daily digest off.");
