@@ -94,7 +94,7 @@ To stop, press Ctrl+C, then run `docker compose stop` to stop the database. Next
 |---|---|
 | `pnpm db:up` says it can't connect to Docker | Start Docker Desktop, or on Linux the Docker service, and try again |
 | On Linux, Docker says permission denied | Follow Docker's [steps after installing](https://docs.docker.com/engine/install/linux-postinstall/) |
-| Port 5433 is already in use | Stop whatever is using it. `docker ps` lists running containers |
+| Port 5433 is already in use, or `pnpm db:up` says the database is not on it | Stop whatever is using it. `docker ps` lists running containers |
 | Port 3100 is already in use | Stop the other program, which may be another copy of the site |
 
 ## Contributing

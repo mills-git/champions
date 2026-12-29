@@ -1,3 +1,6 @@
+# One fixed name, so every checkout and git worktree uses the same container and data.
+name: champions
+
 services:
   db:
     image: postgres:17-alpine

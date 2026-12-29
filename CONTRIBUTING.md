@@ -167,6 +167,18 @@ pnpm dev
 
 Then open <http://localhost:3100>. After editing content, run `pnpm content:sync` again.
 
+### One database for every checkout
+
+All copies of this repository on your computer, including git worktrees, share one local database. A migration or content sync run in one is seen by the others, and running the tests in two at once makes them fail.
+
+Before trying a schema change, give your branch a database of its own, so its migration doesn't stay in the shared one. Create it:
+
+```bash
+docker compose exec db createdb -U champions champions_branch
+```
+
+Then set `DATABASE_URL` to `postgres://champions:champions_dev@localhost:5433/champions_branch`, both in `apps/web/.env.local` for the site and in the terminal where you run `pnpm db:migrate` and `pnpm content:sync`. In PowerShell that is `$env:DATABASE_URL = "..."`; on macOS or Linux it is `export DATABASE_URL="..."`.
+
 To try the Sporting Idol rankings with some data, `pnpm db:seed-users` adds test fans to your local database, and `pnpm db:seed-users --remove` takes them out.
 
 Every pull request is checked with these five commands, so run them first. The tests need the database (`pnpm db:up`).
