@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parse, stringify } from "yaml";
 import { loadContent, type TrophyAsset } from "@champions/content-schema";
 import { HERO_LINEUP, HERO_POSTER_PATH, trophyStillKey } from "@champions/cabinet-layout";
+import { captionModels } from "./captions";
 import { buildLathe, findBlender, renderContactSheet, renderHeroPoster, renderTrophyStills } from "./blender";
 import { loadDesigns, type TrophyDesign } from "./designs";
 import { checkDocument, countTriangles, validateGlb, type Lod } from "./gates";
@@ -108,10 +109,19 @@ async function renderStills(assets: TrophyAsset[], all: boolean) {
   console.log(`Trophy stills drawn: ${jobs.length}`);
 }
 
+async function drawContactSheet(assets: TrophyAsset[]) {
+  const models = captionModels(assets, loadContent(join(root, "content"))).map(({ asset, lines }) => ({
+    file: join(root, "apps/web/public", asset.lod0.key),
+    lines,
+  }));
+  await renderContactSheet(join(workDir, "contact-sheet.png"), models, workDir);
+  console.log(`Contact sheet: tools/asset-pipeline/out/contact-sheet.png (${assets.length} trophies)`);
+}
+
 async function main() {
   const target = process.argv[2];
   if (!target) {
-    console.error("Usage: pnpm asset <design-id> | pnpm asset --all | pnpm asset --stills");
+    console.error("Usage: pnpm asset <design-id> | pnpm asset --all | pnpm asset --stills | pnpm asset --sheet");
     process.exit(1);
   }
   try {
@@ -121,6 +131,7 @@ async function main() {
     process.exit(1);
   }
   if (target === "--stills") return renderStills(readManifest(), true);
+  if (target === "--sheet") return drawContactSheet(readManifest());
 
   const designs = loadDesigns(designsDir);
   const chosen = target === "--all" ? designs : designs.filter((design) => design.id === target);
@@ -149,9 +160,7 @@ async function main() {
     removeOldFiles(assets);
     await renderStills(assets, false);
 
-    const sheet = assets.map((asset) => join(root, "apps/web/public", asset.lod0.key));
-    await renderContactSheet(join(workDir, "contact-sheet.png"), sheet);
-    console.log(`Contact sheet: tools/asset-pipeline/out/contact-sheet.png (${assets.length} trophies)`);
+    await drawContactSheet(assets);
 
     const byDesign = new Map(assets.map((asset) => [asset.design, join(root, "apps/web/public", asset.lod0.key)]));
     const poster = join(root, "apps/web/public", HERO_POSTER_PATH);

@@ -64,8 +64,11 @@ export async function buildLathe(design: TrophyDesign, workDir: string) {
   };
 }
 
-export async function renderContactSheet(output: string, files: string[]) {
-  await runScript("contact_sheet.py", [output, ...files]);
+export async function renderContactSheet(output: string, models: { file: string; lines: string[] }[], workDir: string) {
+  mkdirSync(workDir, { recursive: true });
+  const modelsFile = join(workDir, "contact-sheet.json");
+  writeFileSync(modelsFile, JSON.stringify(models));
+  await runScript("contact_sheet.py", [output, modelsFile]);
 }
 
 export async function renderTrophyStills(jobs: { file: string; output: string }[], workDir: string) {
