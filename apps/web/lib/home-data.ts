@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
-import { getAnniversaries, getChampionSummaries, type CalendarDay } from "@champions/db";
+import { HERO_LINEUP } from "@champions/cabinet-layout";
+import { getAnniversaries, getChampionSummaries, getModelKeys, type CalendarDay } from "@champions/db";
 import { getDb } from "./db";
 
 /** The same hour as the profile pages, so the free database plan isn't queried on every visit. */
@@ -11,5 +12,16 @@ export const cachedChampionSummaries = unstable_cache(() => getChampionSummaries
 export const cachedAnniversaries = unstable_cache(
   (today: CalendarDay) => getAnniversaries(getDb(), today, { days: 7, limit: 6 }),
   ["home-anniversaries"],
+  options,
+);
+
+/** The hero's models come from the database, so a model that has been taken down isn't shown. */
+export const cachedHeroModels = unstable_cache(
+  () =>
+    getModelKeys(
+      getDb(),
+      HERO_LINEUP.map(({ design }) => design),
+    ),
+  ["home-hero-models"],
   options,
 );

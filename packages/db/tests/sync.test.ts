@@ -15,6 +15,7 @@ import {
   getFeaturedEntities,
   getPortraitCredits,
 } from "../src/queries";
+import { getModelKeys } from "../src/cabinet";
 import * as t from "../src/schema";
 import { syncContent } from "../src/sync";
 
@@ -124,6 +125,12 @@ describe("syncContent", () => {
     const links = await handle.db.select().from(t.designAsset);
     expect(links.map((l) => l.assetId)).toEqual(["second"]);
     expect(await rowCount(t.assetRights)).toBe(2);
+
+    const designs = ["fixture-masters-jacket"];
+    expect(await getModelKeys(handle.db, designs)).toEqual({ [designs[0]!]: "trophies/second.lod0.glb" });
+    await syncContent(handle.db, { ...fixtures, assets: [{ ...asset("second", "b"), status: "takedown" }] });
+    expect(await getModelKeys(handle.db, designs)).toEqual({});
+    await syncContent(handle.db, { ...fixtures, assets: [asset("second", "b")] });
   });
 });
 

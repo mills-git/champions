@@ -96,7 +96,7 @@ Then change its `status` to `approved` by hand, and run `pnpm content:check`. Th
 | `approved` | Reviewed by a person |
 | `retired`, `takedown` | Cabinets and trophy pictures stop using it |
 
-A status doesn't delete any files, and the homepage trophies don't check it, so removing a model completely takes more than a status change. Rebuilding a changed design sets it back to `draft`, so check the status of anything that was taken down.
+A status doesn't delete any files, so the model can still be downloaded by its address. [Handling a takedown](../../docs/deployment.md#handling-a-takedown) covers removing it completely. Rebuilding a changed design sets it back to `draft`, so check the status of anything that was taken down.
 
 The rights record and `status` reach the database with the next content sync. Licences are covered in [NOTICE.md](../../NOTICE.md).
 

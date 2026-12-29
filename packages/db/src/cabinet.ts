@@ -40,6 +40,16 @@ export function loadModels(db: Db) {
     .orderBy(asc(t.designAsset.priority));
 }
 
+/** The best usable model of each design asked for. A design with none, such as a withdrawn one, is left out. */
+export async function getModelKeys(db: Db, designIds: readonly string[]): Promise<Record<string, string>> {
+  const models = await loadModels(db);
+  const keys = designIds.flatMap((id) => {
+    const model = models.find((m) => m.designId === id);
+    return model ? [[id, model.lod0]] : [];
+  });
+  return Object.fromEntries(keys);
+}
+
 type EditionWinner = {
   id: string;
   name: string;

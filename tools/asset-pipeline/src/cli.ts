@@ -148,10 +148,6 @@ async function main() {
     writeManifest(assets);
     removeOldFiles(assets);
     await renderStills(assets, false);
-    writeFileSync(
-      join(publicDir, "index.json"),
-      JSON.stringify(Object.fromEntries(assets.map((a) => [a.design, a.lod0.key]))),
-    );
 
     const sheet = assets.map((asset) => join(root, "apps/web/public", asset.lod0.key));
     await renderContactSheet(join(workDir, "contact-sheet.png"), sheet);

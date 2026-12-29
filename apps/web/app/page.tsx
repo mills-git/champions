@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Form from "next/form";
 import Link from "next/link";
-import { HERO_POSTER_PATH, HERO_POSTER_SIZE } from "@champions/cabinet-layout";
+import { HERO_LINEUP, HERO_POSTER_PATH, HERO_POSTER_SIZE } from "@champions/cabinet-layout";
 import { describeUpdate, profilePath, type Anniversary, type ChampionSummary } from "@champions/db";
 import { CountryFlag } from "@/components/CountryFlag";
 import { FollowButton } from "@/components/FollowButton";
@@ -13,7 +13,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { googleConfigured } from "@/lib/auth";
 import { filterChampions, parseKind } from "@/lib/champion-filter";
-import { cachedAnniversaries, cachedChampionSummaries } from "@/lib/home-data";
+import { cachedAnniversaries, cachedChampionSummaries, cachedHeroModels } from "@/lib/home-data";
 import { todayInLondon } from "@/lib/london-date";
 import { SITE_NAME } from "@/lib/site";
 import styles from "./home.module.css";
@@ -21,8 +21,9 @@ import styles from "./home.module.css";
 // Rendered per request, so a build never needs a database. The data it reads is cached.
 export const dynamic = "force-dynamic";
 
-/** The still the asset pipeline renders, if it has been run. */
-function heroPoster(): HeroPoster | undefined {
+/** The still the asset pipeline renders, unless it pictures a trophy whose model is no longer usable. */
+function heroPoster(models: Record<string, string>): HeroPoster | undefined {
+  if (!HERO_LINEUP.every(({ design }) => models[design])) return undefined;
   if (!existsSync(join(process.cwd(), "public", HERO_POSTER_PATH))) return undefined;
   return { src: `/${HERO_POSTER_PATH}`, ...HERO_POSTER_SIZE };
 }
@@ -109,9 +110,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const { q: rawQ, kind: rawKind, sport: rawSport } = await searchParams;
   const q = rawQ?.trim().slice(0, 100) || undefined;
   const kind = parseKind(rawKind);
-  const [summaries, anniversaries] = await Promise.all([
+  const [summaries, anniversaries, heroModels] = await Promise.all([
     cachedChampionSummaries(),
     cachedAnniversaries(todayInLondon()),
+    cachedHeroModels(),
   ]);
   const champions = summaries.sort((a, b) => b.total - a.total || a.displayName.localeCompare(b.displayName));
   const sports = [...new Map(champions.map((c) => [c.sportId, c.sportName]))].sort((a, b) => a[1].localeCompare(b[1]));
@@ -125,7 +127,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <section className={styles.hero}>
           <SiteHeader overlay />
           <div className={styles.heroInner}>
-            <HeroCanvasLoader className={styles.heroCanvas} poster={heroPoster()} />
+            <HeroCanvasLoader className={styles.heroCanvas} models={heroModels} poster={heroPoster(heroModels)} />
             <div className={styles.heroText}>
               <p className={styles.eyebrow}>The most decorated names in sport</p>
               <h1 className={styles.wordmark}>{SITE_NAME}</h1>
