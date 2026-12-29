@@ -1,0 +1,6 @@
+# Blank issues stay on, because a new sport, honour or trophy model starts with an ordinary issue.
+blank_issues_enabled: true
+contact_links:
+  - name: What goes in Champions
+    url: https://github.com/mills-git/champions/blob/main/content/README.md
+    about: Who gets a profile and which honours are recorded.

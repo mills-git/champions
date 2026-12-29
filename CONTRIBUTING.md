@@ -18,11 +18,7 @@ There are three ways in:
 
 ## 1. Tell us
 
-[Open an issue](../../issues/new) with:
-
-- the player or team
-- the honour and the year or season, or what is wrong
-- a link to a source
+[Open an issue](../../issues/new/choose) and pick the form that fits: a missing win, a correction or a new champion. Each asks for a link to a source.
 
 Someone else can then make the change.
 

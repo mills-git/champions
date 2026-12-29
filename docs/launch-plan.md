@@ -93,7 +93,7 @@ This file holds the decisions and the brief for each session. It doesn't record 
 
 ### B3: Add the GitHub forms
 
-- **Do:** issue forms for a missing win, a correction, a new champion and a bug; a pull request template with a sources checklist; `CODEOWNERS`, `CODE_OF_CONDUCT.md`, and a `SECURITY.md` that uses GitHub's private vulnerability reporting.
+- **Do:** issue forms for a missing win, a correction, a new champion and a bug; a pull request template with a sources checklist; and a `SECURITY.md` that uses GitHub's private vulnerability reporting.
 - **Done when:** every content form asks for a link to a source.
 - **Needs:** nothing.
 

@@ -1,0 +1,39 @@
+name: Correction
+description: Something on the site is wrong.
+title: "Correction: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in your own words and don't paste text from your source. What you send is published under CC BY-SA 4.0.
+  - type: input
+    id: page
+    attributes:
+      label: Page or profile
+      description: A link, or the name of the player, team or competition.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to a source
+      description: A page anyone can open that shows the correct fact.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

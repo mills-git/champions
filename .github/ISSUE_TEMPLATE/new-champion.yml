@@ -1,0 +1,63 @@
+name: New champion
+description: Propose a player or team for a profile.
+title: "New champion: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A profile is for an adult professional player, or a professional team, with at least one tier 1 honour. Read [who gets a profile](https://github.com/mills-git/champions/blob/main/content/README.md#who-gets-a-profile) first. The roster is curated, so meeting the bar doesn't guarantee one.
+
+        Write in your own words and don't paste text from your source. What you send is published under CC BY-SA 4.0.
+  - type: dropdown
+    id: sport
+    attributes:
+      label: Sport
+      options:
+        - Football
+        - Tennis
+        - Basketball
+        - Golf
+        - Rugby Union
+        - Rugby League
+        - Darts
+        - Chess
+        - American Football
+        - Another sport
+    validations:
+      required: true
+  - type: input
+    id: champion
+    attributes:
+      label: Player or team
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      description: The country they play for or are based in.
+    validations:
+      required: true
+  - type: input
+    id: honour
+    attributes:
+      label: A tier 1 honour they won
+      description: With the year or season.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to a source
+      description: A page anyone can open that shows this honour.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: other-honours
+    attributes:
+      label: Other honours
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

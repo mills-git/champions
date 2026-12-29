@@ -1,0 +1,62 @@
+name: Missing win
+description: A title or award that a champion won but the site doesn't show.
+title: "Missing win: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in your own words and don't paste text from your source. What you send is published under CC BY-SA 4.0.
+  - type: dropdown
+    id: sport
+    attributes:
+      label: Sport
+      options:
+        - Football
+        - Tennis
+        - Basketball
+        - Golf
+        - Rugby Union
+        - Rugby League
+        - Darts
+        - Chess
+        - American Football
+        - Another sport
+    validations:
+      required: true
+  - type: input
+    id: winner
+    attributes:
+      label: Winner
+      description: The player or team.
+    validations:
+      required: true
+  - type: input
+    id: honour
+    attributes:
+      label: Competition or award
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Year or season
+      placeholder: 2019 or 2018-19
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to a source
+      description: A page anyone can open that shows this win.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: participants
+    attributes:
+      label: Players who took part
+      description: For a team's win, if you know them.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
