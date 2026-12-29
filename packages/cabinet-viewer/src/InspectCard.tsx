@@ -81,6 +81,8 @@ export function InspectCard({ exhibit, wins, slots, touch, shift, onClose }: Pro
         element.getBoundingClientRect(),
       );
     };
+    // At once, so moving between trophies never leaves a frame with the picture un-shifted.
+    measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     window.addEventListener("resize", measure);
@@ -118,5 +120,24 @@ export function InspectCard({ exhibit, wins, slots, touch, shift, onClose }: Pro
         </span>
       </button>
     </aside>
+  );
+}
+
+/** Kept outside the card, which is rebuilt for each trophy, so a focused arrow stays focused. */
+export function TrophyArrows({ onPrevious, onNext }: { onPrevious: () => void; onNext: () => void }) {
+  return (
+    <>
+      <button
+        type="button"
+        className={`${styles.arrow} ${styles.previous}`}
+        aria-label="Previous trophy"
+        onClick={onPrevious}
+      >
+        <span aria-hidden>‹</span>
+      </button>
+      <button type="button" className={`${styles.arrow} ${styles.next}`} aria-label="Next trophy" onClick={onNext}>
+        <span aria-hidden>›</span>
+      </button>
+    </>
   );
 }

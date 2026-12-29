@@ -20,7 +20,7 @@ export function ControlsHint({ touch, inspecting }: Situation) {
   return (
     // Keyed so it brightens again whenever the situation changes.
     <ul
-      className={inspecting ? `${styles.hint} ${styles.aside}` : styles.hint}
+      className={[styles.hint, inspecting && styles.aside, touch && styles.touch].filter(Boolean).join(" ")}
       key={`${touch}-${inspecting}`}
       aria-hidden
     >

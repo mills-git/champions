@@ -19,7 +19,7 @@ import { CabinetScene, usePlayerRoom } from "./CabinetScene";
 import { canvasLabel, isHelpKey, KEYS, skipsIntro } from "./controls";
 import { ControlsHelp } from "./ControlsHelp";
 import { ControlsHint } from "./ControlsHint";
-import { InspectCard, type WinSlots } from "./InspectCard";
+import { InspectCard, TrophyArrows, type WinSlots } from "./InspectCard";
 import { createPlayerInput } from "./input";
 import { IntroOverlay } from "./IntroOverlay";
 import type { PlayerCommands } from "./PlayerControls";
@@ -61,6 +61,9 @@ const WALK_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown
 /** Keys that move around the close-up panel, so pressing them there isn't walking away. */
 const PANEL_KEYS = new Set(["ArrowUp", "ArrowDown"]);
 
+/** Phones held upright need the camera to stand further back. */
+const isPortrait = () => window.innerWidth < window.innerHeight;
+
 type Props = {
   layout: Layout;
   title: string;
@@ -96,6 +99,8 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
   /** Set after a jump to a room: N goes to the stand at this index, B to the one before. */
   const [arrival, setArrival] = useState<{ room: number; next: number } | null>(null);
   const hasRooms = layout.rooms.length > 1;
+  /** Which touch hints have done their job. */
+  const [hintUsed, setHintUsed] = useState({ walking: false, closeUp: false });
   // New visitors get the controls up front; after that it is a button away.
   const [helpOpen, setHelpOpen] = useState(() => !helpSeen());
   const pointerLock = useMemo(() => createPointerLockMemory(document), []);
@@ -107,17 +112,42 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
     pointerLock.restore();
   }, [commands, pointerLock]);
 
+  /** Stands go round in a loop, so one past the last is the first. */
+  const wrapStand = useCallback((index: number) => (index + layout.exhibits.length) % layout.exhibits.length, [layout]);
+
   const goTo = useCallback(
     (index: number) => {
-      const count = layout.exhibits.length;
-      if (count === 0) return;
-      const wrapped = (index + count) % count;
-      commands.teleport = standingSpot(layout.exhibits[wrapped]!, window.innerWidth < window.innerHeight);
+      if (layout.exhibits.length === 0) return;
+      const wrapped = wrapStand(index);
+      commands.teleport = standingSpot(layout.exhibits[wrapped]!, isPortrait());
       stopInspecting();
       setTarget(wrapped);
       setArrival(null);
     },
-    [commands, layout, stopInspecting],
+    [commands, layout, stopInspecting, wrapStand],
+  );
+
+  /** Points the camera and the turning at one stand's front trophy. */
+  const inspect = useCallback(
+    (index: number) => {
+      const exhibit = layout.exhibits[index]!;
+      commands.inspect = inspectPoseFor(exhibit, isPortrait());
+      commands.turn = { designId: exhibit.designId, angle: 0 };
+      setTarget(index);
+    },
+    [commands, layout],
+  );
+
+  /** Next and previous: from a close-up they go straight to the other trophy's close-up. */
+  const step = useCallback(
+    (index: number) => {
+      if (!inspecting) return goTo(index);
+      const wrapped = wrapStand(index);
+      // The player moves too, so leaving the close-up is at the stand on show.
+      commands.teleport = standingSpot(layout.exhibits[wrapped]!, isPortrait());
+      inspect(wrapped);
+    },
+    [commands, goTo, inspect, inspecting, layout, wrapStand],
   );
 
   const openRooms = useCallback(() => {
@@ -156,15 +186,18 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
         return;
       }
     }
-    commands.inspect = inspectPoseFor(layout.exhibits[index]!, window.innerWidth < window.innerHeight);
-    commands.turn = { designId: layout.exhibits[index]!.designId, angle: 0 };
+    inspect(index);
     /** A locked mouse makes the browser swallow the first Esc, and looking is frozen here anyway. */
     pointerLock.release();
-    setTarget(index);
     setArrival(null);
     setListOpen(false);
     setInspecting(true);
-  }, [commands, goTo, layout, pointerLock, target]);
+    setHintUsed({ walking: true, closeUp: false });
+  }, [goTo, inspect, layout, pointerLock, target]);
+
+  const onTouchUse = useCallback(() => {
+    setHintUsed((used) => (inspecting ? { ...used, closeUp: true } : { ...used, walking: true }));
+  }, [inspecting]);
 
   // A link from a profile names the trophy to start at. An unknown one starts at the entrance.
   useEffect(() => {
@@ -218,8 +251,8 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
       if (isHelpKey(event) && !event.repeat) toggleHelp();
       // The dialog closes itself on Esc, and no other key reaches the room behind it.
       if (helpOpen) return;
-      if (event.code === KEYS.next) goTo(nextStand);
-      if (event.code === KEYS.previous) goTo(previousStand);
+      if (event.code === KEYS.next) step(nextStand);
+      if (event.code === KEYS.previous) step(previousStand);
       if (event.code === KEYS.rooms && !event.repeat) openRooms();
       if (event.code === KEYS.list) {
         // The list and the close-up panel share the right of the screen.
@@ -239,7 +272,6 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [
     closeRooms,
-    goTo,
     helpOpen,
     inspecting,
     intro,
@@ -249,6 +281,7 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
     roomsOpen,
     skipIntro,
     startInspecting,
+    step,
     stopInspecting,
     toggleHelp,
   ]);
@@ -284,8 +317,10 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
         {showStats && <StatsProbe tier={tier} output={stats} />}
       </Canvas>
 
-      {isTouch && <TouchControls input={input} lookOnly={inspecting} />}
-      {!intro && <ControlsHint touch={isTouch} inspecting={inspecting} />}
+      {isTouch && <TouchControls input={input} lookOnly={inspecting} onUse={onTouchUse} />}
+      {!intro && !(isTouch && (inspecting ? hintUsed.closeUp : hintUsed.walking)) && (
+        <ControlsHint touch={isTouch} inspecting={inspecting} />
+      )}
       {hasIntro && <IntroOverlay touch={isTouch} done={!intro} progress={progress} onSkip={skipIntro} />}
 
       <div className={styles.hud}>
@@ -317,10 +352,10 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
           <div className={styles.nav}>
             {layout.exhibits.length > 0 && (
               <>
-                <button type="button" aria-keyshortcuts="B" onClick={() => goTo(previousStand)}>
+                <button type="button" aria-keyshortcuts="B" onClick={() => step(previousStand)}>
                   Previous trophy {!isTouch && <kbd>B</kbd>}
                 </button>
-                <button type="button" aria-keyshortcuts="N" onClick={() => goTo(nextStand)}>
+                <button type="button" aria-keyshortcuts="N" onClick={() => step(nextStand)}>
                   Next trophy {!isTouch && <kbd>N</kbd>}
                 </button>
                 <button type="button" aria-keyshortcuts="E" onClick={inspecting ? stopInspecting : startInspecting}>
@@ -357,6 +392,9 @@ export function CabinetCanvas({ layout, title, backHref, wins, slots }: Props) {
             onClose={() => setListOpen(false)}
           />
         </>
+      )}
+      {inspecting && layout.exhibits.length > 1 && (
+        <TrophyArrows onPrevious={() => step(previousStand)} onNext={() => step(nextStand)} />
       )}
       {inspecting && focused && (
         <InspectCard

@@ -16,8 +16,15 @@ const knobStyle = {
   pointerEvents: "none",
 } as const;
 
+type Props = {
+  input: PlayerInput;
+  lookOnly?: boolean;
+  /** Called on every press, so the page can tell the controls have been found. */
+  onUse?: () => void;
+};
+
 /** Left half of the view is a floating joystick, right half is look. With `lookOnly`, it is all look. */
-export function TouchControls({ input, lookOnly }: { input: PlayerInput; lookOnly?: boolean }) {
+export function TouchControls({ input, lookOnly, onUse }: Props) {
   const stick = useRef<{ id: number; x: number; y: number; left: number; top: number } | null>(null);
   const look = useRef<{ id: number; x: number; y: number } | null>(null);
   const knob = useRef<HTMLDivElement>(null);
@@ -32,6 +39,7 @@ export function TouchControls({ input, lookOnly }: { input: PlayerInput; lookOnl
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     const { pointerId: id, clientX: x, clientY: y } = event;
     event.currentTarget.setPointerCapture(id);
+    onUse?.();
     // The view may sit part way down a page, so the knob is placed within it, not on the screen.
     const box = event.currentTarget.getBoundingClientRect();
     if (!lookOnly && x - box.left < box.width / 2) {
