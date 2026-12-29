@@ -348,7 +348,8 @@ export const user = pgTable("user", {
   name: text().notNull(),
   email: text().notNull().unique(),
   emailVerified: boolean().notNull().default(false),
-  /** Google's profile picture link. Stored by Better Auth, never shown: the site loads no outside images. */
+  // `image` here, the session's address and browser, and the account's tokens are Better Auth's
+  // columns. The web app blanks them all, because the site doesn't use them.
   image: text(),
   createdAt: createdAt(),
   updatedAt: updatedAt(),

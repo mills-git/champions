@@ -1,4 +1,5 @@
 import {
+  deleteExpiredSessions,
   emailSettingsFromEnv,
   fanOutEvents,
   renderDigest,
@@ -12,7 +13,7 @@ import { getDb } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 /**
- * The daily notification job, called by Vercel Cron (see vercel.json). It sits outside the site
+ * The daily job (notifications, then clearing out expired sessions), called by Vercel Cron (see vercel.json). It sits outside the site
  * password, so it's protected by CRON_SECRET instead, which Vercel sends as a bearer token.
  * Every call writes one log line, so runs can be found in Vercel's runtime logs.
  */
@@ -55,12 +56,15 @@ export async function GET(request: Request) {
       console.error(`[notifications] digest for user ${userId} failed: ${reason}`);
     }
 
+    const expiredSessions = await deleteExpiredSessions(db, now);
+
     const result = {
       events: fanned.events,
       notifications: fanned.notifications,
       digests: digests
         ? { sent: digests.sent, failed: digests.failed.length, deferred: digests.deferred }
         : "email not set up",
+      expiredSessions,
     };
     console.log(`[notifications] run by ${caller} in ${Date.now() - started}ms: ${JSON.stringify(result)}`);
     return Response.json(result);

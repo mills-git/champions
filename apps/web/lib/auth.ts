@@ -4,6 +4,7 @@ import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
 import { tables } from "@champions/db";
 import { getDb } from "./db";
+import { storedDataHooks } from "./stored-data";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
@@ -33,6 +34,7 @@ export const auth = betterAuth({
       }
     : {},
   emailAndPassword: { enabled: false },
+  databaseHooks: storedDataHooks,
   // Sign-in failures land on our own page rather than Better Auth's default one.
   onAPIError: { errorURL: "/sign-in" },
   telemetry: { enabled: false },
