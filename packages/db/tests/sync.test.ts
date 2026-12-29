@@ -8,7 +8,13 @@ import { loadContent, type Content, type TrophyAsset } from "@champions/content-
 import { createDb, databaseUrl } from "../src/client";
 import { runMigrations } from "../src/migrate";
 import { chooseDesign, getCabinet, getCabinetWins } from "../src/cabinet";
-import { getChampionSummaries, getEditionPage, getEntityProfile, getFeaturedEntities } from "../src/queries";
+import {
+  getChampionSummaries,
+  getEditionPage,
+  getEntityProfile,
+  getFeaturedEntities,
+  getPortraitCredits,
+} from "../src/queries";
 import * as t from "../src/schema";
 import { syncContent } from "../src/sync";
 
@@ -444,9 +450,13 @@ describe("portraits", () => {
     };
 
     await syncContent(handle.db, { ...fixtures, portraits: [photo] });
+    expect(await getPortraitCredits(handle.db)).toEqual([
+      expect.objectContaining({ personId: photo.person, author: photo.author, licence: photo.licence }),
+    ]);
     expect(await portrait()).toMatchObject({ file: photo.file, author: photo.author, licence: photo.licence });
     await syncContent(handle.db, { ...fixtures, portraits: [{ ...photo, status: "takedown" }] });
     expect(await portrait()).toBeNull();
+    expect(await getPortraitCredits(handle.db)).toEqual([]);
     await syncContent(handle.db, fixtures);
   });
 });

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { getEditionPage } from "@champions/db";
 import { formatDate } from "@/lib/format-date";
 import { displayLabel } from "./Honours";
+import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { TrophyCard } from "./TrophyCard";
 import { YouTubeEmbed } from "./YouTubeEmbed";
@@ -94,6 +95,7 @@ export function EditionPage({ edition }: { edition: Edition }) {
           </footer>
         )}
       </main>
+      <SiteFooter />
     </>
   );
 }

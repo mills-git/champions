@@ -7,7 +7,7 @@ This folder is the source of truth for every fact on the site. These rules say w
 | Path | Holds |
 |---|---|
 | `people/`, `teams/` | Players and teams |
-| `wins/` | Who won what, and when |
+| `wins/` | Who won what, and when. Every profile has its own `wins/<id>.yaml`, which the site links to |
 | `honours/` | Competitions and awards, with their tiers |
 | `sources/` | Where each fact comes from |
 | `editions/`, `highlights/` | The day each edition was decided, and highlight videos |

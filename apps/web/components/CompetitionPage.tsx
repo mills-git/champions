@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { getCompetition, FormerName } from "@champions/db";
 import { displayLabel } from "./Honours";
+import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { TrophyPicture } from "./TrophyStill";
 import styles from "./CompetitionPage.module.css";
@@ -104,6 +105,7 @@ export function CompetitionPage({ competition }: { competition: Competition }) {
           </ol>
         </section>
       </main>
+      <SiteFooter />
     </>
   );
 }

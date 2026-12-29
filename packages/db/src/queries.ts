@@ -241,6 +241,26 @@ async function getPortrait(db: Db, id: string) {
 
 export type Portrait = NonNullable<Awaited<ReturnType<typeof getPortrait>>>;
 
+/** Every photo the site may show, for the credits page. */
+export async function getPortraitCredits(db: Db) {
+  return db
+    .select({
+      personId: t.entity.id,
+      name: t.entity.displayName,
+      featured: t.entity.isFeatured,
+      author: t.assetRights.attribution,
+      licence: t.assetRights.licence,
+      licenceUrl: t.entityImage.licenceUrl,
+      sourceUrl: t.entityImage.sourceUrl,
+    })
+    .from(t.entityImage)
+    .innerJoin(t.entity, eq(t.entity.id, t.entityImage.entityId))
+    .innerJoin(t.asset, eq(t.asset.id, t.entityImage.assetId))
+    .innerJoin(t.assetRights, eq(t.assetRights.assetId, t.asset.id))
+    .where(and(isNull(t.entity.removedAt), notInArray(t.asset.status, ["retired", "takedown"])))
+    .orderBy(asc(t.entity.displayName));
+}
+
 export async function getEntityProfile(db: Db, id: string, kind: "person" | "team") {
   const [base] = await db
     .select({

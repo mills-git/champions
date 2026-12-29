@@ -4,6 +4,7 @@ import { listFollows, profilePath } from "@champions/db";
 import { CountryFlag } from "@/components/CountryFlag";
 import { AgeNote } from "@/components/AgeNote";
 import { SignInButton } from "@/components/SignInButton";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
 import { getDb } from "@/lib/db";
@@ -32,6 +33,7 @@ export default async function FollowingPage() {
           <SignInButton googleConfigured={googleConfigured} className={styles.signIn} />
           <AgeNote />
         </main>
+        <SiteFooter />
       </>
     );
   }
@@ -78,6 +80,7 @@ export default async function FollowingPage() {
           })
         )}
       </main>
+      <SiteFooter />
     </>
   );
 }

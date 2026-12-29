@@ -1,0 +1,28 @@
+name: Takedown request
+description: Ask for a photo, a model or other material to be removed.
+title: "Takedown: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Don't include personal details, contact details or documents.
+  - type: input
+    id: page
+    attributes:
+      label: Page or file
+      description: A link to what you want removed.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why it should be removed
+      description: For example, you took the photo or you act for the owner of a name or design.
+    validations:
+      required: true
+  - type: textarea
+    id: action
+    attributes:
+      label: What you want to happen
+    validations:
+      required: true

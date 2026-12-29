@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SITE_NAME } from "@/lib/site";
 import styles from "./not-found.module.css";
@@ -18,6 +19,7 @@ export default function NotFound() {
           Return home
         </Link>
       </main>
+      <SiteFooter />
     </>
   );
 }

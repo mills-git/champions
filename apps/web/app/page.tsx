@@ -9,6 +9,7 @@ import { FollowButton } from "@/components/FollowButton";
 import { FollowsProvider } from "@/components/FollowsProvider";
 import { HeroCanvasLoader, type HeroPoster } from "@/components/HeroCanvasLoader";
 import { SearchInput } from "@/components/SearchInput";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { googleConfigured } from "@/lib/auth";
 import { filterChampions, parseKind } from "@/lib/champion-filter";
@@ -119,101 +120,104 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const filtered = Boolean(q || kind || sport);
 
   return (
-    <main>
-      <section className={styles.hero}>
-        <SiteHeader overlay />
-        <div className={styles.heroInner}>
-          <HeroCanvasLoader className={styles.heroCanvas} poster={heroPoster()} />
-          <div className={styles.heroText}>
-            <p className={styles.eyebrow}>The most decorated names in sport</p>
-            <h1 className={styles.wordmark}>{SITE_NAME}</h1>
-            <p className={styles.intro}>
-              Step inside the trophy cabinets of {champions.length} of the greatest players and teams, across{" "}
-              {sports.length} sports.
-            </p>
-            <a href="#discover" className={styles.cta}>
-              Discover the champions
-            </a>
+    <>
+      <main>
+        <section className={styles.hero}>
+          <SiteHeader overlay />
+          <div className={styles.heroInner}>
+            <HeroCanvasLoader className={styles.heroCanvas} poster={heroPoster()} />
+            <div className={styles.heroText}>
+              <p className={styles.eyebrow}>The most decorated names in sport</p>
+              <h1 className={styles.wordmark}>{SITE_NAME}</h1>
+              <p className={styles.intro}>
+                Step inside the trophy cabinets of {champions.length} of the greatest players and teams, across{" "}
+                {sports.length} sports.
+              </p>
+              <a href="#discover" className={styles.cta}>
+                Discover the champions
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <OnThisDay items={anniversaries} />
+        <OnThisDay items={anniversaries} />
 
-      <section id="discover" className={styles.discover} aria-labelledby="discover-title">
-        <h2 id="discover-title">Discover the champions</h2>
-        {/* The hash is for visitors without JavaScript, whose search reloads the page. */}
-        <Form action="/#discover" scroll={false} role="search" className={styles.search}>
-          <label htmlFor="discover-search">Search champions</label>
-          <SearchInput
-            id="discover-search"
-            name="q"
-            query={q ?? ""}
-            placeholder="Name or sport"
-            maxLength={100}
-            autoComplete="off"
-          />
-          {kind && <input type="hidden" name="kind" value={kind} />}
-          {sport && <input type="hidden" name="sport" value={sport} />}
-          <button type="submit">Search</button>
-        </Form>
-        <nav aria-label="Filter by type" className={styles.filters}>
-          <Link href={discoverHref({ q, sport })} scroll={false} aria-current={!kind ? "page" : undefined}>
-            Players and teams
-          </Link>
-          <Link
-            href={discoverHref({ q, sport, kind: "player" })}
-            scroll={false}
-            aria-current={kind === "player" ? "page" : undefined}
-          >
-            Players
-          </Link>
-          <Link
-            href={discoverHref({ q, sport, kind: "team" })}
-            scroll={false}
-            aria-current={kind === "team" ? "page" : undefined}
-          >
-            Teams
-          </Link>
-        </nav>
-        <nav aria-label="Filter by sport" className={styles.filters}>
-          <Link href={discoverHref({ q, kind })} scroll={false} aria-current={!sport ? "page" : undefined}>
-            All sports
-          </Link>
-          {sports.map(([id, name]) => (
-            <Link
-              key={id}
-              href={discoverHref({ q, kind, sport: id })}
-              scroll={false}
-              aria-current={sport === id ? "page" : undefined}
-            >
-              {name}
+        <section id="discover" className={styles.discover} aria-labelledby="discover-title">
+          <h2 id="discover-title">Discover the champions</h2>
+          {/* The hash is for visitors without JavaScript, whose search reloads the page. */}
+          <Form action="/#discover" scroll={false} role="search" className={styles.search}>
+            <label htmlFor="discover-search">Search champions</label>
+            <SearchInput
+              id="discover-search"
+              name="q"
+              query={q ?? ""}
+              placeholder="Name or sport"
+              maxLength={100}
+              autoComplete="off"
+            />
+            {kind && <input type="hidden" name="kind" value={kind} />}
+            {sport && <input type="hidden" name="sport" value={sport} />}
+            <button type="submit">Search</button>
+          </Form>
+          <nav aria-label="Filter by type" className={styles.filters}>
+            <Link href={discoverHref({ q, sport })} scroll={false} aria-current={!kind ? "page" : undefined}>
+              Players and teams
             </Link>
-          ))}
-        </nav>
-        <p role="status" className={styles.count}>
-          {shown.length} {shown.length === 1 ? "champion" : "champions"}
-          {filtered && (
-            <>
-              {" "}
-              <Link href="/#discover" scroll={false}>
-                Clear filters
+            <Link
+              href={discoverHref({ q, sport, kind: "player" })}
+              scroll={false}
+              aria-current={kind === "player" ? "page" : undefined}
+            >
+              Players
+            </Link>
+            <Link
+              href={discoverHref({ q, sport, kind: "team" })}
+              scroll={false}
+              aria-current={kind === "team" ? "page" : undefined}
+            >
+              Teams
+            </Link>
+          </nav>
+          <nav aria-label="Filter by sport" className={styles.filters}>
+            <Link href={discoverHref({ q, kind })} scroll={false} aria-current={!sport ? "page" : undefined}>
+              All sports
+            </Link>
+            {sports.map(([id, name]) => (
+              <Link
+                key={id}
+                href={discoverHref({ q, kind, sport: id })}
+                scroll={false}
+                aria-current={sport === id ? "page" : undefined}
+              >
+                {name}
               </Link>
-            </>
+            ))}
+          </nav>
+          <p role="status" className={styles.count}>
+            {shown.length} {shown.length === 1 ? "champion" : "champions"}
+            {filtered && (
+              <>
+                {" "}
+                <Link href="/#discover" scroll={false}>
+                  Clear filters
+                </Link>
+              </>
+            )}
+          </p>
+          {shown.length > 0 ? (
+            <FollowsProvider>
+              <ol className={styles.grid}>
+                {shown.map((champion) => (
+                  <ChampionCard key={champion.id} champion={champion} rank={champions.indexOf(champion) + 1} />
+                ))}
+              </ol>
+            </FollowsProvider>
+          ) : (
+            <p>No champions match.</p>
           )}
-        </p>
-        {shown.length > 0 ? (
-          <FollowsProvider>
-            <ol className={styles.grid}>
-              {shown.map((champion) => (
-                <ChampionCard key={champion.id} champion={champion} rank={champions.indexOf(champion) + 1} />
-              ))}
-            </ol>
-          </FollowsProvider>
-        ) : (
-          <p>No champions match.</p>
-        )}
-      </section>
-    </main>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

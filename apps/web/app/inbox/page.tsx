@@ -3,6 +3,7 @@ import Link from "next/link";
 import { describeUpdate, getDailyDigest, listTrophyUpdates, profilePath } from "@champions/db";
 import { AgeNote } from "@/components/AgeNote";
 import { SignInButton } from "@/components/SignInButton";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
 import { getDb } from "@/lib/db";
@@ -32,6 +33,7 @@ export default async function InboxPage() {
           <SignInButton googleConfigured={googleConfigured} className={styles.signIn} />
           <AgeNote />
         </main>
+        <SiteFooter />
       </>
     );
   }
@@ -90,6 +92,7 @@ export default async function InboxPage() {
           </p>
         </section>
       </main>
+      <SiteFooter />
     </>
   );
 }

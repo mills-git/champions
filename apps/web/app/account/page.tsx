@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AgeNote } from "@/components/AgeNote";
 import { SignInButton } from "@/components/SignInButton";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
 import { SITE_NAME } from "@/lib/site";
@@ -29,6 +30,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             <p role="status">Your account has been deleted.</p>
           )}
         </main>
+        <SiteFooter />
       </>
     );
   }
@@ -64,6 +66,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           <DeleteAccount />
         </section>
       </main>
+      <SiteFooter />
     </>
   );
 }

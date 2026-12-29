@@ -11,6 +11,7 @@ import {
 } from "@champions/db";
 import { CompetitionFilters } from "@/components/CompetitionFilters";
 import { CountryFlag } from "@/components/CountryFlag";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TrophyPicture } from "@/components/TrophyStill";
 import { getDb } from "@/lib/db";
@@ -112,6 +113,7 @@ export default async function CompetitionsPage({
           </div>
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

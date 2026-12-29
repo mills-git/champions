@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -505,5 +505,13 @@ describe("honour region and kind", () => {
     const broken = structuredClone(fixtures);
     broken.honours.find((h) => h.category === "team")!.kind = "award";
     expect(errors(broken).map((e) => e.message)).toContain("an award must be individual");
+  });
+});
+
+describe("profile files", () => {
+  it("gives every profile its own wins file, which its page links to for edits", () => {
+    const featured = [...real.people, ...real.teams].filter((entity) => entity.featured);
+    const missing = featured.filter((entity) => !existsSync(resolve(here, `../../../content/wins/${entity.id}.yaml`)));
+    expect(missing.map((entity) => entity.id)).toEqual([]);
   });
 });

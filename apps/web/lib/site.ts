@@ -8,3 +8,5 @@ export const SITE_DESCRIPTION =
 export function siteUrl(env: Record<string, string | undefined> = process.env): string {
   return (env.SITE_URL || env.BETTER_AUTH_URL || "http://localhost:3100").replace(/\/$/, "");
 }
+
+export const REPO_URL = "https://github.com/mills-git/champions";

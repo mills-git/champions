@@ -36,6 +36,7 @@ export default async function TeamPage({ params }: Params) {
   return (
     <Profile
       entityId={slug}
+      kind="team"
       name={profile.displayName}
       sport={profile.sportName}
       country={profile.country}

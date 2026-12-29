@@ -1,0 +1,23 @@
+/* Pages that are mostly reading, such as About and Credits. */
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.page h1 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 9vw, 56px);
+  color: var(--gold-200);
+}
+
+.page h2 {
+  margin: 36px 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+}
+
+.page li {
+  padding: 6px 0;
+}

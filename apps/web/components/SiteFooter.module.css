@@ -1,0 +1,29 @@
+.footer {
+  max-width: 1120px;
+  margin: 32px auto 0;
+  padding: 8px 16px 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.footer p {
+  margin: 8px 0 0;
+}

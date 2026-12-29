@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getFeaturedEntities, getIdol, getIdolRankings } from "@champions/db";
 import { AgeNote } from "@/components/AgeNote";
 import { SignInButton } from "@/components/SignInButton";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentUser, googleConfigured } from "@/lib/auth";
 import { getDb } from "@/lib/db";
@@ -99,6 +100,7 @@ export default async function IdolsPage({ searchParams }: { searchParams: Promis
           </p>
         )}
       </main>
+      <SiteFooter />
     </>
   );
 }

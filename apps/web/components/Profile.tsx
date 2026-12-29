@@ -9,11 +9,13 @@ import { Honours, TIER_TITLES, tiersOf } from "./Honours";
 import { LatestWin } from "./LatestWin";
 import { ProfileActions } from "./ProfileActions";
 import { ProfileJumpTo, type TocEntry } from "./ProfileToc";
+import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import styles from "./Profile.module.css";
 
 type Props = {
   entityId: string;
+  kind: "person" | "team";
   name: string;
   sport: string;
   country: ChampionSummary["country"];
@@ -133,6 +135,7 @@ export function Profile(props: Props) {
           </footer>
         </div>
       </main>
+      <SiteFooter profile={{ kind: props.kind, slug: entityId, name }} />
     </>
   );
 }
