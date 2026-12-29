@@ -2,7 +2,7 @@ import { createDb, databaseUrl, tables } from "@champions/db";
 import { sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { runMigrations } from "../../../packages/db/src/migrate";
-import { auth } from "../lib/auth";
+import { getAuth } from "../lib/auth";
 import { getDb } from "../lib/db";
 import { LIMITS } from "../lib/rate-limit";
 
@@ -24,7 +24,7 @@ const adminUrl = await vi.hoisted(async () => {
 const ADDRESS = "203.0.113.7";
 
 const signIn = (address: string) =>
-  auth.handler(
+  getAuth().handler(
     new Request("http://localhost:3100/api/auth/sign-in/social", {
       method: "POST",
       headers: { "Content-Type": "application/json", Origin: "http://localhost:3100", "x-forwarded-for": address },
