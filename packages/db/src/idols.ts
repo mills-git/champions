@@ -4,7 +4,7 @@ import * as t from "./schema";
 
 /**
  * Rules that protect idol rankings from manipulation. The site uses the public values, which
- * come from the plan. The private ones switch every rule off, and are the default for scripts and tests.
+ * come from the plan. `NO_RULES` switches every rule off, and is the default for scripts and tests.
  */
 export type IdolRules = {
   /** Only accounts with a verified email count. */
@@ -17,7 +17,7 @@ export type IdolRules = {
   minVotesToShow: number;
 };
 
-export const PRIVATE_RULES: IdolRules = {
+export const NO_RULES: IdolRules = {
   verifiedOnly: false,
   minAccountAgeHours: 0,
   changeCooldownDays: 0,
@@ -64,7 +64,7 @@ export async function chooseIdol(
   db: Db,
   userId: string,
   entityId: string | null,
-  { now = new Date(), rules = PRIVATE_RULES }: { now?: Date; rules?: IdolRules } = {},
+  { now = new Date(), rules = NO_RULES }: { now?: Date; rules?: IdolRules } = {},
 ): Promise<ChooseIdolResult> {
   return db.transaction(async (tx) => {
     // One change at a time per user, so two quick clicks can't both pass the cooldown.
@@ -121,7 +121,7 @@ export type IdolRankings = {
 /** Champions ranked by how many people chose them, overall or within one sport. */
 export async function getIdolRankings(
   db: Db,
-  { sportId, now = new Date(), rules = PRIVATE_RULES }: { sportId?: string; now?: Date; rules?: IdolRules } = {},
+  { sportId, now = new Date(), rules = NO_RULES }: { sportId?: string; now?: Date; rules?: IdolRules } = {},
 ): Promise<IdolRankings> {
   const conditions = [isNull(t.entity.removedAt)];
   if (sportId) conditions.push(eq(t.entity.sportId, sportId));

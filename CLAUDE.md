@@ -2,7 +2,7 @@
 
 A multi-sport platform showing the trophies of famous players and teams, with a walkable 3D cabinet for each. It is preparing to go public, with the content maintained by a community of contributors. Until then the hosted site sits behind a password and out of search engines. Write code, content and docs so that a newcomer could follow them without knowing the history, and keep personal details, credentials and machine-specific paths out of the repo.
 
-The roadmap, decisions, data model and cabinet design are in [docs/PLAN.md](docs/PLAN.md). The work to open up is in [docs/launch-plan.md](docs/launch-plan.md), as small sessions tracked on the Trello board. Hosting is in [docs/deployment.md](docs/deployment.md). Read these rather than guessing; this file only holds what they don't.
+The decisions, data model and cabinet design are in [docs/PLAN.md](docs/PLAN.md). The work to open up is in [docs/launch-plan.md](docs/launch-plan.md), as small sessions tracked on the Trello board. Hosting is in [docs/deployment.md](docs/deployment.md). Read these rather than guessing; this file only holds what they don't.
 
 ## Commands
 
@@ -76,5 +76,5 @@ Inspired-original trophies. No photos on the homepage. Free-walk first person. C
 - Ask before anything that costs money, such as paid plans, domains or API credits.
 - Never ask for, paste or commit a secret. The maintainer holds the hosted secrets and runs hosted syncs. You can't pass the hosted site's password gate, so live checks past it need the maintainer to unlock the browser pane.
 - Work on a branch and open a PR to `main`. Use a short imperative title and a body that summarises what changed and why, as in the git history. Never merge: the maintainer does.
-- If the PR comes from a Trello card, put the card's link on its own line in the PR body (`Trello: https://trello.com/c/<shortLink>`) and follow `.claude/skills/trello-card` for card moves.
+- The Trello board is for maintainers. If the PR comes from a Trello card, put the card's link on its own line in the PR body (`Trello: https://trello.com/c/<shortLink>`) and follow `.claude/skills/trello-card` for card moves.
 - For UI changes, check the real page in the browser pane as well as running tests.

@@ -2,7 +2,7 @@
 
 A platform showcasing the trophies and achievements of the world's greatest sports people and teams, with walkable 3D trophy cabinets.
 
-`Champions` is a working title. See [docs/PLAN.md](docs/PLAN.md) for the full plan and roadmap.
+`Champions` is a working title. See [docs/PLAN.md](docs/PLAN.md) for how it works and the decisions behind it.
 
 ## Getting started
 

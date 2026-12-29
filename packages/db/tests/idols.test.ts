@@ -5,7 +5,7 @@ import postgres from "postgres";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { loadContent } from "@champions/content-schema";
 import { createDb, databaseUrl } from "../src/client";
-import { chooseIdol, getIdol, getIdolRankings, PRIVATE_RULES, PUBLIC_RULES } from "../src/idols";
+import { chooseIdol, getIdol, getIdolRankings, NO_RULES, PUBLIC_RULES } from "../src/idols";
 import { runMigrations } from "../src/migrate";
 import { removeSeedUsers, seedUsers } from "../src/seedUsers";
 import * as t from "../src/schema";
@@ -190,7 +190,7 @@ describe("getIdolRankings", () => {
     await addFans({ unverified: "fixture-golfer" }, { verified: false });
     const rules = { ...PUBLIC_RULES, minVotesToShow: 0 };
     expect((await getIdolRankings(db(), { now: NOW, rules })).total).toBe(1);
-    expect((await getIdolRankings(db(), { now: NOW, rules: PRIVATE_RULES })).total).toBe(3);
+    expect((await getIdolRankings(db(), { now: NOW, rules: NO_RULES })).total).toBe(3);
   });
 
   it("with the public rules, shows a ranking from the first counted idol", async () => {

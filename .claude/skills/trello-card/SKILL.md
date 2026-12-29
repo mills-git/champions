@@ -1,9 +1,11 @@
 ---
 name: trello-card
-description: Work a card from the Champions Trello board end to end. Use when the user pastes a trello.com/c/ link, says "work on this card", "pick up this Trello task", or says a card's PR has merged and the card should be completed.
+description: For maintainers with access to the Champions Trello board. Work a card from it end to end. Use when the user pastes a trello.com/c/ link, says "work on this card", "pick up this Trello task", or says a card's PR has merged and the card should be completed.
 ---
 
 # Trello card workflow
+
+This is for maintainers: it needs access to the private board and a Trello connector. Contributors don't need either.
 
 The Champions board has three lists: **To Do**, **In Progress**, **Done**. This skill keeps a card in step with the work. Never hardcode IDs; look the lists up by name each time.
 

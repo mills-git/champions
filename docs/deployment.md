@@ -1,6 +1,8 @@
-# Deploying Champions privately
+# Deploying Champions
 
-This puts the site on the internet at a fixed address, still behind the site password and the Google guest list. It uses three free services:
+This is for maintainers, or for anyone running their own copy. You don't need it to contribute: [CONTRIBUTING.md](../CONTRIBUTING.md) covers running the site on your own computer.
+
+It puts the site on the internet at a fixed address. It starts behind a password and out of search engines, until you [open it to the public](#opening-the-site-to-the-public). It uses three free services:
 
 | Service | What for | Free plan, as of December 2026 |
 |---|---|---|
@@ -8,20 +10,20 @@ This puts the site on the internet at a fixed address, still behind the site pas
 | [Neon](https://neon.com) Free | The PostgreSQL database | Free for good, no card needed. 1 GB of storage and 100 compute-hours a month. It sleeps after 5 idle minutes and wakes on the next request, so the first page after a quiet spell is a little slower |
 | [Resend](https://resend.com) Free (optional) | Emails the daily digest | 100 emails a day, 3,000 a month |
 
-Plans change, so glance at each pricing page as you sign up. Expect about 30 minutes in all. Each step is something only you can do, because it means creating accounts and handling secrets. Never paste a secret into a chat, a commit or an issue.
+Plans change, so glance at each pricing page as you sign up. Expect about 30 minutes in all. Do the steps yourself, because they mean creating accounts and handling secrets. Never paste a secret into a chat, a commit or an issue.
 
 ## 1. Create the database (Neon)
 
 1. Sign up at [neon.com](https://neon.com) and create a project called `champions`. Pick PostgreSQL 17, the version used locally, and the region closest to London that's offered.
 2. On the project's dashboard, open **Connect**. You need two connection strings:
    - **Pooled.** Its host name contains `-pooler`. The site uses this one.
-   - **Direct.** Turn pooling off to see it. Your PC uses this one to set up the tables.
+   - **Direct.** Turn pooling off to see it. Your computer uses this one to set up the tables.
 
-## 2. Fill the database from your PC
+## 2. Fill the database from your computer
 
-You can skip this step if you'd rather let GitHub do it: set up [automatic content sync](#automatic-content-sync) below, then run the workflow by hand with **quiet** ticked. Doing it from your PC works just as well.
+You can skip this step if you'd rather let GitHub do it: set up [automatic content sync](#automatic-content-sync) below, then run the workflow by hand with **quiet** ticked. Doing it from your computer works just as well.
 
-In a PowerShell terminal at the repository root, with the **direct** string in place of the placeholder:
+In a PowerShell terminal at the repository root, with the **direct** string in place of the placeholder. On macOS or Linux, write `DATABASE_URL="<direct connection string>" pnpm db:migrate` instead, and the same for the second command.
 
 ```powershell
 $env:DATABASE_URL = "<direct connection string>"; pnpm db:migrate
@@ -47,7 +49,7 @@ One is the hosted site's `BETTER_AUTH_SECRET`; use a new one rather than your lo
 
 1. Sign up at [vercel.com](https://vercel.com) with your GitHub account and choose the free Hobby plan.
 2. Choose **Add New → Project**, and import the `champions` repository. Give Vercel access to it if asked.
-3. Set **Project Name** to something like `champions-private`. Your address will be `https://<project name>.vercel.app`; check the exact one Vercel shows.
+3. Set **Project Name** to something like `champions`. Your address will be `https://<project name>.vercel.app`; check the exact one Vercel shows.
 4. Set **Root Directory** to `apps/web`. Leave the framework (Next.js) and the build settings as they are.
 5. Under **Environment Variables**, add:
 
@@ -57,8 +59,8 @@ One is the hosted site's `BETTER_AUTH_SECRET`; use a new one rather than your lo
    | `DATABASE_URL` | Neon's **pooled** connection string |
    | `BETTER_AUTH_SECRET` | The first generated secret |
    | `BETTER_AUTH_URL` | `https://<your address>.vercel.app`, with no slash at the end |
-   | `GOOGLE_CLIENT_ID` | The same as in your `.env.local` |
-   | `GOOGLE_CLIENT_SECRET` | The same as in your `.env.local` |
+   | `GOOGLE_CLIENT_ID` | Your Google client ID, from [Google sign-in setup](google-sign-in.md) |
+   | `GOOGLE_CLIENT_SECRET` | That client's secret |
    | `CRON_SECRET` | The second generated secret |
    | `REVALIDATE_SECRET` | The third generated secret |
 
@@ -74,7 +76,7 @@ In Google Cloud, open **Google Auth Platform → Clients**, then your `Champions
 - **Authorized JavaScript origins:** `https://<your address>.vercel.app`
 - **Authorized redirect URIs:** `https://<your address>.vercel.app/api/auth/callback/google`
 
-Save. Your test-user list is still the guest list.
+Save. While the Google app is in Testing mode, only the accounts on its test-user list can sign in.
 
 ## 6. Optional: email the daily digest
 
@@ -93,7 +95,7 @@ The job sends at most 100 digests a day, the free plan's limit. Anyone left over
 ## 7. Check it works
 
 1. Open your address. It should ask for the site password.
-2. Sign in with Google, on your PC and on your Pixel.
+2. Sign in with Google, on a computer and on a phone.
 3. Follow a champion, then check your inbox page loads.
 4. Run the daily job yourself, with your `CRON_SECRET` in place of the placeholder. It runs the real job, which is safe to repeat:
 
@@ -105,11 +107,9 @@ The job sends at most 100 digests a day, the free plan's limit. Anyone left over
 
 Vercel lists the job under **Observability → Schedules → Cron Jobs**, the new home of what used to be **Settings → Cron Jobs**. Its **View Logs** button opens the runtime logs filtered to the job's path. Every run writes one line starting `[notifications]`: who called, and either the result or why it was refused. Vercel only runs the job on the production deployment.
 
-Then tell Claude the address, and it can check the live site.
-
 ## Opening the site to the public
 
-The site stays private until `SITE_PUBLIC` is exactly `true`. That skips the site password and stops telling search engines to stay away. Signing in still works as before, including Google's test-user list.
+The site stays behind its password until `SITE_PUBLIC` is exactly `true`. That skips the site password and stops telling search engines to stay away. Signing in still works as before, including Google's test-user list.
 
 1. In Vercel, add `SITE_PUBLIC` with the value `true`, for the **Production** environment only.
 2. Redeploy. Pages and headers can be fixed when the site is built, so the change isn't complete until then.
@@ -127,13 +127,13 @@ A GitHub Actions workflow, `.github/workflows/content-sync.yml`, loads the conte
 One-time setup, in your repository on GitHub:
 
 1. Go to **Settings → Environments → New environment** and create one called `production`.
-2. In that environment, under **Environment secrets**, add `DATABASE_URL` with Neon's **direct** connection string (the one your PC used in step 2). Paste it only into that field, never into a chat, a commit or an issue.
+2. In that environment, under **Environment secrets**, add `DATABASE_URL` with Neon's **direct** connection string (the one used in step 2). Paste it only into that field, never into a chat, a commit or an issue.
 3. In the same environment, add the secret `REVALIDATE_SECRET`, with the same value as in Vercel. Under **Environment variables**, add `SITE_URL` with the site's address, such as `https://<your address>.vercel.app`. If the site was deployed before it had `REVALIDATE_SECRET`, add it in Vercel too and redeploy.
 4. Merge this workflow to `main`, then open **Actions → Content sync → Run workflow** and tick **quiet**. That loads everything as history without notifying anyone, and proves the secret works.
 
 Afterwards, check the run's log: it should say "Migrations applied." and "Synced … entities and … wins." Running it again is safe and reports no new wins. If the database secret is missing, the run stops with a clear error instead of touching anything.
 
-The last step should say "Cached pages cleared." With neither `SITE_URL` nor `REVALIDATE_SECRET` set it only warns, and pages catch up within the hour. If it fails, the content has still synced: check that the two secrets match and `SITE_URL` is right, then run the workflow again. Syncing from your PC doesn't refresh the site.
+The last step should say "Cached pages cleared." With neither `SITE_URL` nor `REVALIDATE_SECRET` set it only warns, and pages catch up within the hour. If it fails, the content has still synced: check that the two secrets match and `SITE_URL` is right, then run the workflow again. Syncing from your computer doesn't refresh the site.
 
 Migrations run here too, but Vercel deploys code separately, so a migration can land a little before or after the code that uses it. That's fine for additions. For anything destructive, such as dropping a column, plan the order by hand.
 
@@ -153,7 +153,7 @@ Before merging one of these pull requests:
 
 ## Updating it later
 
-- **Code:** pushing to `main` deploys automatically, after the "Yes, update main" step you already use.
-- **Content:** merging a content change to `main` syncs it automatically and notifies followers. To load wins as history instead, run **Actions → Content sync → Run workflow** with **quiet** ticked. Syncing from your PC as in step 2 still works.
+- **Code:** merging to `main` deploys automatically.
+- **Content:** merging a content change to `main` syncs it automatically and notifies followers. To load wins as history instead, run **Actions → Content sync → Run workflow** with **quiet** ticked. Syncing from your computer, as in step 2, still works.
 - **Trophy models:** run `pnpm asset --all` as usual and commit the files it changes in `apps/web/public`. They're committed because the hosted site can't run Blender. [The asset pipeline README](../tools/asset-pipeline/README.md) says how to set it up.
 - **Preview deployments** of other branches get their own addresses. Google sign-in only works at the main address you registered.

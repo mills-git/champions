@@ -2,12 +2,12 @@
 
 Champions signs people in with Google through Better Auth. You need a Google Cloud project with an OAuth client. It's free, and it takes about 10 minutes.
 
-While the app stays in Google's **Testing** mode, only the Google accounts you list as test users can sign in. That doubles as the private build's guest list.
+While the app stays in Google's **Testing** mode, only the Google accounts you list as test users can sign in. While the site is behind its password, that list also works as a guest list.
 
 ## 1. Create a project
 
 1. Go to [console.cloud.google.com](https://console.cloud.google.com) and sign in.
-2. Open the project picker at the top, choose **New project**, name it something like `Champions private` and create it. Make sure it's selected afterwards.
+2. Open the project picker at the top, choose **New project**, name it something like `Champions` and create it. Make sure it's selected afterwards.
 
 ## 2. Set up the consent screen
 
@@ -55,4 +55,4 @@ Open `http://localhost:3100`, choose **Sign in** and pick one of your test accou
 
 - **Phones over the Cloudflare tunnel can't sign in yet.** Google only returns people to addresses registered on the client, and each quick tunnel gets a new random address. Sign-in on a phone needs a fixed address first, such as a named tunnel on a domain you own, or a deployment.
 - **Signing in from another machine on your network** needs that address added to the client in the same way.
-- **Going public** means switching the app to **In production** in Google's console. That needs a privacy policy and may need Google's review. It's on the "Before going public" list in `docs/PLAN.md`.
+- **Going public** means switching the app to **In production** in Google's console. That needs a privacy policy and may need Google's review.
