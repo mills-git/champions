@@ -30,7 +30,15 @@ function wantsLive3d() {
  * then load the live trophies behind it and fade across once every model has loaded. Without a
  * still (the asset pipeline hasn't been run), the live view shows as soon as it starts.
  */
-export function HeroCanvasLoader({ className, poster }: { className?: string; poster?: HeroPoster }) {
+export function HeroCanvasLoader({
+  className,
+  models,
+  poster,
+}: {
+  className?: string;
+  models: Record<string, string>;
+  poster?: HeroPoster;
+}) {
   const [loadLive, setLoadLive] = useState(false);
   const [liveReady, setLiveReady] = useState(false);
   const onReady = useCallback(() => setLiveReady(true), []);
@@ -61,7 +69,7 @@ export function HeroCanvasLoader({ className, poster }: { className?: string; po
       )}
       {loadLive && (
         <div className={styles.layer} data-hidden={!showLive}>
-          <HeroTrophies onReady={onReady} />
+          <HeroTrophies models={models} onReady={onReady} />
         </div>
       )}
     </div>

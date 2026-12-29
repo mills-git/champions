@@ -46,9 +46,10 @@ function Turning({ phase, still, children }: { phase: number; still: boolean; ch
 /**
  * The homepage's cinematic trophies. The canvas is transparent, so the page's own background
  * shows through, and visitors who prefer reduced motion see them standing still. `onReady` fires
- * once every real model has loaded, so the page can swap its still image for this.
+ * once every real model has loaded, so the page can swap its still image for this. `models` holds
+ * each design's model key, and a design without one is shown as a stand-in.
  */
-export function HeroTrophies({ onReady }: { onReady?: () => void }) {
+export function HeroTrophies({ models, onReady }: { models: Record<string, string>; onReady?: () => void }) {
   const still = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
   // Stop drawing once the hero has scrolled away, so the render loop doesn't compete with scrolling.
   const box = useRef<HTMLDivElement>(null);
@@ -59,7 +60,6 @@ export function HeroTrophies({ onReady }: { onReady?: () => void }) {
     observer.observe(box.current);
     return () => observer.disconnect();
   }, []);
-  const [models, setModels] = useState<Record<string, string>>({});
   const loaded = useRef(new Set<string>());
   const markLoaded = useMemo(
     () =>
@@ -74,14 +74,6 @@ export function HeroTrophies({ onReady }: { onReady?: () => void }) {
       ),
     [onReady],
   );
-
-  useEffect(() => {
-    // Code-built stand-ins show if the pipeline hasn't been run.
-    fetch("/trophies/index.json")
-      .then((response) => (response.ok ? response.json() : {}))
-      .then((index: Record<string, string>) => setModels(index))
-      .catch(() => {});
-  }, []);
 
   return (
     <div ref={box} style={{ width: "100%", height: "100%" }}>

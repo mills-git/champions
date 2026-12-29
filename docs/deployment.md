@@ -97,6 +97,17 @@ The job sends at most 100 digests a day, the free plan's limit. Anyone left over
 
 The About page and the takedown form give an address for private requests. It needs no paid mailbox: many registrars forward mail for free to an inbox you already have. Keep that inbox's address out of the repository. If you run your own copy, change `CONTACT_EMAIL` in `apps/web/lib/site.ts` and the address in `.github/ISSUE_TEMPLATE/takedown.yml`.
 
+## Handling a takedown
+
+**Hide it first.** Set `status: takedown` on the model in `content/assets/trophies.yaml`, or on the photo in `content/portraits.yaml`, and merge. After the content sync, cabinets, profiles, the home page and the credits stop showing it. A model is replaced by a generic stand-in.
+
+**Then delete the file, if it must not be downloadable either.** In one pull request:
+
+- **A photo:** delete its entry in `content/portraits.yaml` and its image in `apps/web/public/portraits/`.
+- **A trophy model:** delete its entry in `content/assets/trophies.yaml`, its `.glb` and `.webp` files in `apps/web/public/trophies/`, and its design file in `tools/asset-pipeline/designs/`, so it isn't built again. If it's one of the home page trophies (`HERO_LINEUP` in `packages/cabinet-layout/src/hero.ts`), delete `apps/web/public/hero/hero-poster.webp` too, because that picture shows it.
+
+The file stays in the git history. If it has to leave that too, the history must be rewritten.
+
 ## 7. Check it works
 
 1. Open your address. It should ask for the site password.
