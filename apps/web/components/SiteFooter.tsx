@@ -15,6 +15,9 @@ export function SiteFooter({ profile }: { profile?: ProfileRef }) {
             <Link href="/credits">Credits</Link>
           </li>
           <li>
+            <Link href="/privacy">Privacy</Link>
+          </li>
+          <li>
             <a href={takedownUrl()}>Takedown request</a>
           </li>
           <li>

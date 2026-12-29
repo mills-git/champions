@@ -130,7 +130,7 @@ This flags legal issues but isn't legal advice.
 - **Names and likeness:** Commons licences clear copyright, not likeness. Imply no endorsement, keep portraits out of advertising and sponsorship, and use no crests.
 - **The name:** "Champions" is descriptive and close to UEFA's marks. It also launches without a legal review.
 - **Accuracy:** word vacated, shared and disputed titles neutrally, show sources, and don't scrape in bulk. Merging publishes, and a notification can't be recalled.
-- **Privacy:** assumes a UK operator. Keep as little as possible, host in or near the UK or EU, set only the cookies the site needs, and keep account download and deletion working when a user table is added.
+- **Privacy:** assumes a UK operator. Keep as little as possible, host in or near the UK or EU, set only the cookies the site needs, and keep account download and deletion working when a user table is added. Change the privacy notice (`apps/web/app/privacy/page.tsx`) whenever what is stored or sent changes.
 - **Children:** users must be 13 or over. Run no behavioural advertising.
 - **User content:** there is none, and no public usernames. Adding comments or anything like them would likely bring the site under the Online Safety Act.
 

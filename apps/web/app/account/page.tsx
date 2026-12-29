@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AgeNote } from "@/components/AgeNote";
 import { SignInButton } from "@/components/SignInButton";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -41,6 +42,9 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       <main className={styles.page}>
         <h1>Your account</h1>
         <p className={styles.muted}>Signed in as {user.email}.</p>
+        <p>
+          The <Link href="/privacy">privacy notice</Link> says what we store and why.
+        </p>
 
         <section aria-labelledby="download-title">
           <h2 id="download-title">Download your data</h2>

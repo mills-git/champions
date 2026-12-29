@@ -114,7 +114,7 @@ Vercel lists the job under **Observability → Schedules → Cron Jobs**, the ne
 
 ## Opening the site to the public
 
-The site stays behind its password until `SITE_PUBLIC` is exactly `true`. That skips the site password and stops telling search engines to stay away. Signing in still works as before, including Google's test-user list.
+The site stays behind its password until `SITE_PUBLIC` is exactly `true`. That skips the site password and stops telling search engines to stay away. Signing in still works as before, including Google's test-user list. The privacy notice at `/privacy` is readable either way, so Google's sign-in settings can link to it beforehand. It names this project's providers, so if you run your own copy, rewrite it (`apps/web/app/privacy/page.tsx`).
 
 1. In Vercel, add `SITE_PUBLIC` with the value `true`, for the **Production** environment only.
 2. Redeploy. Pages and headers can be fixed when the site is built, so the change isn't complete until then.

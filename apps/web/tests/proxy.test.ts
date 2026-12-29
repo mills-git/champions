@@ -65,6 +65,10 @@ describe("the paths the password covers", () => {
     expect(covered("/api/revalidate")).toBe(false);
   });
 
+  it("leaves the privacy notice open", () => {
+    expect(covered("/privacy")).toBe(false);
+  });
+
   it("includes ordinary pages", () => {
     expect(covered("/players/tom-brady")).toBe(true);
   });

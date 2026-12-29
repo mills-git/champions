@@ -9,6 +9,6 @@ export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!isSitePublic()) return [];
-  const paths = ["/", "/competitions", "/idols", "/about", "/credits", ...(await getSitemapPaths(getDb()))];
+  const paths = ["/", "/competitions", "/idols", "/about", "/credits", "/privacy", ...(await getSitemapPaths(getDb()))];
   return paths.map((path) => ({ url: `${siteUrl()}${path}` }));
 }

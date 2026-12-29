@@ -26,8 +26,9 @@ export async function proxy(request: NextRequest) {
 export const config = {
   // The cron and revalidate routes have their own secrets, since a scheduler or workflow can't type the site password.
   // Unsubscribe links are signed, and a mail app can't type it either.
+  // The privacy notice is open, because Google's sign-in settings link to it before the site is public.
   // Crawlers must be able to read robots.txt, which tells them to stay out of a private site.
   matcher: [
-    "/((?!unlock|api/cron|api/revalidate|api/unsubscribe|_next/static|_next/image|favicon.ico|icon.svg|robots\\.txt).*)",
+    "/((?!unlock|privacy|api/cron|api/revalidate|api/unsubscribe|_next/static|_next/image|favicon.ico|icon.svg|robots\\.txt).*)",
   ],
 };

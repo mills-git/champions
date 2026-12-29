@@ -39,7 +39,7 @@ export default function AboutPage() {
         <p>
           If something here uses your work or your rights and you want it removed, email{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Use the same address for questions about your
-          personal data.
+          personal data, which the <Link href="/privacy">privacy notice</Link> explains.
         </p>
         <p>
           You can also <a href={takedownUrl()}>open a takedown request</a> on GitHub. It needs a GitHub account and
