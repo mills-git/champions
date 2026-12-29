@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { correctionUrl, takedownUrl } from "@/lib/repo-links";
-import { REPO_URL, SITE_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, REPO_URL, SITE_NAME } from "@/lib/site";
 import styles from "../prose.module.css";
 
 export const metadata: Metadata = {
@@ -37,9 +37,13 @@ export default function AboutPage() {
 
         <h2>Takedown requests</h2>
         <p>
-          If something here uses your work or your rights and you want it removed,{" "}
-          <a href={takedownUrl()}>open a takedown request</a>. It needs a GitHub account and anyone can read it, so
-          leave out personal details.
+          If something here uses your work or your rights and you want it removed, email{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Use the same address for questions about your
+          personal data.
+        </p>
+        <p>
+          You can also <a href={takedownUrl()}>open a takedown request</a> on GitHub. It needs a GitHub account and
+          anyone can read it, so leave out personal details.
         </p>
 
         <p>

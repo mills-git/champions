@@ -16,6 +16,9 @@ This file holds the decisions and the brief for each session. It doesn't record 
 | Spend | A domain only. Free hosting plans otherwise, so the site stays non-commercial |
 | Trophy and name risk | Accepted, with a takedown contact and no paid legal review |
 | Ways to contribute | Pull requests, plus GitHub issue forms for people who don't use git |
+| Domain | `championscabinet.com`. The site keeps the name Champions |
+| Contact | `contact@championscabinet.com`, forwarded by the registrar, with no paid mailbox |
+| Email sending | From the subdomain `updates.championscabinet.com` |
 
 ## Working through it
 
@@ -211,7 +214,7 @@ This file holds the decisions and the brief for each session. It doesn't record 
 
 ### C15: Write the privacy notice
 
-- **Do:** say what is stored, why, for how long, who else handles it, how to download or delete it, and that users must be 13 or over.
+- **Do:** say what is stored, why, for how long, who else handles it, how to download or delete it, and that users must be 13 or over. Give `contact@championscabinet.com` for questions.
 - **Done when:** it matches what the site really stores and sends.
 - **Needs:** C7 to C12, C14.
 
@@ -240,6 +243,11 @@ Finish or close all other work before D3, because every commit hash changes.
 ### D4: Reconnect the hosting
 
 - **Do (mostly the maintainer):** connect Vercel to the new repo with Git Fork Protection on and no production secrets in Preview. Recreate the `production` environment on GitHub with its secrets, limited to `main`.
+- **Then move to the domain:**
+  1. Add `championscabinet.com` in Vercel and its DNS records in Namecheap. Keep Namecheap's nameservers and the mail records, or forwarding and sending break.
+  2. Update `BETTER_AUTH_URL` in Vercel and `SITE_URL` in the GitHub `production` environment.
+  3. Add the new origin and redirect URI to the Google client.
+  4. Redeploy, then check sign-in and the links in a digest.
 - **Done when:** the site deploys and a quiet content sync succeeds.
 - **Needs:** D1, D3.
 

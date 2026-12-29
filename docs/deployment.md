@@ -87,10 +87,15 @@ Every digest has an unsubscribe link that works without signing in or the site p
 The job sends at most 100 digests a day, the free plan's limit. Anyone left over, or whose email fails, is tried again on the next run; updates more than three days old stay in the inbox only.
 
 1. Sign up at [resend.com](https://resend.com) and create an API key with sending access.
-2. In Vercel, add `RESEND_API_KEY` (the key) and `DIGEST_FROM`, the sender, such as `Champions <you@yourdomain>`.
+2. In Vercel, add `RESEND_API_KEY` (the key) and `DIGEST_FROM`, the sender, such as `Champions <digest@updates.yourdomain>`.
    - Sending to anyone needs a domain you own, verified in Resend. A `vercel.app` address can't be verified.
+   - Resend [recommends a subdomain](https://resend.com/docs/add-a-domain), such as `updates.yourdomain`, to help emails arrive. Verify that exact subdomain, and send from an address on it.
    - Without your own domain, Resend's test sender (`onboarding@resend.dev`) should still reach your own account's email address. Resend's pricing pages don't spell this out, so check what its dashboard says when you sign up.
 3. Redeploy, so the new settings take effect.
+
+## A contact address
+
+The About page and the takedown form give an address for private requests. It needs no paid mailbox: many registrars forward mail for free to an inbox you already have. Keep that inbox's address out of the repository. If you run your own copy, change `CONTACT_EMAIL` in `apps/web/lib/site.ts` and the address in `.github/ISSUE_TEMPLATE/takedown.yml`.
 
 ## 7. Check it works
 

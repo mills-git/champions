@@ -6,6 +6,7 @@ body:
     attributes:
       value: |
         This issue is public. Don't include personal details, contact details or documents.
+        To ask privately, email contact@championscabinet.com instead.
   - type: input
     id: page
     attributes:
