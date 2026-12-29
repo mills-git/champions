@@ -24,12 +24,12 @@ describe("controls", () => {
 
   it("swaps to the close-up hints while inspecting", () => {
     const actions = hintFor({ touch: false, inspecting: true }).map((control) => control.short);
-    expect(actions).toEqual(["back", "turn the trophy", "walk away"]);
+    expect(actions).toEqual(["back", "turn the trophy", "next or previous", "walk away"]);
   });
 
-  it("offers turning on touch in the close-up", () => {
+  it("offers turning and stepping on touch in the close-up", () => {
     const actions = hintFor({ touch: true, inspecting: true }).map((control) => control.short);
-    expect(actions).toEqual(["turn the trophy"]);
+    expect(actions).toEqual(["turn the trophy", "next or previous"]);
   });
 
   it("describes touch with thumbs, not keys", () => {

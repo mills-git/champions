@@ -1,3 +1,8 @@
+.card,
+.arrow {
+  --panel-width: clamp(min(380px, 45vw), 44vw, 820px);
+}
+
 .card {
   position: fixed;
   z-index: 3;
@@ -5,7 +10,7 @@
   right: 16px;
   bottom: 76px;
   /* Grows with the screen so highlights are big enough to watch, leaving over half of it to the trophy. */
-  width: clamp(min(380px, 45vw), 44vw, 820px);
+  width: var(--panel-width);
   display: flex;
   flex-direction: column;
   padding: 12px 16px;
@@ -115,6 +120,33 @@
   display: none;
 }
 
+/* Faint until wanted, halfway up the space the panel leaves to the trophy. */
+.arrow {
+  position: fixed;
+  z-index: 2;
+  top: 50%;
+  translate: 0 -50%;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 4px;
+  border: 1px solid rgba(232, 184, 74, 0.5);
+  border-radius: 50%;
+  background: rgba(5, 11, 28, 0.55);
+  color: #f3efe3;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.previous {
+  left: 8px;
+}
+
+.next {
+  right: calc(var(--panel-width) + 24px);
+}
+
+.arrow:focus-visible,
 .card button:focus-visible,
 .card a:focus-visible {
   outline: 3px solid #e8b84a;
@@ -136,6 +168,15 @@
     bottom: 8px;
     width: auto;
     height: 55vh;
+  }
+
+  /* The middle of what is left above the sheet. */
+  .arrow {
+    top: calc((45vh - 8px) / 2);
+  }
+
+  .next {
+    right: 8px;
   }
 }
 
