@@ -5,7 +5,7 @@ import styles from "./InspectCard.module.css";
 
 /** What the page around the viewer supplies, since the viewer knows nothing of routes or video players. */
 export type WinSlots = {
-  renderVideo: (video: WinVideo) => ReactNode;
+  renderVideo: (video: WinVideo, exhibit: PlacedExhibit) => ReactNode;
   /** The address of the page about one year of one honour. */
   winHref: (win: ExhibitWin) => string;
   formatDate: (isoDate: string) => string;
@@ -14,7 +14,9 @@ export type WinSlots = {
 const displayLabel = (label: string) => label.replace("-", "–");
 const capitalise = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 
-function WinDetails({ win, slots, onLeave }: { win: ExhibitWin; slots: WinSlots; onLeave: () => void }) {
+type DetailsProps = { win: ExhibitWin; exhibit: PlacedExhibit; slots: WinSlots; onLeave: () => void };
+
+function WinDetails({ win, exhibit, slots, onLeave }: DetailsProps) {
   const standing = [
     win.status !== "valid" ? capitalise(win.status) : null,
     win.result !== "winner" ? capitalise(win.result) : null,
@@ -33,7 +35,7 @@ function WinDetails({ win, slots, onLeave }: { win: ExhibitWin; slots: WinSlots;
       {win.highlights.map((video) => (
         // Keyed by video, so choosing another year stops the one that was playing.
         <div key={video.youtubeId} className={styles.video}>
-          {slots.renderVideo(video)}
+          {slots.renderVideo(video, exhibit)}
         </div>
       ))}
       <a className={styles.more} href={slots.winHref(win)} onClick={onLeave}>
@@ -105,7 +107,9 @@ export function InspectCard({ exhibit, wins, slots, touch, shift, onClose }: Pro
             </li>
           ))}
         </ul>
-        {win && <WinDetails win={win} slots={slots} onLeave={() => rememberStand(exhibit.designId)} />}
+        {win && (
+          <WinDetails win={win} exhibit={exhibit} slots={slots} onLeave={() => rememberStand(exhibit.designId)} />
+        )}
       </div>
       <button type="button" className={styles.close} onClick={onClose}>
         <span className={styles.closeText}>Back to the cabinet{!touch && " (Esc)"}</span>

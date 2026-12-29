@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 import type { ExhibitWin, Layout, WinSlots } from "@champions/cabinet-viewer";
 import { formatDate } from "@/lib/format-date";
 import { PanelVideo } from "./PanelVideo";
+import { TrophyStill } from "./TrophyStill";
 
 // three.js stays out of the server render and out of every other route's bundle.
 const CabinetCanvas = dynamic(() => import("@champions/cabinet-viewer").then((m) => m.CabinetCanvas), {
@@ -21,7 +22,7 @@ export function hasWebGl() {
 }
 
 const SLOTS: WinSlots = {
-  renderVideo: (video) => <PanelVideo {...video} />,
+  renderVideo: (video, exhibit) => <PanelVideo {...video} picture={<TrophyStill exhibit={exhibit} />} />,
   winHref: (win) => `/honours/${encodeURIComponent(win.honourId)}/${encodeURIComponent(win.label)}`,
   formatDate,
 };

@@ -5,6 +5,7 @@ import { displayLabel } from "./Honours";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { TrophyCard } from "./TrophyCard";
+import { TrophyPicture } from "./TrophyStill";
 import { YouTubeEmbed } from "./YouTubeEmbed";
 import styles from "./EditionPage.module.css";
 
@@ -73,7 +74,7 @@ export function EditionPage({ edition }: { edition: Edition }) {
             <ul className={styles.videos}>
               {highlights.map((video) => (
                 <li key={video.youtubeId}>
-                  <YouTubeEmbed {...video} />
+                  <YouTubeEmbed {...video} picture={<TrophyPicture src={trophy?.image ?? null} />} />
                 </li>
               ))}
             </ul>
