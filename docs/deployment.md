@@ -141,7 +141,7 @@ Migrations run here too, but Vercel deploys code separately, so a migration can 
 
 Dependabot, GitHub's update bot, keeps the pinned versions moving. `.github/dependabot.yml` has it open pull requests on Monday mornings for packages and GitHub Actions, at least seven days after a release. React, three.js and Drizzle each arrive as a group, other minor and patch updates share one pull request, and other major updates come one at a time. Versions stay pinned exactly.
 
-Security alerts and fixes don't come from that file. Switch them on once, in the repository on GitHub: under **Settings → Advanced Security**, enable **Dependency graph**, **Dependabot alerts** and **Dependabot security updates**. One moderate alert, for an old esbuild inside `drizzle-kit`, can be dismissed as a tolerable risk: it [doesn't affect the site](phase-5-status.md).
+Security alerts and fixes don't come from that file. Switch them on once, in the repository on GitHub: under **Settings → Advanced Security**, enable **Dependency graph**, **Dependabot alerts** and **Dependabot security updates**. One moderate alert, [GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99) for an old esbuild inside `drizzle-kit`, can be dismissed as a tolerable risk. It affects esbuild's development web server, which `drizzle-kit` doesn't run, and neither is part of the site.
 
 A fix for a package that another package pulls in can fail, showing as a failed "Dependabot Updates" run under **Actions**. Update `pnpm-lock.yaml` by hand in that case, and check with `pnpm audit`.
 

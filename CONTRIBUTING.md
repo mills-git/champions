@@ -167,6 +167,8 @@ pnpm dev
 
 Then open <http://localhost:3100>. After editing content, run `pnpm content:sync` again.
 
+To try the Sporting Idol rankings with some data, `pnpm db:seed-users` adds test fans to your local database, and `pnpm db:seed-users --remove` takes them out.
+
 Every pull request is checked with these five commands, so run them first. The tests need the database (`pnpm db:up`).
 
 ```bash
@@ -211,6 +213,19 @@ pnpm --filter @champions/web start
 ```
 
 `SITE_PUBLIC=true` turns off the password gate, so only do this on a network you trust. Put the phone on the same Wi-Fi and open `http://<your computer's IP address>:3100`. You may need to allow Node through your firewall. Signing in doesn't work from the phone.
+
+If the phone still can't reach your computer, a tunnel such as [cloudflared](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) gets round the firewall. It puts the site on the internet, so keep the password on: leave `SITE_PUBLIC` unset, set `SITE_PASSWORD` in `apps/web/.env.local`, build and start as above, then run:
+
+```bash
+cloudflared tunnel --url http://localhost:3100
+```
+
+Open the address it prints, and stop the tunnel when you've finished.
+
+Two additions to a page's address help when testing 3D:
+
+- `?stats` shows the frame rate and draw counts. Read them only while the page is visible, because a hidden tab pauses drawing.
+- `?tier=low`, `?tier=mid` or `?tier=desktop` forces the settings for that class of device.
 
 ## Pull requests
 

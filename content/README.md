@@ -131,7 +131,7 @@ Show these with a note rather than leaving them out. Word the note neutrally: sa
 | `disputed` | Yes, marked | Yes |
 | `vacated`, or replaced by another win (`supersededBy`) | Yes, marked | No |
 
-In a wins file, a plain year or season is enough for an ordinary win. Give an edition more detail when it needs it:
+In a wins file, a plain year or season is enough for an ordinary win. A Super Bowl is labelled by the season it concludes, not the year it was played, with the game named in a note: `{ label: "2001", note: Super Bowl XXXVI }`. Give an edition more detail when it needs it:
 
 ```yaml
 editions:
