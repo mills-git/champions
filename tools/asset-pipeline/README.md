@@ -51,7 +51,7 @@ Run these from the repo root.
 4. **Check it.** The gates below must pass, or nothing is saved for that trophy.
 5. **Save it.** The files go in `apps/web/public/trophies/`, with part of a hash of their contents in the name.
 6. **Record it.** `content/assets/trophies.yaml` lists each model, its size and its rights: how it was made and its licence.
-7. **Draw the pictures.** A still of each new model, the homepage still in `apps/web/public/hero/`, and a contact sheet of every trophy side by side in `tools/asset-pipeline/out/contact-sheet.png`. Old model and still files are deleted.
+7. **Draw the pictures.** A still of each new model, the homepage still in `apps/web/public/hero/`, and a contact sheet of every trophy side by side in `tools/asset-pipeline/out/contact-sheet.png`, each captioned with its competition, design, sport, id and status. Old model and still files are deleted.
 
 ### Gates
 
@@ -73,7 +73,7 @@ A new trophy model starts with an issue, as [content/README.md](../../content/RE
 1. Copy a similar file in `designs/`, or edit the one you're changing. Models are our own designs, inspired by the real trophy: no logos, no crests, no copies, and never work from a photo of it.
 2. Make sure the `id` matches a design listed under an honour in `content/honours/`.
 3. Run `pnpm asset <design-id>`.
-4. Look at the contact sheet, then at the trophy in a cabinet on the site.
+4. Look at the contact sheet (`pnpm asset --sheet` redraws it without rebuilding any model), then at the trophy in a cabinet on the site.
 5. Run `pnpm content:check` and `pnpm test`.
 6. Commit the design, `content/assets/trophies.yaml` and the changes in `apps/web/public`.
 
