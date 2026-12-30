@@ -57,6 +57,7 @@ async function addEverything({ id, name, email }: typeof ana) {
   await db().insert(t.follow).values({ userId: id, entityId });
   await db().insert(t.notification).values({ userId: id, eventId: event!.id, entityId });
   await db().insert(t.notificationPref).values({ userId: id });
+  await db().insert(t.activeDay).values({ userId: id, day: "2026-06-01" });
 }
 
 /** Foreign keys that point at the user table, as the database itself sees them. */

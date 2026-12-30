@@ -16,7 +16,8 @@
     "asset": "pnpm --filter @champions/asset-pipeline asset",
     "content:check": "pnpm --filter @champions/content-schema check",
     "content:sync": "pnpm --filter @champions/db sync",
-    "notifications:run": "pnpm --filter @champions/db notify"
+    "notifications:run": "pnpm --filter @champions/db notify",
+    "usage:report": "pnpm --filter @champions/db usage"
   },
   "devDependencies": {
     "prettier": "3.10.3"

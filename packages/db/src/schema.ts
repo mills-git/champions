@@ -520,3 +520,15 @@ export const rateLimit = pgTable("rate_limit", {
   count: integer().notNull(),
   expiresAt: timestamp({ withTimezone: true }).notNull(),
 });
+
+/** The days each signed-in user visited, only to count active users. */
+export const activeDay = pgTable(
+  "active_day",
+  {
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    day: date().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.day] }), index("active_day_day_idx").on(t.day)],
+);

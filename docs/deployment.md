@@ -119,9 +119,27 @@ The file stays in the git history. If it has to leave that too, the history must
    Invoke-RestMethod https://<your address>.vercel.app/api/cron/notifications -Headers @{ Authorization = "Bearer <CRON_SECRET>" }
    ```
 
-   It should answer with the events, notifications and digests it handled, and the number of expired sessions and rate limit counts it deleted. "Unauthorised" means the secret doesn't match the one in Vercel. A change to `CRON_SECRET` there only takes effect after a redeploy.
+   It should answer with the events, notifications and digests it handled, and the number of expired sessions, rate limit counts and old active days it deleted. "Unauthorised" means the secret doesn't match the one in Vercel. A change to `CRON_SECRET` there only takes effect after a redeploy.
 
 Vercel lists the job under **Observability → Schedules → Cron Jobs**, the new home of what used to be **Settings → Cron Jobs**. Its **View Logs** button opens the runtime logs filtered to the job's path. Every run writes one line starting `[notifications]`: who called, and either the result or why it was refused. Vercel only runs the job on the production deployment.
+
+## Seeing how the site is used
+
+There are two sets of figures, and the [privacy notice](../apps/web/app/privacy/page.tsx) describes both.
+
+**Visits, from Vercel Web Analytics.** In Vercel, open the project's **Analytics** tab, press **Enable**, then redeploy. It shows daily visitors, page views, referrers, countries and devices. It uses no cookies, so it can't count the same visitor across days. The Hobby plan includes 50,000 events a month, after which [collection pauses](https://vercel.com/docs/analytics/limits-and-pricing), and it has no custom events.
+
+**Signed-in active users, from the database.** The site notes the date each time someone with an account visits, and the daily job deletes dates older than 13 months. To print the totals for today, the last 7 days and the last 30, put Neon's connection string in `DATABASE_URL` for one PowerShell window and run the report:
+
+```powershell
+$env:DATABASE_URL = Read-Host "Neon connection string" -MaskInput
+```
+
+```powershell
+pnpm usage:report
+```
+
+Close the window afterwards. Without `DATABASE_URL`, the report reads your local database.
 
 ## Opening the site to the public
 

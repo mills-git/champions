@@ -1,14 +1,30 @@
 import { betterAuth } from "better-auth";
+import { createAuthMiddleware } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
-import { tables } from "@champions/db";
+import { recordActiveDay, tables } from "@champions/db";
 import { getDb } from "./db";
+import { todayInLondon } from "./london-date";
 import { consume, LIMITS } from "./rate-limit";
 import { storedDataHooks } from "./stored-data";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
+/**
+ * Both the header's check in the browser and `currentUser` ask for the session, so this sees every
+ * signed-in visit. Counting must never stop someone using the site, so a failure is only logged.
+ */
+const countActiveUser = createAuthMiddleware(async (ctx) => {
+  const userId = ctx.path === "/get-session" ? ctx.context.session?.user.id : undefined;
+  if (!userId) return;
+  try {
+    await recordActiveDay(getDb(), userId, todayInLondon());
+  } catch (error) {
+    console.error("[activity] not recorded:", error);
+  }
+});
 
 /** False until the Google Cloud client is set up, in which case sign-in buttons explain why. */
 export const googleConfigured = Boolean(googleClientId && googleClientSecret);
@@ -37,6 +53,7 @@ function createAuth() {
       : {},
     emailAndPassword: { enabled: false },
     databaseHooks: storedDataHooks,
+    hooks: { after: countActiveUser },
     // Better Auth's own stores would keep counts in memory, or visitors' addresses in the database.
     rateLimit: {
       enabled: true,

@@ -1,6 +1,7 @@
 import {
   deleteExpiredRateLimits,
   deleteExpiredSessions,
+  deleteOldActiveDays,
   emailSettingsFromEnv,
   fanOutEvents,
   renderDigest,
@@ -14,7 +15,7 @@ import { getDb } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 /**
- * The daily job (notifications, then clearing out expired sessions and rate limit counts), called by Vercel Cron (see vercel.json). It sits outside the site
+ * The daily job (notifications, then clearing out expired sessions, rate limit counts and old active days), called by Vercel Cron (see vercel.json). It sits outside the site
  * password, so it's protected by CRON_SECRET instead, which Vercel sends as a bearer token.
  * Every call writes one log line, so runs can be found in Vercel's runtime logs.
  */
@@ -59,6 +60,7 @@ export async function GET(request: Request) {
 
     const expiredSessions = await deleteExpiredSessions(db, now);
     const expiredRateLimits = await deleteExpiredRateLimits(db, now);
+    const oldActiveDays = await deleteOldActiveDays(db, now);
 
     const result = {
       events: fanned.events,
@@ -68,6 +70,7 @@ export async function GET(request: Request) {
         : "email not set up",
       expiredSessions,
       expiredRateLimits,
+      oldActiveDays,
     };
     console.log(`[notifications] run by ${caller} in ${Date.now() - started}ms: ${JSON.stringify(result)}`);
     return Response.json(result);
