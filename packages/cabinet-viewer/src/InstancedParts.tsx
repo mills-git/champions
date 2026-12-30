@@ -6,9 +6,13 @@ import type { Part } from "./parts";
 /** Lets a scene swap the materials of the parts inside it. Left out, parts keep their own. */
 export const PartFinish = createContext<(material: Material) => Material>((material) => material);
 
+/** Whether the parts inside cast and catch shadows. */
+export const PartShadows = createContext(false);
+
 function PartInstances({ part, transforms }: { part: Part; transforms: Transform[] }) {
   const mesh = useRef<InstancedMesh>(null);
   const finish = useContext(PartFinish);
+  const shadows = useContext(PartShadows);
 
   useLayoutEffect(() => {
     const instances = mesh.current;
@@ -26,7 +30,14 @@ function PartInstances({ part, transforms }: { part: Part; transforms: Transform
     instances.computeBoundingSphere();
   }, [part, transforms]);
 
-  return <instancedMesh ref={mesh} args={[part.geometry, finish(part.material), transforms.length]} />;
+  return (
+    <instancedMesh
+      ref={mesh}
+      args={[part.geometry, finish(part.material), transforms.length]}
+      castShadow={shadows}
+      receiveShadow={shadows}
+    />
+  );
 }
 
 /** Every copy of a part is one draw call, however many copies there are. */

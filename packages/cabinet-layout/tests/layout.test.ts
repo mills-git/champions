@@ -18,7 +18,7 @@ import {
   type Layout,
 } from "../src/layout";
 import { HALL_WIDTH } from "../src/hall";
-import { estimateLoad, fullRooms, visibleRooms } from "../src/visibility";
+import { estimateLoad, fullRooms, hallExtras, visibleRooms } from "../src/visibility";
 
 const PLAYER_RADIUS = 0.3;
 const TIERS: Tier[] = ["low", "mid", "desktop"];
@@ -262,5 +262,20 @@ describe("fullRooms", () => {
         expect(load.triangles, `${tier} room ${index} triangles`).toBeLessThanOrEqual(TIER_BUDGETS[tier].triangles);
       }
     }
+  });
+});
+
+describe("hallExtras", () => {
+  const extras = (honours: ExhibitInput[], tier: Tier) =>
+    hallExtras(buildLayout(honours, HALL_WIDTH), tier, HALL_ROOMS[tier]);
+
+  it("gives computers both, and phones neither", () => {
+    expect(extras(realMadrid, "desktop")).toEqual({ mirror: true, spotlight: true });
+    expect(extras(realMadrid, "mid")).toEqual({ mirror: false, spotlight: false });
+    expect(extras(realMadrid, "low")).toEqual({ mirror: false, spotlight: false });
+  });
+
+  it("drops the mirror from a cabinet too heavy to draw twice", () => {
+    expect(extras(worstCase, "desktop")).toEqual({ mirror: false, spotlight: true });
   });
 });

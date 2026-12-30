@@ -1,4 +1,12 @@
-import { BASE, ENTRY_MARGIN, FOYER_LENGTH, SLOT_SPACING, standCentreX, type Layout } from "./layout";
+import {
+  BASE,
+  ENTRY_MARGIN,
+  FOYER_LENGTH,
+  SLOT_SPACING,
+  standCentreX,
+  type Layout,
+  type PlacedExhibit,
+} from "./layout";
 
 /**
  * The trophy hall (the second cabinet) has the first one's floor plan, in taller and narrower rooms.
@@ -213,3 +221,11 @@ export function swingDoor(amount: number, open: boolean, seconds: number): numbe
 
 /** Eases a door's swing, so it starts and settles gently. */
 export const doorEase = (amount: number) => smoothstep(0, 1, amount);
+
+/** Where the lamp over a stand hangs, and the spot it is aimed at. */
+export function lampOver({ base }: PlacedExhibit): { from: Vec3; to: Vec3 } {
+  return {
+    from: { x: Math.sign(base.x) * STAND_LAMP_X, y: LAMP_Y, z: base.z },
+    to: { x: base.x, y: STAND_AIM_Y, z: base.z },
+  };
+}
