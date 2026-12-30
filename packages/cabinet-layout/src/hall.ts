@@ -150,3 +150,31 @@ export function hallLight(plan: HallPlan): (point: Vec3, normal: Vec3) => Light 
     return { lamp: lamp * Math.sqrt(shade), fill: FILL * shade };
   };
 }
+
+export type HallDoor = {
+  /** The room the door leads out of. It leads into the next one. */
+  room: number;
+  z: number;
+  open: boolean;
+};
+
+/**
+ * The doors between the rooms on show. Those of the room you are in stand open. The others are
+ * shut, because the rooms behind them aren't drawn and an open doorway would show nothing.
+ */
+export function hallDoors(layout: Layout, current: number): HallDoor[] {
+  return layout.rooms
+    .slice(0, -1)
+    .filter(({ index }) => index >= current - 2 && index <= current + 1)
+    .map(({ index, zTo }) => ({ room: index, z: zTo, open: index === current || index === current - 1 }));
+}
+
+const DOOR_SECONDS = 1.6;
+
+/** How far open a door is, from 0 to 1, a frame later. Doors swing open, but shut at once, before the room behind goes. */
+export function swingDoor(amount: number, open: boolean, seconds: number): number {
+  return open ? Math.min(1, amount + seconds / DOOR_SECONDS) : 0;
+}
+
+/** Eases a door's swing, so it starts and settles gently. */
+export const doorEase = (amount: number) => smoothstep(0, 1, amount);

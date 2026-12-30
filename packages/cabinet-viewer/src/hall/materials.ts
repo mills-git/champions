@@ -64,6 +64,15 @@ export function standMaterials(options: Options) {
   return { body, top };
 }
 
+/** Doors move, so like the stands they are lit by the reflections alone. */
+export function doorMaterials(options: Options) {
+  const walnut = hallMaterial("walnut", options);
+  const brass = hallMaterial("brass", options);
+  walnut.envMapIntensity = 0.5;
+  walnut.vertexColors = true;
+  return { walnut, brass };
+}
+
 export function disposeMaterials(materials: Record<string, Material>) {
   for (const material of Object.values(materials)) if (material !== glow) material.dispose();
 }

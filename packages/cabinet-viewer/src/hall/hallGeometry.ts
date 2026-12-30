@@ -4,6 +4,7 @@ import {
   bayEdges,
   DOOR_HALF_WIDTH,
   DOOR_HEIGHT,
+  FOYER_PLAN,
   HALL_HEIGHT,
   hallLamps,
   HALL_WIDTH,
@@ -546,6 +547,72 @@ export function buildShell({ plan, near, far, detail }: ShellSpec): Record<HallM
   ceiling(b, plan, detail);
   lampFittings(b, plan, detail);
   return b.build();
+}
+
+/** Slightly larger than half the doorway, so no light shows round a shut door. */
+export const LEAF_WIDTH = DOOR_HALF_WIDTH + 0.03;
+const LEAF_HEIGHT = DOOR_HEIGHT + 0.03;
+const LEAF_HALF_DEPTH = 0.02;
+/** Each is [bottom, top] of a panel: a tall one above a short one, split at the height of the dado. */
+const LEAF_PANELS = [
+  [0.16, 0.92],
+  [1.12, LEAF_HEIGHT - 0.16],
+] as const;
+
+/**
+ * One leaf of a double door. It hangs from x = 0 and reaches to x = LEAF_WIDTH, the same on both
+ * sides, so turning it half way round makes the other leaf.
+ */
+export function buildDoorLeaf(detail: Detail): Pick<Record<HallMaterial, BufferGeometry>, "walnut" | "brass"> {
+  // Doors move, so they aren't in the baked light and any room's plan will do.
+  const b = new Builder(FOYER_PLAN);
+  const wood: Style = { material: "walnut", surface: "far", grain: "y" };
+  const brass: Style = { material: "brass", surface: "far" };
+  const d = LEAF_HALF_DEPTH;
+  for (const front of [true, false]) {
+    const face = front ? new Matrix4() : new Matrix4().makeRotationY(Math.PI);
+    /** The back is seen from the other side, where the leaf runs the other way. */
+    const span = (from: number, to: number): [number, number] => (front ? [from, to] : [-to, -from]);
+    b.panel(...span(0, LEAF_WIDTH), 0, LEAF_HEIGHT, d, face, wood);
+    const plate = span(LEAF_WIDTH - 0.13, LEAF_WIDTH - 0.06);
+    b.panel(...plate, 0.9, 1.3, d + 0.004, face, brass);
+    if (detail === "plain") continue;
+    const relief: Profile = RAISED_PANEL.map(([inset, out]) => [inset, d + (out - 0.015) * 0.6]);
+    for (const [bottom, top] of LEAF_PANELS) {
+      b.frame(relief, ...span(0.15, LEAF_WIDTH - 0.19), bottom, top, face, wood, true);
+    }
+    const [left, right] = span(LEAF_WIDTH - 0.11, LEAF_WIDTH - 0.08);
+    const bar: Profile = [
+      [left, d],
+      [left, d + 0.03],
+      [right, d + 0.03],
+      [right, d],
+    ];
+    b.upright(bar, 0.96, 1.24, face, brass);
+  }
+  const edge = new Matrix4();
+  b.quad(
+    [
+      [LEAF_WIDTH, 0, d],
+      [LEAF_WIDTH, 0, -d],
+      [LEAF_WIDTH, LEAF_HEIGHT, -d],
+      [LEAF_WIDTH, LEAF_HEIGHT, d],
+    ],
+    edge,
+    wood,
+  );
+  b.quad(
+    [
+      [0, LEAF_HEIGHT, d],
+      [LEAF_WIDTH, LEAF_HEIGHT, d],
+      [LEAF_WIDTH, LEAF_HEIGHT, -d],
+      [0, LEAF_HEIGHT, -d],
+    ],
+    edge,
+    { ...wood, grain: "x" },
+  );
+  const { walnut, brass: metal } = b.build();
+  return { walnut, brass: metal };
 }
 
 export function shellTriangles(shell: Record<HallMaterial, BufferGeometry>): number {

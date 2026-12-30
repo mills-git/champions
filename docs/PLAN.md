@@ -102,6 +102,7 @@ A second look for the cabinet is being built beside the first, at `/players/<slu
 
 - **Rooms:** walnut panelling, green plaster, a stone floor and a beamed ceiling, built in code and merged so each material is one draw. Low-end phones get the same rooms with plainer mouldings.
 - **Lighting:** `packages/cabinet-layout/src/hall.ts` places a lamp over every stand and works out the light on each wall, floor and ceiling. The viewer bakes that into a small texture for each room when it opens, so there are still no live lights or shadows.
+- **Doors:** the doors of the room you are in stand open, and swing open as you arrive. The ones beyond stay shut, which hides the rooms that aren't drawn. Visitors who prefer reduced motion see no swing.
 - **Surfaces:** photographed CC0 wood, stone and plaster, recorded in [legal/surfaces.md](legal/surfaces.md). Plain colours show until they load.
 
 ### Performance budgets

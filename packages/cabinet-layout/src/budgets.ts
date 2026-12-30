@@ -41,6 +41,8 @@ export type RoomAllowance = {
   shellTriangles: number;
   plinthTriangles: number;
   sharedDraws: number;
+  /** Triangles drawn once for the whole scene, such as the hall's doors. */
+  sharedTriangles: number;
 };
 
 export const CLASSIC_ROOM: RoomAllowance = {
@@ -48,14 +50,22 @@ export const CLASSIC_ROOM: RoomAllowance = {
   shellTriangles: SHELL_TRIANGLES,
   plinthTriangles: PLINTH_TRIANGLES,
   sharedDraws: SHARED_DRAWS,
+  sharedTriangles: 0,
 };
 
+/** Three rooms are drawn at most, so four doorways, each with two leaves. */
+export const MAX_DOOR_LEAVES = 8;
+export const DOOR_LEAF_TRIANGLES: Record<Tier, number> = { low: 16, mid: 200, desktop: 200 };
+/** Every leaf's wood is one instanced draw, and so is its brass. */
+const DOOR_DRAWS = 2;
+
 /** Walnut, plaster, stone, brass and lamps are each one draw for a whole room. */
-const HALL_ROOM = { shellDraws: 5, plinthTriangles: PLINTH_TRIANGLES, sharedDraws: SHARED_DRAWS };
+const HALL_ROOM = { shellDraws: 5, plinthTriangles: PLINTH_TRIANGLES, sharedDraws: SHARED_DRAWS + DOOR_DRAWS };
+const doorTriangles = (tier: Tier) => MAX_DOOR_LEAVES * DOOR_LEAF_TRIANGLES[tier];
 
 /** The trophy hall. Low-end phones have almost no triangles to spare, so they get plainer rooms. */
 export const HALL_ROOMS: Record<Tier, RoomAllowance> = {
-  low: { ...HALL_ROOM, shellTriangles: 700 },
-  mid: { ...HALL_ROOM, shellTriangles: 5000 },
-  desktop: { ...HALL_ROOM, shellTriangles: 5000 },
+  low: { ...HALL_ROOM, shellTriangles: 700, sharedTriangles: doorTriangles("low") },
+  mid: { ...HALL_ROOM, shellTriangles: 5000, sharedTriangles: doorTriangles("mid") },
+  desktop: { ...HALL_ROOM, shellTriangles: 5000, sharedTriangles: doorTriangles("desktop") },
 };

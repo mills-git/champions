@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   bayCentres,
+  DOOR_HALF_WIDTH,
+  DOOR_LEAF_TRIANGLES,
   FOYER_PLAN,
   HALL_HEIGHT,
   HALL_ROOMS,
@@ -8,7 +10,14 @@ import {
   HALL_WIDTH,
   type HallPlan,
 } from "@champions/cabinet-layout";
-import { buildShell, HALL_MATERIALS, shellTriangles, type End } from "../src/hall/hallGeometry";
+import {
+  buildDoorLeaf,
+  buildShell,
+  LEAF_WIDTH,
+  HALL_MATERIALS,
+  shellTriangles,
+  type End,
+} from "../src/hall/hallGeometry";
 import { bakeLight, lightmapUv, SURFACES } from "../src/hall/lightmap";
 
 /** A full room is the longest there is: three stands a side. */
@@ -65,5 +74,20 @@ describe("baked light", () => {
     const lit = bayCentres(FULL_ROOM)[1]!;
     expect(hallLamps(FULL_ROOM).some((lamp) => lamp.x === 0 && lamp.z === lit)).toBe(true);
     expect(red(0, lit)).toBeGreaterThan(red(0, -0.1) * 1.5);
+  });
+});
+
+describe("buildDoorLeaf", () => {
+  it.each([
+    ["plain", DOOR_LEAF_TRIANGLES.low],
+    ["full", DOOR_LEAF_TRIANGLES.mid],
+  ] as const)("keeps a %s leaf within budget and covering half the doorway", (detail, limit) => {
+    const { walnut, brass } = buildDoorLeaf(detail);
+    const triangles = [walnut, brass].reduce((sum, part) => sum + part.getAttribute("position").count / 3, 0);
+    expect(triangles).toBeLessThanOrEqual(limit);
+    walnut.computeBoundingBox();
+    expect(walnut.boundingBox!.min.x).toBeCloseTo(0);
+    expect(walnut.boundingBox!.max.x).toBeCloseTo(LEAF_WIDTH);
+    expect(LEAF_WIDTH).toBeGreaterThan(DOOR_HALF_WIDTH);
   });
 });

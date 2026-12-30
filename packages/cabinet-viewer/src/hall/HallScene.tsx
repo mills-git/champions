@@ -5,6 +5,7 @@ import { EYE_HEIGHT, PLAYER_RADIUS, type SceneProps } from "../CabinetScene";
 import { GLOW_PARTS, Plaques, PLINTH_PARTS, Trophies, useStandTransforms } from "../Exhibits";
 import { InstancedParts } from "../InstancedParts";
 import { PlayerControls } from "../PlayerControls";
+import { HallDoors } from "./HallDoors";
 import { HallEnvironment } from "./HallEnvironment";
 import { HallShells } from "./HallShells";
 import { disposeMaterials, standMaterials } from "./materials";
@@ -47,6 +48,7 @@ export function HallScene(props: SceneProps) {
         surfaces={surfaces}
         reflections={reflections}
       />
+      <HallDoors layout={layout} room={room} tier={tier} surfaces={surfaces} reflections={reflections} />
       <Stands layout={layout} room={room} tier={tier} surfaces={surfaces} />
       <Trophies layout={layout} current={room} tier={tier} commands={commands} />
       <Plaques layout={layout} current={room} />

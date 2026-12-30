@@ -33,10 +33,10 @@ export function estimateLoad(
   tier: Tier,
   allowance: RoomAllowance = CLASSIC_ROOM,
 ): Load {
-  const { shellDraws, shellTriangles, plinthTriangles, sharedDraws } = allowance;
+  const { shellDraws, shellTriangles, plinthTriangles, sharedDraws, sharedTriangles } = allowance;
   const { shells, exhibitRooms } = visibleRooms(layout, current, tier);
   let drawCalls = sharedDraws + shells.length * (shellDraws + 1);
-  let triangles = shells.length * shellTriangles;
+  let triangles = sharedTriangles + shells.length * shellTriangles;
 
   /** The welcome hall is drawn with the first room: one more shell and its sign. */
   if (shells.includes(0)) {
