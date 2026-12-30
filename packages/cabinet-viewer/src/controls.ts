@@ -166,6 +166,14 @@ export const CONTROLS: readonly Control[] = [
     state: "walking",
   },
   {
+    group: "Move",
+    keys: ["Left thumb"],
+    join: "or",
+    action: "Drag further, past the joystick's edge, to run",
+    device: "touch",
+    state: "walking",
+  },
+  {
     group: "Look",
     keys: ["Right thumb"],
     join: "or",

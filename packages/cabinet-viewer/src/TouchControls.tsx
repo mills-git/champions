@@ -1,7 +1,10 @@
 import { useRef, type PointerEvent as ReactPointerEvent } from "react";
 import type { PlayerInput } from "./input";
+import { readStick } from "./joystick";
 
-const JOYSTICK_RADIUS = 56;
+const KNOB_FILL = "rgba(233, 185, 73, 0.55)";
+/** Solid while running, so the change of pace can be seen as well as felt. */
+const KNOB_RUN_FILL = "#e9b949";
 
 const knobStyle = {
   position: "absolute",
@@ -10,7 +13,7 @@ const knobStyle = {
   marginLeft: -28,
   marginTop: -28,
   borderRadius: "50%",
-  background: "rgba(233, 185, 73, 0.55)",
+  background: KNOB_FILL,
   border: "2px solid #e9b949",
   display: "none",
   pointerEvents: "none",
@@ -29,9 +32,10 @@ export function TouchControls({ input, lookOnly, onUse }: Props) {
   const look = useRef<{ id: number; x: number; y: number } | null>(null);
   const knob = useRef<HTMLDivElement>(null);
 
-  const moveKnob = (x: number, y: number, visible: boolean) => {
+  const moveKnob = (x: number, y: number, visible: boolean, running = false) => {
     if (!knob.current) return;
     knob.current.style.display = visible ? "block" : "none";
+    knob.current.style.background = running ? KNOB_RUN_FILL : KNOB_FILL;
     knob.current.style.left = `${x}px`;
     knob.current.style.top = `${y}px`;
   };
@@ -54,14 +58,12 @@ export function TouchControls({ input, lookOnly, onUse }: Props) {
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const { pointerId: id, clientX: x, clientY: y } = event;
     if (stick.current?.id === id) {
-      const dx = x - stick.current.x;
-      const dy = y - stick.current.y;
-      const distance = Math.hypot(dx, dy);
-      const scale = distance > JOYSTICK_RADIUS ? JOYSTICK_RADIUS / distance : 1;
-      input.strafe = (dx * scale) / JOYSTICK_RADIUS;
-      input.forward = (-dy * scale) / JOYSTICK_RADIUS;
+      const { strafe, forward, run, knobX, knobY } = readStick(x - stick.current.x, y - stick.current.y);
+      input.strafe = strafe;
+      input.forward = forward;
+      input.run = run;
       const { left, top } = stick.current;
-      moveKnob(stick.current.x - left + dx * scale, stick.current.y - top + dy * scale, true);
+      moveKnob(stick.current.x - left + knobX, stick.current.y - top + knobY, true, run);
     } else if (look.current?.id === id) {
       input.lookX += x - look.current.x;
       input.lookY += y - look.current.y;
@@ -75,6 +77,7 @@ export function TouchControls({ input, lookOnly, onUse }: Props) {
       stick.current = null;
       input.strafe = 0;
       input.forward = 0;
+      input.run = false;
       moveKnob(0, 0, false);
     } else if (look.current?.id === event.pointerId) {
       look.current = null;

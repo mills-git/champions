@@ -216,7 +216,7 @@ export function PlayerControls(props: Props) {
 
     const sin = Math.sin(yaw.current);
     const cos = Math.cos(yaw.current);
-    const running = !frozen && RUN_KEYS.some((code) => keys.has(code));
+    const running = !frozen && (input.run || RUN_KEYS.some((code) => keys.has(code)));
     const distance = speedFor(running) * seconds;
     position.current = moveWithCollision(
       position.current,
