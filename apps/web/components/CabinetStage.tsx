@@ -12,7 +12,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { buildLayout, describeLabels, readTier, type ExhibitInput } from "@champions/cabinet-layout";
+import { buildLayout, describeLabels, HALL_WIDTH, readTier, type ExhibitInput } from "@champions/cabinet-layout";
 import { groupByTier, repeatedNames } from "@/lib/trophies";
 import { hasWebGl } from "./CabinetLoader";
 import { displayLabel, TIER_TITLES } from "./Honours";
@@ -24,7 +24,7 @@ const CabinetPeek = dynamic(() => import("@champions/cabinet-viewer").then((m) =
 
 function useStageState(exhibits: ExhibitInput[], title: string, cabinetHref: string) {
   // The layout's order is the order of the stands, so the list matches the room.
-  const layout = useMemo(() => buildLayout(exhibits), [exhibits]);
+  const layout = useMemo(() => buildLayout(exhibits, HALL_WIDTH), [exhibits]);
   const [selected, setSelected] = useState(layout.exhibits[0]?.designId);
   const current = layout.exhibits.find((exhibit) => exhibit.designId === selected);
   return { layout, selected, setSelected, current, title, cabinetHref };

@@ -14,13 +14,14 @@ import { LampsProvider, useArrival, useLampLitCopies } from "./lamps";
 import { useSurfaces } from "./surfaces";
 
 /** The trophy hall: walnut, green plaster, stone and brass under warm lamps, on the first cabinet's floor plan. */
-export function HallScene(props: SceneProps) {
-  const { layout, title, start = layout.spawn, room, tier, commands, ...controls } = props;
-  const surfaces = useSurfaces(tier);
+export function HallScene(props: SceneProps & { small?: boolean }) {
+  const { layout, title, start = layout.spawn, room, tier, commands, small = false, ...controls } = props;
+  /** A small window can't show the finest surfaces, and the page around it loads sooner without them. */
+  const surfaces = useSurfaces(small ? "low" : tier);
   const lamps = useArrival(layout, room, commands);
   const lampLit = useLampLitCopies(lamps);
   const full = useMemo(() => fullRooms(layout, room, tier, HALL_ROOMS[tier]), [layout, room, tier]);
-  const mirrored = useMemo(() => canMirrorFloor(layout, tier, HALL_ROOMS[tier]), [layout, tier]);
+  const mirrored = useMemo(() => !small && canMirrorFloor(layout, tier, HALL_ROOMS[tier]), [layout, small, tier]);
   const reflections = useThree((state) => state.scene.environment);
   return (
     <LampsProvider value={lamps}>

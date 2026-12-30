@@ -109,6 +109,7 @@ The first cabinet, plain blue rooms, is kept at `/cabinet/v1` under the same add
 - **Arrival:** the lamps come on down the hall as the visitor is walked in, and each pair of doors, starting with the entrance, opens when the light reaches it. Later rooms light up as their doors open. Skipping the walk or following a link to a trophy finds the room lit and the entrance open, and with reduced motion the whole hall is lit from the start.
 - **Rooms next door:** shown with every trophy and plaque where the device's budget allows, so a room is complete before its doors open. `fullRooms` decides. Low-end phones, and cabinets too heavy for a phone, get the lighter version.
 - **Mirrored floor:** on computers, the stone softly reflects the hall. This draws the hall twice, so `canMirrorFloor` leaves it out of a cabinet too heavy for that.
+- **The window on a profile:** the same hall, with smaller surfaces and no mirrored floor, so the page around it loads sooner.
 - **Surfaces:** photographed CC0 wood, stone and plaster, recorded in [legal/surfaces.md](legal/surfaces.md). Plain colours show until they load.
 
 ### Performance budgets
