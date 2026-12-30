@@ -22,7 +22,7 @@ import {
   type End,
 } from "../src/hall/hallGeometry";
 import { buildStand, PLATE, STAND_MATERIALS } from "../src/hall/standGeometry";
-import { bakeLight, lightmapUv, SURFACES } from "../src/hall/lightmap";
+import { bakeLight, lightmapTexture, lightmapUv, roomLight, SURFACES } from "../src/hall/lightmap";
 
 /** A full room is the longest there is: three stands a side. */
 const FULL_ROOM: HallPlan = { length: 15.2, slots: 6 };
@@ -78,6 +78,23 @@ describe("baked light", () => {
     const lit = bayCentres(FULL_ROOM)[1]!;
     expect(hallLamps(FULL_ROOM).some((lamp) => lamp.x === 0 && lamp.z === lit)).toBe(true);
     expect(red(0, lit)).toBeGreaterThan(red(0, -0.1) * 1.5);
+  });
+
+  it("is worked out once for rooms with equal plans, and separately for the rest", () => {
+    const light = roomLight(FULL_ROOM, "low");
+    /** Room lengths come from subtraction, so equal ones can differ in the last decimal place. */
+    expect(roomLight({ ...FULL_ROOM, length: FULL_ROOM.length + 1e-12 }, "low")).toBe(light);
+    expect(roomLight({ ...FULL_ROOM, slots: 5 }, "low")).not.toBe(light);
+    expect(roomLight({ ...FULL_ROOM, length: 11.8 }, "low")).not.toBe(light);
+    expect(roomLight(FULL_ROOM, "mid")).not.toBe(light);
+  });
+
+  it("outlives a room's texture, which is disposed of when the visitor moves on", () => {
+    const first = lightmapTexture(FULL_ROOM, "low");
+    first.dispose();
+    const second = lightmapTexture(FULL_ROOM, "low");
+    expect(second).not.toBe(first);
+    expect(second.image.data).toBe(first.image.data);
   });
 });
 

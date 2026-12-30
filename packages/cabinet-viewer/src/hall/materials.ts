@@ -45,7 +45,7 @@ function hallMaterial(name: Exclude<HallMaterial, "glow">, { surfaces, reflectio
   return lampLit(material, lamps);
 }
 
-/** One room's materials. Rooms with the same plan share them. */
+/** One room's materials. Each room has its own, because each has its own light map. */
 export function shellMaterials(options: Options & { lightMap: Texture }): Record<HallMaterial, Material> {
   return {
     walnut: hallMaterial("walnut", options),

@@ -10,7 +10,7 @@ export const HALL_WIDTH = 9.6;
 
 const STAND_CENTRE_X = standCentreX(HALL_WIDTH);
 
-/** Rooms with equal plans look identical, so their light is worked out once. */
+/** Rooms with equal plans are lit identically, so the viewer works their light out once and reuses it. */
 export type HallPlan = {
   length: number;
   /** Stands in the room, filled left, right, then further in. */

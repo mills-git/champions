@@ -1,9 +1,12 @@
 import { ClampToEdgeWrapping, DataTexture, DataUtils, HalfFloatType, LinearFilter, RGBAFormat } from "three";
 import {
+  FOYER_PLAN,
   HALL_HEIGHT,
   hallLight,
   HALL_WIDTH,
+  roomPlan,
   type HallPlan,
+  type Layout,
   type Light,
   type Tier,
   type Vec3,
@@ -83,10 +86,30 @@ export function bakeLight(plan: HallPlan, size: number): Float32Array {
   return texels;
 }
 
+/** Rooms come in only a handful of lengths and stand counts, so this stays small. */
+const finishedLight = new Map<string, Uint16Array<ArrayBuffer>>();
+
+/** A room's light, ready for its texture. Working it out takes several frames, so rooms with equal plans share it. */
+export function roomLight(plan: HallPlan, tier: Tier): Uint16Array<ArrayBuffer> {
+  const size = TILE_SIZE[tier];
+  const key = `${size}/${plan.slots}/${plan.length.toFixed(3)}`;
+  const finished = finishedLight.get(key);
+  if (finished) return finished;
+  const halves = Uint16Array.from(bakeLight(plan, size), DataUtils.toHalfFloat);
+  finishedLight.set(key, halves);
+  return halves;
+}
+
+/** Works out the light of every room as the hall opens, so walking into one never has to wait for it. */
+export function prepareLight(layout: Layout, tier: Tier): void {
+  roomLight(FOYER_PLAN, tier);
+  for (const room of layout.rooms) roomLight(roomPlan(layout, room.index), tier);
+}
+
+/** Each room has its own texture, to dispose of when it goes. */
 export function lightmapTexture(plan: HallPlan, tier: Tier): DataTexture {
   const size = TILE_SIZE[tier];
-  const halves = Uint16Array.from(bakeLight(plan, size), DataUtils.toHalfFloat);
-  const texture = new DataTexture(halves, size * 2, size * 3, RGBAFormat, HalfFloatType);
+  const texture = new DataTexture(roomLight(plan, tier), size * 2, size * 3, RGBAFormat, HalfFloatType);
   texture.minFilter = texture.magFilter = LinearFilter;
   texture.wrapS = texture.wrapT = ClampToEdgeWrapping;
   /** The mesh's second set of texture coordinates, since the first places the wood and stone. */

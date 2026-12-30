@@ -12,7 +12,7 @@ import {
   type Tier,
 } from "@champions/cabinet-layout";
 import { buildShell, HALL_MATERIALS, WALL_INSET, type End } from "./hallGeometry";
-import { lightmapTexture } from "./lightmap";
+import { lightmapTexture, prepareLight } from "./lightmap";
 import { useLamps } from "./lamps";
 import { disposeMaterials, shellMaterials, signMaterial } from "./materials";
 import { letteringTexture, plaqueTexture } from "./signs";
@@ -105,6 +105,8 @@ function FoyerShell({ layout, title, ...finish }: Finish & { layout: Layout; tit
 type Props = Finish & { layout: Layout; rooms: number[]; title: string };
 
 export function HallShells({ layout, rooms, title, ...finish }: Props) {
+  const { tier } = finish;
+  useMemo(() => prepareLight(layout, tier), [layout, tier]);
   return (
     <>
       {rooms.includes(0) && <FoyerShell layout={layout} title={title} {...finish} />}
