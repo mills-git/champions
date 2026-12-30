@@ -1,5 +1,5 @@
 import { ClampToEdgeWrapping, DataTexture, DataUtils, HalfFloatType, LinearFilter, RGBAFormat } from "three";
-import { HALL_HEIGHT, hallLight, ROOM_WIDTH, type HallPlan, type Tier, type Vec3 } from "@champions/cabinet-layout";
+import { HALL_HEIGHT, hallLight, HALL_WIDTH, type HallPlan, type Tier, type Vec3 } from "@champions/cabinet-layout";
 
 /** The six sides of a room. Each has its own tile in the room's lightmap, two across and three down. */
 export const SURFACES = ["left", "right", "near", "far", "floor", "ceiling"] as const;
@@ -27,15 +27,15 @@ const isFlat = (surface: Surface) => surface === "floor" || surface === "ceiling
 
 /** How far across and up its tile a point is, both from 0 to 1. */
 function toTile(surface: Surface, { x, y, z }: Vec3, plan: HallPlan): [number, number] {
-  const across = isSide(surface) ? -z / plan.length : x / ROOM_WIDTH + 0.5;
+  const across = isSide(surface) ? -z / plan.length : x / HALL_WIDTH + 0.5;
   return [across, isFlat(surface) ? -z / plan.length : y / HALL_HEIGHT];
 }
 
 function fromTile(surface: Surface, across: number, up: number, plan: HallPlan): Vec3 {
   if (isSide(surface)) {
-    return { x: (surface === "left" ? -0.5 : 0.5) * ROOM_WIDTH, y: up * HALL_HEIGHT, z: -across * plan.length };
+    return { x: (surface === "left" ? -0.5 : 0.5) * HALL_WIDTH, y: up * HALL_HEIGHT, z: -across * plan.length };
   }
-  const x = (across - 0.5) * ROOM_WIDTH;
+  const x = (across - 0.5) * HALL_WIDTH;
   if (isFlat(surface)) return { x, y: surface === "floor" ? 0 : HALL_HEIGHT, z: -up * plan.length };
   return { x, y: up * HALL_HEIGHT, z: surface === "near" ? 0 : -plan.length };
 }

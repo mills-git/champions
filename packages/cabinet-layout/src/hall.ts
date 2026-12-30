@@ -1,10 +1,14 @@
-import { BASE, ENTRY_MARGIN, FOYER_LENGTH, ROOM_WIDTH, SLOT_SPACING, STAND_CENTRE_X, type Layout } from "./layout";
+import { BASE, ENTRY_MARGIN, FOYER_LENGTH, SLOT_SPACING, standCentreX, type Layout } from "./layout";
 
 /**
- * The trophy hall (the second cabinet) uses the same floor plan as the first, in taller rooms.
+ * The trophy hall (the second cabinet) has the first one's floor plan, in taller and narrower rooms.
+ * Build its layout with `HALL_WIDTH`.
  * Positions here are in a room's own frame: x across, y up, and z from 0 at its entrance to -length.
  */
 export const HALL_HEIGHT = 4.8;
+export const HALL_WIDTH = 9.6;
+
+const STAND_CENTRE_X = standCentreX(HALL_WIDTH);
 
 /** Rooms with equal plans look identical, so their light is worked out once. */
 export type HallPlan = {
@@ -115,7 +119,7 @@ const darkening = (distance: number, reach: number) => 1 - 0.55 * Math.exp(-Math
 /** Corners get less light than open wall. Only surfaces the point doesn't lie on count. */
 function cornerShade(plan: HallPlan, point: Vec3, normal: Vec3): number {
   let shade = 1;
-  if (normal.x === 0) shade *= darkening(ROOM_WIDTH / 2 - Math.abs(point.x), CORNER_REACH);
+  if (normal.x === 0) shade *= darkening(HALL_WIDTH / 2 - Math.abs(point.x), CORNER_REACH);
   if (normal.y === 0) {
     shade *= darkening(point.y, CORNER_REACH) * darkening(HALL_HEIGHT - point.y, CORNER_REACH);
   }

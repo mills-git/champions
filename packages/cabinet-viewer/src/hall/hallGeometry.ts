@@ -6,7 +6,7 @@ import {
   DOOR_HEIGHT,
   HALL_HEIGHT,
   hallLamps,
-  ROOM_WIDTH,
+  HALL_WIDTH,
   type HallPlan,
 } from "@champions/cabinet-layout";
 import { lightmapUv, type Surface } from "./lightmap";
@@ -413,7 +413,7 @@ function doorJamb(b: Builder, z: number) {
 }
 
 function endWall(b: Builder, frame: Matrix4, surface: Surface, end: End, detail: Detail) {
-  const half = ROOM_WIDTH / 2;
+  const half = HALL_WIDTH / 2;
   if (end === "solid") {
     wallSpan(b, -half, half, frame, surface, detail);
     for (const x of [-2.1, 2.1]) pilaster(b, x, frame, surface, detail);
@@ -433,7 +433,7 @@ function floor(b: Builder, plan: HallPlan) {
   /** Turns the wall frame to lie on the floor: x stays across, and up the wall becomes further in. */
   const frame = new Matrix4().makeRotationX(-Math.PI / 2);
   const stone: Style = { material: "stone", surface: "floor" };
-  const half = ROOM_WIDTH / 2;
+  const half = HALL_WIDTH / 2;
   const rings: Profile = [
     [0, 0],
     [1.72, 0],
@@ -449,7 +449,7 @@ const BEAM_DROP = 0.26;
 
 /** A coffered ceiling: dark plaster crossed by walnut beams. */
 function ceiling(b: Builder, plan: HallPlan, detail: Detail) {
-  const half = ROOM_WIDTH / 2;
+  const half = HALL_WIDTH / 2;
   /** Lies face down: x stays across, and up the wall becomes nearer the entrance. */
   const across = new Matrix4().makeRotationX(Math.PI / 2).setPosition(0, HALL_HEIGHT, -plan.length);
   b.panel(-half, half, 0, plan.length, 0, across, {
@@ -480,7 +480,7 @@ function ceiling(b: Builder, plan: HallPlan, detail: Detail) {
         ];
   for (const z of bayEdges(plan)) b.moulding(beam(z + plan.length, 0.15, BEAM_DROP), -half, half, across, wood);
   const asUpright = (profile: Profile): Profile => profile.map(([out, x]) => [x, out] as const);
-  for (const x of [-2.05, 2.05]) {
+  for (const x of [-1.6, 1.6]) {
     b.upright(asUpright(beam(x, 0.11, BEAM_DROP - 0.05)), 0, plan.length, across, { ...wood, grain: "y" });
   }
 }
@@ -521,7 +521,7 @@ function lampFittings(b: Builder, plan: HallPlan, detail: Detail) {
 
 export function buildShell({ plan, near, far, detail }: ShellSpec): Record<HallMaterial, BufferGeometry> {
   const b = new Builder(plan);
-  const half = ROOM_WIDTH / 2;
+  const half = HALL_WIDTH / 2;
   const middle = -plan.length / 2;
   const left = new Matrix4().makeRotationY(Math.PI / 2).setPosition(-half, 0, middle);
   const right = new Matrix4().makeRotationY(-Math.PI / 2).setPosition(half, 0, middle);

@@ -5,7 +5,7 @@ import {
   HALL_HEIGHT,
   HALL_ROOMS,
   hallLamps,
-  ROOM_WIDTH,
+  HALL_WIDTH,
   type HallPlan,
 } from "@champions/cabinet-layout";
 import { buildShell, HALL_MATERIALS, shellTriangles, type End } from "../src/hall/hallGeometry";
@@ -38,7 +38,7 @@ describe("buildShell", () => {
     for (const material of HALL_MATERIALS) {
       const at = shell[material].getAttribute("position");
       for (let i = 0; i < at.count; i++) {
-        expect(Math.abs(at.getX(i))).toBeLessThanOrEqual(ROOM_WIDTH / 2 + 0.001);
+        expect(Math.abs(at.getX(i))).toBeLessThanOrEqual(HALL_WIDTH / 2 + 0.001);
         expect(at.getY(i)).toBeGreaterThanOrEqual(-0.001);
         expect(at.getY(i)).toBeLessThanOrEqual(HALL_HEIGHT + 0.001);
       }

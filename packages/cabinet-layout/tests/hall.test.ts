@@ -4,13 +4,14 @@ import {
   bayEdges,
   FOYER_PLAN,
   HALL_HEIGHT,
+  HALL_WIDTH,
   hallLamps,
   hallLight,
   roomPlan,
   standSpots,
   type HallPlan,
 } from "../src/hall";
-import { buildLayout, ROOM_WIDTH, type ExhibitInput } from "../src/layout";
+import { buildLayout, type ExhibitInput } from "../src/layout";
 
 const exhibits: ExhibitInput[] = Array.from({ length: 9 }, (_, i) => ({
   designId: `design-${i}`,
@@ -20,11 +21,11 @@ const exhibits: ExhibitInput[] = Array.from({ length: 9 }, (_, i) => ({
   objectKind: "cup",
   labels: ["2001"],
 }));
-const layout = buildLayout(exhibits);
+const layout = buildLayout(exhibits, HALL_WIDTH);
 const plans: [string, HallPlan][] = [
   ["a full room", roomPlan(layout, 0)],
   ["a part-filled room", roomPlan(layout, 1)],
-  ["an empty cabinet", roomPlan(buildLayout([]), 0)],
+  ["an empty cabinet", roomPlan(buildLayout([], HALL_WIDTH), 0)],
   ["the welcome hall", FOYER_PLAN],
 ];
 
@@ -50,7 +51,7 @@ describe("hall plans", () => {
       expect(z).toBeGreaterThan(-plan.length);
     }
     for (const lamp of hallLamps(plan)) {
-      expect(Math.abs(lamp.x)).toBeLessThan(ROOM_WIDTH / 2);
+      expect(Math.abs(lamp.x)).toBeLessThan(HALL_WIDTH / 2);
       expect(lamp.y).toBeLessThan(HALL_HEIGHT);
     }
   });
@@ -67,13 +68,13 @@ describe("hallLight", () => {
   it("is brightest on the wall behind a stand, and dimmer between two", () => {
     const facingIn = { x: 1, y: 0, z: 0 };
     const [first, second] = bayCentres(plan);
-    const behind = total({ x: -ROOM_WIDTH / 2, y: 1.6, z: first! }, facingIn);
-    const between = total({ x: -ROOM_WIDTH / 2, y: 1.6, z: (first! + second!) / 2 }, facingIn);
+    const behind = total({ x: -HALL_WIDTH / 2, y: 1.6, z: first! }, facingIn);
+    const between = total({ x: -HALL_WIDTH / 2, y: 1.6, z: (first! + second!) / 2 }, facingIn);
     expect(behind).toBeGreaterThan(between * 1.5);
   });
 
   it("darkens corners", () => {
-    const corner = total({ x: -5.95, y: 0, z: -0.05 }, UP);
+    const corner = total({ x: -4.75, y: 0, z: -0.05 }, UP);
     expect(corner).toBeLessThan(total({ x: 0, y: 0, z: bayCentres(plan)[0]! }, UP) / 2);
   });
 

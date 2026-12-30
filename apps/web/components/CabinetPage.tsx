@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { buildLayout } from "@champions/cabinet-layout";
+import { buildLayout, HALL_WIDTH } from "@champions/cabinet-layout";
 import { getCabinet, getCabinetWins } from "@champions/db";
 import { getDb } from "@/lib/db";
 import { CabinetLoader, type CabinetVersion } from "./CabinetLoader";
@@ -14,7 +14,7 @@ export async function CabinetPage({ id, kind, version = "v1" }: Props) {
   return (
     <>
       <CabinetLoader
-        layout={buildLayout(cabinet.exhibits)}
+        layout={version === "v2" ? buildLayout(cabinet.exhibits, HALL_WIDTH) : buildLayout(cabinet.exhibits)}
         title={cabinet.displayName}
         backHref={profileHref}
         wins={wins}

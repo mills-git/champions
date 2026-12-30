@@ -17,6 +17,7 @@ import {
   type ExhibitInput,
   type Layout,
 } from "../src/layout";
+import { HALL_WIDTH } from "../src/hall";
 import { estimateLoad, visibleRooms } from "../src/visibility";
 
 const PLAYER_RADIUS = 0.3;
@@ -69,6 +70,8 @@ const cases: [string, Layout][] = [
   ["Real Madrid", buildLayout(realMadrid)],
   ["Federer scale", buildLayout(federerScale)],
   ["worst case", buildLayout(worstCase)],
+  ["Real Madrid in the trophy hall", buildLayout(realMadrid, HALL_WIDTH)],
+  ["worst case in the trophy hall", buildLayout(worstCase, HALL_WIDTH)],
 ];
 
 describe("buildLayout", () => {
