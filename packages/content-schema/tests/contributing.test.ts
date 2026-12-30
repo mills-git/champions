@@ -15,6 +15,19 @@ const examples = [...guide.matchAll(/<!-- example: content\/(\S+) -->\n\n```yaml
   ([, file, yaml]) => ({ file: file!, yaml: yaml! }),
 );
 
+describe("the content skill", () => {
+  const folder = join(repo, ".claude/skills/add-content");
+  const skill = readFileSync(join(folder, "SKILL.md"), "utf8");
+
+  it("links and names only files that exist", () => {
+    const linked = [...skill.matchAll(/\]\(([^)#]+)/g)].map(([, path]) => resolve(folder, path!));
+    const named = [...skill.matchAll(/`((?:content|\.github)\/[^`]*)`/g)].map(([, path]) => join(repo, path!));
+    expect(linked.length).toBeGreaterThan(0);
+    expect(named.length).toBeGreaterThan(0);
+    expect([...linked, ...named].filter((path) => !existsSync(path))).toEqual([]);
+  });
+});
+
 describe("the contributing guide's worked examples", () => {
   const root = mkdtempSync(join(tmpdir(), "champions-guide-"));
   let content: Content;
