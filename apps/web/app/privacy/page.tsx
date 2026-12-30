@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 /** Change this, and the text, whenever what the site stores or sends changes. */
-const LAST_UPDATED = "29 December 2026";
+const LAST_UPDATED = "30 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -27,9 +27,15 @@ export default function PrivacyPage() {
 
         <h2>Browsing without an account</h2>
         <p>
-          There are no adverts, analytics or tracking. The fonts, flags and pictures you see don&apos;t come from other
-          companies&apos; sites. The company that hosts the site necessarily receives your IP address and browser
-          details to send you each page.
+          There are no adverts, and nothing follows you to other sites. The fonts, flags and pictures you see don&apos;t
+          come from other companies&apos; sites. The company that hosts the site necessarily receives your IP address
+          and browser details to send you each page.
+        </p>
+        <p>
+          We count visits so we can tell whether the site is used and what to improve. Our hosting company&apos;s
+          analytics records the page, the site you came from, your rough location (country, region and city), and your
+          device and browser. It uses no cookies, doesn&apos;t tie this to your account, and can&apos;t recognise you
+          from one day to the next.
         </p>
 
         <h2>If you sign in</h2>
@@ -54,6 +60,10 @@ export default function PrivacyPage() {
           <li>
             <strong>Your inbox:</strong> the updates for you, and when they were read and emailed. Kept until you delete
             your account.
+          </li>
+          <li>
+            <strong>The days you used the site.</strong> Only the date, used to count how many people are active. Kept
+            for 13 months, or until you delete your account.
           </li>
           <li>
             <strong>Your daily email setting</strong>, and when we last emailed you. Kept until you delete your account.
@@ -86,7 +96,7 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <a href="https://vercel.com/legal/privacy-notice">Vercel</a> hosts the site and keeps its error and request
-            logs for about an hour.
+            logs for about an hour. It also provides the visit counts described above.
           </li>
           <li>
             <a href="https://neon.com/privacy-policy">Neon</a> holds the database. Deleted information can be restored
@@ -122,8 +132,8 @@ export default function PrivacyPage() {
           <li>To provide the account and features you ask for.</li>
           <li>With your consent, for the daily email. You can withdraw it at any time.</li>
           <li>
-            Because we have a legitimate interest in keeping the site secure and working, keeping rankings fair and
-            answering messages.
+            Because we have a legitimate interest in keeping the site secure and working, keeping rankings fair, seeing
+            how much the site is used and answering messages.
           </li>
         </ul>
 

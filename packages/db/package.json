@@ -11,6 +11,7 @@
     "sync": "tsx src/syncCli.ts",
     "seed-users": "tsx src/seedUsers.ts",
     "notify": "tsx src/notifyCli.ts",
+    "usage": "tsx src/usageCli.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

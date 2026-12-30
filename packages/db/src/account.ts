@@ -29,6 +29,7 @@ export async function exportAccount(db: Db, userId: string) {
       .innerJoin(t.domainEvent, eq(t.domainEvent.id, t.notification.eventId))
       .where(eq(t.notification.userId, userId)),
     notification_pref: await db.select().from(t.notificationPref).where(eq(t.notificationPref.userId, userId)),
+    active_day: await db.select().from(t.activeDay).where(eq(t.activeDay.userId, userId)),
   };
 }
 

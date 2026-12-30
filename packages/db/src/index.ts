@@ -1,4 +1,5 @@
 export * from "./account";
+export * from "./activity";
 export * from "./cabinet";
 export * from "./client";
 export * from "./competitions";
