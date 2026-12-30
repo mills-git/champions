@@ -54,6 +54,8 @@ pnpm --filter @champions/content-schema test
 
 The first checks that the files are complete and agree with each other. The second also checks, among other things, that every win in a champion's latest year has its date.
 
+If you use an AI agent, ask it to follow [the content skill](.claude/skills/add-content/SKILL.md). Claude Code finds it by itself. The checks can't tell whether a fact is true, so compare each one with its source before you open a pull request.
+
 ### Worked example: add a champion
 
 Alex Example is a made-up tennis player. Follow along to see how the pieces fit, then throw the changes away: **don't commit them.** For a real champion, use their details and a real source.
