@@ -10,10 +10,11 @@ import {
   type Layout,
   type PlacedExhibit,
 } from "@champions/cabinet-layout";
-import { CabinetScene, usePlayerRoom } from "./CabinetScene";
 import { canvasLabel, KEYS } from "./controls";
+import { HallScene } from "./hall/HallScene";
 import { createPlayerInput } from "./input";
 import type { PlayerCommands } from "./PlayerControls";
+import { usePlayerRoom } from "./playerRoom";
 import { StatsProbe } from "./StatsProbe";
 import { TouchControls } from "./TouchControls";
 import styles from "./CabinetPeek.module.css";
@@ -152,7 +153,8 @@ export function CabinetPeek(props: Props) {
           aria-hidden
         >
           <PerformanceMonitor onDecline={() => setDpr((value) => Math.max(1, value - DPR_STEP))} />
-          <CabinetScene
+          <HallScene
+            small
             layout={layout}
             title={title}
             room={room}

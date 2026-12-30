@@ -29,28 +29,14 @@ export const MODEL_TRIANGLE_LIMITS = { lod0: 8000, lod1: 2000 } as const;
 /** Ceilings the code-built stand-ins must stay under. A viewer test enforces them. */
 export const STAND_IN_TRIANGLES = { lod0: 3000, lod1: 800 } as const;
 
-export const SHELL_DRAWS = 4;
-export const SHELL_TRIANGLES = 400;
-export const PLINTH_TRIANGLES = 48;
-/** Plinths, their trim and the floor glows are each one instanced draw for the whole scene. */
-export const SHARED_DRAWS = 3;
-
-/** What a version of the cabinet may spend on everything but its trophies, plaques and signs. */
+/** What the hall may spend on everything but its trophies, plaques and signs. */
 export type RoomAllowance = {
   shellDraws: number;
   shellTriangles: number;
   plinthTriangles: number;
   sharedDraws: number;
-  /** Triangles drawn once for the whole scene, such as the hall's doors. */
+  /** Triangles drawn once for the whole scene, such as the doors. */
   sharedTriangles: number;
-};
-
-export const CLASSIC_ROOM: RoomAllowance = {
-  shellDraws: SHELL_DRAWS,
-  shellTriangles: SHELL_TRIANGLES,
-  plinthTriangles: PLINTH_TRIANGLES,
-  sharedDraws: SHARED_DRAWS,
-  sharedTriangles: 0,
 };
 
 /** Three rooms are drawn at most, so four doorways, each with two leaves. */
@@ -77,7 +63,7 @@ const hallRoom = (tier: Tier, shellTriangles: number): RoomAllowance => ({
   sharedTriangles: doorTriangles(tier) + shadowTriangles(tier),
 });
 
-/** The trophy hall. Low-end phones have almost no triangles to spare, so they get plainer rooms. */
+/** Low-end phones have almost no triangles to spare, so they get plainer rooms. */
 export const HALL_ROOMS: Record<Tier, RoomAllowance> = {
   low: hallRoom("low", 700),
   mid: hallRoom("mid", 5000),

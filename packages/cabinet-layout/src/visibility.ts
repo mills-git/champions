@@ -1,12 +1,4 @@
-import {
-  CLASSIC_ROOM,
-  MAX_PARTS,
-  SHOWN_PER_EXHIBIT,
-  STAND_IN_TRIANGLES,
-  TIER_BUDGETS,
-  type RoomAllowance,
-  type Tier,
-} from "./budgets";
+import { HALL_ROOMS, MAX_PARTS, SHOWN_PER_EXHIBIT, STAND_IN_TRIANGLES, TIER_BUDGETS, type Tier } from "./budgets";
 import type { Layout } from "./layout";
 
 export type Visibility = {
@@ -31,14 +23,8 @@ export type Load = { drawCalls: number; triangles: number };
  * A worst-case estimate of what the viewer draws while standing in one room. `full` lists the rooms
  * that show every copy and plaque, which is only the current one unless told otherwise.
  */
-export function estimateLoad(
-  layout: Layout,
-  current: number,
-  tier: Tier,
-  allowance: RoomAllowance = CLASSIC_ROOM,
-  full: readonly number[] = [current],
-): Load {
-  const { shellDraws, shellTriangles, plinthTriangles, sharedDraws, sharedTriangles } = allowance;
+export function estimateLoad(layout: Layout, current: number, tier: Tier, full: readonly number[] = [current]): Load {
+  const { shellDraws, shellTriangles, plinthTriangles, sharedDraws, sharedTriangles } = HALL_ROOMS[tier];
   const { shells, exhibitRooms } = visibleRooms(layout, current, tier);
   let drawCalls = sharedDraws + shells.length * (shellDraws + 1);
   let triangles = sharedTriangles + shells.length * shellTriangles;
@@ -74,10 +60,10 @@ export function estimateLoad(
  * device can take it, or else the room ahead, or else only the one you are in. Low-end phones
  * don't draw their neighbours' trophies at all.
  */
-export function fullRooms(layout: Layout, current: number, tier: Tier, allowance: RoomAllowance): number[] {
+export function fullRooms(layout: Layout, current: number, tier: Tier): number[] {
   const { exhibitRooms } = visibleRooms(layout, current, tier);
   const fits = (rooms: number[]) => {
-    const { drawCalls, triangles } = estimateLoad(layout, current, tier, allowance, rooms);
+    const { drawCalls, triangles } = estimateLoad(layout, current, tier, rooms);
     return drawCalls <= TIER_BUDGETS[tier].drawCalls && triangles <= TIER_BUDGETS[tier].triangles;
   };
   const choices = [exhibitRooms, exhibitRooms.filter((room) => room >= current)];
@@ -88,11 +74,11 @@ export function fullRooms(layout: Layout, current: number, tier: Tier, allowance
  * Whether the floor can mirror the hall, which means drawing everything twice. Only on computers, and
  * decided for the whole cabinet, so the polish doesn't come and go between rooms.
  */
-export function canMirrorFloor(layout: Layout, tier: Tier, allowance: RoomAllowance): boolean {
+export function canMirrorFloor(layout: Layout, tier: Tier): boolean {
   if (tier !== "desktop") return false;
   const budget = TIER_BUDGETS[tier];
   return layout.rooms.every(({ index }) => {
-    const load = estimateLoad(layout, index, tier, allowance, fullRooms(layout, index, tier, allowance));
+    const load = estimateLoad(layout, index, tier, fullRooms(layout, index, tier));
     return load.drawCalls * 2 <= budget.drawCalls && load.triangles * 2 <= budget.triangles;
   });
 }

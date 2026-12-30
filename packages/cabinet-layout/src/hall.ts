@@ -1,14 +1,18 @@
-import { BASE, ENTRY_MARGIN, FOYER_LENGTH, SLOT_SPACING, standCentreX, type Layout } from "./layout";
+import {
+  BASE,
+  ENTRY_MARGIN,
+  FOYER_LENGTH,
+  HALL_HEIGHT,
+  HALL_WIDTH,
+  SLOT_SPACING,
+  STAND_CENTRE_X,
+  type Layout,
+} from "./layout";
 
 /**
- * The trophy hall (the second cabinet) has the first one's floor plan, in taller and narrower rooms.
- * Build its layout with `HALL_WIDTH`.
+ * What makes the rooms of a layout a trophy hall: their lamps, light and doors.
  * Positions here are in a room's own frame: x across, y up, and z from 0 at its entrance to -length.
  */
-export const HALL_HEIGHT = 4.8;
-export const HALL_WIDTH = 9.6;
-
-const STAND_CENTRE_X = standCentreX(HALL_WIDTH);
 
 /** Rooms with equal plans are lit identically, so the viewer works their light out once and reuses it. */
 export type HallPlan = {
@@ -101,15 +105,23 @@ function smoothstep(from: number, to: number, value: number): number {
   return t * t * (3 - 2 * t);
 }
 
+/** `Math.hypot` guards against numbers no room reaches, and is many times slower. This runs for every texel. */
+const lengthOf = (x: number, y: number, z: number) => Math.sqrt(x * x + y * y + z * z);
+
 function lampLight(lamp: Lamp, point: Vec3, normal: Vec3): number {
-  const toLamp = { x: lamp.x - point.x, y: lamp.y - point.y, z: lamp.z - point.z };
-  const distance = Math.hypot(toLamp.x, toLamp.y, toLamp.z);
+  const x = lamp.x - point.x;
+  const y = lamp.y - point.y;
+  const z = lamp.z - point.z;
+  const towards = x * normal.x + y * normal.y + z * normal.z;
+  if (towards <= 0) return 0;
+  const distance = lengthOf(x, y, z);
   if (distance < 0.01) return 0;
-  const facing = (toLamp.x * normal.x + toLamp.y * normal.y + toLamp.z * normal.z) / distance;
-  if (facing <= 0) return 0;
-  const beam = { x: lamp.aim.x - lamp.x, y: lamp.aim.y - lamp.y, z: lamp.aim.z - lamp.z };
-  const cosine =
-    -(toLamp.x * beam.x + toLamp.y * beam.y + toLamp.z * beam.z) / (distance * Math.hypot(beam.x, beam.y, beam.z));
+  const facing = towards / distance;
+  const beamX = lamp.aim.x - lamp.x;
+  const beamY = lamp.aim.y - lamp.y;
+  const beamZ = lamp.aim.z - lamp.z;
+  const cosine = -(x * beamX + y * beamY + z * beamZ) / (distance * lengthOf(beamX, beamY, beamZ));
+  if (cosine <= lamp.outer) return 0;
   return (lamp.strength * smoothstep(lamp.outer, lamp.inner, cosine) * facing) / (distance * distance);
 }
 
@@ -130,7 +142,7 @@ function cornerShade(plan: HallPlan, point: Vec3, normal: Vec3): number {
 /** Stands darken the floor around them and the wall behind them. */
 function standShade(spots: { x: number; z: number }[], point: Vec3): number {
   return spots.reduce((shade, spot) => {
-    const gap = Math.hypot(
+    const gap = lengthOf(
       Math.max(0, Math.abs(point.x - spot.x) - BASE.depth / 2),
       Math.max(0, point.y - BASE.height),
       Math.max(0, Math.abs(point.z - spot.z) - BASE.width / 2),

@@ -33,11 +33,5 @@ export const jacketGreen = new MeshStandardMaterial({
   roughness: 0.75,
 });
 
-export const plinth = new MeshStandardMaterial({
-  color: "#0b1a3d",
-  metalness: 0.3,
-  roughness: 0.35,
-});
-
 /** Pipeline files name their materials, and the viewer swaps in these by name. */
 export const LIBRARY: Record<string, Material> = { gold, silver, enamel };

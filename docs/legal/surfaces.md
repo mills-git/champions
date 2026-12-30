@@ -1,6 +1,6 @@
 # Wood, stone and plaster surfaces
 
-The trophy hall (the second cabinet, at `/cabinet/v2`) covers its walls, floor and stands with photographed surfaces from [Poly Haven](https://polyhaven.com). All of them are under [CC0](https://polyhaven.com/license): free to use for anything, with no credit required. We credit them here anyway.
+The 3D cabinet's trophy hall covers its walls, floor and stands with photographed surfaces from [Poly Haven](https://polyhaven.com). All of them are under [CC0](https://polyhaven.com/license): free to use for anything, with no credit required. We credit them here anyway.
 
 | Our files in `apps/web/public/surfaces/` | Poly Haven asset | Maps used | Downloaded |
 |---|---|---|---|

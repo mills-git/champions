@@ -6,8 +6,6 @@ import {
   bayEdges,
   doorEase,
   FOYER_PLAN,
-  HALL_HEIGHT,
-  HALL_WIDTH,
   hallDoors,
   hallLamps,
   hallLight,
@@ -17,7 +15,7 @@ import {
   swingDoor,
   type HallPlan,
 } from "../src/hall";
-import { buildLayout, type ExhibitInput } from "../src/layout";
+import { buildLayout, HALL_HEIGHT, HALL_WIDTH, type ExhibitInput } from "../src/layout";
 import { MAX_DOOR_LEAVES } from "../src/budgets";
 import { glidePose, GLIDE_SECONDS } from "../src/entrance";
 import { visibleRooms } from "../src/visibility";
@@ -30,11 +28,11 @@ const exhibits: ExhibitInput[] = Array.from({ length: 9 }, (_, i) => ({
   objectKind: "cup",
   labels: ["2001"],
 }));
-const layout = buildLayout(exhibits, HALL_WIDTH);
+const layout = buildLayout(exhibits);
 const plans: [string, HallPlan][] = [
   ["a full room", roomPlan(layout, 0)],
   ["a part-filled room", roomPlan(layout, 1)],
-  ["an empty cabinet", roomPlan(buildLayout([], HALL_WIDTH), 0)],
+  ["an empty cabinet", roomPlan(buildLayout([]), 0)],
   ["the welcome hall", FOYER_PLAN],
 ];
 
@@ -108,7 +106,7 @@ describe("hallLight", () => {
 
 describe("hallDoors", () => {
   const many = Array.from({ length: 36 }, (_, i) => ({ ...exhibits[0]!, designId: `many-${i}` }));
-  const long = buildLayout(many, HALL_WIDTH);
+  const long = buildLayout(many);
 
   it("shuts every doorway that leads to a room that isn't drawn, and no other", () => {
     expect(long.rooms.length).toBeGreaterThan(4);
@@ -128,7 +126,7 @@ describe("hallDoors", () => {
   });
 
   it("has only the entrance in a cabinet with one room", () => {
-    expect(hallDoors(buildLayout([], HALL_WIDTH), 0)).toEqual([{ room: ENTRANCE, z: 0, open: true }]);
+    expect(hallDoors(buildLayout([]), 0)).toEqual([{ room: ENTRANCE, z: 0, open: true }]);
   });
 
   it("swings open over a moment and shuts at once", () => {

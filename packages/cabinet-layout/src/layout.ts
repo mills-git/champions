@@ -36,8 +36,6 @@ export type Waypoint = { x: number; z: number; yaw: number };
 export type Foyer = { zFrom: number; start: Waypoint };
 
 export type Layout = {
-  width: number;
-  height: number;
   rooms: Room[];
   exhibits: PlacedExhibit[];
   segments: Segment[];
@@ -45,8 +43,8 @@ export type Layout = {
   spawn: Waypoint;
 };
 
-export const ROOM_WIDTH = 12;
-export const ROOM_HEIGHT = 3.6;
+export const HALL_WIDTH = 9.6;
+export const HALL_HEIGHT = 4.8;
 export const DOOR_HALF_WIDTH = 1.4;
 export const DOOR_HEIGHT = 2.7;
 export const BASE = { width: 2.6, depth: 1.3, height: 0.85 } as const;
@@ -57,8 +55,8 @@ export const SLOT_SPACING = 3.4;
 export const ENTRY_MARGIN = 3;
 const EXIT_MARGIN = 2;
 const WALL_GAP = 0.1;
-/** How far the middle of a stand is from the middle of a room of this width. */
-export const standCentreX = (roomWidth: number) => roomWidth / 2 - WALL_GAP - BASE.depth / 2;
+/** How far the middle of a stand is from the middle of the room. */
+export const STAND_CENTRE_X = HALL_WIDTH / 2 - WALL_GAP - BASE.depth / 2;
 const VIEWING_DISTANCE = 2.4;
 const REPEAT_SCALE = 0.5;
 const PORTRAIT_STEP_BACK = 1.6;
@@ -105,9 +103,10 @@ function planRooms(exhibits: ExhibitInput[]): { title: string; exhibits: Exhibit
   return rooms.length > 0 ? rooms : [{ title: "Honours", exhibits: [] }];
 }
 
-function endWall(z: number, roomWidth: number, withDoor: boolean): Segment[] {
-  const left = -roomWidth / 2;
-  const right = roomWidth / 2;
+const left = -HALL_WIDTH / 2;
+const right = HALL_WIDTH / 2;
+
+function endWall(z: number, withDoor: boolean): Segment[] {
   if (!withDoor) return [{ a: { x: left, z }, b: { x: right, z } }];
   return [
     { a: { x: left, z }, b: { x: -DOOR_HALF_WIDTH, z } },
@@ -117,11 +116,9 @@ function endWall(z: number, roomWidth: number, withDoor: boolean): Segment[] {
 
 /**
  * Turns honours into a walkable cabinet. The same input always gives the same layout,
- * so a cabinet only changes when its honours do. Each version of the cabinet has its own room width.
+ * so a cabinet only changes when its honours do.
  */
-export function buildLayout(input: ExhibitInput[], roomWidth = ROOM_WIDTH): Layout {
-  const left = -roomWidth / 2;
-  const right = roomWidth / 2;
+export function buildLayout(input: ExhibitInput[]): Layout {
   const planned = planRooms(sortExhibits(input));
   const rooms: Room[] = [];
   const exhibits: PlacedExhibit[] = [];
@@ -136,14 +133,14 @@ export function buildLayout(input: ExhibitInput[], roomWidth = ROOM_WIDTH): Layo
     segments.push(
       { a: { x: left, z: zFrom }, b: { x: left, z: zTo } },
       { a: { x: right, z: zFrom }, b: { x: right, z: zTo } },
-      ...endWall(zTo, roomWidth, index < planned.length - 1),
+      ...endWall(zTo, index < planned.length - 1),
     );
     if (index === 0) {
       segments.push(
-        ...endWall(zFrom, roomWidth, true),
+        ...endWall(zFrom, true),
         { a: { x: left, z: FOYER_LENGTH }, b: { x: left, z: zFrom } },
         { a: { x: right, z: FOYER_LENGTH }, b: { x: right, z: zFrom } },
-        ...endWall(FOYER_LENGTH, roomWidth, false),
+        ...endWall(FOYER_LENGTH, false),
       );
     }
 
@@ -152,7 +149,7 @@ export function buildLayout(input: ExhibitInput[], roomWidth = ROOM_WIDTH): Layo
       const front = { x: onLeft ? 1 : -1, z: 0 };
       const along = { x: -front.z, z: front.x };
       const centre = {
-        x: (onLeft ? -1 : 1) * standCentreX(roomWidth),
+        x: (onLeft ? -1 : 1) * STAND_CENTRE_X,
         z: zFrom - ENTRY_MARGIN - SLOT_SPACING / 2 - Math.floor(slot / 2) * SLOT_SPACING,
       };
       const yaw = Math.atan2(front.x, front.z);
@@ -186,8 +183,6 @@ export function buildLayout(input: ExhibitInput[], roomWidth = ROOM_WIDTH): Layo
   });
 
   return {
-    width: roomWidth,
-    height: ROOM_HEIGHT,
     rooms,
     exhibits,
     segments,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CLASSIC_ROOM, HALL_ROOMS, MODEL_TRIANGLE_LIMITS, TIER_BUDGETS, type Tier } from "../src/budgets";
+import { MODEL_TRIANGLE_LIMITS, TIER_BUDGETS, type Tier } from "../src/budgets";
 import { moveWithCollision, resolveCircle } from "../src/collision";
 import {
   buildLayout,
@@ -18,7 +18,6 @@ import {
   type ExhibitInput,
   type Layout,
 } from "../src/layout";
-import { HALL_WIDTH } from "../src/hall";
 import { canMirrorFloor, estimateLoad, fullRooms, visibleRooms } from "../src/visibility";
 
 const PLAYER_RADIUS = 0.3;
@@ -71,8 +70,6 @@ const cases: [string, Layout][] = [
   ["Real Madrid", buildLayout(realMadrid)],
   ["Federer scale", buildLayout(federerScale)],
   ["worst case", buildLayout(worstCase)],
-  ["Real Madrid in the trophy hall", buildLayout(realMadrid, HALL_WIDTH)],
-  ["worst case in the trophy hall", buildLayout(worstCase, HALL_WIDTH)],
 ];
 
 describe("buildLayout", () => {
@@ -140,15 +137,10 @@ describe("buildLayout", () => {
 });
 
 describe("estimateLoad", () => {
-  const versions = cases.flatMap(([name, layout]) => [
-    [`${name}, first cabinet`, layout, () => CLASSIC_ROOM] as const,
-    [`${name}, trophy hall`, layout, (tier: Tier) => HALL_ROOMS[tier]] as const,
-  ]);
-
-  it.each(versions)("stays inside every device budget in every room of %s", (_, layout, allowance) => {
+  it.each(cases)("stays inside every device budget in every room of %s", (_, layout) => {
     for (const tier of TIERS) {
       for (const room of layout.rooms) {
-        const load = estimateLoad(layout, room.index, tier, allowance(tier));
+        const load = estimateLoad(layout, room.index, tier);
         expect(load.drawCalls, `${tier} room ${room.index} draws`).toBeLessThanOrEqual(TIER_BUDGETS[tier].drawCalls);
         expect(load.triangles, `${tier} room ${room.index} triangles`).toBeLessThanOrEqual(
           TIER_BUDGETS[tier].triangles,
@@ -203,7 +195,7 @@ describe("trophy list and inspect helpers", () => {
 
 describe("choosing the stand to look at", () => {
   const REACH = 2.2;
-  const hall = buildLayout(realMadrid, HALL_WIDTH);
+  const hall = buildLayout(realMadrid);
   const left = hall.exhibits.findIndex((stand) => stand.waypoint.x < 0);
   const right = hall.exhibits.findIndex(
     (stand) => stand.waypoint.x > 0 && stand.waypoint.z === hall.exhibits[left]!.waypoint.z,
@@ -241,25 +233,6 @@ describe("choosing the stand to look at", () => {
   it("finds nothing away from every stand, or in an empty cabinet", () => {
     expect(standToInspect(hall, { x: 0, z: 50, yaw: 0 }, left, REACH)).toBe(-1);
     expect(standToInspect(buildLayout([]), { x: 0, z: 0, yaw: 0 }, -1, REACH)).toBe(-1);
-  });
-
-  it("changes nothing in the first cabinet, whose aisle is too wide to reach both sides", () => {
-    const wide = buildLayout(realMadrid);
-    const { zTo } = wide.rooms.at(-1)!;
-    for (let z = 0; z > zTo; z -= 0.7) {
-      for (let x = -4; x <= 4; x += 0.5) {
-        const nearest = nearestExhibit(wide, x, z);
-        const atNearest = isAtStand(wide.exhibits[nearest]!, x, z, REACH);
-        for (const [current, stand] of wide.exhibits.entries()) {
-          const expected = isAtStand(stand, x, z, REACH) ? current : atNearest ? nearest : -1;
-          for (const yaw of [0, 1.5, 3, 4.5]) {
-            if (standToInspect(wide, { x, z, yaw }, current, REACH) !== expected) {
-              expect.fail(`stand ${current} from ${x}, ${z}, turned ${yaw}`);
-            }
-          }
-        }
-      }
-    }
   });
 });
 
@@ -301,8 +274,7 @@ describe("jumping to a room", () => {
 });
 
 describe("fullRooms", () => {
-  const inHall = (honours: ExhibitInput[], room: number, tier: Tier) =>
-    fullRooms(buildLayout(honours, HALL_WIDTH), room, tier, HALL_ROOMS[tier]);
+  const inHall = (honours: ExhibitInput[], room: number, tier: Tier) => fullRooms(buildLayout(honours), room, tier);
 
   it("fills the rooms either side where the device can cope", () => {
     expect(inHall(realMadrid, 1, "desktop")).toEqual([0, 1, 2]);
@@ -319,8 +291,8 @@ describe("fullRooms", () => {
   it.each(cases)("stays inside every device budget with the rooms of %s filled", (_, layout) => {
     for (const tier of TIERS) {
       for (const { index } of layout.rooms) {
-        const full = fullRooms(layout, index, tier, HALL_ROOMS[tier]);
-        const load = estimateLoad(layout, index, tier, HALL_ROOMS[tier], full);
+        const full = fullRooms(layout, index, tier);
+        const load = estimateLoad(layout, index, tier, full);
         expect(load.drawCalls, `${tier} room ${index} draws`).toBeLessThanOrEqual(TIER_BUDGETS[tier].drawCalls);
         expect(load.triangles, `${tier} room ${index} triangles`).toBeLessThanOrEqual(TIER_BUDGETS[tier].triangles);
       }
@@ -329,8 +301,7 @@ describe("fullRooms", () => {
 });
 
 describe("canMirrorFloor", () => {
-  const mirrors = (honours: ExhibitInput[], tier: Tier) =>
-    canMirrorFloor(buildLayout(honours, HALL_WIDTH), tier, HALL_ROOMS[tier]);
+  const mirrors = (honours: ExhibitInput[], tier: Tier) => canMirrorFloor(buildLayout(honours), tier);
 
   it("polishes the floor on computers but not phones", () => {
     expect(TIERS.filter((tier) => mirrors(realMadrid, tier))).toEqual(["desktop"]);
