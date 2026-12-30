@@ -1,5 +1,6 @@
 import { useThree } from "@react-three/fiber";
-import { visibleRooms } from "@champions/cabinet-layout";
+import { useMemo } from "react";
+import { fullRooms, HALL_ROOMS, visibleRooms } from "@champions/cabinet-layout";
 import { EYE_HEIGHT, PLAYER_RADIUS, type SceneProps } from "../CabinetScene";
 import { Trophies } from "../Exhibits";
 import { PlayerControls } from "../PlayerControls";
@@ -13,6 +14,7 @@ import { useSurfaces } from "./surfaces";
 export function HallScene(props: SceneProps) {
   const { layout, title, start = layout.spawn, room, tier, commands, ...controls } = props;
   const surfaces = useSurfaces(tier);
+  const full = useMemo(() => fullRooms(layout, room, tier, HALL_ROOMS[tier]), [layout, room, tier]);
   const reflections = useThree((state) => state.scene.environment);
   return (
     <>
@@ -27,8 +29,8 @@ export function HallScene(props: SceneProps) {
         reflections={reflections}
       />
       <HallDoors layout={layout} room={room} tier={tier} surfaces={surfaces} reflections={reflections} />
-      <HallStands layout={layout} room={room} tier={tier} surfaces={surfaces} reflections={reflections} />
-      <Trophies layout={layout} current={room} tier={tier} commands={commands} />
+      <HallStands layout={layout} room={room} full={full} tier={tier} surfaces={surfaces} reflections={reflections} />
+      <Trophies layout={layout} current={room} full={full} tier={tier} commands={commands} />
       <PlayerControls
         {...controls}
         start={start}

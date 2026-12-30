@@ -18,7 +18,7 @@ import {
   type Layout,
 } from "../src/layout";
 import { HALL_WIDTH } from "../src/hall";
-import { estimateLoad, visibleRooms } from "../src/visibility";
+import { estimateLoad, fullRooms, visibleRooms } from "../src/visibility";
 
 const PLAYER_RADIUS = 0.3;
 const TIERS: Tier[] = ["low", "mid", "desktop"];
@@ -234,5 +234,33 @@ describe("jumping to a room", () => {
       expect(firstExhibitIn(layout, room.index)).toBe(exhibits[0]!.index);
     }
     expect(firstExhibitIn(buildLayout([]), 0)).toBe(-1);
+  });
+});
+
+describe("fullRooms", () => {
+  const inHall = (honours: ExhibitInput[], room: number, tier: Tier) =>
+    fullRooms(buildLayout(honours, HALL_WIDTH), room, tier, HALL_ROOMS[tier]);
+
+  it("fills the rooms either side where the device can cope", () => {
+    expect(inHall(realMadrid, 1, "desktop")).toEqual([0, 1, 2]);
+    expect(inHall(realMadrid, 1, "mid")).toEqual([0, 1, 2]);
+    expect(inHall(realMadrid, 0, "mid")).toEqual([0, 1]);
+    expect(inHall(worstCase, 2, "desktop")).toEqual([1, 2, 3]);
+  });
+
+  it("falls back to the current room when a cabinet is too heavy, and always on low-end phones", () => {
+    expect(inHall(worstCase, 2, "mid")).toEqual([2]);
+    expect(inHall(realMadrid, 1, "low")).toEqual([1]);
+  });
+
+  it.each(cases)("stays inside every device budget with the rooms of %s filled", (_, layout) => {
+    for (const tier of TIERS) {
+      for (const { index } of layout.rooms) {
+        const full = fullRooms(layout, index, tier, HALL_ROOMS[tier]);
+        const load = estimateLoad(layout, index, tier, HALL_ROOMS[tier], full);
+        expect(load.drawCalls, `${tier} room ${index} draws`).toBeLessThanOrEqual(TIER_BUDGETS[tier].drawCalls);
+        expect(load.triangles, `${tier} room ${index} triangles`).toBeLessThanOrEqual(TIER_BUDGETS[tier].triangles);
+      }
+    }
   });
 });

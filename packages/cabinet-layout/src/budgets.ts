@@ -63,8 +63,8 @@ const DOOR_DRAWS = 2;
 const STAND_DRAWS = 4;
 /** One stand in the hall. */
 export const HALL_STAND_TRIANGLES: Record<Tier, number> = { low: 48, mid: 1000, desktop: 1000 };
-/** Two triangles under every trophy in a full room of six stands. */
-const shadowTriangles = (tier: Tier) => 6 * SHOWN_PER_EXHIBIT[tier] * 2;
+/** Two triangles under every trophy in full rooms of six stands. Low-end phones fill one room, others up to three. */
+const shadowTriangles = (tier: Tier) => (tier === "low" ? 1 : 3) * 6 * SHOWN_PER_EXHIBIT[tier] * 2;
 
 /** Walnut, plaster, stone, brass and lamps are each one draw for a whole room. */
 const HALL_ROOM = { shellDraws: 5, sharedDraws: STAND_DRAWS + DOOR_DRAWS };

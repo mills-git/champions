@@ -3,6 +3,7 @@ import {
   MAX_PARTS,
   SHOWN_PER_EXHIBIT,
   STAND_IN_TRIANGLES,
+  TIER_BUDGETS,
   type RoomAllowance,
   type Tier,
 } from "./budgets";
@@ -26,12 +27,16 @@ export function visibleRooms(layout: Layout, current: number, tier: Tier): Visib
 
 export type Load = { drawCalls: number; triangles: number };
 
-/** A worst-case estimate of what the viewer draws while standing in one room. */
+/**
+ * A worst-case estimate of what the viewer draws while standing in one room. `full` lists the rooms
+ * that show every copy and plaque, which is only the current one unless told otherwise.
+ */
 export function estimateLoad(
   layout: Layout,
   current: number,
   tier: Tier,
   allowance: RoomAllowance = CLASSIC_ROOM,
+  full: readonly number[] = [current],
 ): Load {
   const { shellDraws, shellTriangles, plinthTriangles, sharedDraws, sharedTriangles } = allowance;
   const { shells, exhibitRooms } = visibleRooms(layout, current, tier);
@@ -55,9 +60,26 @@ export function estimateLoad(
       drawCalls += MAX_PARTS + (shown > 1 ? MAX_PARTS : 0) + 1;
       triangles += lod0 + (shown - 1) * lod1;
     } else {
-      drawCalls += MAX_PARTS;
-      triangles += lod1;
+      const dressed = full.includes(exhibit.roomIndex);
+      // All of a neighbour's copies are low detail, so they share the same draws. Its plaque adds one.
+      drawCalls += MAX_PARTS + (dressed ? 1 : 0);
+      triangles += lod1 * (dressed ? shown : 1);
     }
   }
   return { drawCalls, triangles };
+}
+
+/**
+ * The rooms to show in full, so a room is complete before its doors open: both neighbours if the
+ * device can take it, or else the room ahead, or else only the one you are in. Low-end phones
+ * don't draw their neighbours' trophies at all.
+ */
+export function fullRooms(layout: Layout, current: number, tier: Tier, allowance: RoomAllowance): number[] {
+  const { exhibitRooms } = visibleRooms(layout, current, tier);
+  const fits = (rooms: number[]) => {
+    const { drawCalls, triangles } = estimateLoad(layout, current, tier, allowance, rooms);
+    return drawCalls <= TIER_BUDGETS[tier].drawCalls && triangles <= TIER_BUDGETS[tier].triangles;
+  };
+  const choices = [exhibitRooms, exhibitRooms.filter((room) => room >= current)];
+  return choices.find(fits) ?? [current];
 }

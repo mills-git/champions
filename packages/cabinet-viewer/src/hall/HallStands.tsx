@@ -56,16 +56,16 @@ const SHADOW_PARTS: Part[] = [
   },
 ];
 
-/** One shadow under every trophy on show in the current room. */
-function TrophyShadows({ layout, room, tier }: { layout: Layout; room: number; tier: Tier }) {
+/** One shadow under every trophy in the rooms shown in full. */
+function TrophyShadows({ layout, full, tier }: { layout: Layout; full: readonly number[]; tier: Tier }) {
   const transforms = useMemo<Transform[]>(
     () =>
       layout.exhibits
-        .filter((exhibit) => exhibit.roomIndex === room)
+        .filter((exhibit) => full.includes(exhibit.roomIndex))
         .flatMap(({ hero, repeats, count }) =>
           [hero, ...repeats].slice(0, Math.max(1, Math.min(SHOWN_PER_EXHIBIT[tier], count))),
         ),
-    [layout, room, tier],
+    [layout, full, tier],
   );
   return <InstancedParts parts={SHADOW_PARTS} transforms={transforms} />;
 }
@@ -73,13 +73,15 @@ function TrophyShadows({ layout, room, tier }: { layout: Layout; room: number; t
 type Props = {
   layout: Layout;
   room: number;
+  /** Rooms shown with every trophy, plaque and shadow. */
+  full: readonly number[];
   tier: Tier;
   surfaces: SurfaceMaps | null;
   reflections: Texture | null;
 };
 
 /** The hall's stands, with their engraved plaques and the shadows of the trophies on them. */
-export function HallStands({ layout, room, tier, surfaces, reflections }: Props) {
+export function HallStands({ layout, room, full, tier, surfaces, reflections }: Props) {
   const stand = useMemo(() => buildStand(tier === "low" ? "plain" : "full"), [tier]);
   const materials = useMemo(() => standMaterials({ surfaces, reflections }), [surfaces, reflections]);
   useEffect(() => () => Object.values(stand).forEach((geometry) => geometry.dispose()), [stand]);
@@ -92,9 +94,9 @@ export function HallStands({ layout, room, tier, surfaces, reflections }: Props)
   return (
     <>
       <InstancedParts parts={parts} transforms={transforms} />
-      <TrophyShadows layout={layout} room={room} tier={tier} />
+      <TrophyShadows layout={layout} full={full} tier={tier} />
       {layout.exhibits
-        .filter((exhibit) => exhibit.roomIndex === room)
+        .filter((exhibit) => full.includes(exhibit.roomIndex))
         .map((exhibit) => (
           <Plaque key={exhibit.designId} exhibit={exhibit} tier={tier} reflections={reflections} />
         ))}
