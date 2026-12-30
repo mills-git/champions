@@ -59,7 +59,7 @@ export function useArrival(layout: Layout, room: number, commands: PlayerCommand
   return lamps;
 }
 
-/** Lamp-lit copies of materials the hall shares with the first cabinet, which must stay as they are. */
+/** Lamp-lit copies of materials the hall shares with the homepage's trophies, which must stay as they are. */
 export function useLampLitCopies(lamps: Lamps): (material: Material) => Material {
   const copies = useRef(new Map<Material, Material>());
   useEffect(() => {

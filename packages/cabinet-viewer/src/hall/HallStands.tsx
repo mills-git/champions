@@ -8,10 +8,10 @@ import {
   type Tier,
   type Transform,
 } from "@champions/cabinet-layout";
-import { useStandTransforms } from "../Exhibits";
 import { InstancedParts } from "../InstancedParts";
 import type { Part } from "../parts";
 import { radialTexture } from "../textures";
+import { useStandTransforms } from "../Trophies";
 import { useLamps } from "./lamps";
 import { disposeMaterials, plaqueMaterial, standMaterials } from "./materials";
 import { plaqueTexture } from "./signs";

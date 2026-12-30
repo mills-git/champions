@@ -1,14 +1,18 @@
-import { BASE, ENTRY_MARGIN, FOYER_LENGTH, SLOT_SPACING, standCentreX, type Layout } from "./layout";
+import {
+  BASE,
+  ENTRY_MARGIN,
+  FOYER_LENGTH,
+  HALL_HEIGHT,
+  HALL_WIDTH,
+  SLOT_SPACING,
+  STAND_CENTRE_X,
+  type Layout,
+} from "./layout";
 
 /**
- * The trophy hall (the second cabinet) has the first one's floor plan, in taller and narrower rooms.
- * Build its layout with `HALL_WIDTH`.
+ * What makes the rooms of a layout a trophy hall: their lamps, light and doors.
  * Positions here are in a room's own frame: x across, y up, and z from 0 at its entrance to -length.
  */
-export const HALL_HEIGHT = 4.8;
-export const HALL_WIDTH = 9.6;
-
-const STAND_CENTRE_X = standCentreX(HALL_WIDTH);
 
 /** Rooms with equal plans are lit identically, so the viewer works their light out once and reuses it. */
 export type HallPlan = {

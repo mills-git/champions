@@ -5,8 +5,8 @@ import { lightColour } from "./lightmap";
 
 /**
  * A stand in the hall: a panelled walnut body with a brass line, under a stone slab and two stone
- * steps. It fills the same space as the first cabinet's stand, so trophies and visitors go in the
- * same places. Its frame is x along the wall, y up and z towards the aisle, and its light is baked
+ * steps. It fills the space the layout keeps for a stand (`BASE`), so trophies sit on it and visitors
+ * can't walk through it. Its frame is x along the wall, y up and z towards the aisle, and its light is baked
  * into its vertex colours. The back is left out, because it is against the wall.
  */
 export type StandMaterial = "walnut" | "stone" | "brass";

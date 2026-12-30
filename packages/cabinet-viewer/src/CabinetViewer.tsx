@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import {
@@ -15,14 +15,15 @@ import {
   type ExhibitWin,
   type Layout,
 } from "@champions/cabinet-layout";
-import { usePlayerRoom, type SceneProps } from "./CabinetScene";
 import { canvasLabel, isHelpKey, KEYS, skipsIntro } from "./controls";
 import { ControlsHelp } from "./ControlsHelp";
 import { ControlsHint } from "./ControlsHint";
+import { HallScene } from "./hall/HallScene";
 import { InspectCard, TrophyArrows, type WinSlots } from "./InspectCard";
 import { createPlayerInput } from "./input";
 import { IntroOverlay } from "./IntroOverlay";
 import type { PlayerCommands } from "./PlayerControls";
+import { usePlayerRoom } from "./playerRoom";
 import { createPointerLockMemory } from "./pointerLock";
 import { RoomList } from "./RoomList";
 import { StatsProbe } from "./StatsProbe";
@@ -64,7 +65,7 @@ const PANEL_KEYS = new Set(["ArrowUp", "ArrowDown"]);
 /** Phones held upright need the camera to stand further back. */
 const isPortrait = () => window.innerWidth < window.innerHeight;
 
-export type CabinetProps = {
+type Props = {
   layout: Layout;
   title: string;
   backHref: string;
@@ -73,13 +74,8 @@ export type CabinetProps = {
   slots: WinSlots;
 };
 
-type Props = CabinetProps & {
-  /** What is drawn inside the canvas. Each version of the cabinet passes its own. */
-  Scene: ComponentType<SceneProps>;
-};
-
-/** Everything around the room that every version of the cabinet shares: controls, close-ups, lists and dialogs. */
-export function CabinetViewer({ layout, title, backHref, wins, slots, Scene }: Props) {
+/** The full cabinet: the trophy hall, with its controls, close-ups, lists and dialogs. */
+export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
   const tier = useMemo(readTier, []);
   const isTouch = useMemo(() => window.matchMedia("(pointer: coarse)").matches, []);
   const showStats = useMemo(() => new URLSearchParams(window.location.search).has("stats"), []);
@@ -300,7 +296,7 @@ export function CabinetViewer({ layout, title, backHref, wins, slots, Scene }: P
         aria-label={canvasLabel(title)}
       >
         <PerformanceMonitor onDecline={() => setDpr((value) => Math.max(1, value - DPR_STEP))} />
-        <Scene
+        <HallScene
           layout={layout}
           title={title}
           start={layout.foyer.start}

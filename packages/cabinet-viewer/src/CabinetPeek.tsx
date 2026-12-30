@@ -10,11 +10,11 @@ import {
   type Layout,
   type PlacedExhibit,
 } from "@champions/cabinet-layout";
-import { usePlayerRoom } from "./CabinetScene";
 import { canvasLabel, KEYS } from "./controls";
 import { HallScene } from "./hall/HallScene";
 import { createPlayerInput } from "./input";
 import type { PlayerCommands } from "./PlayerControls";
+import { usePlayerRoom } from "./playerRoom";
 import { StatsProbe } from "./StatsProbe";
 import { TouchControls } from "./TouchControls";
 import styles from "./CabinetPeek.module.css";
