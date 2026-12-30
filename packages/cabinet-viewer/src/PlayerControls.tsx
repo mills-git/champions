@@ -67,7 +67,7 @@ type Props = {
   segments: readonly Segment[];
   input: PlayerInput;
   commands: PlayerCommands;
-  onMove: (x: number, z: number) => void;
+  onMove: (visitor: Waypoint) => void;
   /** How far through the glide is, from 0 to 1. It reports 1 once, however the glide ends. */
   onGlide?: (progress: number) => void;
   /** Only keys pressed inside this element walk. Left out, the whole window listens. */
@@ -258,7 +258,7 @@ export function PlayerControls(props: Props) {
     const view = shown.current!;
     camera.position.set(view.x, view.y, view.z);
     camera.rotation.set(view.pitch, view.yaw, 0);
-    onMove(position.current.x, position.current.z);
+    onMove({ x: position.current.x, z: position.current.z, yaw: yaw.current });
   });
 
   return null;

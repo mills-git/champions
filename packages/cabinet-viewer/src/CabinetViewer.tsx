@@ -8,10 +8,10 @@ import {
   findExhibit,
   firstExhibitIn,
   inspectPoseFor,
-  isAtStand,
   nearestExhibit,
   roomEntrance,
   standingSpot,
+  standToInspect,
   type ExhibitWin,
   type Layout,
 } from "@champions/cabinet-layout";
@@ -182,16 +182,8 @@ export function CabinetViewer({ layout, title, backHref, wins, slots, Scene }: P
   const startInspecting = useCallback(() => {
     if (layout.exhibits.length === 0) return;
     // Away from every stand, walk to the nearest one first rather than doing nothing.
-    let index = target;
-    const here = layout.exhibits[index];
-    if (!here || !isAtStand(here, position.current.x, position.current.z, AT_STAND)) {
-      index = nearestExhibit(layout, position.current.x, position.current.z);
-      const near = layout.exhibits[index]!;
-      if (!isAtStand(near, position.current.x, position.current.z, AT_STAND)) {
-        goTo(index);
-        return;
-      }
-    }
+    const index = standToInspect(layout, position.current, target, AT_STAND);
+    if (index < 0) return goTo(nearestExhibit(layout, position.current.x, position.current.z));
     inspect(index);
     /** A locked mouse makes the browser swallow the first Esc, and looking is frozen here anyway. */
     pointerLock.release();

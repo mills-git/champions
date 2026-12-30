@@ -13,12 +13,12 @@ export const PLAYER_RADIUS = 0.3;
 export function usePlayerRoom(layout: Layout) {
   const [room, setRoom] = useState(0);
   const roomRef = useRef(0);
-  const position = useRef({ x: layout.spawn.x, z: layout.spawn.z });
+  const position = useRef<Waypoint>(layout.spawn);
 
   const onMove = useCallback(
-    (x: number, z: number) => {
-      position.current = { x, z };
-      const next = roomAt(layout, z);
+    (visitor: Waypoint) => {
+      position.current = visitor;
+      const next = roomAt(layout, visitor.z);
       if (next !== roomRef.current) {
         roomRef.current = next;
         setRoom(next);
@@ -40,7 +40,7 @@ export type SceneProps = {
   tier: Tier;
   input: PlayerInput;
   commands: PlayerCommands;
-  onMove: (x: number, z: number) => void;
+  onMove: (visitor: Waypoint) => void;
   onGlide?: (progress: number) => void;
   keyTarget?: RefObject<HTMLElement | null>;
   pointerLock?: boolean;

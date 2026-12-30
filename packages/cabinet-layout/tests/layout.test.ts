@@ -14,6 +14,7 @@ import {
   roomAt,
   roomEntrance,
   standingSpot,
+  standToInspect,
   type ExhibitInput,
   type Layout,
 } from "../src/layout";
@@ -197,6 +198,68 @@ describe("trophy list and inspect helpers", () => {
     expect(isAtStand(target, layout.spawn.x, layout.spawn.z)).toBe(false);
     expect(nearestExhibit(layout, target.waypoint.x, target.waypoint.z)).toBe(3);
     expect(nearestExhibit(buildLayout([]), 0, 0)).toBe(-1);
+  });
+});
+
+describe("choosing the stand to look at", () => {
+  const REACH = 2.2;
+  const hall = buildLayout(realMadrid, HALL_WIDTH);
+  const left = hall.exhibits.findIndex((stand) => stand.waypoint.x < 0);
+  const right = hall.exhibits.findIndex(
+    (stand) => stand.waypoint.x > 0 && stand.waypoint.z === hall.exhibits[left]!.waypoint.z,
+  );
+  /** Just past the middle of the aisle, where both stands are within reach. */
+  const crossing = { x: 0.4, z: hall.exhibits[left]!.waypoint.z };
+  const facing = (index: number) => hall.exhibits[index]!.waypoint.yaw;
+
+  it("opens the facing stand across the aisle rather than the last one visited", () => {
+    expect(isAtStand(hall.exhibits[left]!, crossing.x, crossing.z, REACH)).toBe(true);
+    expect(standToInspect(hall, { ...crossing, yaw: facing(right) }, left, REACH)).toBe(right);
+    expect(standToInspect(hall, { ...crossing, yaw: facing(left) }, left, REACH)).toBe(left);
+    expect(standToInspect(hall, { ...crossing, yaw: facing(left) }, -1, REACH)).toBe(left);
+  });
+
+  it("copes with a view that has turned full circle", () => {
+    const yaw = facing(right) - 4 * Math.PI;
+    expect(standToInspect(hall, { ...crossing, yaw }, left, REACH)).toBe(right);
+  });
+
+  it("keeps the last stand when looking along the hall", () => {
+    expect(standToInspect(hall, { ...crossing, yaw: 0 }, left, REACH)).toBe(left);
+    expect(standToInspect(hall, { ...crossing, yaw: 0 }, right, REACH)).toBe(right);
+  });
+
+  it("opens the stand a phone was taken to, even after drifting over the centre line", () => {
+    hall.exhibits.forEach((stand, index) => {
+      const spot = standingSpot(stand, true);
+      for (const drift of [-0.1, 0, 0.1]) {
+        expect(standToInspect(hall, { ...spot, x: spot.x + drift }, index, REACH)).toBe(index);
+      }
+    });
+  });
+
+  it("finds nothing away from every stand, or in an empty cabinet", () => {
+    expect(standToInspect(hall, { x: 0, z: 50, yaw: 0 }, left, REACH)).toBe(-1);
+    expect(standToInspect(buildLayout([]), { x: 0, z: 0, yaw: 0 }, -1, REACH)).toBe(-1);
+  });
+
+  it("changes nothing in the first cabinet, whose aisle is too wide to reach both sides", () => {
+    const wide = buildLayout(realMadrid);
+    const { zTo } = wide.rooms.at(-1)!;
+    for (let z = 0; z > zTo; z -= 0.7) {
+      for (let x = -4; x <= 4; x += 0.5) {
+        const nearest = nearestExhibit(wide, x, z);
+        const atNearest = isAtStand(wide.exhibits[nearest]!, x, z, REACH);
+        for (const [current, stand] of wide.exhibits.entries()) {
+          const expected = isAtStand(stand, x, z, REACH) ? current : atNearest ? nearest : -1;
+          for (const yaw of [0, 1.5, 3, 4.5]) {
+            if (standToInspect(wide, { x, z, yaw }, current, REACH) !== expected) {
+              expect.fail(`stand ${current} from ${x}, ${z}, turned ${yaw}`);
+            }
+          }
+        }
+      }
+    }
   });
 });
 

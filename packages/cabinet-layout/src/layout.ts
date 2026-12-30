@@ -273,6 +273,23 @@ export function isAtStand(exhibit: PlacedExhibit, x: number, z: number, toleranc
   return Math.hypot(exhibit.waypoint.x - x, exhibit.waypoint.z - z) <= tolerance;
 }
 
+/**
+ * The exhibit a visitor means when they ask to look closer, or -1 with none in reach.
+ * In a narrow hall two facing stands can both be in reach, so the one they are turned towards wins.
+ */
+export function standToInspect(layout: Layout, visitor: Waypoint, current: number, reach: number): number {
+  const { x, z, yaw } = visitor;
+  const inReach = layout.exhibits.flatMap((exhibit, index) => (isAtStand(exhibit, x, z, reach) ? [index] : []));
+  const faced = inReach.filter((index) => Math.cos(yaw - layout.exhibits[index]!.waypoint.yaw) > 1e-6);
+  const choices = faced.length > 0 ? faced : inReach;
+  if (choices.includes(current)) return current;
+  const distance = (index: number) => {
+    const { waypoint } = layout.exhibits[index]!;
+    return Math.hypot(waypoint.x - x, waypoint.z - z);
+  };
+  return choices.reduce((best, index) => (best < 0 || distance(index) < distance(best) ? index : best), -1);
+}
+
 /** The exhibit whose viewing spot is nearest (x, z), or -1 when the cabinet is empty. */
 export function nearestExhibit(layout: Layout, x: number, z: number): number {
   let best = -1;
