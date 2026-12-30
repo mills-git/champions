@@ -1,0 +1,16 @@
+people:
+  - id: phil-taylor
+    displayName: Phil Taylor
+    fullName: Philip Douglas Taylor
+    sport: darts
+    bornOn: 1960-08-13
+    nationality: English
+    represents: England
+    retired: true
+    featured: true
+    summary: Sixteen world championships across the BDO and the PDC.
+    # Only the years they won the World Cup are recorded.
+    memberships:
+      - { team: england-darts, fromYear: 2012, toYear: 2016 }
+    sources:
+      - { source: wikipedia-phil-taylor, role: independent, locator: Infobox and lead }

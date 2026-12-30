@@ -1,0 +1,3 @@
+# National sides, so players' team wins have somewhere to belong.
+teams:
+  - { id: england-darts, displayName: England, sport: darts, teamKind: national, country: England }
