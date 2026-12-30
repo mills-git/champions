@@ -34,6 +34,12 @@
     serif;
 }
 
+.totals {
+  margin: 2px 0 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
 .close {
   min-height: 44px;
   padding: 0 12px;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { resolveCircle } from "../src/collision";
-import { cabinetSummary, describeSummary, GLIDE_HOLD, GLIDE_WALK, glidePose } from "../src/entrance";
+import { cabinetSummary, describeSummary, describeTotals, GLIDE_HOLD, GLIDE_WALK, glidePose } from "../src/entrance";
 import { buildLayout, type ExhibitInput } from "../src/layout";
 
 function exhibit(honourName: string, labels: string[], placement = "winner"): ExhibitInput {
@@ -30,6 +30,21 @@ describe("cabinet summary", () => {
     expect(describeFor([exhibit("Games", ["2008"], "bronze")])).toBe("1 medal");
     expect(describeFor([exhibit("Cup", ["2012"])])).toBe("1 title · 1 honour · 2012");
     expect(describeFor([])).toBe("No honours on record yet");
+  });
+});
+
+describe("trophy list totals", () => {
+  const totals = (exhibits: ExhibitInput[]) => describeTotals(buildLayout(exhibits));
+
+  it("counts the trophies listed and the titles won", () => {
+    expect(totals([exhibit("League", ["2004-05", "2008-09"]), exhibit("Cup", ["2012"])])).toBe("2 trophies · 3 titles");
+  });
+
+  it("counts medals apart from titles", () => {
+    expect(totals([exhibit("League", ["2001"]), exhibit("Games", ["2000", "2004"], "bronze")])).toBe(
+      "2 trophies · 1 title · 2 medals",
+    );
+    expect(totals([exhibit("Games", ["2008"], "bronze")])).toBe("1 trophy · 1 medal");
   });
 });
 

@@ -24,13 +24,22 @@ export function cabinetSummary(layout: Layout): CabinetSummary {
   };
 }
 
-const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
+const plural = (count: number, word: string, many = `${word}s`) => `${count} ${count === 1 ? word : many}`;
 
 /** The line under the name at the entrance, such as "24 titles · 8 honours · 2004 to 2024". */
 export function describeSummary({ titles, honours, medals, first, last }: CabinetSummary): string {
   if (!first || !last) return medals > 0 ? plural(medals, "medal") : "No honours on record yet";
   const years = first === last ? first : `${first} to ${last}`;
   return [plural(titles, "title"), plural(honours, "honour"), years.replaceAll("-", "–")].join(" · ");
+}
+
+/** The line at the head of the trophy list, such as "9 trophies · 24 titles". */
+export function describeTotals(layout: Layout): string {
+  const { titles, medals } = cabinetSummary(layout);
+  const parts = [plural(layout.exhibits.length, "trophy", "trophies")];
+  if (titles > 0) parts.push(plural(titles, "title"));
+  if (medals > 0) parts.push(plural(medals, "medal"));
+  return parts.join(" · ");
 }
 
 /** Seconds spent looking at the name, then walking in. */

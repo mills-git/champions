@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { groupExhibitsByRoom, type Layout } from "@champions/cabinet-layout";
+import { describeTotals, groupExhibitsByRoom, type Layout, type PlacedExhibit } from "@champions/cabinet-layout";
 import styles from "./TrophyList.module.css";
 
 type Props = {
@@ -10,6 +10,12 @@ type Props = {
   onSelect: (index: number) => void;
   onClose: () => void;
 };
+
+/** A silver or bronze is a medal, not a title, so the rows add up to the totals above them. */
+function describeCount({ count, placement = "winner" }: PlacedExhibit): string {
+  const word = placement === "winner" ? "title" : "medal";
+  return `${count} ${word}${count === 1 ? "" : "s"}`;
+}
 
 export function TrophyList({ layout, current, open, onSelect, onClose }: Props) {
   const groups = useMemo(() => groupExhibitsByRoom(layout), [layout]);
@@ -23,7 +29,10 @@ export function TrophyList({ layout, current, open, onSelect, onClose }: Props) 
   return (
     <aside className={styles.panel} aria-label="Trophy list">
       <div className={styles.header}>
-        <h2>Trophies</h2>
+        <div>
+          <h2>Trophies</h2>
+          <p className={styles.totals}>{describeTotals(layout)}</p>
+        </div>
         <button type="button" className={styles.close} onClick={onClose}>
           Close
         </button>
@@ -44,7 +53,7 @@ export function TrophyList({ layout, current, open, onSelect, onClose }: Props) 
                   >
                     <span className={styles.name}>{exhibit.honourName}</span>
                     <span className={styles.meta}>
-                      {exhibit.designName} · {exhibit.count} {exhibit.count === 1 ? "title" : "titles"}
+                      {exhibit.designName} · {describeCount(exhibit)}
                     </span>
                   </button>
                 </li>
