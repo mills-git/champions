@@ -15,7 +15,7 @@ const CANVASES = {
   v2: dynamic(() => import("@champions/cabinet-viewer").then((m) => m.CabinetCanvasV2), { ssr: false, loading }),
 };
 
-/** "v2" is the trophy hall, being built beside the first cabinet. */
+/** "v2" is the trophy hall, which visitors see. "v1" is the first cabinet, kept at `/cabinet/v1`. */
 export type CabinetVersion = keyof typeof CANVASES;
 
 export function hasWebGl() {

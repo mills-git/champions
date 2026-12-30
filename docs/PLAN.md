@@ -90,15 +90,17 @@ A great career can hold more than 100 trophies, so room size can't grow with the
 - **Drawing:** only the current and neighbouring rooms are drawn. Neighbours show one low-detail copy of each trophy, and low-end phones skip those. Copies are instanced.
 - **Stand-ins:** a trophy without a model, or whose model is retired or taken down, is shown as a generic shape of the same kind.
 - **Collision:** a circle against wall segments at a fixed eye height, with no physics engine.
-- **Lighting:** no realtime shadows. Polished metal reflects a high-contrast studio environment, and generated textures fake the glow on walls and floor.
+- **Lighting:** no realtime shadows. Light is worked out beforehand, and polished metal reflects a simple made-up room.
 - **Controls:** mouse look and WASD on desktop, with drag to look as a fallback. A joystick and drag to look on touch. "Next trophy" jumps between stands without walking. No head bob.
 - **Entrance:** the camera holds on the name and totals over the first doorway, then walks in. Any key, click or tap skips this. Visitors who prefer reduced motion, and links to a particular trophy, get no intro.
 - **Without 3D:** the honours list is plain HTML on every profile, and the cabinet is an enhancement on top. Keep a keyboard path and labelled navigation.
 - **Loading:** three.js loads only where it's wanted. The homepage shows a still picture, and desktops swap in live trophies once the page is idle. A profile shows the room straight away on a wide desktop screen, and elsewhere when the visitor asks to look inside.
 
-### The trophy hall (v2)
+### The trophy hall
 
-A second look for the cabinet is being built beside the first, at `/players/<slug>/cabinet/v2` and `/teams/<slug>/cabinet/v2`. Nothing links to it and search engines are told to skip it. It has the same controls and props as the first, and the same floor plan with a narrower aisle: `CabinetViewer` holds everything they share, and each version passes it a scene to draw. The hall's own code is in `packages/cabinet-viewer/src/hall/`.
+What visitors see at `/players/<slug>/cabinet` and `/teams/<slug>/cabinet`: a hall of walnut, brass and stone, with a narrower aisle than the first cabinet had. Its code is in `packages/cabinet-viewer/src/hall/`.
+
+The first cabinet, plain blue rooms, is kept at `/cabinet/v1` under the same addresses. Nothing links to it and search engines are told to skip it. The two share the floor plan and props, and `CabinetViewer` holds their controls: each version passes it a scene to draw.
 
 - **Rooms:** walnut panelling, green plaster, a stone floor and a beamed ceiling, built in code and merged so each material is one draw. Low-end phones get the same rooms with plainer mouldings.
 - **Lighting:** `packages/cabinet-layout/src/hall.ts` places a lamp over every stand and works out the light on each wall, floor and ceiling. The viewer bakes that into a small texture for each room. It works out each room plan once, as the hall opens, so walking into a room doesn't wait for it. There are still no live lights or shadows.

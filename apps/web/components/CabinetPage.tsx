@@ -6,7 +6,7 @@ import { CabinetLoader, type CabinetVersion } from "./CabinetLoader";
 
 type Props = { id: string; kind: "person" | "team"; version?: CabinetVersion };
 
-export async function CabinetPage({ id, kind, version = "v1" }: Props) {
+export async function CabinetPage({ id, kind, version = "v2" }: Props) {
   const [cabinet, wins] = await Promise.all([getCabinet(getDb(), id, kind), getCabinetWins(getDb(), id, kind)]);
   if (!cabinet) notFound();
 
