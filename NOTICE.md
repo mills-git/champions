@@ -11,6 +11,7 @@ Champions uses two licences of its own, and includes work by others that keeps i
 | The homepage still, `apps/web/public/hero/`, which is a picture of those models | [CC BY-SA 4.0](content/LICENSE) |
 | The screenshots in `docs/screenshots/`, which show those models | [CC BY-SA 4.0](content/LICENSE) |
 | Portraits, `apps/web/public/portraits/` | Each photo's own (see below) |
+| Surfaces of the trophy hall, `apps/web/public/surfaces/` | CC0, from Poly Haven (see [docs/legal/surfaces.md](docs/legal/surfaces.md)) |
 | flag-icons and other packages installed from npm | Their own |
 | Embedded YouTube videos, with their titles and channel names | Their owners'. We grant no licence for them |
 

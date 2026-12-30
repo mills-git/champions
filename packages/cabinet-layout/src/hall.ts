@@ -1,0 +1,148 @@
+import { BASE, ENTRY_MARGIN, FOYER_LENGTH, ROOM_WIDTH, SLOT_SPACING, STAND_CENTRE_X, type Layout } from "./layout";
+
+/**
+ * The trophy hall (the second cabinet) uses the same floor plan as the first, in taller rooms.
+ * Positions here are in a room's own frame: x across, y up, and z from 0 at its entrance to -length.
+ */
+export const HALL_HEIGHT = 4.8;
+
+/** Rooms with equal plans look identical, so their light is worked out once. */
+export type HallPlan = {
+  length: number;
+  /** Stands in the room, filled left, right, then further in. */
+  slots: number;
+};
+
+export type Vec3 = { x: number; y: number; z: number };
+
+export const FOYER_PLAN: HallPlan = { length: FOYER_LENGTH, slots: 0 };
+
+export function roomPlan(layout: Layout, index: number): HallPlan {
+  const room = layout.rooms[index]!;
+  return {
+    length: room.zFrom - room.zTo,
+    slots: layout.exhibits.filter((exhibit) => exhibit.roomIndex === index).length,
+  };
+}
+
+/** The middle of each bay, the stretch of wall one stand takes up. A room without stands has a single bay. */
+export function bayCentres(plan: HallPlan): number[] {
+  const rows = Math.ceil(plan.slots / 2);
+  if (rows === 0) return [-plan.length / 2];
+  return Array.from({ length: rows }, (_, row) => -(ENTRY_MARGIN + SLOT_SPACING / 2 + row * SLOT_SPACING));
+}
+
+/** Where a pilaster stands on each side wall and a beam crosses the ceiling. */
+export function bayEdges(plan: HallPlan): number[] {
+  const centres = bayCentres(plan);
+  return [...centres.map((z) => z + SLOT_SPACING / 2), centres[centres.length - 1]! - SLOT_SPACING / 2];
+}
+
+/** The middle of each stand on the floor. */
+export function standSpots(plan: HallPlan): { x: number; z: number }[] {
+  const centres = bayCentres(plan);
+  return Array.from({ length: plan.slots }, (_, slot) => ({
+    x: (slot % 2 === 0 ? -1 : 1) * STAND_CENTRE_X,
+    z: centres[Math.floor(slot / 2)]!,
+  }));
+}
+
+export type Lamp = Vec3 & {
+  aim: Vec3;
+  strength: number;
+  /** Cosines of the angles where the beam starts to fade and where it ends. */
+  inner: number;
+  outer: number;
+};
+
+const LAMP_Y = HALL_HEIGHT - 0.06;
+/** Far enough out from the wall to light the front of a trophy. */
+const STAND_LAMP_X = STAND_CENTRE_X - 1.7;
+
+/** One lamp for each stand, a softer one over the aisle in each bay, and in the welcome hall one on the name. */
+export function hallLamps(plan: HallPlan): Lamp[] {
+  const stands = standSpots(plan).map(({ x, z }) => ({
+    x: Math.sign(x) * STAND_LAMP_X,
+    y: LAMP_Y,
+    z,
+    aim: { x, y: BASE.height + 0.3, z },
+    strength: 26,
+    inner: 0.99,
+    outer: 0.84,
+  }));
+  const aisle = bayCentres(plan).map((z) => ({
+    x: 0,
+    y: LAMP_Y,
+    z,
+    aim: { x: 0, y: 0, z },
+    strength: 9,
+    inner: 0.9,
+    outer: 0.55,
+  }));
+  if (plan.slots > 0) return [...stands, ...aisle];
+  const name = { x: 0, y: LAMP_Y, z: -plan.length + 2, aim: { x: 0, y: 2.9, z: -plan.length } };
+  return [...aisle, { ...name, strength: 14, inner: 0.9, outer: 0.6 }];
+}
+
+/** Direct light from lamps, and the dim light that has bounced around the room. */
+export type Light = { lamp: number; fill: number };
+
+const FILL = 0.42;
+/** How far, in metres, corners and the foot of a stand darken what is next to them. */
+const CORNER_REACH = 0.4;
+const STAND_REACH = 0.35;
+
+function smoothstep(from: number, to: number, value: number): number {
+  const t = Math.max(0, Math.min(1, (value - from) / (to - from)));
+  return t * t * (3 - 2 * t);
+}
+
+function lampLight(lamp: Lamp, point: Vec3, normal: Vec3): number {
+  const toLamp = { x: lamp.x - point.x, y: lamp.y - point.y, z: lamp.z - point.z };
+  const distance = Math.hypot(toLamp.x, toLamp.y, toLamp.z);
+  if (distance < 0.01) return 0;
+  const facing = (toLamp.x * normal.x + toLamp.y * normal.y + toLamp.z * normal.z) / distance;
+  if (facing <= 0) return 0;
+  const beam = { x: lamp.aim.x - lamp.x, y: lamp.aim.y - lamp.y, z: lamp.aim.z - lamp.z };
+  const cosine =
+    -(toLamp.x * beam.x + toLamp.y * beam.y + toLamp.z * beam.z) / (distance * Math.hypot(beam.x, beam.y, beam.z));
+  return (lamp.strength * smoothstep(lamp.outer, lamp.inner, cosine) * facing) / (distance * distance);
+}
+
+/** From about a half right against a surface to 1 well clear of it. */
+const darkening = (distance: number, reach: number) => 1 - 0.55 * Math.exp(-Math.max(0, distance) / reach);
+
+/** Corners get less light than open wall. Only surfaces the point doesn't lie on count. */
+function cornerShade(plan: HallPlan, point: Vec3, normal: Vec3): number {
+  let shade = 1;
+  if (normal.x === 0) shade *= darkening(ROOM_WIDTH / 2 - Math.abs(point.x), CORNER_REACH);
+  if (normal.y === 0) {
+    shade *= darkening(point.y, CORNER_REACH) * darkening(HALL_HEIGHT - point.y, CORNER_REACH);
+  }
+  if (normal.z === 0) shade *= darkening(Math.min(-point.z, plan.length + point.z), CORNER_REACH);
+  return shade;
+}
+
+/** Stands darken the floor around them and the wall behind them. */
+function standShade(spots: { x: number; z: number }[], point: Vec3): number {
+  return spots.reduce((shade, spot) => {
+    const gap = Math.hypot(
+      Math.max(0, Math.abs(point.x - spot.x) - BASE.depth / 2),
+      Math.max(0, point.y - BASE.height),
+      Math.max(0, Math.abs(point.z - spot.z) - BASE.width / 2),
+    );
+    return shade * darkening(gap, STAND_REACH);
+  }, 1);
+}
+
+/** Returns the light falling on any point of a room's walls, floor or ceiling. It never changes, so it is baked once. */
+export function hallLight(plan: HallPlan): (point: Vec3, normal: Vec3) => Light {
+  const lamps = hallLamps(plan);
+  const spots = standSpots(plan);
+  return (point, normal) => {
+    const shade = cornerShade(plan, point, normal) * standShade(spots, point);
+    const lamp = lamps.reduce((sum, each) => sum + lampLight(each, point, normal), 0);
+    // Contact shade dims direct light less than bounced light.
+    return { lamp: lamp * Math.sqrt(shade), fill: FILL * shade };
+  };
+}

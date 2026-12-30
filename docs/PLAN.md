@@ -96,6 +96,14 @@ A great career can hold more than 100 trophies, so room size can't grow with the
 - **Without 3D:** the honours list is plain HTML on every profile, and the cabinet is an enhancement on top. Keep a keyboard path and labelled navigation.
 - **Loading:** three.js loads only where it's wanted. The homepage shows a still picture, and desktops swap in live trophies once the page is idle. A profile shows the room straight away on a wide desktop screen, and elsewhere when the visitor asks to look inside.
 
+### The trophy hall (v2)
+
+A second look for the cabinet is being built beside the first, at `/players/<slug>/cabinet/v2` and `/teams/<slug>/cabinet/v2`. Nothing links to it and search engines are told to skip it. It has the same floor plan, controls and props as the first: `CabinetViewer` holds everything they share, and each version passes it a scene to draw. The hall's own code is in `packages/cabinet-viewer/src/hall/`.
+
+- **Rooms:** walnut panelling, green plaster, a stone floor and a beamed ceiling, built in code and merged so each material is one draw. Low-end phones get the same rooms with plainer mouldings.
+- **Lighting:** `packages/cabinet-layout/src/hall.ts` places a lamp over every stand and works out the light on each wall, floor and ceiling. The viewer bakes that into a small texture for each room when it opens, so there are still no live lights or shadows.
+- **Surfaces:** photographed CC0 wood, stone and plaster, recorded in [legal/surfaces.md](legal/surfaces.md). Plain colours show until they load.
+
 ### Performance budgets
 
 Set in `packages/cabinet-layout/src/budgets.ts`:

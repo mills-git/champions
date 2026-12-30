@@ -24,7 +24,7 @@ function box(width: number, height: number, depth: number, y: number, z: number)
 }
 
 /** A base with two risers behind the hero, so back rows of copies stand higher. */
-const PLINTH_PARTS: Part[] = [
+export const PLINTH_PARTS: Part[] = [
   {
     geometry: mergeGeometries([
       box(BASE.width, BASE.height, BASE.depth, BASE.height / 2, 0),
@@ -37,7 +37,7 @@ const PLINTH_PARTS: Part[] = [
   { geometry: box(BASE.width + 0.02, 0.02, BASE.depth + 0.02, BASE.height, 0), material: gold, matrix: new Matrix4() },
 ];
 
-const GLOW_PARTS: Part[] = [
+export const GLOW_PARTS: Part[] = [
   {
     geometry: new PlaneGeometry(4, 4).rotateX(-Math.PI / 2).translate(0, 0.002, 0.6),
     material: new MeshBasicMaterial({
@@ -133,34 +133,46 @@ function Plaque({ exhibit }: { exhibit: PlacedExhibit }) {
 
 type Props = { layout: Layout; current: number; tier: Tier; commands: PlayerCommands };
 
-export function Exhibits({ layout, current, tier, commands }: Props) {
-  const { shells, exhibitRooms } = visibleRooms(layout, current, tier);
-  const structural = useMemo(
+/** Where every stand in the drawn rooms goes. */
+export function useStandTransforms(layout: Layout, current: number, tier: Tier): Transform[] {
+  const { shells } = visibleRooms(layout, current, tier);
+  return useMemo(
     () => layout.exhibits.filter((e) => shells.includes(e.roomIndex)).map(baseTransform),
     // Shells only change when the room does.
     [layout, shells.join()],
   );
+}
 
+/** The trophies on their stands, without the stands. */
+export function Trophies({ layout, current, tier, commands }: Props) {
+  const { exhibitRooms } = visibleRooms(layout, current, tier);
+  return layout.exhibits
+    .filter((e) => exhibitRooms.includes(e.roomIndex))
+    .map((exhibit) => (
+      <ExhibitCopies
+        key={exhibit.designId}
+        exhibit={exhibit}
+        near={exhibit.roomIndex === current}
+        shown={SHOWN_PER_EXHIBIT[tier]}
+        commands={commands}
+      />
+    ));
+}
+
+export function Plaques({ layout, current }: { layout: Layout; current: number }) {
+  return layout.exhibits
+    .filter((e) => e.roomIndex === current)
+    .map((exhibit) => <Plaque key={exhibit.designId} exhibit={exhibit} />);
+}
+
+export function Exhibits({ layout, current, tier, commands }: Props) {
+  const structural = useStandTransforms(layout, current, tier);
   return (
     <>
       <InstancedParts parts={PLINTH_PARTS} transforms={structural} />
       <InstancedParts parts={GLOW_PARTS} transforms={structural} />
-      {layout.exhibits
-        .filter((e) => exhibitRooms.includes(e.roomIndex))
-        .map((exhibit) => (
-          <ExhibitCopies
-            key={exhibit.designId}
-            exhibit={exhibit}
-            near={exhibit.roomIndex === current}
-            shown={SHOWN_PER_EXHIBIT[tier]}
-            commands={commands}
-          />
-        ))}
-      {layout.exhibits
-        .filter((e) => e.roomIndex === current)
-        .map((exhibit) => (
-          <Plaque key={exhibit.designId} exhibit={exhibit} />
-        ))}
+      <Trophies layout={layout} current={current} tier={tier} commands={commands} />
+      <Plaques layout={layout} current={current} />
     </>
   );
 }

@@ -1,11 +1,9 @@
 import {
+  CLASSIC_ROOM,
   MAX_PARTS,
-  PLINTH_TRIANGLES,
-  SHARED_DRAWS,
-  SHELL_DRAWS,
-  SHELL_TRIANGLES,
   SHOWN_PER_EXHIBIT,
   STAND_IN_TRIANGLES,
+  type RoomAllowance,
   type Tier,
 } from "./budgets";
 import type { Layout } from "./layout";
@@ -29,19 +27,25 @@ export function visibleRooms(layout: Layout, current: number, tier: Tier): Visib
 export type Load = { drawCalls: number; triangles: number };
 
 /** A worst-case estimate of what the viewer draws while standing in one room. */
-export function estimateLoad(layout: Layout, current: number, tier: Tier): Load {
+export function estimateLoad(
+  layout: Layout,
+  current: number,
+  tier: Tier,
+  allowance: RoomAllowance = CLASSIC_ROOM,
+): Load {
+  const { shellDraws, shellTriangles, plinthTriangles, sharedDraws } = allowance;
   const { shells, exhibitRooms } = visibleRooms(layout, current, tier);
-  let drawCalls = SHARED_DRAWS + shells.length * (SHELL_DRAWS + 1);
-  let triangles = shells.length * SHELL_TRIANGLES;
+  let drawCalls = sharedDraws + shells.length * (shellDraws + 1);
+  let triangles = shells.length * shellTriangles;
 
   /** The welcome hall is drawn with the first room: one more shell and its sign. */
   if (shells.includes(0)) {
-    drawCalls += SHELL_DRAWS + 1;
-    triangles += SHELL_TRIANGLES;
+    drawCalls += shellDraws + 1;
+    triangles += shellTriangles;
   }
 
   for (const exhibit of layout.exhibits) {
-    if (shells.includes(exhibit.roomIndex)) triangles += PLINTH_TRIANGLES;
+    if (shells.includes(exhibit.roomIndex)) triangles += plinthTriangles;
     if (!exhibitRooms.includes(exhibit.roomIndex)) continue;
 
     const shown = Math.min(exhibit.count, SHOWN_PER_EXHIBIT[tier], exhibit.repeats.length + 1);

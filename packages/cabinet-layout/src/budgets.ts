@@ -34,3 +34,28 @@ export const SHELL_TRIANGLES = 400;
 export const PLINTH_TRIANGLES = 48;
 /** Plinths, their trim and the floor glows are each one instanced draw for the whole scene. */
 export const SHARED_DRAWS = 3;
+
+/** What a version of the cabinet may spend on everything but its trophies, plaques and signs. */
+export type RoomAllowance = {
+  shellDraws: number;
+  shellTriangles: number;
+  plinthTriangles: number;
+  sharedDraws: number;
+};
+
+export const CLASSIC_ROOM: RoomAllowance = {
+  shellDraws: SHELL_DRAWS,
+  shellTriangles: SHELL_TRIANGLES,
+  plinthTriangles: PLINTH_TRIANGLES,
+  sharedDraws: SHARED_DRAWS,
+};
+
+/** Walnut, plaster, stone, brass and lamps are each one draw for a whole room. */
+const HALL_ROOM = { shellDraws: 5, plinthTriangles: PLINTH_TRIANGLES, sharedDraws: SHARED_DRAWS };
+
+/** The trophy hall. Low-end phones have almost no triangles to spare, so they get plainer rooms. */
+export const HALL_ROOMS: Record<Tier, RoomAllowance> = {
+  low: { ...HALL_ROOM, shellTriangles: 700 },
+  mid: { ...HALL_ROOM, shellTriangles: 5000 },
+  desktop: { ...HALL_ROOM, shellTriangles: 5000 },
+};

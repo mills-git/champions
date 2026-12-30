@@ -53,15 +53,17 @@ export const BASE = { width: 2.6, depth: 1.3, height: 0.85 } as const;
 
 const PER_SIDE = 3;
 const PER_ROOM = PER_SIDE * 2;
-const SLOT_SPACING = 3.4;
-const ENTRY_MARGIN = 3;
+export const SLOT_SPACING = 3.4;
+export const ENTRY_MARGIN = 3;
 const EXIT_MARGIN = 2;
 const WALL_GAP = 0.1;
+/** How far the middle of a stand is from the middle of the room. */
+export const STAND_CENTRE_X = ROOM_WIDTH / 2 - WALL_GAP - BASE.depth / 2;
 const VIEWING_DISTANCE = 2.4;
 const REPEAT_SCALE = 0.5;
 const PORTRAIT_STEP_BACK = 1.6;
 const DOORWAY_INSET = 1.5;
-const FOYER_LENGTH = 6;
+export const FOYER_LENGTH = 6;
 /** How far in front of the back wall a visitor starts. */
 const FOYER_START_INSET = 1;
 
@@ -148,7 +150,7 @@ export function buildLayout(input: ExhibitInput[]): Layout {
       const front = { x: onLeft ? 1 : -1, z: 0 };
       const along = { x: -front.z, z: front.x };
       const centre = {
-        x: (onLeft ? -1 : 1) * (ROOM_WIDTH / 2 - WALL_GAP - BASE.depth / 2),
+        x: (onLeft ? -1 : 1) * STAND_CENTRE_X,
         z: zFrom - ENTRY_MARGIN - SLOT_SPACING / 2 - Math.floor(slot / 2) * SLOT_SPACING,
       };
       const yaw = Math.atan2(front.x, front.z);

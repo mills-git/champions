@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MODEL_TRIANGLE_LIMITS, TIER_BUDGETS, type Tier } from "../src/budgets";
+import { CLASSIC_ROOM, HALL_ROOMS, MODEL_TRIANGLE_LIMITS, TIER_BUDGETS, type Tier } from "../src/budgets";
 import { moveWithCollision, resolveCircle } from "../src/collision";
 import {
   buildLayout,
@@ -136,10 +136,15 @@ describe("buildLayout", () => {
 });
 
 describe("estimateLoad", () => {
-  it.each(cases)("stays inside every device budget in every room of %s", (_, layout) => {
+  const versions = cases.flatMap(([name, layout]) => [
+    [`${name}, first cabinet`, layout, () => CLASSIC_ROOM] as const,
+    [`${name}, trophy hall`, layout, (tier: Tier) => HALL_ROOMS[tier]] as const,
+  ]);
+
+  it.each(versions)("stays inside every device budget in every room of %s", (_, layout, allowance) => {
     for (const tier of TIERS) {
       for (const room of layout.rooms) {
-        const load = estimateLoad(layout, room.index, tier);
+        const load = estimateLoad(layout, room.index, tier, allowance(tier));
         expect(load.drawCalls, `${tier} room ${room.index} draws`).toBeLessThanOrEqual(TIER_BUDGETS[tier].drawCalls);
         expect(load.triangles, `${tier} room ${room.index} triangles`).toBeLessThanOrEqual(
           TIER_BUDGETS[tier].triangles,

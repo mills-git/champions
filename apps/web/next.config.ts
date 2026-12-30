@@ -17,11 +17,11 @@ const nextConfig: NextConfig = {
     const noIndex = { source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] };
     return [
       ...(isSitePublic() ? [] : [noIndex]),
-      // Model files are named after their content, so a given name never changes.
-      {
-        source: "/trophies/:file*.glb",
+      // These files are named after their content, so a given name never changes.
+      ...["/trophies/:file*.glb", "/surfaces/:file*.webp"].map((source) => ({
+        source,
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
+      })),
     ];
   },
 };

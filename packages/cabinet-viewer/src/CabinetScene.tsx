@@ -6,8 +6,8 @@ import { PlayerControls, type PlayerCommands } from "./PlayerControls";
 import { RoomShells } from "./RoomShells";
 import { StudioEnvironment } from "./StudioEnvironment";
 
-const EYE_HEIGHT = 1.6;
-const PLAYER_RADIUS = 0.3;
+export const EYE_HEIGHT = 1.6;
+export const PLAYER_RADIUS = 0.3;
 
 /** Follows the player around, so only the room they are in and its neighbours are drawn. */
 export function usePlayerRoom(layout: Layout) {
@@ -30,7 +30,7 @@ export function usePlayerRoom(layout: Layout) {
   return { room, position, onMove };
 }
 
-type Props = {
+export type SceneProps = {
   layout: Layout;
   /** The cabinet owner's name, for the sign at the entrance. */
   title: string;
@@ -47,7 +47,7 @@ type Props = {
 };
 
 /** The walkable room itself, shared by the full viewer and the window on a profile. */
-export function CabinetScene(props: Props) {
+export function CabinetScene(props: SceneProps) {
   const {
     layout,
     title,

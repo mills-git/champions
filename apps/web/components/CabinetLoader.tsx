@@ -7,11 +7,16 @@ import { formatDate } from "@/lib/format-date";
 import { PanelVideo } from "./PanelVideo";
 import { TrophyStill } from "./TrophyStill";
 
+const loading = () => <p style={{ padding: 24 }}>Opening the cabinet…</p>;
+
 // three.js stays out of the server render and out of every other route's bundle.
-const CabinetCanvas = dynamic(() => import("@champions/cabinet-viewer").then((m) => m.CabinetCanvas), {
-  ssr: false,
-  loading: () => <p style={{ padding: 24 }}>Opening the cabinet…</p>,
-});
+const CANVASES = {
+  v1: dynamic(() => import("@champions/cabinet-viewer").then((m) => m.CabinetCanvas), { ssr: false, loading }),
+  v2: dynamic(() => import("@champions/cabinet-viewer").then((m) => m.CabinetCanvasV2), { ssr: false, loading }),
+};
+
+/** "v2" is the trophy hall, being built beside the first cabinet. */
+export type CabinetVersion = keyof typeof CANVASES;
 
 export function hasWebGl() {
   try {
@@ -27,9 +32,15 @@ const SLOTS: WinSlots = {
   formatDate,
 };
 
-type Props = { layout: Layout; title: string; backHref: string; wins: Record<string, ExhibitWin[]> };
+type Props = {
+  layout: Layout;
+  title: string;
+  backHref: string;
+  wins: Record<string, ExhibitWin[]>;
+  version: CabinetVersion;
+};
 
-export function CabinetLoader({ layout, title, backHref, wins }: Props) {
+export function CabinetLoader({ layout, title, backHref, wins, version }: Props) {
   const supported = useSyncExternalStore(
     () => () => {},
     hasWebGl,
@@ -45,5 +56,6 @@ export function CabinetLoader({ layout, title, backHref, wins }: Props) {
       </main>
     );
   }
-  return <CabinetCanvas layout={layout} title={title} backHref={backHref} wins={wins} slots={SLOTS} />;
+  const Canvas = CANVASES[version];
+  return <Canvas layout={layout} title={title} backHref={backHref} wins={wins} slots={SLOTS} />;
 }
