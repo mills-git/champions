@@ -62,21 +62,22 @@ export function lightmapUv(surface: Surface, point: Vec3, plan: HallPlan): [numb
 
 /** The colour of some light, as red, green and blue that can go above 1. */
 export function lightColour({ lamp, fill }: Light): [number, number, number] {
-  const [r, g, b] = [0, 1, 2].map((i) => lamp * LAMP_COLOUR[i]! + fill * FILL_COLOUR[i]!);
-  return [r!, g!, b!];
+  return [
+    lamp * LAMP_COLOUR[0] + fill * FILL_COLOUR[0],
+    lamp * LAMP_COLOUR[1] + fill * FILL_COLOUR[1],
+    lamp * LAMP_COLOUR[2] + fill * FILL_COLOUR[2],
+  ];
 }
 
 /** Works out the light on every side of a room, as red, green, blue and alpha for each texel. */
 export function bakeLight(plan: HallPlan, size: number): Float32Array {
   const light = hallLight(plan);
   const texels = new Float32Array(size * 2 * size * 3 * 4);
+  const along = (i: number) => clamp01(((i + 0.5) / size - TILE_MARGIN) / (1 - 2 * TILE_MARGIN));
   SURFACES.forEach((surface, index) => {
     for (let row = 0; row < size; row++) {
       for (let column = 0; column < size; column++) {
-        const [across, up] = [column, row].map((i) =>
-          clamp01(((i + 0.5) / size - TILE_MARGIN) / (1 - 2 * TILE_MARGIN)),
-        );
-        const colour = lightColour(light(fromTile(surface, across!, up!, plan), NORMALS[surface]));
+        const colour = lightColour(light(fromTile(surface, along(column), along(row), plan), NORMALS[surface]));
         const at = ((Math.floor(index / 2) * size + row) * size * 2 + (index % 2) * size + column) * 4;
         texels.set(colour, at);
         texels[at + 3] = 1;
