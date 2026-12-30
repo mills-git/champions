@@ -10,12 +10,12 @@ afterEach(() => {
 describe("response headers", () => {
   it("tell search engines to stay out while the site is private", async () => {
     vi.stubEnv("SITE_PUBLIC", undefined);
-    expect(await headerKeys()).toEqual(["X-Robots-Tag", "Cache-Control"]);
+    expect(await headerKeys()).toEqual(["X-Robots-Tag", "Cache-Control", "Cache-Control"]);
   });
 
-  it("only cache the models once it is public", async () => {
+  it("only cache the models and surfaces once it is public", async () => {
     vi.stubEnv("SITE_PUBLIC", "true");
     vi.stubEnv("VERCEL_ENV", undefined);
-    expect(await headerKeys()).toEqual(["Cache-Control"]);
+    expect(await headerKeys()).toEqual(["Cache-Control", "Cache-Control"]);
   });
 });

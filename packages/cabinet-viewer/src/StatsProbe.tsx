@@ -1,5 +1,5 @@
-import { useRef, type RefObject } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useEffect, useRef, type RefObject } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import { TIER_BUDGETS, type Tier } from "@champions/cabinet-layout";
 
 const WARMUP_SECONDS = 3;
@@ -11,7 +11,18 @@ export function StatsProbe({ tier, output }: { tier: Tier; output: RefObject<HTM
   const frames = useRef(0);
   const worst = useRef(Infinity);
 
-  useFrame(({ gl }, delta) => {
+  // Counts every pass in a frame, such as shadows and mirrors, rather than only the last.
+  const gl = useThree((state) => state.gl);
+  useEffect(() => {
+    gl.info.autoReset = false;
+    return () => {
+      gl.info.autoReset = true;
+    };
+  }, [gl]);
+
+  useFrame((_, delta) => {
+    const { calls, triangles } = gl.info.render;
+    gl.info.reset();
     elapsed.current += delta;
     windowTime.current += delta;
     frames.current += 1;
@@ -24,7 +35,6 @@ export function StatsProbe({ tier, output }: { tier: Tier; output: RefObject<HTM
 
     if (!output.current) return;
     const budget = TIER_BUDGETS[tier];
-    const { calls, triangles } = gl.info.render;
     const worstText = Number.isFinite(worst.current) ? worst.current.toFixed(0) : "-";
     const minutes = Math.floor(elapsed.current / 60);
     const seconds = Math.floor(elapsed.current % 60)

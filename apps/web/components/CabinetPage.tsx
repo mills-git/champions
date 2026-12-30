@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
-import { buildLayout } from "@champions/cabinet-layout";
+import { buildLayout, HALL_WIDTH } from "@champions/cabinet-layout";
 import { getCabinet, getCabinetWins } from "@champions/db";
 import { getDb } from "@/lib/db";
-import { CabinetLoader } from "./CabinetLoader";
+import { CabinetLoader, type CabinetVersion } from "./CabinetLoader";
 
-export async function CabinetPage({ id, kind }: { id: string; kind: "person" | "team" }) {
+type Props = { id: string; kind: "person" | "team"; version?: CabinetVersion };
+
+export async function CabinetPage({ id, kind, version = "v1" }: Props) {
   const [cabinet, wins] = await Promise.all([getCabinet(getDb(), id, kind), getCabinetWins(getDb(), id, kind)]);
   if (!cabinet) notFound();
 
@@ -12,10 +14,11 @@ export async function CabinetPage({ id, kind }: { id: string; kind: "person" | "
   return (
     <>
       <CabinetLoader
-        layout={buildLayout(cabinet.exhibits)}
+        layout={version === "v2" ? buildLayout(cabinet.exhibits, HALL_WIDTH) : buildLayout(cabinet.exhibits)}
         title={cabinet.displayName}
         backHref={profileHref}
         wins={wins}
+        version={version}
       />
       <noscript>
         <p style={{ padding: 24 }}>

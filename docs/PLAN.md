@@ -96,6 +96,19 @@ A great career can hold more than 100 trophies, so room size can't grow with the
 - **Without 3D:** the honours list is plain HTML on every profile, and the cabinet is an enhancement on top. Keep a keyboard path and labelled navigation.
 - **Loading:** three.js loads only where it's wanted. The homepage shows a still picture, and desktops swap in live trophies once the page is idle. A profile shows the room straight away on a wide desktop screen, and elsewhere when the visitor asks to look inside.
 
+### The trophy hall (v2)
+
+A second look for the cabinet is being built beside the first, at `/players/<slug>/cabinet/v2` and `/teams/<slug>/cabinet/v2`. Nothing links to it and search engines are told to skip it. It has the same controls and props as the first, and the same floor plan with a narrower aisle: `CabinetViewer` holds everything they share, and each version passes it a scene to draw. The hall's own code is in `packages/cabinet-viewer/src/hall/`.
+
+- **Rooms:** walnut panelling, green plaster, a stone floor and a beamed ceiling, built in code and merged so each material is one draw. Low-end phones get the same rooms with plainer mouldings.
+- **Lighting:** `packages/cabinet-layout/src/hall.ts` places a lamp over every stand and works out the light on each wall, floor and ceiling. The viewer bakes that into a small texture for each room. It works out each room plan once, as the hall opens, so walking into a room doesn't wait for it. There are still no live lights or shadows.
+- **Stands:** walnut bodies with stone tops and steps, in the same space as the first cabinet's, so trophies and collisions don't move. Their light is worked out once and stored in the model. Plaques and signs are engraved brass, and every trophy has a soft shadow under it.
+- **Doors:** the doors of the room you are in stand open, and swing open as you arrive. The ones beyond stay shut, which hides the rooms that aren't drawn. Visitors who prefer reduced motion see no swing.
+- **Arrival:** the lamps come on down the hall as the visitor is walked in, and each pair of doors, starting with the entrance, opens when the light reaches it. Later rooms light up as their doors open. Skipping the walk or following a link to a trophy finds the room lit and the entrance open, and with reduced motion the whole hall is lit from the start.
+- **Rooms next door:** shown with every trophy and plaque where the device's budget allows, so a room is complete before its doors open. `fullRooms` decides. Low-end phones, and cabinets too heavy for a phone, get the lighter version.
+- **Mirrored floor:** on computers, the stone softly reflects the hall. This draws the hall twice, so `canMirrorFloor` leaves it out of a cabinet too heavy for that.
+- **Surfaces:** photographed CC0 wood, stone and plaster, recorded in [legal/surfaces.md](legal/surfaces.md). Plain colours show until they load.
+
 ### Performance budgets
 
 Set in `packages/cabinet-layout/src/budgets.ts`:

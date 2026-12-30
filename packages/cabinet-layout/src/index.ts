@@ -1,6 +1,7 @@
 export * from "./budgets";
 export * from "./collision";
 export * from "./entrance";
+export * from "./hall";
 export * from "./hero";
 export * from "./layout";
 export * from "./movement";

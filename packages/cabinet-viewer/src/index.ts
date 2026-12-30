@@ -1,4 +1,5 @@
 export { CabinetCanvas } from "./CabinetCanvas";
+export { CabinetCanvasV2 } from "./CabinetCanvasV2";
 export { CabinetPeek } from "./CabinetPeek";
 export type { WinSlots } from "./InspectCard";
 export { HeroTrophies } from "./HeroTrophies";

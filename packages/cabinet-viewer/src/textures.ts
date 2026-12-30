@@ -1,6 +1,6 @@
 import { CanvasTexture, SRGBColorSpace } from "three";
 
-function canvasTexture(width: number, height: number, draw: (context: CanvasRenderingContext2D) => void) {
+export function canvasTexture(width: number, height: number, draw: (context: CanvasRenderingContext2D) => void) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -33,7 +33,7 @@ export function wallTexture() {
   });
 }
 
-function fitText(
+export function fitText(
   context: CanvasRenderingContext2D,
   text: string,
   font: (size: number) => string,

@@ -1,10 +1,14 @@
-import { useLayoutEffect, useRef } from "react";
-import { Matrix4, Object3D, type InstancedMesh } from "three";
+import { createContext, useContext, useLayoutEffect, useRef } from "react";
+import { Matrix4, Object3D, type InstancedMesh, type Material } from "three";
 import type { Transform } from "@champions/cabinet-layout";
 import type { Part } from "./parts";
 
+/** Lets a scene swap the materials of the parts inside it. Left out, parts keep their own. */
+export const PartFinish = createContext<(material: Material) => Material>((material) => material);
+
 function PartInstances({ part, transforms }: { part: Part; transforms: Transform[] }) {
   const mesh = useRef<InstancedMesh>(null);
+  const finish = useContext(PartFinish);
 
   useLayoutEffect(() => {
     const instances = mesh.current;
@@ -22,7 +26,7 @@ function PartInstances({ part, transforms }: { part: Part; transforms: Transform
     instances.computeBoundingSphere();
   }, [part, transforms]);
 
-  return <instancedMesh ref={mesh} args={[part.geometry, part.material, transforms.length]} />;
+  return <instancedMesh ref={mesh} args={[part.geometry, finish(part.material), transforms.length]} />;
 }
 
 /** Every copy of a part is one draw call, however many copies there are. */

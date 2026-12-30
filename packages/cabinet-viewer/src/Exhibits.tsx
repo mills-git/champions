@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, BoxGeometry, Matrix4, MeshBasicMaterial, PlaneGeometry, type Group } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -58,7 +58,9 @@ function ModelInstances({ url, transforms }: { url: string; transforms: Transfor
   return <InstancedParts parts={useModelParts(url)} transforms={transforms} />;
 }
 
-function Copies({ exhibit, lod, transforms }: { exhibit: PlacedExhibit; lod: Lod; transforms: Transform[] }) {
+type StandCopies = { exhibit: PlacedExhibit; lod: Lod; transforms: Transform[]; fallback?: ReactNode };
+
+function Copies({ exhibit, lod, transforms, fallback }: StandCopies) {
   const model = exhibit.model?.[lod === 0 ? "lod0" : "lod1"];
   const standIn = (
     <InstancedParts parts={standInParts(exhibit.objectKind, lod, exhibit.placement)} transforms={transforms} />
@@ -66,7 +68,7 @@ function Copies({ exhibit, lod, transforms }: { exhibit: PlacedExhibit; lod: Lod
   if (!model) return standIn;
   // The stand-in shows while the model downloads, so a stand is never empty.
   return (
-    <Suspense fallback={standIn}>
+    <Suspense fallback={fallback ?? standIn}>
       <ModelInstances url={model.url} transforms={transforms} />
     </Suspense>
   );
@@ -76,7 +78,7 @@ function Copies({ exhibit, lod, transforms }: { exhibit: PlacedExhibit; lod: Lod
 const TURN_EASE_RATE = 12;
 
 /** The front trophy of a stand, in a group of its own so it can be turned while looked at closely. */
-function Hero({ exhibit, commands }: { exhibit: PlacedExhibit; commands: PlayerCommands }) {
+function Hero({ exhibit, commands, seen }: { exhibit: PlacedExhibit; commands: PlayerCommands; seen: boolean }) {
   const group = useRef<Group>(null);
   const { x, y, z, yaw, scale } = exhibit.hero;
   const transforms = useMemo(() => [{ x: 0, y: 0, z: 0, yaw, scale }], [yaw, scale]);
@@ -92,22 +94,35 @@ function Hero({ exhibit, commands }: { exhibit: PlacedExhibit; commands: PlayerC
 
   return (
     <group ref={group} position={[x, y, z]}>
-      <Copies exhibit={exhibit} lod={0} transforms={transforms} />
+      <Copies
+        exhibit={exhibit}
+        lod={0}
+        transforms={transforms}
+        // A trophy already seen from the next room keeps that version until the detailed one arrives.
+        fallback={seen ? <Copies exhibit={exhibit} lod={1} transforms={transforms} /> : undefined}
+      />
     </group>
   );
 }
 
-type CopiesProps = { exhibit: PlacedExhibit; near: boolean; shown: number; commands: PlayerCommands };
+type CopiesProps = {
+  exhibit: PlacedExhibit;
+  near: boolean;
+  shown: number;
+  /** Whether its room was shown in full before the visitor arrived. */
+  seen: boolean;
+  commands: PlayerCommands;
+};
 
-function ExhibitCopies({ exhibit, near, shown, commands }: CopiesProps) {
+function ExhibitCopies({ exhibit, near, shown, seen, commands }: CopiesProps) {
   const copies = useMemo(
     () => [exhibit.hero, ...exhibit.repeats].slice(0, Math.max(1, Math.min(shown, exhibit.count))),
     [exhibit, shown],
   );
-  if (!near) return <Copies exhibit={exhibit} lod={1} transforms={copies.slice(0, 1)} />;
+  if (!near) return <Copies exhibit={exhibit} lod={1} transforms={copies} />;
   return (
     <>
-      <Hero exhibit={exhibit} commands={commands} />
+      <Hero exhibit={exhibit} commands={commands} seen={seen} />
       <Copies exhibit={exhibit} lod={1} transforms={copies.slice(1)} />
     </>
   );
@@ -133,34 +148,47 @@ function Plaque({ exhibit }: { exhibit: PlacedExhibit }) {
 
 type Props = { layout: Layout; current: number; tier: Tier; commands: PlayerCommands };
 
-export function Exhibits({ layout, current, tier, commands }: Props) {
-  const { shells, exhibitRooms } = visibleRooms(layout, current, tier);
-  const structural = useMemo(
+/** Where every stand in the drawn rooms goes. */
+export function useStandTransforms(layout: Layout, current: number, tier: Tier): Transform[] {
+  const { shells } = visibleRooms(layout, current, tier);
+  return useMemo(
     () => layout.exhibits.filter((e) => shells.includes(e.roomIndex)).map(baseTransform),
     // Shells only change when the room does.
     [layout, shells.join()],
   );
+}
 
+/** The trophies on their stands, without the stands. Rooms in `full` show every copy, and others only one. */
+export function Trophies({ layout, current, tier, commands, full }: Props & { full?: readonly number[] }) {
+  const { exhibitRooms } = visibleRooms(layout, current, tier);
+  return layout.exhibits
+    .filter((e) => exhibitRooms.includes(e.roomIndex))
+    .map((exhibit) => (
+      <ExhibitCopies
+        key={exhibit.designId}
+        exhibit={exhibit}
+        near={exhibit.roomIndex === current}
+        shown={exhibit.roomIndex === current || full?.includes(exhibit.roomIndex) ? SHOWN_PER_EXHIBIT[tier] : 1}
+        seen={full !== undefined}
+        commands={commands}
+      />
+    ));
+}
+
+function Plaques({ layout, current }: { layout: Layout; current: number }) {
+  return layout.exhibits
+    .filter((e) => e.roomIndex === current)
+    .map((exhibit) => <Plaque key={exhibit.designId} exhibit={exhibit} />);
+}
+
+export function Exhibits({ layout, current, tier, commands }: Props) {
+  const structural = useStandTransforms(layout, current, tier);
   return (
     <>
       <InstancedParts parts={PLINTH_PARTS} transforms={structural} />
       <InstancedParts parts={GLOW_PARTS} transforms={structural} />
-      {layout.exhibits
-        .filter((e) => exhibitRooms.includes(e.roomIndex))
-        .map((exhibit) => (
-          <ExhibitCopies
-            key={exhibit.designId}
-            exhibit={exhibit}
-            near={exhibit.roomIndex === current}
-            shown={SHOWN_PER_EXHIBIT[tier]}
-            commands={commands}
-          />
-        ))}
-      {layout.exhibits
-        .filter((e) => e.roomIndex === current)
-        .map((exhibit) => (
-          <Plaque key={exhibit.designId} exhibit={exhibit} />
-        ))}
+      <Trophies layout={layout} current={current} tier={tier} commands={commands} />
+      <Plaques layout={layout} current={current} />
     </>
   );
 }
