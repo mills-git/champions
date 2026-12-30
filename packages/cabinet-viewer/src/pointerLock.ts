@@ -16,8 +16,5 @@ export function createPointerLockMemory(doc: LockDocument) {
       if (!element?.isConnected) return;
       void Promise.resolve(element.requestPointerLock()).catch(() => {});
     },
-    forget() {
-      held = null;
-    },
   };
 }

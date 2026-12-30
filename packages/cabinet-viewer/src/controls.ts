@@ -2,7 +2,7 @@
 export const KEYS = {
   next: "KeyN",
   previous: "KeyB",
-  list: "KeyL",
+  list: "KeyT",
   rooms: "KeyR",
   inspect: "KeyE",
   help: "KeyH",
@@ -80,7 +80,7 @@ export const CONTROLS: readonly Control[] = [
   },
   {
     group: "Trophies",
-    keys: ["L"],
+    keys: ["T"],
     join: "or",
     action: "Open or close the trophy list",
     short: "list",

@@ -34,14 +34,6 @@ describe("pointer lock memory", () => {
     expect(requestPointerLock).toHaveBeenCalledOnce();
   });
 
-  it("can be told not to take it back", () => {
-    const { memory, requestPointerLock } = setup();
-    memory.release();
-    memory.forget();
-    memory.restore();
-    expect(requestPointerLock).not.toHaveBeenCalled();
-  });
-
   it("ignores a canvas that has gone", () => {
     const { memory, requestPointerLock } = setup({ connected: false });
     memory.release();

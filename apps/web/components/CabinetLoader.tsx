@@ -25,6 +25,7 @@ export function hasWebGl() {
 
 const SLOTS: WinSlots = {
   renderVideo: (video, exhibit) => <PanelVideo {...video} picture={<TrophyStill exhibit={exhibit} />} />,
+  renderPicture: (exhibit) => <TrophyStill exhibit={exhibit} />,
   winHref: (win) => `/honours/${encodeURIComponent(win.honourId)}/${encodeURIComponent(win.label)}`,
   formatDate,
 };
