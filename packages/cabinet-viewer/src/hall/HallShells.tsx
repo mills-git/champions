@@ -11,10 +11,10 @@ import {
   type Layout,
   type Tier,
 } from "@champions/cabinet-layout";
-import { entranceTexture, labelTexture } from "../textures";
 import { buildShell, HALL_MATERIALS, WALL_INSET, type End } from "./hallGeometry";
 import { lightmapTexture } from "./lightmap";
 import { disposeMaterials, shellMaterials } from "./materials";
+import { letteringTexture, plaqueTexture } from "./signs";
 import type { SurfaceMaps } from "./surfaces";
 
 type Finish = { tier: Tier; surfaces: SurfaceMaps | null; reflections: Texture | null };
@@ -56,7 +56,7 @@ function Shell({ plan, zFrom, near, far, sign, tier, surfaces, reflections }: Sh
       {sign && (
         <mesh position={[0, SIGN_Y, -length + WALL_INSET + 0.03]}>
           <planeGeometry args={[sign.width, sign.height]} />
-          <meshBasicMaterial map={sign.texture} toneMapped={false} />
+          <meshBasicMaterial map={sign.texture} transparent toneMapped={false} />
         </mesh>
       )}
     </group>
@@ -69,9 +69,13 @@ function RoomShell({ layout, index, ...finish }: Finish & { layout: Layout; inde
   const sign = useMemo(
     () =>
       nextTitle
-        ? { texture: labelTexture(`NEXT: ${nextTitle.toUpperCase()}`, []), width: 2.4, height: 0.6 }
+        ? {
+            texture: plaqueTexture(`NEXT: ${nextTitle.toUpperCase()}`, null, 512, 90, finish.tier),
+            width: 2.4,
+            height: 0.42,
+          }
         : undefined,
-    [nextTitle],
+    [nextTitle, finish.tier],
   );
   return (
     <Shell
@@ -89,7 +93,7 @@ function RoomShell({ layout, index, ...finish }: Finish & { layout: Layout; inde
 function FoyerShell({ layout, title, ...finish }: Finish & { layout: Layout; title: string }) {
   /** Narrow enough for a portrait phone to read the whole of it from the start point. */
   const sign = useMemo(
-    () => ({ texture: entranceTexture(title, describeSummary(cabinetSummary(layout))), width: 3, height: 0.75 }),
+    () => ({ texture: letteringTexture(title, describeSummary(cabinetSummary(layout))), width: 3.6, height: 0.9 }),
     [layout, title],
   );
   return <Shell {...finish} plan={FOYER_PLAN} zFrom={layout.foyer.zFrom} near="solid" far="door" sign={sign} />;

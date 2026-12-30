@@ -63,25 +63,25 @@ const LAMP_Y = HALL_HEIGHT - 0.06;
 /** Far enough out from the wall to light the front of a trophy. */
 const STAND_LAMP_X = STAND_CENTRE_X - 1.7;
 
+const STAND_BEAM = { strength: 26, inner: 0.99, outer: 0.84 };
+const AISLE_BEAM = { strength: 9, inner: 0.9, outer: 0.55 };
+const STAND_AIM_Y = BASE.height + 0.3;
+
 /** One lamp for each stand, a softer one over the aisle in each bay, and in the welcome hall one on the name. */
 export function hallLamps(plan: HallPlan): Lamp[] {
   const stands = standSpots(plan).map(({ x, z }) => ({
     x: Math.sign(x) * STAND_LAMP_X,
     y: LAMP_Y,
     z,
-    aim: { x, y: BASE.height + 0.3, z },
-    strength: 26,
-    inner: 0.99,
-    outer: 0.84,
+    aim: { x, y: STAND_AIM_Y, z },
+    ...STAND_BEAM,
   }));
   const aisle = bayCentres(plan).map((z) => ({
     x: 0,
     y: LAMP_Y,
     z,
     aim: { x: 0, y: 0, z },
-    strength: 9,
-    inner: 0.9,
-    outer: 0.55,
+    ...AISLE_BEAM,
   }));
   if (plan.slots > 0) return [...stands, ...aisle];
   const name = { x: 0, y: LAMP_Y, z: -plan.length + 2, aim: { x: 0, y: 2.9, z: -plan.length } };
@@ -149,6 +149,20 @@ export function hallLight(plan: HallPlan): (point: Vec3, normal: Vec3) => Light 
     // Contact shade dims direct light less than bounced light.
     return { lamp: lamp * Math.sqrt(shade), fill: FILL * shade };
   };
+}
+
+/** A stand's own two lamps, in its own frame: x along the wall, y up and z towards the aisle. */
+const STAND_LAMPS: Lamp[] = [
+  { x: 0, y: LAMP_Y, z: STAND_CENTRE_X - STAND_LAMP_X, aim: { x: 0, y: STAND_AIM_Y, z: 0 }, ...STAND_BEAM },
+  { x: 0, y: LAMP_Y, z: STAND_CENTRE_X, aim: { x: 0, y: 0, z: STAND_CENTRE_X }, ...AISLE_BEAM },
+];
+
+/** The light on any point of a stand, in the stand's own frame. Every stand sits alike under its lamps, so one answer does. */
+export function standLight(point: Vec3, normal: Vec3): Light {
+  const lamp = STAND_LAMPS.reduce((sum, each) => sum + lampLight(each, point, normal), 0);
+  const shade = darkening(point.y, STAND_REACH);
+  // Bounced light comes mostly from the bright floor and walls, not from below or behind.
+  return { lamp, fill: FILL * shade * (0.8 + 0.2 * Math.max(normal.y, normal.z)) };
 }
 
 export type HallDoor = {

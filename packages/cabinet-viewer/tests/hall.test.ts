@@ -1,11 +1,14 @@
+import { Vector3 } from "three";
 import { describe, expect, it } from "vitest";
 import {
+  BASE,
   bayCentres,
   DOOR_HALF_WIDTH,
   DOOR_LEAF_TRIANGLES,
   FOYER_PLAN,
   HALL_HEIGHT,
   HALL_ROOMS,
+  HALL_STAND_TRIANGLES,
   hallLamps,
   HALL_WIDTH,
   type HallPlan,
@@ -18,6 +21,7 @@ import {
   shellTriangles,
   type End,
 } from "../src/hall/hallGeometry";
+import { buildStand, PLATE, STAND_MATERIALS } from "../src/hall/standGeometry";
 import { bakeLight, lightmapUv, SURFACES } from "../src/hall/lightmap";
 
 /** A full room is the longest there is: three stands a side. */
@@ -89,5 +93,43 @@ describe("buildDoorLeaf", () => {
     expect(walnut.boundingBox!.min.x).toBeCloseTo(0);
     expect(walnut.boundingBox!.max.x).toBeCloseTo(LEAF_WIDTH);
     expect(LEAF_WIDTH).toBeGreaterThan(DOOR_HALF_WIDTH);
+  });
+});
+
+describe("buildStand", () => {
+  it.each([
+    ["plain", HALL_STAND_TRIANGLES.low],
+    ["full", HALL_STAND_TRIANGLES.mid],
+  ] as const)("keeps a %s stand within budget and in the space the layout gives it", (detail, limit) => {
+    const stand = buildStand(detail);
+    const triangles = STAND_MATERIALS.reduce((sum, name) => sum + stand[name].getAttribute("position").count / 3, 0);
+    expect(triangles).toBeLessThanOrEqual(limit);
+    for (const name of STAND_MATERIALS) {
+      stand[name].computeBoundingBox();
+      const { min, max } = stand[name].boundingBox!;
+      expect(Math.max(-min.x, max.x)).toBeLessThanOrEqual(BASE.width / 2 + 0.001);
+      expect(Math.max(-min.z, max.z)).toBeLessThanOrEqual(BASE.depth / 2 + 0.001);
+      expect(min.y).toBeGreaterThanOrEqual(0);
+    }
+    stand.stone.computeBoundingBox();
+    expect(stand.stone.boundingBox!.max.y).toBeCloseTo(BASE.height + 0.28);
+    expect(PLATE.front).toBeLessThan(BASE.depth / 2);
+  });
+
+  it("winds every face the way it points", () => {
+    for (const detail of ["plain", "full"] as const) {
+      const stand = buildStand(detail);
+      for (const name of STAND_MATERIALS) {
+        const [p, n] = [stand[name].getAttribute("position"), stand[name].getAttribute("normal")];
+        for (let i = 0; i < p.count; i += 3) {
+          const at = (j: number) => new Vector3().fromBufferAttribute(p, i + j);
+          const face = at(1)
+            .sub(at(0))
+            .cross(at(2).sub(at(0)));
+          if (face.length() < 1e-9) continue;
+          expect(face.normalize().dot(new Vector3().fromBufferAttribute(n, i))).toBeGreaterThan(0);
+        }
+      }
+    }
   });
 });

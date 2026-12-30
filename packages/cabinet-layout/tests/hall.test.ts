@@ -10,6 +10,7 @@ import {
   hallLamps,
   hallLight,
   roomPlan,
+  standLight,
   standSpots,
   swingDoor,
   type HallPlan,
@@ -76,6 +77,16 @@ describe("hallLight", () => {
     const behind = total({ x: -HALL_WIDTH / 2, y: 1.6, z: first! }, facingIn);
     const between = total({ x: -HALL_WIDTH / 2, y: 1.6, z: (first! + second!) / 2 }, facingIn);
     expect(behind).toBeGreaterThan(between * 1.5);
+  });
+
+  it("lights the top of a stand more than its front, and the middle more than the ends", () => {
+    const level = (point: { x: number; y: number; z: number }, normal: { x: number; y: number; z: number }) => {
+      const { lamp, fill } = standLight(point, normal);
+      return lamp + fill;
+    };
+    const top = level({ x: 0, y: 0.85, z: 0.3 }, UP);
+    expect(top).toBeGreaterThan(level({ x: 0, y: 0.45, z: 0.6 }, { x: 0, y: 0, z: 1 }) * 1.5);
+    expect(top).toBeGreaterThan(level({ x: 1.3, y: 0.85, z: 0.3 }, UP));
   });
 
   it("darkens corners", () => {

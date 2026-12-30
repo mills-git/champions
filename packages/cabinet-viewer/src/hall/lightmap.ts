@@ -1,5 +1,13 @@
 import { ClampToEdgeWrapping, DataTexture, DataUtils, HalfFloatType, LinearFilter, RGBAFormat } from "three";
-import { HALL_HEIGHT, hallLight, HALL_WIDTH, type HallPlan, type Tier, type Vec3 } from "@champions/cabinet-layout";
+import {
+  HALL_HEIGHT,
+  hallLight,
+  HALL_WIDTH,
+  type HallPlan,
+  type Light,
+  type Tier,
+  type Vec3,
+} from "@champions/cabinet-layout";
 
 /** The six sides of a room. Each has its own tile in the room's lightmap, two across and three down. */
 export const SURFACES = ["left", "right", "near", "far", "floor", "ceiling"] as const;
@@ -49,6 +57,12 @@ export function lightmapUv(surface: Surface, point: Vec3, plan: HallPlan): [numb
   return [((index % 2) + across!) / 2, (Math.floor(index / 2) + up!) / 3];
 }
 
+/** The colour of some light, as red, green and blue that can go above 1. */
+export function lightColour({ lamp, fill }: Light): [number, number, number] {
+  const [r, g, b] = [0, 1, 2].map((i) => lamp * LAMP_COLOUR[i]! + fill * FILL_COLOUR[i]!);
+  return [r!, g!, b!];
+}
+
 /** Works out the light on every side of a room, as red, green, blue and alpha for each texel. */
 export function bakeLight(plan: HallPlan, size: number): Float32Array {
   const light = hallLight(plan);
@@ -59,9 +73,9 @@ export function bakeLight(plan: HallPlan, size: number): Float32Array {
         const [across, up] = [column, row].map((i) =>
           clamp01(((i + 0.5) / size - TILE_MARGIN) / (1 - 2 * TILE_MARGIN)),
         );
-        const { lamp, fill } = light(fromTile(surface, across!, up!, plan), NORMALS[surface]);
+        const colour = lightColour(light(fromTile(surface, across!, up!, plan), NORMALS[surface]));
         const at = ((Math.floor(index / 2) * size + row) * size * 2 + (index % 2) * size + column) * 4;
-        for (let i = 0; i < 3; i++) texels[at + i] = lamp * LAMP_COLOUR[i]! + fill * FILL_COLOUR[i]!;
+        texels.set(colour, at);
         texels[at + 3] = 1;
       }
     }

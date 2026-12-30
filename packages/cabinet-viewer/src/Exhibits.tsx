@@ -24,7 +24,7 @@ function box(width: number, height: number, depth: number, y: number, z: number)
 }
 
 /** A base with two risers behind the hero, so back rows of copies stand higher. */
-export const PLINTH_PARTS: Part[] = [
+const PLINTH_PARTS: Part[] = [
   {
     geometry: mergeGeometries([
       box(BASE.width, BASE.height, BASE.depth, BASE.height / 2, 0),
@@ -37,7 +37,7 @@ export const PLINTH_PARTS: Part[] = [
   { geometry: box(BASE.width + 0.02, 0.02, BASE.depth + 0.02, BASE.height, 0), material: gold, matrix: new Matrix4() },
 ];
 
-export const GLOW_PARTS: Part[] = [
+const GLOW_PARTS: Part[] = [
   {
     geometry: new PlaneGeometry(4, 4).rotateX(-Math.PI / 2).translate(0, 0.002, 0.6),
     material: new MeshBasicMaterial({
@@ -159,7 +159,7 @@ export function Trophies({ layout, current, tier, commands }: Props) {
     ));
 }
 
-export function Plaques({ layout, current }: { layout: Layout; current: number }) {
+function Plaques({ layout, current }: { layout: Layout; current: number }) {
   return layout.exhibits
     .filter((e) => e.roomIndex === current)
     .map((exhibit) => <Plaque key={exhibit.designId} exhibit={exhibit} />);

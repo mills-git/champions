@@ -28,7 +28,7 @@ export const HALL_MATERIALS: readonly HallMaterial[] = ["walnut", "plaster", "st
 export const WALL_INSET = 0.12;
 
 /** Metres one repeat of each photographed surface covers. */
-const REPEAT: Record<HallMaterial, number> = { walnut: 1.6, plaster: 2.4, stone: 2.6, brass: 1, glow: 1 };
+export const REPEAT: Record<HallMaterial, number> = { walnut: 1.6, plaster: 2.4, stone: 2.6, brass: 1, glow: 1 };
 
 const DADO_HEIGHT = 1.2;
 const CORNICE_BOTTOM = HALL_HEIGHT - 0.42;

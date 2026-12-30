@@ -1,5 +1,6 @@
-import { MeshBasicMaterial, MeshStandardMaterial, Vector2, type Material, type Texture } from "three";
+import { DataTexture, MeshBasicMaterial, MeshStandardMaterial, Vector2, type Material, type Texture } from "three";
 import type { HallMaterial } from "./hallGeometry";
+import type { StandMaterial } from "./standGeometry";
 import type { SurfaceMaps } from "./surfaces";
 
 /** How strongly the baked light shows. It was worked out in arbitrary units, so this is set by eye. */
@@ -56,15 +57,37 @@ export function shellMaterials(options: Options & { lightMap: Texture }): Record
   };
 }
 
-/** Stands aren't in the baked light, so they take theirs from the reflections and need more of them. */
-export function standMaterials(options: Options) {
-  const body = hallMaterial("walnut", options);
-  const top = hallMaterial("brass", options);
-  body.envMapIntensity = 0.6;
-  return { body, top };
+/** Plain white, so what lights a stand is the light in its vertex colours. */
+const evenLight = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+evenLight.needsUpdate = true;
+
+/** Darker, cooler and glossier than the floor, so gold and silver stand out against it. */
+const STAND_STONE = { tint: "#56627c", roughness: 0.3, reflection: 0.5 };
+
+/** The stands carry their light in their vertex colours, worked out by `buildStand`. */
+export function standMaterials(options: Options): Record<StandMaterial, MeshStandardMaterial> {
+  const lit = { ...options, lightMap: evenLight };
+  const stone = hallMaterial("stone", lit);
+  stone.color.set(STAND_STONE.tint);
+  stone.roughness = STAND_STONE.roughness;
+  stone.envMapIntensity = STAND_STONE.reflection;
+  return { walnut: hallMaterial("walnut", lit), stone, brass: hallMaterial("brass", lit) };
 }
 
-/** Doors move, so like the stands they are lit by the reflections alone. */
+/** Engraved plates. Mostly matt, so a reflection never hides the words. */
+export function plaqueMaterial(map: Texture, reflections: Texture | null) {
+  return new MeshStandardMaterial({
+    map,
+    lightMap: evenLight,
+    lightMapIntensity: 2.1,
+    roughness: 0.45,
+    metalness: 0.25,
+    envMap: reflections,
+    envMapIntensity: 0.6,
+  });
+}
+
+/** Doors move, so they are lit by the reflections alone. */
 export function doorMaterials(options: Options) {
   const walnut = hallMaterial("walnut", options);
   const brass = hallMaterial("brass", options);
