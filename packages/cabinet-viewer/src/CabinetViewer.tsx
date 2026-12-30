@@ -95,7 +95,9 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
   const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, TIER_BUDGETS[tier].dpr));
   const { room, position, onMove } = usePlayerRoom(layout);
   const [target, setTarget] = useState(-1);
-  const [listOpen, setListOpen] = useState(false);
+  /** Set while the trophy list is open, to where the visitor was when they opened it. */
+  const [list, setList] = useState<{ here: number; start: number } | null>(null);
+  const listOpen = list !== null;
   const [inspecting, setInspecting] = useState(false);
   const [roomsOpen, setRoomsOpen] = useState(false);
   /** Set after a jump to a room: N goes to the stand at this index, B to the one before. */
@@ -175,6 +177,28 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
     [commands, layout, stopInspecting],
   );
 
+  const openList = useCallback(() => {
+    if (layout.exhibits.length === 0) return;
+    const here = standToInspect(layout, position.current, target, AT_STAND);
+    const start = here >= 0 ? here : nearestExhibit(layout, position.current.x, position.current.z);
+    pointerLock.release();
+    setList({ here, start });
+  }, [layout, pointerLock, position, target]);
+
+  const closeList = useCallback(() => {
+    setList(null);
+    // A close-up keeps the mouse free until it is left.
+    if (!commands.inspect) pointerLock.restore();
+  }, [commands, pointerLock]);
+
+  const pickTrophy = useCallback(
+    (index: number) => {
+      goTo(index);
+      setList(null);
+    },
+    [goTo],
+  );
+
   const startInspecting = useCallback(() => {
     if (layout.exhibits.length === 0) return;
     // Away from every stand, walk to the nearest one first rather than doing nothing.
@@ -184,7 +208,6 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
     /** A locked mouse makes the browser swallow the first Esc, and looking is frozen here anyway. */
     pointerLock.release();
     setArrival(null);
-    setListOpen(false);
     setInspecting(true);
     setHintUsed({ walking: true, closeUp: false });
   }, [goTo, inspect, layout, pointerLock, target]);
@@ -216,8 +239,8 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
 
   // The camera stays put behind a dialog.
   useEffect(() => {
-    commands.paused = showHelp || roomsOpen;
-  }, [commands, showHelp, roomsOpen]);
+    commands.paused = showHelp || roomsOpen || listOpen;
+  }, [commands, showHelp, roomsOpen, listOpen]);
 
   // Closing the controls dialog counts as having seen them.
   useEffect(() => {
@@ -241,6 +264,11 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
         if (event.code === KEYS.rooms && !event.repeat) closeRooms();
         return;
       }
+      // The trophy list works the same way.
+      if (listOpen) {
+        if (event.code === KEYS.list && !event.repeat) closeList();
+        return;
+      }
       // Holding the key down must not flicker the dialog.
       if (isHelpKey(event) && !event.repeat) toggleHelp();
       // The dialog closes itself on Esc, and no other key reaches the room behind it.
@@ -248,11 +276,7 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
       if (event.code === KEYS.next) step(nextStand);
       if (event.code === KEYS.previous) step(previousStand);
       if (event.code === KEYS.rooms && !event.repeat) openRooms();
-      if (event.code === KEYS.list) {
-        // The list and the close-up panel share the right of the screen.
-        if (inspecting) stopInspecting();
-        setListOpen((open) => !open);
-      }
+      if (event.code === KEYS.list && !event.repeat) openList();
       if (event.code === KEYS.inspect && !event.repeat) {
         if (inspecting) stopInspecting();
         else startInspecting();
@@ -265,11 +289,14 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [
+    closeList,
     closeRooms,
     helpOpen,
     inspecting,
     intro,
+    listOpen,
     nextStand,
+    openList,
     openRooms,
     previousStand,
     roomsOpen,
@@ -355,16 +382,8 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
                 <button type="button" aria-keyshortcuts="E" onClick={inspecting ? stopInspecting : startInspecting}>
                   {inspecting ? "Back" : "Look closer"} {!isTouch && <kbd>E</kbd>}
                 </button>
-                <button
-                  type="button"
-                  aria-keyshortcuts="L"
-                  aria-expanded={listOpen}
-                  onClick={() => {
-                    if (inspecting) stopInspecting();
-                    setListOpen((open) => !open);
-                  }}
-                >
-                  Trophy list {!isTouch && <kbd>L</kbd>}
+                <button type="button" aria-keyshortcuts="T" aria-haspopup="dialog" onClick={openList}>
+                  Trophy list {!isTouch && <kbd>T</kbd>}
                 </button>
               </>
             )}
@@ -372,19 +391,6 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
               Controls {!isTouch && <kbd>?</kbd>}
             </button>
           </div>
-
-          <TrophyList
-            layout={layout}
-            current={target}
-            open={listOpen}
-            onSelect={(index) => {
-              // The list is still in use, so the cursor stays.
-              pointerLock.forget();
-              goTo(index);
-              if (window.matchMedia("(max-width: 640px), (pointer: coarse)").matches) setListOpen(false);
-            }}
-            onClose={() => setListOpen(false)}
-          />
         </>
       )}
       {inspecting && layout.exhibits.length > 1 && (
@@ -403,6 +409,16 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
       )}
 
       {roomsOpen && <RoomList layout={layout} current={room} onSelect={goToRoom} onClose={closeRooms} />}
+      {list && (
+        <TrophyList
+          layout={layout}
+          here={list.here}
+          start={list.start}
+          renderPicture={slots.renderPicture}
+          onSelect={pickTrophy}
+          onClose={closeList}
+        />
+      )}
       {showHelp && <ControlsHelp touch={isTouch} onClose={closeHelp} />}
 
       <p className={intro ? `${styles.announce} ${styles.unseen}` : styles.announce} aria-live="polite">

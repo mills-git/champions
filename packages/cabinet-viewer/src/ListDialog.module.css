@@ -13,6 +13,12 @@
     sans-serif;
 }
 
+/* Only the rows scroll, so the title and Close stay put. */
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
 .dialog::backdrop {
   background: rgba(3, 7, 20, 0.6);
 }
@@ -33,6 +39,12 @@
     serif;
 }
 
+.summary {
+  margin: 2px 0 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
 .close {
   min-height: 44px;
   padding: 0 12px;
@@ -43,9 +55,24 @@
   cursor: pointer;
 }
 
-.list {
-  margin: 0;
+.scroll {
+  overflow-y: auto;
   padding: 8px;
+  scrollbar-color: rgba(232, 184, 74, 0.5) transparent;
+}
+
+.scroll h3 {
+  margin: 12px 4px 4px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e8b84a;
+}
+
+.scroll ol,
+.scroll ul {
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
@@ -73,7 +100,27 @@
 .item:focus-visible,
 .close:focus-visible {
   outline: 3px solid #e8b84a;
-  outline-offset: 2px;
+  outline-offset: -3px;
+}
+
+/* A row with a picture beside its words. */
+.pictured {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.picture {
+  flex: none;
+  width: 48px;
+  height: 56px;
+  color: #e8b84a;
+}
+
+.picture > * {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .name {

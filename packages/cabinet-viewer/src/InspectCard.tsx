@@ -6,6 +6,8 @@ import styles from "./InspectCard.module.css";
 /** What the page around the viewer supplies, since the viewer knows nothing of routes or video players. */
 export type WinSlots = {
   renderVideo: (video: WinVideo, exhibit: PlacedExhibit) => ReactNode;
+  /** A small picture of a trophy, for the trophy list. */
+  renderPicture: (exhibit: PlacedExhibit) => ReactNode;
   /** The address of the page about one year of one honour. */
   winHref: (win: ExhibitWin) => string;
   formatDate: (isoDate: string) => string;
