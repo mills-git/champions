@@ -84,37 +84,15 @@ export function fullRooms(layout: Layout, current: number, tier: Tier, allowance
   return choices.find(fits) ?? [current];
 }
 
-/** Effects for computers: a floor that mirrors the hall, and a spotlight that casts shadows on the nearest stand. */
-export type HallExtras = { mirror: boolean; spotlight: boolean };
-
-/** Which extras a cabinet can afford. Decided for the whole cabinet, so they don't come and go between rooms. */
-export function hallExtras(layout: Layout, tier: Tier, allowance: RoomAllowance): HallExtras {
-  if (tier !== "desktop") return { mirror: false, spotlight: false };
+/**
+ * Whether the floor can mirror the hall, which means drawing everything twice. Only on computers, and
+ * decided for the whole cabinet, so the polish doesn't come and go between rooms.
+ */
+export function canMirrorFloor(layout: Layout, tier: Tier, allowance: RoomAllowance): boolean {
+  if (tier !== "desktop") return false;
   const budget = TIER_BUDGETS[tier];
-  const fits = (mirror: boolean) =>
-    layout.rooms.every(({ index }) => {
-      const room = estimateLoad(layout, index, tier, allowance, fullRooms(layout, index, tier, allowance));
-      const shadow = estimateShadow(layout, index, tier, allowance);
-      // The mirror draws everything a second time.
-      const passes = mirror ? 2 : 1;
-      return (
-        room.drawCalls * passes + shadow.drawCalls <= budget.drawCalls &&
-        room.triangles * passes + shadow.triangles <= budget.triangles
-      );
-    });
-  return { mirror: fits(true), spotlight: fits(false) };
-}
-
-/** The most the spotlight's shadow can take: every stand on show, and every trophy in the room. */
-function estimateShadow(layout: Layout, current: number, tier: Tier, allowance: RoomAllowance): Load {
-  const { shells } = visibleRooms(layout, current, tier);
-  const stands = layout.exhibits.filter((exhibit) => shells.includes(exhibit.roomIndex)).length;
-  const load = { drawCalls: MAX_PARTS, triangles: stands * allowance.plinthTriangles };
-  for (const { count, model, repeats } of layout.exhibits.filter((exhibit) => exhibit.roomIndex === current)) {
-    const copies = Math.min(count, SHOWN_PER_EXHIBIT[tier], repeats.length + 1) - 1;
-    load.drawCalls += MAX_PARTS * 2;
-    load.triangles += model?.lod0.triangles ?? STAND_IN_TRIANGLES.lod0;
-    load.triangles += copies * (model?.lod1.triangles ?? STAND_IN_TRIANGLES.lod1);
-  }
-  return load;
+  return layout.rooms.every(({ index }) => {
+    const load = estimateLoad(layout, index, tier, allowance, fullRooms(layout, index, tier, allowance));
+    return load.drawCalls * 2 <= budget.drawCalls && load.triangles * 2 <= budget.triangles;
+  });
 }

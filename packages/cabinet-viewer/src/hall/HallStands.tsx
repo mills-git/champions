@@ -9,7 +9,7 @@ import {
   type Transform,
 } from "@champions/cabinet-layout";
 import { useStandTransforms } from "../Exhibits";
-import { InstancedParts, PartShadows } from "../InstancedParts";
+import { InstancedParts } from "../InstancedParts";
 import type { Part } from "../parts";
 import { radialTexture } from "../textures";
 import { useLamps } from "./lamps";
@@ -80,12 +80,10 @@ type Props = {
   tier: Tier;
   surfaces: SurfaceMaps | null;
   reflections: Texture | null;
-  /** Whether the spotlight is casting any. */
-  shadows: boolean;
 };
 
 /** The hall's stands, with their engraved plaques and the shadows of the trophies on them. */
-export function HallStands({ layout, room, full, tier, surfaces, reflections, shadows }: Props) {
+export function HallStands({ layout, room, full, tier, surfaces, reflections }: Props) {
   const stand = useMemo(() => buildStand(tier === "low" ? "plain" : "full"), [tier]);
   const lamps = useLamps();
   const materials = useMemo(() => standMaterials({ surfaces, reflections, lamps }), [surfaces, reflections, lamps]);
@@ -98,9 +96,7 @@ export function HallStands({ layout, room, full, tier, surfaces, reflections, sh
   const transforms = useStandTransforms(layout, room, tier);
   return (
     <>
-      <PartShadows.Provider value={shadows}>
-        <InstancedParts parts={parts} transforms={transforms} />
-      </PartShadows.Provider>
+      <InstancedParts parts={parts} transforms={transforms} />
       <TrophyShadows layout={layout} full={full} tier={tier} />
       {layout.exhibits
         .filter((exhibit) => full.includes(exhibit.roomIndex))

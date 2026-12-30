@@ -18,7 +18,7 @@ import {
   type Layout,
 } from "../src/layout";
 import { HALL_WIDTH } from "../src/hall";
-import { estimateLoad, fullRooms, hallExtras, visibleRooms } from "../src/visibility";
+import { canMirrorFloor, estimateLoad, fullRooms, visibleRooms } from "../src/visibility";
 
 const PLAYER_RADIUS = 0.3;
 const TIERS: Tier[] = ["low", "mid", "desktop"];
@@ -265,17 +265,15 @@ describe("fullRooms", () => {
   });
 });
 
-describe("hallExtras", () => {
-  const extras = (honours: ExhibitInput[], tier: Tier) =>
-    hallExtras(buildLayout(honours, HALL_WIDTH), tier, HALL_ROOMS[tier]);
+describe("canMirrorFloor", () => {
+  const mirrors = (honours: ExhibitInput[], tier: Tier) =>
+    canMirrorFloor(buildLayout(honours, HALL_WIDTH), tier, HALL_ROOMS[tier]);
 
-  it("gives computers both, and phones neither", () => {
-    expect(extras(realMadrid, "desktop")).toEqual({ mirror: true, spotlight: true });
-    expect(extras(realMadrid, "mid")).toEqual({ mirror: false, spotlight: false });
-    expect(extras(realMadrid, "low")).toEqual({ mirror: false, spotlight: false });
+  it("polishes the floor on computers but not phones", () => {
+    expect(TIERS.filter((tier) => mirrors(realMadrid, tier))).toEqual(["desktop"]);
   });
 
-  it("drops the mirror from a cabinet too heavy to draw twice", () => {
-    expect(extras(worstCase, "desktop")).toEqual({ mirror: false, spotlight: true });
+  it("leaves it out of a cabinet too heavy to draw twice", () => {
+    expect(mirrors(worstCase, "desktop")).toBe(false);
   });
 });

@@ -55,7 +55,7 @@ function Shell({ plan, zFrom, near, far, sign, tier, surfaces, reflections }: Sh
   return (
     <group position-z={zFrom}>
       {HALL_MATERIALS.map((name) => (
-        <mesh key={name} geometry={shell[name]} material={materials[name]} receiveShadow />
+        <mesh key={name} geometry={shell[name]} material={materials[name]} />
       ))}
       {sign && (
         <mesh position={[0, SIGN_Y, -length + WALL_INSET + 0.03]} material={lettering}>
