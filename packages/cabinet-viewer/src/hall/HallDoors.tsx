@@ -3,6 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import { Object3D, type InstancedMesh, type Texture } from "three";
 import {
   doorEase,
+  ENTRANCE,
   hallDoors,
   MAX_DOOR_LEAVES,
   swingDoor,
@@ -11,11 +12,15 @@ import {
   type Tier,
 } from "@champions/cabinet-layout";
 import { buildDoorLeaf, LEAF_WIDTH, WALL_INSET } from "./hallGeometry";
+import type { PlayerCommands } from "../PlayerControls";
+import { MAX_ARRIVAL_FRAME_SECONDS, useLamps } from "./lamps";
 import { disposeMaterials, doorMaterials } from "./materials";
 import type { SurfaceMaps } from "./surfaces";
 
 /** Doors hang on the next room's side of the wall, just clear of its timber, so they can fold back flat. */
 const HINGE_Z = WALL_INSET + 0.125;
+/** Keeps a swing visible when a new room makes one frame slow. */
+const MAX_FRAME_SECONDS = 0.05;
 /** Just short of flat against the wall. */
 const OPEN_ANGLE = Math.PI - 0.02;
 
@@ -36,10 +41,15 @@ type Props = {
   tier: Tier;
   surfaces: SurfaceMaps | null;
   reflections: Texture | null;
+  commands: PlayerCommands;
 };
 
-/** Double doors between rooms. They hide the rooms that aren't drawn, and swing open as you reach the one before. */
-export function HallDoors({ layout, room, tier, surfaces, reflections }: Props) {
+/**
+ * Double doors between rooms. They hide the rooms that aren't drawn, and swing open as you reach the
+ * one before, once the lamps have come on that far.
+ */
+export function HallDoors({ layout, room, tier, surfaces, reflections, commands }: Props) {
+  const lamps = useLamps();
   const wood = useRef<InstancedMesh>(null);
   const brass = useRef<InstancedMesh>(null);
   /** How far open each door is, by the room it leads out of. Empty until the first frame. */
@@ -48,7 +58,7 @@ export function HallDoors({ layout, room, tier, surfaces, reflections }: Props) 
   const still = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
   const doors = useMemo(() => hallDoors(layout, room), [layout, room]);
   const leaf = useMemo(() => buildDoorLeaf(tier === "low" ? "plain" : "full"), [tier]);
-  const materials = useMemo(() => doorMaterials({ surfaces, reflections }), [surfaces, reflections]);
+  const materials = useMemo(() => doorMaterials({ surfaces, reflections, lamps }), [surfaces, reflections, lamps]);
 
   useEffect(() => () => Object.values(leaf).forEach((geometry) => geometry.dispose()), [leaf]);
   useEffect(() => () => disposeMaterials(materials), [materials]);
@@ -56,11 +66,16 @@ export function HallDoors({ layout, room, tier, surfaces, reflections }: Props) 
   useFrame((_, delta) => {
     if (!wood.current || !brass.current) return;
     const meshes = [wood.current, brass.current];
-    // The doors of the room a visitor starts in are already open.
-    const seconds = still || swings.current.size === 0 ? Infinity : Math.min(delta, 0.05);
+    const walkingIn = commands.glide !== null && !commands.glide.skip;
+    // Nothing swings for a visitor who starts inside: the doors around them are already open.
+    const atOnce = still || (swings.current.size === 0 && !walkingIn);
+    const seconds = Math.min(delta, walkingIn ? MAX_ARRIVAL_FRAME_SECONDS : MAX_FRAME_SECONDS);
     const next = new Map<number, number>();
     doors.forEach((door, index) => {
-      const amount = swingDoor(swings.current.get(door.room) ?? 0, door.open, seconds);
+      const open = door.open && lamps.value <= door.z;
+      // However the walk in ends, the entrance is open by then.
+      const skip = atOnce || (door.room === ENTRANCE && !walkingIn);
+      const amount = swingDoor(swings.current.get(door.room) ?? 0, skip ? door.open : open, skip ? Infinity : seconds);
       next.set(door.room, amount);
       placeLeaves(meshes, index * 2, door, amount, helper);
     });

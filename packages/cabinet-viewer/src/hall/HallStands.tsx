@@ -12,6 +12,7 @@ import { useStandTransforms } from "../Exhibits";
 import { InstancedParts } from "../InstancedParts";
 import type { Part } from "../parts";
 import { radialTexture } from "../textures";
+import { useLamps } from "./lamps";
 import { disposeMaterials, plaqueMaterial, standMaterials } from "./materials";
 import { plaqueTexture } from "./signs";
 import { buildStand, PLATE, STAND_MATERIALS } from "./standGeometry";
@@ -25,7 +26,8 @@ function Plaque({ exhibit, tier, reflections }: { exhibit: PlacedExhibit; tier: 
     const titles = `${exhibit.count} ${exhibit.count === 1 ? "title" : "titles"} · ${describeLabels(exhibit.labels)}`;
     return plaqueTexture(exhibit.honourName.toUpperCase(), titles, PLAQUE_UNITS.width, PLAQUE_UNITS.height, tier);
   }, [exhibit, tier]);
-  const material = useMemo(() => plaqueMaterial(texture, reflections), [texture, reflections]);
+  const lamps = useLamps();
+  const material = useMemo(() => plaqueMaterial(texture, reflections, lamps), [texture, reflections, lamps]);
   useEffect(() => () => texture.dispose(), [texture]);
   useEffect(() => () => material.dispose(), [material]);
   const { x, z, yaw } = exhibit.base;
@@ -83,7 +85,8 @@ type Props = {
 /** The hall's stands, with their engraved plaques and the shadows of the trophies on them. */
 export function HallStands({ layout, room, full, tier, surfaces, reflections }: Props) {
   const stand = useMemo(() => buildStand(tier === "low" ? "plain" : "full"), [tier]);
-  const materials = useMemo(() => standMaterials({ surfaces, reflections }), [surfaces, reflections]);
+  const lamps = useLamps();
+  const materials = useMemo(() => standMaterials({ surfaces, reflections, lamps }), [surfaces, reflections, lamps]);
   useEffect(() => () => Object.values(stand).forEach((geometry) => geometry.dispose()), [stand]);
   useEffect(() => () => disposeMaterials(materials), [materials]);
   const parts = useMemo<Part[]>(

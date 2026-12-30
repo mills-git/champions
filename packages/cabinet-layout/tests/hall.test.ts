@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  advanceLamps,
+  ENTRANCE,
   bayCentres,
   bayEdges,
   doorEase,
@@ -17,6 +19,7 @@ import {
 } from "../src/hall";
 import { buildLayout, type ExhibitInput } from "../src/layout";
 import { MAX_DOOR_LEAVES } from "../src/budgets";
+import { glidePose, GLIDE_SECONDS } from "../src/entrance";
 import { visibleRooms } from "../src/visibility";
 
 const exhibits: ExhibitInput[] = Array.from({ length: 9 }, (_, i) => ({
@@ -114,15 +117,18 @@ describe("hallDoors", () => {
         const { shells } = visibleRooms(long, current, tier);
         const doors = hallDoors(long, current);
         const edges = long.rooms.slice(0, -1).filter(({ index: i }) => shells.includes(i) || shells.includes(i + 1));
-        expect(doors.map((door) => door.room)).toEqual(edges.map((room) => room.index));
-        for (const { room, open } of doors) expect(open).toBe(shells.includes(room) && shells.includes(room + 1));
+        const inner = doors.filter((door) => door.room !== ENTRANCE);
+        expect(inner.map((door) => door.room)).toEqual(edges.map((room) => room.index));
+        for (const { room, open } of inner) expect(open).toBe(shells.includes(room) && shells.includes(room + 1));
+        // The welcome hall is drawn with the first room, and its doors with it.
+        expect(doors.some((door) => door.room === ENTRANCE && door.open)).toBe(shells.includes(0));
         expect(doors.length * 2).toBeLessThanOrEqual(MAX_DOOR_LEAVES);
       }
     }
   });
 
-  it("has none in a cabinet with one room", () => {
-    expect(hallDoors(buildLayout([], HALL_WIDTH), 0)).toEqual([]);
+  it("has only the entrance in a cabinet with one room", () => {
+    expect(hallDoors(buildLayout([], HALL_WIDTH), 0)).toEqual([{ room: ENTRANCE, z: 0, open: true }]);
   });
 
   it("swings open over a moment and shuts at once", () => {
@@ -133,5 +139,38 @@ describe("hallDoors", () => {
     expect(swingDoor(amount, true, 10)).toBe(1);
     expect(swingDoor(1, false, 1 / 60)).toBe(0);
     expect([doorEase(0), doorEase(1)]).toEqual([0, 1]);
+  });
+});
+
+describe("the arrival", () => {
+  const FRAME = 1 / 60;
+  const start = layout.foyer.zFrom;
+
+  it("lights the hall in order, only as far as the room beyond, and never goes dark again", () => {
+    let lit = start;
+    for (let i = 0; i < 600; i++) {
+      const next = advanceLamps(lit, layout, 0, FRAME, true);
+      expect(next).toBeLessThanOrEqual(lit);
+      lit = next;
+    }
+    expect(lit).toBe(layout.rooms[1]!.zTo);
+    expect(advanceLamps(-1000, layout, 0, FRAME, false)).toBe(-1000);
+  });
+
+  it("lights the room at once for anyone who skips the walk or jumps ahead", () => {
+    expect(advanceLamps(start, layout, 0, FRAME, false)).toBe(layout.rooms[1]!.zTo);
+    const last = layout.rooms.length - 1;
+    expect(advanceLamps(layout.rooms[0]!.zTo, layout, last, FRAME, false)).toBe(layout.rooms[last]!.zTo);
+  });
+
+  it("has the entrance doors clear of the visitor before they walk through", () => {
+    let [lit, amount] = [start, 0];
+    for (let seconds = 0; seconds < GLIDE_SECONDS; seconds += FRAME) {
+      lit = advanceLamps(lit, layout, 0, FRAME, true);
+      amount = swingDoor(amount, lit <= 0, FRAME);
+      const { waypoint } = glidePose(layout.foyer.start, layout.spawn, seconds);
+      // Past a right angle, a leaf is folding back against the wall and out of the way.
+      if (waypoint.z < 1) expect(doorEase(amount)).toBeGreaterThan(0.5);
+    }
   });
 });

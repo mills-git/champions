@@ -1,6 +1,7 @@
 import { DataTexture, MeshBasicMaterial, MeshStandardMaterial, Vector2, type Material, type Texture } from "three";
 import type { HallMaterial } from "./hallGeometry";
 import type { StandMaterial } from "./standGeometry";
+import { lampLit, type Lamps } from "./lamps";
 import type { SurfaceMaps } from "./surfaces";
 
 /** How strongly the baked light shows. It was worked out in arbitrary units, so this is set by eye. */
@@ -24,12 +25,12 @@ const LOOKS: Record<Exclude<HallMaterial, "glow">, Look> = {
   brass: { plain: "#b98a45", tint: "#b98a45", roughness: 0.32, metalness: 1, reflection: 0.9 },
 };
 
-type Options = { surfaces: SurfaceMaps | null; reflections: Texture | null; lightMap?: Texture };
+type Options = { surfaces: SurfaceMaps | null; reflections: Texture | null; lamps: Lamps; lightMap?: Texture };
 
-function hallMaterial(name: Exclude<HallMaterial, "glow">, { surfaces, reflections, lightMap }: Options) {
+function hallMaterial(name: Exclude<HallMaterial, "glow">, { surfaces, reflections, lamps, lightMap }: Options) {
   const { plain, tint, roughness, metalness = 0, reflection, relief = 1 } = LOOKS[name];
   const maps = surfaces && name !== "brass" ? surfaces[name] : {};
-  return new MeshStandardMaterial({
+  const material = new MeshStandardMaterial({
     ...maps,
     ...(lightMap && { lightMap, lightMapIntensity: LIGHT }),
     color: surfaces ? tint : plain,
@@ -41,10 +42,8 @@ function hallMaterial(name: Exclude<HallMaterial, "glow">, { surfaces, reflectio
     normalScale: new Vector2(relief, relief),
     vertexColors: lightMap !== undefined,
   });
+  return lampLit(material, lamps);
 }
-
-/** Lamp discs. Brighter than white, so they still read as lights after tone mapping. */
-const glow = new MeshBasicMaterial({ color: "#ffe2b0", toneMapped: false });
 
 /** One room's materials. Rooms with the same plan share them. */
 export function shellMaterials(options: Options & { lightMap: Texture }): Record<HallMaterial, Material> {
@@ -53,7 +52,8 @@ export function shellMaterials(options: Options & { lightMap: Texture }): Record
     plaster: hallMaterial("plaster", options),
     stone: hallMaterial("stone", options),
     brass: hallMaterial("brass", options),
-    glow,
+    // Brighter than the rest, so lamps still read as lights after tone mapping.
+    glow: lampLit(new MeshBasicMaterial({ color: "#ffe2b0", toneMapped: false }), options.lamps),
   };
 }
 
@@ -75,8 +75,8 @@ export function standMaterials(options: Options): Record<StandMaterial, MeshStan
 }
 
 /** Engraved plates. Mostly matt, so a reflection never hides the words. */
-export function plaqueMaterial(map: Texture, reflections: Texture | null) {
-  return new MeshStandardMaterial({
+export function plaqueMaterial(map: Texture, reflections: Texture | null, lamps: Lamps) {
+  const material = new MeshStandardMaterial({
     map,
     lightMap: evenLight,
     lightMapIntensity: 2.1,
@@ -85,6 +85,12 @@ export function plaqueMaterial(map: Texture, reflections: Texture | null) {
     envMap: reflections,
     envMapIntensity: 0.6,
   });
+  return lampLit(material, lamps);
+}
+
+/** Lettering and signs on the walls. */
+export function signMaterial(map: Texture, lamps: Lamps) {
+  return lampLit(new MeshBasicMaterial({ map, transparent: true, toneMapped: false }), lamps);
 }
 
 /** Doors move, so they are lit by the reflections alone. */
@@ -97,5 +103,5 @@ export function doorMaterials(options: Options) {
 }
 
 export function disposeMaterials(materials: Record<string, Material>) {
-  for (const material of Object.values(materials)) if (material !== glow) material.dispose();
+  for (const material of Object.values(materials)) material.dispose();
 }

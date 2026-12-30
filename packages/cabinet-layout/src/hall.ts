@@ -165,22 +165,43 @@ export function standLight(point: Vec3, normal: Vec3): Light {
   return { lamp, fill: FILL * shade * (0.8 + 0.2 * Math.max(normal.y, normal.z)) };
 }
 
+/** The entrance is numbered as if the welcome hall were the room before the first. */
+export const ENTRANCE = -1;
+
 export type HallDoor = {
-  /** The room the door leads out of. It leads into the next one. */
+  /** The room the door leads out of, or `ENTRANCE`. It leads into the next one. */
   room: number;
   z: number;
   open: boolean;
 };
 
 /**
- * The doors between the rooms on show. Those of the room you are in stand open. The others are
- * shut, because the rooms behind them aren't drawn and an open doorway would show nothing.
+ * The doors between the rooms on show. Those of the room you are in stand open, and so does the
+ * entrance while the welcome hall is drawn. The others are shut, because the rooms behind them
+ * aren't drawn and an open doorway would show nothing.
  */
 export function hallDoors(layout: Layout, current: number): HallDoor[] {
-  return layout.rooms
+  const inner = layout.rooms
     .slice(0, -1)
     .filter(({ index }) => index >= current - 2 && index <= current + 1)
     .map(({ index, zTo }) => ({ room: index, z: zTo, open: index === current || index === current - 1 }));
+  const first = layout.rooms[0];
+  return current <= 1 && first ? [{ room: ENTRANCE, z: first.zFrom, open: true }, ...inner] : inner;
+}
+
+/** Metres a second at which the lamps come on along the hall. */
+const LAMP_SPEED = 9;
+
+/**
+ * How far down the hall the lamps are lit, a frame later. Everything with a greater z is lit. The
+ * lamps come on as far as the room beyond the one you are in, whose doors are opening, and stay on.
+ * Unless the visitor is walking in, the room they are in is lit at once.
+ */
+export function advanceLamps(lit: number, layout: Layout, current: number, seconds: number, walkingIn: boolean) {
+  const goal = (layout.rooms[current + 1] ?? layout.rooms[current])?.zTo ?? -Infinity;
+  if (lit <= goal) return lit;
+  if (!walkingIn && lit > (layout.rooms[current]?.zTo ?? -Infinity)) return goal;
+  return Math.max(goal, lit - LAMP_SPEED * seconds);
 }
 
 const DOOR_SECONDS = 1.6;

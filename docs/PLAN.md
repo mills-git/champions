@@ -104,6 +104,8 @@ A second look for the cabinet is being built beside the first, at `/players/<slu
 - **Lighting:** `packages/cabinet-layout/src/hall.ts` places a lamp over every stand and works out the light on each wall, floor and ceiling. The viewer bakes that into a small texture for each room when it opens, so there are still no live lights or shadows.
 - **Stands:** walnut bodies with stone tops and steps, in the same space as the first cabinet's, so trophies and collisions don't move. Their light is worked out once and stored in the model. Plaques and signs are engraved brass, and every trophy has a soft shadow under it.
 - **Doors:** the doors of the room you are in stand open, and swing open as you arrive. The ones beyond stay shut, which hides the rooms that aren't drawn. Visitors who prefer reduced motion see no swing.
+- **Arrival:** the lamps come on down the hall as the visitor is walked in, and each pair of doors, starting with the entrance, opens when the light reaches it. Later rooms light up as their doors open. Skipping the walk or following a link to a trophy finds the room lit and the entrance open, and with reduced motion the whole hall is lit from the start.
+- **Rooms next door:** shown with every trophy and plaque where the device's budget allows, so a room is complete before its doors open. `fullRooms` decides. Low-end phones, and cabinets too heavy for a phone, get the lighter version.
 - **Surfaces:** photographed CC0 wood, stone and plaster, recorded in [legal/surfaces.md](legal/surfaces.md). Plain colours show until they load.
 
 ### Performance budgets
