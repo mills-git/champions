@@ -130,6 +130,15 @@ A maintainer sets the tier of a new honour on its issue. Today's tiers are below
 | 2 | World Grand Prix, UK Open, Grand Slam of Darts, European Championship, Players Championship Finals, PDC Masters, BDO World Masters, World Cup of Darts |
 | 3 | World Series of Darts Finals, PDC Player of the Year |
 
+### Rugby union
+
+| Tier | Honours |
+|---|---|
+| 1 | Rugby World Cup, Tri Nations / The Rugby Championship, Super Rugby, Top 14, World Rugby Player of the Year |
+| 2 | National Provincial Championship (New Zealand), Top League (Japan) |
+
+Two-nation series such as the Bledisloe Cup, and feats within a competition such as a Grand Slam or Triple Crown, are left out.
+
 ## Shared, disputed and vacated titles
 
 Show these with a note rather than leaving them out. Word the note neutrally: say what happened, not who was right. A change of status needs a source like any other fact.

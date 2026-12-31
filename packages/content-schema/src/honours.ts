@@ -9,6 +9,7 @@ export const REGION_NAMES: Record<Region, string> = {
   "south-america": "South America",
   "north-america": "North America",
   "arab-world": "Arab world",
+  "southern-hemisphere": "Southern hemisphere",
   england: "England",
   spain: "Spain",
   germany: "Germany",
@@ -17,9 +18,18 @@ export const REGION_NAMES: Record<Region, string> = {
   portugal: "Portugal",
   "saudi-arabia": "Saudi Arabia",
   "united-states": "United States",
+  "new-zealand": "New Zealand",
+  japan: "Japan",
 };
 
-const INTERNATIONAL: Region[] = ["world", "europe", "south-america", "north-america", "arab-world"];
+const INTERNATIONAL: Region[] = [
+  "world",
+  "europe",
+  "south-america",
+  "north-america",
+  "arab-world",
+  "southern-hemisphere",
+];
 
 /** International regions first, then countries by name. */
 export const REGION_ORDER: readonly Region[] = [
@@ -39,6 +49,7 @@ const REGION_PARENTS: Partial<Record<Region, Region>> = {
   portugal: "europe",
   "saudi-arabia": "arab-world",
   "united-states": "north-america",
+  "new-zealand": "southern-hemisphere",
 };
 
 export const regionParent = (region: Region): Region | undefined => REGION_PARENTS[region];

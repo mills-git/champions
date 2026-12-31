@@ -1,0 +1,8 @@
+# National sides and clubs, so players' team wins have somewhere to belong.
+teams:
+  - { id: new-zealand-rugby, displayName: New Zealand, sport: rugby-union, teamKind: national, country: New Zealand }
+  - { id: canterbury-rugby, displayName: Canterbury, sport: rugby-union, teamKind: club, country: New Zealand }
+  - { id: crusaders, displayName: Crusaders, sport: rugby-union, teamKind: franchise, country: New Zealand }
+  - { id: usa-perpignan, displayName: Perpignan, sport: rugby-union, teamKind: club, country: France }
+  - { id: racing-92, displayName: Racing 92, sport: rugby-union, teamKind: club, country: France }
+  - { id: kobelco-steelers, displayName: Kobelco Steelers, sport: rugby-union, teamKind: club, country: Japan }

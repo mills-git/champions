@@ -1,0 +1,63 @@
+# Canterbury also won the NPC in 2001, before Carter's first season with them, so it isn't his.
+totals:
+  - { who: dan-carter, honour: rugby-world-cup, count: 2, source: sky-sports-dan-carter-retirement }
+  - { who: dan-carter, honour: rugby-championship, count: 9, source: wikipedia-dan-carter }
+  - { who: dan-carter, honour: super-rugby, count: 3, source: sky-sports-dan-carter-retirement }
+  - { who: dan-carter, honour: top-14, count: 2, source: sky-sports-dan-carter-retirement }
+  - { who: dan-carter, honour: world-rugby-player-of-the-year, count: 3, source: sky-sports-dan-carter-retirement }
+wins:
+  - honour: rugby-world-cup
+    recipient: new-zealand-rugby
+    participants: &carter [{ person: dan-carter }]
+    editions: ["2011", "2015"]
+    sources:
+      - { source: wikipedia-dan-carter, role: independent, locator: "Honours, New Zealand" }
+      - { source: sky-sports-dan-carter-retirement, role: independent, locator: Article text }
+  - honour: rugby-championship
+    recipient: new-zealand-rugby
+    participants: *carter
+    editions: ["2003", "2005", "2006", "2007", "2008", "2010", "2012", "2013", "2014"]
+    sources:
+      - { source: wikipedia-dan-carter, role: independent, locator: "Honours, New Zealand" }
+      - { source: wikipedia-rugby-championship, role: independent, locator: Results by year }
+  - honour: super-rugby
+    recipient: crusaders
+    participants: *carter
+    editions: ["2005", "2006", "2008"]
+    sources:
+      - { source: wikipedia-dan-carter, role: independent, locator: "Honours, Crusaders" }
+      - { source: wikipedia-super-rugby, role: independent, locator: Finals by year }
+  - honour: new-zealand-npc
+    recipient: canterbury-rugby
+    participants: *carter
+    editions: ["2004", "2008", "2009", "2010"]
+    sources:
+      - { source: wikipedia-dan-carter, role: independent, locator: "Honours, Canterbury" }
+      - { source: wikipedia-canterbury-rugby, role: independent, locator: National Provincial Championship to ITM Cup sections }
+  - honour: top-14
+    recipient: usa-perpignan
+    participants: *carter
+    editions:
+      - { label: "2008-09", note: Carter was injured in January 2009 and missed the rest of the season }
+    sources:
+      - { source: wikipedia-dan-carter, role: independent, locator: "Domestic career and Honours, Perpignan" }
+  - honour: top-14
+    recipient: racing-92
+    participants: *carter
+    editions: ["2015-16"]
+    sources:
+      - { source: wikipedia-dan-carter, role: independent, locator: "Honours, Racing 92" }
+      - { source: wikipedia-2015-16-top-14, role: independent, locator: Lead and final }
+  - honour: japan-top-league
+    recipient: kobelco-steelers
+    participants: *carter
+    editions: ["2018"]
+    sources:
+      - { source: wikipedia-dan-carter, role: independent, locator: "Honours, Kobelco Steelers" }
+      - { source: wikipedia-2018-19-top-league, role: independent, locator: Infobox and final }
+  - honour: world-rugby-player-of-the-year
+    recipient: dan-carter
+    editions: ["2005", "2012", "2015"]
+    sources:
+      - { source: wikipedia-dan-carter, role: independent, locator: "Honours, Personal accolades" }
+      - { source: sky-sports-dan-carter-retirement, role: independent, locator: Article text }
