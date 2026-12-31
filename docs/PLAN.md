@@ -21,7 +21,7 @@ The work to open it to the public is in [launch-plan.md](launch-plan.md). Hostin
 | Contributions | Pull requests, plus GitHub issue forms for people who don't use git |
 | Sourcing | Every published fact needs one citable source. A second, independent one is encouraged |
 | Licences | MIT for code and trophy design files, CC BY-SA 4.0 for content and our trophy models. [NOTICE.md](../NOTICE.md) says what covers what |
-| Trophy models | Our own designs, inspired by each trophy: no logos, crests or replicas, and no photos of real trophies as generator input |
+| Trophy models | Our own designs, inspired by each trophy: no logos, crests or replicas. Hand-written designs may use photos as a visual reference, but no photos of real trophies go into a generator |
 | Modelling | Scripted, so nobody needs Blender skills. Meshy for shapes a script can't make, with Tripo as the fallback |
 | 3D experience | Free-walk, first person, on desktop and mobile |
 | Imagery | No photos on the homepage. Portraits on profiles come from Wikimedia Commons, each verified and attributed |

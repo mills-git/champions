@@ -70,7 +70,7 @@ The limits are in [src/gates.ts](src/gates.ts).
 
 A new trophy model starts with an issue, as [content/README.md](../../content/README.md) explains. Until a trophy has a model, the cabinet shows a stand-in.
 
-1. Copy a similar file in `designs/`, or edit the one you're changing. Models are our own designs, inspired by the real trophy: no logos, no crests, no copies, and never work from a photo of it.
+1. Copy a similar file in `designs/`, or edit the one you're changing. Models are our own designs, inspired by the real trophy: no logos, no crests, no copies. You may look at photos for the general shape, but keep your own proportions, leave out lettering, don't commit the photos and never give them to an AI generator.
 2. Make sure the `id` matches a design listed under an honour in `content/honours/`.
 3. Run `pnpm asset <design-id>`.
 4. Look at the contact sheet (`pnpm asset --sheet` redraws it without rebuilding any model), then at the trophy in a cabinet on the site.

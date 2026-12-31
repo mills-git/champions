@@ -10,7 +10,7 @@ honours:
       - { name: WDC World Darts Championship, toYear: 1997 }
       - { name: PDC World Darts Championship, fromYear: 1998 }
     designs:
-      - { id: pdc-world-darts-championship-person, name: Tall gold two-handled cup, recipientKind: person, objectKind: cup }
+      - { id: pdc-world-darts-championship-person, name: Silver globe on a column of rods, recipientKind: person, objectKind: cup }
 
   - id: bdo-world-darts-championship
     sport: darts
@@ -19,7 +19,7 @@ honours:
     tier: 1
     names: [{ name: BDO World Darts Championship }]
     designs:
-      - { id: bdo-world-darts-championship-person, name: Silver lidded cup, recipientKind: person, objectKind: cup }
+      - { id: bdo-world-darts-championship-person, name: Silver lidded cup with a dart finial, recipientKind: person, objectKind: cup }
 
   - id: world-matchplay
     sport: darts
@@ -28,7 +28,7 @@ honours:
     tier: 1
     names: [{ name: World Matchplay }]
     designs:
-      - { id: world-matchplay-person, name: Silver two-handled cup, recipientKind: person, objectKind: cup }
+      - { id: world-matchplay-person, name: Tall lidded silver urn, recipientKind: person, objectKind: cup }
 
   - id: premier-league-darts
     sport: darts
@@ -37,7 +37,7 @@ honours:
     tier: 1
     names: [{ name: Premier League Darts }]
     designs:
-      - { id: premier-league-darts-person, name: Tall silver cup, recipientKind: person, objectKind: cup }
+      - { id: premier-league-darts-person, name: Open pyramid with a gold dart, recipientKind: person, objectKind: cup }
 
   - id: world-grand-prix
     sport: darts
@@ -64,7 +64,7 @@ honours:
     tier: 2
     names: [{ name: Grand Slam of Darts }]
     designs:
-      - { id: grand-slam-of-darts-person, name: Gold and silver cup, recipientKind: person, objectKind: cup }
+      - { id: grand-slam-of-darts-person, name: Wide silver bowl, recipientKind: person, objectKind: cup }
 
   - id: european-darts-championship
     sport: darts
@@ -73,7 +73,7 @@ honours:
     tier: 2
     names: [{ name: European Championship }]
     designs:
-      - { id: european-darts-championship-person, name: Slim silver cup, recipientKind: person, objectKind: cup }
+      - { id: european-darts-championship-person, name: Flared two-handled silver cup, recipientKind: person, objectKind: cup }
 
   - id: players-championship-finals
     sport: darts

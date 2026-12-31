@@ -60,7 +60,7 @@ Keep each layer to its job: logic lives in plain modules in a package, and compo
 
 ## 3D models and assets
 
-- Trophies are inspired originals: no logos, no crests, no replicas, and no photos of real trophies as generator input.
+- Trophies are inspired originals: no logos, no crests, no replicas, and no photos of real trophies as generator input. A hand-written design may be drawn with photos as a visual reference, keeping our own proportions; don't commit the photos.
 - Every model and image has a rights record. `pnpm asset` gates (triangles, textures, size, origin, validator) must pass.
 - Finished models are committed in `apps/web/public/trophies`, because the hosted site can't run Blender. Raw sources are not.
 - Stay inside the cabinet performance budgets in `docs/PLAN.md`. Check any change to the viewer or layout on the `mid` tier as well as desktop.

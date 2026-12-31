@@ -1,0 +1,14 @@
+# Inspired original: a tall flared silver cup with two long handles, on a dark base.
+id: european-darts-championship-person
+method: lathe
+height: 0.6
+material: silver
+sections:
+  - material: enamel
+    points: [[0, 0], [0.12, 0], [0.12, 0.09], [0.09, 0.1]]
+  - points: [[0.09, 0.1], [0.05, 0.13], [0.028, 0.18], [0.028, 0.24], [0.045, 0.26]]
+  - points: [[0.045, 0.26], [0.075, 0.31], [0.095, 0.42], [0.115, 0.54], [0.155, 0.64], [0.14, 0.64], [0.1, 0.54], [0.08, 0.43], [0, 0.33]]
+handles:
+  count: 2
+  radius: 0.009
+  path: [[0.14, 0.61], [0.21, 0.6], [0.2, 0.48], [0.13, 0.36], [0.06, 0.29]]
