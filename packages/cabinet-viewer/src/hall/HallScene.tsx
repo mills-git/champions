@@ -18,6 +18,7 @@ import { HallEnvironment } from "./HallEnvironment";
 import { HallMirror } from "./HallMirror";
 import { HallShells } from "./HallShells";
 import { HallStands } from "./HallStands";
+import { Precompile } from "./Precompile";
 import { LampsProvider, useArrival, useLampLitCopies } from "./lamps";
 import { useSurfaces } from "./surfaces";
 
@@ -81,6 +82,8 @@ export function HallScene(props: Props) {
         segments={layout.segments}
         commands={commands}
       />
+      {/* Last, so everything above is in the scene. Not needed for the small window on a profile. */}
+      {!small && <Precompile after={surfaces} />}
     </LampsProvider>
   );
 }
