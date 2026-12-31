@@ -697,6 +697,40 @@ assets:
       tool: Blender headless script
       licence: Original work
       commercialOk: true
+  - id: rugby-championship-team-c2821487f266
+    design: rugby-championship-team
+    sha256: c2821487f266ab915977fec4ae0a55cb7d5eb7430f4df297d06bbbe2bdb196aa
+    status: draft
+    lod0:
+      key: trophies/rugby-championship-team.c2821487f266.lod0.glb
+      triangles: 3376
+      bytes: 24736
+    lod1:
+      key: trophies/rugby-championship-team.c2821487f266.lod1.glb
+      triangles: 868
+      bytes: 11092
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: rugby-world-cup-team-e1a1c4b69d61
+    design: rugby-world-cup-team
+    sha256: e1a1c4b69d61e7ab73e6bf1db71066e7ebbbf4fa928e6a552e8c34b799f0c01f
+    status: draft
+    lod0:
+      key: trophies/rugby-world-cup-team.e1a1c4b69d61.lod0.glb
+      triangles: 7040
+      bytes: 45820
+    lod1:
+      key: trophies/rugby-world-cup-team.e1a1c4b69d61.lod1.glb
+      triangles: 1360
+      bytes: 13236
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
   - id: second-division-team-d39ee6fd0941
     design: second-division-team
     sha256: d39ee6fd09419a05971f081a0ee5a718d2ee3f2cce1190e58cfb6e3b9dcd1888
@@ -743,6 +777,23 @@ assets:
       key: trophies/supercopa-de-espana-team.9a7e05405df8.lod1.glb
       triangles: 864
       bytes: 9048
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: top-14-team-29e52f9d3c43
+    design: top-14-team
+    sha256: 29e52f9d3c437f41e29ecd4eac5c5216e5fa9ebc20d33f77375fed7c6633a0ce
+    status: draft
+    lod0:
+      key: trophies/top-14-team.29e52f9d3c43.lod0.glb
+      triangles: 1820
+      bytes: 19248
+    lod1:
+      key: trophies/top-14-team.29e52f9d3c43.lod1.glb
+      triangles: 1280
+      bytes: 16560
     rights:
       origin: procedural
       tool: Blender headless script

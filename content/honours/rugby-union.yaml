@@ -18,7 +18,7 @@ honours:
       - { name: Tri Nations, toYear: 2011 }
       - { name: The Rugby Championship, fromYear: 2012 }
     designs:
-      - { id: rugby-championship-team, name: Silver cup on a plinth, recipientKind: team, objectKind: cup }
+      - { id: rugby-championship-team, name: Silver and gold bowl on four uprights, recipientKind: team, objectKind: cup }
 
   - id: super-rugby
     sport: rugby-union
@@ -39,7 +39,7 @@ honours:
     tier: 1
     names: [{ name: Top 14 }]
     designs:
-      - { id: top-14-team, name: Rounded silver shield, recipientKind: team, objectKind: shield }
+      - { id: top-14-team, name: Round silver shield on a dark board, recipientKind: team, objectKind: shield }
 
   - id: new-zealand-npc
     sport: rugby-union
