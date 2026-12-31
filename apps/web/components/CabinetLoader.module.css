@@ -1,0 +1,31 @@
+/* The same dark as the hall behind its doors, so the change over is quiet. */
+.loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #0d0805;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  color: var(--gold-200);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.summary {
+  margin: 12px 0 0;
+  font-size: 18px;
+}
+
+.status {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
