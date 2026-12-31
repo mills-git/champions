@@ -91,7 +91,7 @@ A great career can hold more than 100 trophies, so room size can't grow with the
 - **Stand-ins:** a trophy without a model, or whose model is retired or taken down, is shown as a generic shape of the same kind.
 - **Collision:** a circle against wall segments at a fixed eye height, with no physics engine.
 - **Lighting:** no realtime shadows. Light is worked out beforehand, and polished metal reflects a simple made-up room.
-- **Controls:** mouse look and WASD on desktop, with drag to look as a fallback. A joystick and drag to look on touch. "Next trophy" jumps between stands without walking. No head bob.
+- **Controls:** mouse look and WASD on desktop, with drag to look as a fallback. A joystick and drag to look on touch. "Next trophy" jumps between stands without walking. A map of the hall, off until asked for, shows where you are. No head bob.
 - **Entrance:** the camera holds on the name and totals over the first doorway, then walks in. Any key, click or tap skips this. Visitors who prefer reduced motion, and links to a particular trophy, get no intro.
 - **Without 3D:** the honours list is plain HTML on every profile, and the cabinet is an enhancement on top. Keep a keyboard path and labelled navigation.
 - **Loading:** three.js loads only where it's wanted. The homepage shows a still picture, and desktops swap in live trophies once the page is idle. A profile shows the room straight away on a wide desktop screen, and elsewhere when the visitor asks to look inside.

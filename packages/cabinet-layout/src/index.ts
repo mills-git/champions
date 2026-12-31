@@ -10,3 +10,4 @@ export * from "./visibility";
 export * from "./still";
 export * from "./wins";
 export * from "./turn";
+export * from "./map";

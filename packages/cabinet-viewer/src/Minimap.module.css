@@ -1,0 +1,85 @@
+/* Above the touch overlay, but only the button takes presses, so dragging to look works over the plan. */
+.minimap {
+  position: fixed;
+  z-index: 2;
+  top: 12px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  color: #f3efe3;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+
+.toggle {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(232, 184, 74, 0.5);
+  border-radius: 6px;
+  background: rgba(5, 11, 28, 0.75);
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.toggle[aria-pressed="true"] {
+  border-color: #e8b84a;
+}
+
+.toggle:focus-visible {
+  outline: 3px solid #e8b84a;
+  outline-offset: 2px;
+}
+
+.toggle kbd {
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid rgba(232, 184, 74, 0.7);
+  border-radius: 4px;
+  color: #e8b84a;
+  font: inherit;
+  font-size: 13px;
+}
+
+.plan {
+  width: auto;
+  height: auto;
+  max-height: calc(100vh - 160px);
+  border-radius: 6px;
+  background: rgba(5, 11, 28, 0.75);
+}
+
+.wall {
+  stroke: #f3efe3;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.stand {
+  fill: rgba(232, 184, 74, 0.55);
+}
+
+.arrow {
+  fill: #fff;
+  stroke: #050b1c;
+  stroke-width: 1;
+}
+
+/* Phones, upright or sideways, give the map less of the view. */
+@media (max-width: 640px), (max-height: 500px) and (pointer: coarse) {
+  .toggle {
+    font-size: 13px;
+  }
+
+  .plan {
+    max-width: 76px;
+    max-height: 40vh;
+  }
+}
