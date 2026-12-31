@@ -6,3 +6,6 @@ teams:
   - { id: usa-perpignan, displayName: Perpignan, sport: rugby-union, teamKind: club, country: France }
   - { id: racing-92, displayName: Racing 92, sport: rugby-union, teamKind: club, country: France }
   - { id: kobelco-steelers, displayName: Kobelco Steelers, sport: rugby-union, teamKind: club, country: Japan }
+  - { id: england-rugby, displayName: England, sport: rugby-union, teamKind: national, country: England }
+  - { id: newcastle-falcons, displayName: Newcastle Falcons, sport: rugby-union, teamKind: club, country: England }
+  - { id: toulon, displayName: Toulon, sport: rugby-union, teamKind: club, country: France }

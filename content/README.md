@@ -134,8 +134,8 @@ A maintainer sets the tier of a new honour on its issue. Today's tiers are below
 
 | Tier | Honours |
 |---|---|
-| 1 | Rugby World Cup, Tri Nations / The Rugby Championship, Super Rugby, Top 14, World Rugby Player of the Year |
-| 2 | National Provincial Championship (New Zealand), Top League (Japan) |
+| 1 | Rugby World Cup, Six Nations Championship, Tri Nations / The Rugby Championship, Heineken Cup / European Rugby Champions Cup, Super Rugby, Premiership, Top 14, World Rugby Player of the Year |
+| 2 | RFU Knockout Cup, National Provincial Championship (New Zealand), Top League (Japan), European Player of the Year |
 
 Two-nation series such as the Bledisloe Cup, and feats within a competition such as a Grand Slam or Triple Crown, are left out.
 

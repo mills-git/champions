@@ -1,0 +1,62 @@
+# The Falcons also won the 2004 Powergen Cup final, while Wilkinson was out after a shoulder operation,
+# so that year isn't his.
+totals:
+  - { who: jonny-wilkinson, honour: rugby-world-cup, count: 1, source: wikipedia-jonny-wilkinson }
+  - { who: jonny-wilkinson, honour: six-nations, count: 4, source: wikipedia-jonny-wilkinson }
+  - { who: jonny-wilkinson, honour: european-rugby-champions-cup, count: 2, source: wikipedia-jonny-wilkinson }
+  - { who: jonny-wilkinson, honour: top-14, count: 1, source: wikipedia-jonny-wilkinson }
+wins:
+  - honour: rugby-world-cup
+    recipient: england-rugby
+    participants: &wilkinson [{ person: jonny-wilkinson }]
+    editions: ["2003"]
+    sources:
+      - { source: wikipedia-jonny-wilkinson, role: independent, locator: "Honours, England" }
+      - { source: sky-sports-jonny-wilkinson-career, role: independent, locator: Career timeline }
+      - { source: wikipedia-2003-rugby-world-cup-final, role: independent, locator: Lead and infobox }
+  - honour: six-nations
+    recipient: england-rugby
+    participants: *wilkinson
+    editions: ["2000", "2001", "2003", "2011"]
+    sources:
+      - { source: wikipedia-jonny-wilkinson, role: independent, locator: "Honours, England" }
+      - { source: wikipedia-six-nations, role: independent, locator: Results by year }
+  - honour: european-rugby-champions-cup
+    recipient: toulon
+    participants: *wilkinson
+    editions: ["2012-13", "2013-14"]
+    sources:
+      - { source: wikipedia-jonny-wilkinson, role: independent, locator: "Honours, Toulon" }
+      - { source: sky-sports-jonny-wilkinson-career, role: independent, locator: "Career timeline, May 2013 (the 2012-13 title only)" }
+      - { source: wikipedia-champions-cup, role: independent, locator: Finals by year }
+  - honour: top-14
+    recipient: toulon
+    participants: *wilkinson
+    editions: ["2013-14"]
+    sources:
+      - { source: wikipedia-jonny-wilkinson, role: independent, locator: "Honours, Toulon" }
+      - { source: wikipedia-2013-14-top-14, role: independent, locator: Infobox }
+  - honour: premiership-rugby
+    recipient: newcastle-falcons
+    participants: *wilkinson
+    editions: ["1997-98"]
+    sources:
+      - { source: wikipedia-jonny-wilkinson, role: independent, locator: "Honours, Newcastle Falcons" }
+      - { source: wikipedia-1997-98-premiership, role: independent, locator: Lead and table }
+  - honour: rfu-knockout-cup
+    recipient: newcastle-falcons
+    participants: *wilkinson
+    editions: ["2000-01"]
+    sources:
+      - { source: wikipedia-jonny-wilkinson, role: independent, locator: "Honours, Newcastle Falcons" }
+      - { source: wikipedia-rfu-knockout-cup, role: independent, locator: Finals by season }
+  - honour: world-rugby-player-of-the-year
+    recipient: jonny-wilkinson
+    editions: ["2003"]
+    sources:
+      - { source: wikipedia-jonny-wilkinson, role: independent, locator: Awards }
+  - honour: european-rugby-player-of-the-year
+    recipient: jonny-wilkinson
+    editions: ["2013"]
+    sources:
+      - { source: wikipedia-jonny-wilkinson, role: independent, locator: Awards }

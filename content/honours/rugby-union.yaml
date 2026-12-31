@@ -71,3 +71,52 @@ honours:
       - { name: World Rugby Player of the Year, fromYear: 2014 }
     designs:
       - { id: world-rugby-player-of-the-year-person, name: Gold rugby ball on a stand, recipientKind: person, objectKind: ball }
+
+  - id: six-nations
+    sport: rugby-union
+    region: europe
+    category: team
+    tier: 1
+    names: [{ name: Six Nations Championship }]
+    designs:
+      - { id: six-nations-team, name: Lidded silver urn, recipientKind: team, objectKind: cup }
+
+  - id: european-rugby-champions-cup
+    sport: rugby-union
+    region: europe
+    category: team
+    tier: 1
+    names:
+      - { name: Heineken Cup, toYear: 2014 }
+      - { name: European Rugby Champions Cup, fromYear: 2015 }
+    designs:
+      - { id: european-rugby-champions-cup-team, name: Broad two-handled silver cup, recipientKind: team, objectKind: cup }
+
+  - id: premiership-rugby
+    sport: rugby-union
+    region: england
+    category: team
+    tier: 1
+    names: [{ name: Premiership }]
+    designs:
+      - { id: premiership-rugby-team, name: Tall silver cup with high handles, recipientKind: team, objectKind: cup }
+
+  - id: rfu-knockout-cup
+    sport: rugby-union
+    region: england
+    category: team
+    tier: 2
+    # Played under sponsors' names, which aren't used here.
+    names: [{ name: RFU Knockout Cup }]
+    designs:
+      - { id: rfu-knockout-cup-team, name: Silver cup on a dark base, recipientKind: team, objectKind: cup }
+
+  - id: european-rugby-player-of-the-year
+    sport: rugby-union
+    region: europe
+    kind: award
+    category: individual
+    tier: 2
+    names: [{ name: European Player of the Year }]
+    designs:
+      - { id: european-rugby-player-of-the-year-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }

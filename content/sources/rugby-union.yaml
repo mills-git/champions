@@ -52,3 +52,62 @@ sources:
     url: https://en.wikipedia.org/wiki/2015_Rugby_World_Cup_final
     retrievedOn: 2026-12-31
     licence: CC BY-SA 4.0
+  - id: wikipedia-jonny-wilkinson
+    publisher: Wikipedia
+    title: "Jonny Wilkinson (revision 1385408301)"
+    url: https://en.wikipedia.org/wiki/Jonny_Wilkinson
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: sky-sports-jonny-wilkinson-career
+    publisher: Sky Sports
+    title: "Sky Sports profiles the career of World Cup-winning England fly-half Jonny Wilkinson"
+    url: https://www.skysports.com/rugby-union/news/9317473/sky-sports-profiles-the-career-of-world-cup-winning-england-fly-half-jonny-wilkinson
+    retrievedOn: 2026-12-31
+  - id: wikipedia-six-nations
+    publisher: Wikipedia
+    title: "Six Nations Championship"
+    url: https://en.wikipedia.org/wiki/Six_Nations_Championship
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-champions-cup
+    publisher: Wikipedia
+    title: "European Rugby Champions Cup"
+    url: https://en.wikipedia.org/wiki/European_Rugby_Champions_Cup
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-1997-98-premiership
+    publisher: Wikipedia
+    title: "1997–98 Premiership 1"
+    url: https://en.wikipedia.org/wiki/1997%E2%80%9398_Premiership_1
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-rfu-knockout-cup
+    publisher: Wikipedia
+    title: "RFU Knockout Cup"
+    url: https://en.wikipedia.org/wiki/RFU_Knockout_Cup
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2013-14-top-14
+    publisher: Wikipedia
+    title: "2013–14 Top 14 season"
+    url: https://en.wikipedia.org/wiki/2013%E2%80%9314_Top_14_season
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2003-rugby-world-cup-final
+    publisher: Wikipedia
+    title: "2003 Rugby World Cup final"
+    url: https://en.wikipedia.org/wiki/2003_Rugby_World_Cup_final
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2013-heineken-cup-final
+    publisher: Wikipedia
+    title: "2013 Heineken Cup final"
+    url: https://en.wikipedia.org/wiki/2013_Heineken_Cup_final
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2014-heineken-cup-final
+    publisher: Wikipedia
+    title: "2014 Heineken Cup final"
+    url: https://en.wikipedia.org/wiki/2014_Heineken_Cup_final
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
