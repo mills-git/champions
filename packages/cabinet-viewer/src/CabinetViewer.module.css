@@ -137,6 +137,33 @@
   }
 }
 
+/* Phones, upright or sideways, give the buttons less of the view. */
+@media (max-width: 640px), (max-height: 500px) and (pointer: coarse) {
+  .nav button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .roomButton {
+    position: relative;
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 15px;
+  }
+
+  /* The button looks smaller, but still takes a full-size tap. */
+  .roomButton::after {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
+  }
+
+  .announce {
+    bottom: 60px;
+    font-size: 14px;
+  }
+}
+
 /* The close-up panel names the trophy, so the line is only for screen readers while it is open. */
 .closeUp .announce {
   clip-path: inset(50%);

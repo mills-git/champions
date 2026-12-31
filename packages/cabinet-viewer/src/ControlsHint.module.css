@@ -72,6 +72,13 @@
   }
 }
 
+/* The buttons are shorter on phones, so the walking strip can sit lower. */
+@media (max-width: 640px) {
+  .hint:not(.aside) {
+    bottom: 104px;
+  }
+}
+
 /* Above the close-up bottom sheet. */
 @media (max-width: 640px) {
   .aside {

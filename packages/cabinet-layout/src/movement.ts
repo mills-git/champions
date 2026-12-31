@@ -1,5 +1,5 @@
 /** Metres per second on foot, and while holding the run key. */
-export const WALK_SPEED = 2.4;
+export const WALK_SPEED = 3.2;
 export const RUN_SPEED = 4.8;
 
 /** Upward speed at take-off and downward pull, in metres and seconds. Together they peak at about half a metre. */
