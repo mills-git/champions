@@ -113,6 +113,15 @@ honours:
     designs:
       - { id: pdc-world-cup-of-darts-team, name: Gold team cup, recipientKind: team, objectKind: cup }
 
+  - id: world-series-of-darts-finals
+    sport: darts
+    region: world
+    category: individual
+    tier: 3
+    names: [{ name: World Series of Darts Finals }]
+    designs:
+      - { id: world-series-of-darts-finals-person, name: Small gold and silver cup, recipientKind: person, objectKind: cup }
+
   - id: pdc-player-of-the-year
     sport: darts
     region: world

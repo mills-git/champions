@@ -128,7 +128,7 @@ A maintainer sets the tier of a new honour on its issue. Today's tiers are below
 |---|---|
 | 1 | PDC World Darts Championship, BDO World Darts Championship, World Matchplay, Premier League Darts |
 | 2 | World Grand Prix, UK Open, Grand Slam of Darts, European Championship, Players Championship Finals, PDC Masters, BDO World Masters, World Cup of Darts |
-| 3 | PDC Player of the Year |
+| 3 | World Series of Darts Finals, PDC Player of the Year |
 
 ## Shared, disputed and vacated titles
 

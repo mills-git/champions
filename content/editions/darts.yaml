@@ -3,6 +3,38 @@ editions:
   - honour: world-matchplay
     dates:
       "2017": 2017-07-30
+      "2026": 2026-07-26
     sources:
       - { source: wikipedia-2017-world-matchplay, role: independent, locator: "Infobox dates, 22 to 30 July" }
       - { source: bbc-2017-world-matchplay, role: independent, locator: Report dated 30 July 2017 }
+
+  - honour: pdc-world-darts-championship
+    dates:
+      "2026": 2026-01-03
+    sources:
+      - { source: wikipedia-2026-pdc-world-championship, role: independent, locator: "The final, 3 January" }
+
+  - honour: pdc-masters
+    dates:
+      "2026": 2026-02-01
+    sources:
+      - { source: wikipedia-2026-pdc-world-masters, role: independent, locator: "The final, 1 February" }
+
+  - honour: uk-open-darts
+    dates:
+      "2026": 2026-03-08
+    sources:
+      - { source: wikipedia-2026-uk-open, role: independent, locator: "The final, 8 March" }
+
+  - honour: premier-league-darts
+    dates:
+      "2026": 2026-05-28
+    sources:
+      - { source: wikipedia-2026-premier-league-darts, role: independent, locator: "Play-offs on Finals Night, 28 May" }
+
+  - honour: pdc-world-cup-of-darts
+    dates:
+      "2026": 2026-06-14
+    sources:
+      - { source: wikipedia-2026-world-cup-of-darts, role: independent, locator: "The final, 14 June" }
+      - { source: wikipedia-2026-world-matchplay, role: independent, locator: "The final, 26 July" }

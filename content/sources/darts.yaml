@@ -16,3 +16,45 @@ sources:
     url: https://en.wikipedia.org/wiki/2017_World_Matchplay
     retrievedOn: 2026-12-30
     licence: CC BY-SA 4.0
+  - id: wikipedia-luke-littler
+    publisher: Wikipedia
+    title: Luke Littler (revision 1392699886)
+    url: https://en.wikipedia.org/wiki/Luke_Littler
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-pdc-world-championship
+    publisher: Wikipedia
+    title: 2026 PDC World Darts Championship
+    url: https://en.wikipedia.org/wiki/2026_PDC_World_Darts_Championship
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-pdc-world-masters
+    publisher: Wikipedia
+    title: 2026 PDC World Masters
+    url: https://en.wikipedia.org/wiki/2026_PDC_World_Masters
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-uk-open
+    publisher: Wikipedia
+    title: 2026 UK Open
+    url: https://en.wikipedia.org/wiki/2026_UK_Open
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-premier-league-darts
+    publisher: Wikipedia
+    title: 2026 Premier League Darts
+    url: https://en.wikipedia.org/wiki/2026_Premier_League_Darts
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-world-cup-of-darts
+    publisher: Wikipedia
+    title: 2026 PDC World Cup of Darts
+    url: https://en.wikipedia.org/wiki/2026_PDC_World_Cup_of_Darts
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
+  - id: wikipedia-2026-world-matchplay
+    publisher: Wikipedia
+    title: 2026 World Matchplay
+    url: https://en.wikipedia.org/wiki/2026_World_Matchplay
+    retrievedOn: 2026-12-31
+    licence: CC BY-SA 4.0
