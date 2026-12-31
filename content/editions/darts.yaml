@@ -1,0 +1,8 @@
+# The day each title was won: the final.
+editions:
+  - honour: world-matchplay
+    dates:
+      "2017": 2017-07-30
+    sources:
+      - { source: wikipedia-2017-world-matchplay, role: independent, locator: "Infobox dates, 22 to 30 July" }
+      - { source: bbc-2017-world-matchplay, role: independent, locator: Report dated 30 July 2017 }

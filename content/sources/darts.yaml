@@ -1,0 +1,18 @@
+sources:
+  - id: wikipedia-phil-taylor
+    publisher: Wikipedia
+    title: Phil Taylor (darts player) (revision 1391105270)
+    url: https://en.wikipedia.org/wiki/Phil_Taylor_(darts_player)
+    retrievedOn: 2026-12-30
+    licence: CC BY-SA 4.0
+  - id: bbc-2017-world-matchplay
+    publisher: BBC Sport
+    title: "World Matchplay: Phil Taylor beats Peter Wright to win 16th title"
+    url: https://www.bbc.co.uk/sport/darts/40771788
+    retrievedOn: 2026-12-30
+  - id: wikipedia-2017-world-matchplay
+    publisher: Wikipedia
+    title: 2017 World Matchplay
+    url: https://en.wikipedia.org/wiki/2017_World_Matchplay
+    retrievedOn: 2026-12-30
+    licence: CC BY-SA 4.0

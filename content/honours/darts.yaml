@@ -1,0 +1,124 @@
+# Design names describe our own inspired originals, not the real trophies.
+# The BDO and PDC titles are separate honours, as each body ran its own.
+honours:
+  - id: pdc-world-darts-championship
+    sport: darts
+    region: world
+    category: individual
+    tier: 1
+    names:
+      - { name: WDC World Darts Championship, toYear: 1997 }
+      - { name: PDC World Darts Championship, fromYear: 1998 }
+    designs:
+      - { id: pdc-world-darts-championship-person, name: Tall gold two-handled cup, recipientKind: person, objectKind: cup }
+
+  - id: bdo-world-darts-championship
+    sport: darts
+    region: world
+    category: individual
+    tier: 1
+    names: [{ name: BDO World Darts Championship }]
+    designs:
+      - { id: bdo-world-darts-championship-person, name: Silver lidded cup, recipientKind: person, objectKind: cup }
+
+  - id: world-matchplay
+    sport: darts
+    region: world
+    category: individual
+    tier: 1
+    names: [{ name: World Matchplay }]
+    designs:
+      - { id: world-matchplay-person, name: Silver two-handled cup, recipientKind: person, objectKind: cup }
+
+  - id: premier-league-darts
+    sport: darts
+    region: world
+    category: individual
+    tier: 1
+    names: [{ name: Premier League Darts }]
+    designs:
+      - { id: premier-league-darts-person, name: Tall silver cup, recipientKind: person, objectKind: cup }
+
+  - id: world-grand-prix
+    sport: darts
+    region: world
+    category: individual
+    tier: 2
+    names: [{ name: World Grand Prix }]
+    designs:
+      - { id: world-grand-prix-person, name: Small gold cup, recipientKind: person, objectKind: cup }
+
+  - id: uk-open-darts
+    sport: darts
+    region: world
+    category: individual
+    tier: 2
+    names: [{ name: UK Open }]
+    designs:
+      - { id: uk-open-darts-person, name: Silver bowl on a stem, recipientKind: person, objectKind: cup }
+
+  - id: grand-slam-of-darts
+    sport: darts
+    region: world
+    category: individual
+    tier: 2
+    names: [{ name: Grand Slam of Darts }]
+    designs:
+      - { id: grand-slam-of-darts-person, name: Gold and silver cup, recipientKind: person, objectKind: cup }
+
+  - id: european-darts-championship
+    sport: darts
+    region: world
+    category: individual
+    tier: 2
+    names: [{ name: European Championship }]
+    designs:
+      - { id: european-darts-championship-person, name: Slim silver cup, recipientKind: person, objectKind: cup }
+
+  - id: players-championship-finals
+    sport: darts
+    region: world
+    category: individual
+    tier: 2
+    names: [{ name: Players Championship Finals }]
+    designs:
+      - { id: players-championship-finals-person, name: Engraved silver salver, recipientKind: person, objectKind: plate }
+
+  - id: pdc-masters
+    sport: darts
+    region: world
+    category: individual
+    tier: 2
+    names:
+      - { name: The Masters, toYear: 2024 }
+      - { name: World Masters, fromYear: 2025 }
+    designs:
+      - { id: pdc-masters-person, name: Silver footed bowl, recipientKind: person, objectKind: cup }
+
+  - id: bdo-world-masters
+    sport: darts
+    region: world
+    category: individual
+    tier: 2
+    names: [{ name: BDO World Masters }]
+    designs:
+      - { id: bdo-world-masters-person, name: Small silver cup, recipientKind: person, objectKind: cup }
+
+  - id: pdc-world-cup-of-darts
+    sport: darts
+    region: world
+    category: team
+    tier: 2
+    names: [{ name: World Cup of Darts }]
+    designs:
+      - { id: pdc-world-cup-of-darts-team, name: Gold team cup, recipientKind: team, objectKind: cup }
+
+  - id: pdc-player-of-the-year
+    sport: darts
+    region: world
+    kind: award
+    category: individual
+    tier: 3
+    names: [{ name: PDC Player of the Year }]
+    designs:
+      - { id: pdc-player-of-the-year-person, name: Engraved plaque, recipientKind: person, objectKind: plaque }

@@ -57,6 +57,7 @@ An honour already listed in `honours/` belongs, and you can add wins of it. The 
 
 - Olympic silver and bronze medals, and chess Olympiad board medals
 - three chess invitationals: Tata Steel, Linares and Norway Chess
+- two darts invitationals: Premier League Darts and the PDC Masters (the World Masters from 2025)
 - golden boots and top-scorer awards
 - youth honours on an adult champion's record: the FIFA U-20 World Cup, the World Junior Chess Championship and Golden Boy
 
@@ -120,6 +121,14 @@ A maintainer sets the tier of a new honour on its issue. Today's tiers are below
 |---|---|
 | 1 | World Chess Championship, World Rapid Chess Championship, World Blitz Chess Championship |
 | 2 | Chess Olympiad, Chess Olympiad board medal, FIDE World Cup, Candidates Tournament, World Junior Chess Championship, Tata Steel Chess Tournament, Linares International Chess Tournament, Norway Chess, Chess Oscar |
+
+### Darts
+
+| Tier | Honours |
+|---|---|
+| 1 | PDC World Darts Championship, BDO World Darts Championship, World Matchplay, Premier League Darts |
+| 2 | World Grand Prix, UK Open, Grand Slam of Darts, European Championship, Players Championship Finals, PDC Masters, BDO World Masters, World Cup of Darts |
+| 3 | PDC Player of the Year |
 
 ## Shared, disputed and vacated titles
 

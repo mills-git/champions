@@ -1,0 +1,75 @@
+# Invitational and short-lived events that the site doesn't record are left out.
+totals:
+  - { who: phil-taylor, honour: [pdc-world-darts-championship, bdo-world-darts-championship], count: 16, source: wikipedia-phil-taylor }
+  - { who: phil-taylor, honour: world-matchplay, count: 16, source: wikipedia-phil-taylor }
+  - { who: phil-taylor, honour: premier-league-darts, count: 6, source: wikipedia-phil-taylor }
+  - { who: phil-taylor, honour: world-grand-prix, count: 11, source: wikipedia-phil-taylor }
+  - { who: phil-taylor, honour: uk-open-darts, count: 5, source: wikipedia-phil-taylor }
+  - { who: phil-taylor, honour: grand-slam-of-darts, count: 6, source: wikipedia-phil-taylor }
+  - { who: phil-taylor, honour: european-darts-championship, count: 4, source: wikipedia-phil-taylor }
+  - { who: phil-taylor, honour: players-championship-finals, count: 3, source: wikipedia-phil-taylor }
+  - { who: phil-taylor, honour: pdc-world-cup-of-darts, count: 4, source: wikipedia-phil-taylor }
+  - { who: phil-taylor, honour: pdc-player-of-the-year, count: 6, source: wikipedia-phil-taylor }
+wins:
+  - honour: pdc-world-darts-championship
+    recipient: phil-taylor
+    editions: ["1995", "1996", "1997", "1998", "1999", "2000", "2001", "2002", "2004", "2005", "2006", "2009", "2010", "2013"]
+    sources: &taylor
+      - { source: wikipedia-phil-taylor, role: independent, locator: Infobox }
+  - honour: bdo-world-darts-championship
+    recipient: phil-taylor
+    editions: ["1990", "1992"]
+    sources: *taylor
+  - honour: world-matchplay
+    recipient: phil-taylor
+    editions: ["1995", "1997", "2000", "2001", "2002", "2003", "2004", "2006", "2008", "2009", "2010", "2011", "2012", "2013", "2014"]
+    sources: *taylor
+  - honour: premier-league-darts
+    recipient: phil-taylor
+    editions: ["2005", "2006", "2007", "2008", "2010", "2012"]
+    sources: *taylor
+  - honour: world-grand-prix
+    recipient: phil-taylor
+    editions: ["1998", "1999", "2000", "2002", "2003", "2005", "2006", "2008", "2009", "2011", "2013"]
+    sources: *taylor
+  - honour: uk-open-darts
+    recipient: phil-taylor
+    editions: ["2003", "2005", "2009", "2010", "2013"]
+    sources: *taylor
+  - honour: grand-slam-of-darts
+    recipient: phil-taylor
+    editions: ["2007", "2008", "2009", "2011", "2013", "2014"]
+    sources: *taylor
+  - honour: european-darts-championship
+    recipient: phil-taylor
+    editions: ["2008", "2009", "2010", "2011"]
+    sources: *taylor
+  - honour: players-championship-finals
+    recipient: phil-taylor
+    editions: ["2009", "2011", "2012"]
+    sources: *taylor
+  - honour: pdc-masters
+    recipient: phil-taylor
+    editions: ["2013"]
+    sources: *taylor
+  - honour: bdo-world-masters
+    recipient: phil-taylor
+    editions: ["1990"]
+    sources: *taylor
+  - honour: world-matchplay
+    recipient: phil-taylor
+    editions: ["2017"]
+    sources:
+      - { source: wikipedia-phil-taylor, role: independent, locator: Infobox }
+      - { source: bbc-2017-world-matchplay, role: independent, locator: Headline and opening paragraphs }
+  - honour: pdc-world-cup-of-darts
+    recipient: england-darts
+    participants: [{ person: phil-taylor }]
+    editions: ["2012", "2013", "2015", "2016"]
+    sources: *taylor
+  # Each award is labelled by the year it covers, though it is handed out the following January.
+  - honour: pdc-player-of-the-year
+    recipient: phil-taylor
+    editions: ["2006", "2008", "2009", "2010", "2011", "2012"]
+    sources:
+      - { source: wikipedia-phil-taylor, role: independent, locator: "Lead, and Awards and records" }
