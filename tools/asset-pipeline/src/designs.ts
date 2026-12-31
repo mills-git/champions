@@ -49,8 +49,9 @@ const meshyDesign = z.strictObject({
 export const designSchema = z.discriminatedUnion("method", [latheDesign, meshyDesign]);
 export type TrophyDesign = z.output<typeof designSchema>;
 
+/** Designs are filed in a folder per sport, so the search goes into subfolders. */
 export function loadDesigns(directory: string): TrophyDesign[] {
-  return readdirSync(directory)
+  return readdirSync(directory, { recursive: true, encoding: "utf8" })
     .filter((name) => name.endsWith(".yaml"))
     .sort()
     .map((name) => {

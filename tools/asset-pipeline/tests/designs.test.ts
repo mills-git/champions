@@ -1,6 +1,11 @@
+import { readdirSync } from "node:fs";
+import { basename, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { loadContent } from "@champions/content-schema";
 import { designSchema, loadDesigns } from "../src/designs";
+
+const designsDir = fileURLToPath(new URL("../designs", import.meta.url));
 
 const shield = {
   id: "fixture-shield",
@@ -46,6 +51,14 @@ describe("trophy designs", () => {
   });
 
   it("loads every design file", () => {
-    expect(loadDesigns(fileURLToPath(new URL("../designs", import.meta.url))).length).toBeGreaterThan(30);
+    expect(loadDesigns(designsDir).length).toBeGreaterThan(30);
+  });
+
+  it("files each design under its honour's sport", () => {
+    const { honours } = loadContent(fileURLToPath(new URL("../../../content", import.meta.url)));
+    const sports = new Map(honours.flatMap((h) => h.designs.map((d) => [d.id, h.sport] as const)));
+    const files = readdirSync(designsDir, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".yaml"));
+    const misfiled = files.filter((file) => dirname(file) !== sports.get(basename(file, ".yaml")));
+    expect(misfiled).toEqual([]);
   });
 });

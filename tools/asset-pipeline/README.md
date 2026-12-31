@@ -1,6 +1,6 @@
 # Asset pipeline
 
-Builds the 3D trophy models. Each trophy is a short text file in [designs/](designs/), and one command turns it into the model files the site serves. Blender does the modelling in the background, so you never need to open it or know how to use it.
+Builds the 3D trophy models. Each trophy is a short text file in [designs/](designs/), filed in a folder per sport, and one command turns it into the model files the site serves. Blender does the modelling in the background, so you never need to open it or know how to use it.
 
 You only need this to add or change a model. The finished models are committed to the repo, so running the site doesn't need Blender.
 
@@ -70,7 +70,7 @@ The limits are in [src/gates.ts](src/gates.ts).
 
 A new trophy model starts with an issue, as [content/README.md](../../content/README.md) explains. Until a trophy has a model, the cabinet shows a stand-in.
 
-1. Copy a similar file in `designs/`, or edit the one you're changing. Models are our own designs, inspired by the real trophy: no logos, no crests, no copies. You may look at photos for the general shape, but keep your own proportions, leave out lettering, don't commit the photos and never give them to an AI generator.
+1. Copy a similar file in `designs/`, or edit the one you're changing. A new file goes in the folder named after its honour's `sport`, such as `designs/tennis/`, and is named `<id>.yaml`. Models are our own designs, inspired by the real trophy: no logos, no crests, no copies. You may look at photos for the general shape, but keep your own proportions, leave out lettering, don't commit the photos and never give them to an AI generator.
 2. Make sure the `id` matches a design listed under an honour in `content/honours/`.
 3. Run `pnpm asset <design-id>`.
 4. Look at the contact sheet (`pnpm asset --sheet` redraws it without rebuilding any model), then at the trophy in a cabinet on the site.
