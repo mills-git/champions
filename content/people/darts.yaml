@@ -14,3 +14,17 @@ people:
       - { team: england-darts, fromYear: 2012, toYear: 2016 }
     sources:
       - { source: wikipedia-phil-taylor, role: independent, locator: Infobox and lead }
+
+  - id: luke-littler
+    displayName: Luke Littler
+    fullName: Luke Littler
+    sport: darts
+    bornOn: 2007-01-21
+    nationality: English
+    represents: England
+    featured: true
+    summary: The youngest world champion in darts history, at 17.
+    memberships:
+      - { team: england-darts, fromYear: 2026, toYear: 2026 }
+    sources:
+      - { source: wikipedia-luke-littler, role: independent, locator: Infobox and lead }

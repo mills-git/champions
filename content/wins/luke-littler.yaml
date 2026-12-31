@@ -1,0 +1,52 @@
+# Titles on the European Tour and in the World Series, and youth titles, are left out.
+totals:
+  # The source's count of PDC major singles titles.
+  - { who: luke-littler, honour: [pdc-world-darts-championship, world-matchplay, premier-league-darts, world-grand-prix, uk-open-darts, grand-slam-of-darts, players-championship-finals, pdc-masters, world-series-of-darts-finals], count: 14, source: wikipedia-luke-littler }
+  - { who: luke-littler, honour: pdc-world-darts-championship, count: 2, source: wikipedia-luke-littler }
+wins:
+  - honour: pdc-world-darts-championship
+    recipient: luke-littler
+    editions: ["2025", "2026"]
+    sources: &littler
+      - { source: wikipedia-luke-littler, role: independent, locator: Infobox }
+  - honour: world-matchplay
+    recipient: luke-littler
+    editions: ["2025", "2026"]
+    sources: *littler
+  - honour: premier-league-darts
+    recipient: luke-littler
+    editions: ["2024", "2026"]
+    sources: *littler
+  - honour: world-grand-prix
+    recipient: luke-littler
+    editions: ["2025"]
+    sources: *littler
+  - honour: uk-open-darts
+    recipient: luke-littler
+    editions: ["2025", "2026"]
+    sources: *littler
+  - honour: grand-slam-of-darts
+    recipient: luke-littler
+    editions: ["2024", "2025"]
+    sources: *littler
+  - honour: players-championship-finals
+    recipient: luke-littler
+    editions: ["2025"]
+    sources: *littler
+  - honour: pdc-masters
+    recipient: luke-littler
+    editions: ["2026"]
+    sources: *littler
+  - honour: world-series-of-darts-finals
+    recipient: luke-littler
+    editions: ["2024"]
+    sources: *littler
+  - honour: pdc-world-cup-of-darts
+    recipient: england-darts
+    participants: [{ person: luke-littler }]
+    editions: ["2026"]
+    sources: *littler
+  - honour: pdc-player-of-the-year
+    recipient: luke-littler
+    editions: ["2024", "2025"]
+    sources: *littler
