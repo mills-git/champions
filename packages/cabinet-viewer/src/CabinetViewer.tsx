@@ -14,6 +14,7 @@ import {
   standToInspect,
   type ExhibitWin,
   type Layout,
+  type Waypoint,
 } from "@champions/cabinet-layout";
 import { canvasLabel, isHelpKey, KEYS, skipsIntro } from "./controls";
 import { ControlsHelp } from "./ControlsHelp";
@@ -22,11 +23,13 @@ import { HallScene } from "./hall/HallScene";
 import { InspectCard, TrophyArrows, type WinSlots } from "./InspectCard";
 import { createPlayerInput } from "./input";
 import { IntroOverlay } from "./IntroOverlay";
+import { Minimap, type Follow } from "./Minimap";
 import type { PlayerCommands } from "./PlayerControls";
 import { usePlayerRoom } from "./playerRoom";
 import { createPointerLockMemory } from "./pointerLock";
 import { RoomList } from "./RoomList";
 import { StatsProbe } from "./StatsProbe";
+import { readFlag, writeFlag } from "./storage";
 import { readTier, TIER_BUDGETS } from "@champions/cabinet-layout";
 import { TouchControls } from "./TouchControls";
 import { TrophyList } from "./TrophyList";
@@ -38,23 +41,7 @@ const DPR_STEP = 0.25;
 const AT_STAND = 2.2;
 
 const HELP_SEEN_KEY = "champions.cabinet.controlsSeen";
-
-/** Storage can be blocked (private modes, embedded frames), in which case help simply shows each visit. */
-function helpSeen(): boolean {
-  try {
-    return window.localStorage.getItem(HELP_SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function rememberHelpSeen() {
-  try {
-    window.localStorage.setItem(HELP_SEEN_KEY, "1");
-  } catch {
-    // Nothing to do: the panel will just open again next time.
-  }
-}
+const MAP_OPEN_KEY = "champions.cabinet.mapOpen";
 
 /** Keys that leave a close-up by walking away. Left and right turn the trophy instead. */
 const WALK_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown"]);
@@ -93,7 +80,16 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
   const stats = useRef<HTMLPreElement>(null);
   const shift = useRef({ x: 0, y: 0 });
   const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, TIER_BUDGETS[tier].dpr));
-  const { room, position, onMove } = usePlayerRoom(layout);
+  const { room, position, onMove: trackRoom } = usePlayerRoom(layout);
+  const follow: Follow = useRef(null);
+  const onMove = useCallback(
+    (visitor: Waypoint) => {
+      trackRoom(visitor);
+      follow.current?.(visitor);
+    },
+    [trackRoom],
+  );
+  const [mapOpen, setMapOpen] = useState(() => readFlag(MAP_OPEN_KEY));
   const [target, setTarget] = useState(-1);
   /** Set while the trophy list is open, to where the visitor was when they opened it. */
   const [list, setList] = useState<{ here: number; start: number } | null>(null);
@@ -106,7 +102,7 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
   /** Which touch hints have done their job. */
   const [hintUsed, setHintUsed] = useState({ walking: false, closeUp: false });
   // New visitors get the controls up front; after that it is a button away.
-  const [helpOpen, setHelpOpen] = useState(() => !helpSeen());
+  const [helpOpen, setHelpOpen] = useState(() => !readFlag(HELP_SEEN_KEY));
   const pointerLock = useMemo(() => createPointerLockMemory(document), []);
 
   const stopInspecting = useCallback(() => {
@@ -233,6 +229,7 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
 
   const toggleHelp = useCallback(() => setHelpOpen((open) => !open), []);
   const closeHelp = useCallback(() => setHelpOpen(false), []);
+  const toggleMap = useCallback(() => setMapOpen((open) => !open), []);
 
   /** First-time visitors are shown the controls once they have arrived. */
   const showHelp = helpOpen && !intro;
@@ -244,8 +241,10 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
 
   // Closing the controls dialog counts as having seen them.
   useEffect(() => {
-    if (!helpOpen) rememberHelpSeen();
+    if (!helpOpen) writeFlag(HELP_SEEN_KEY, true);
   }, [helpOpen]);
+
+  useEffect(() => writeFlag(MAP_OPEN_KEY, mapOpen), [mapOpen]);
 
   const nextStand = arrival ? arrival.next : target + 1;
   const previousStand = arrival ? arrival.next - 1 : target - 1;
@@ -282,6 +281,8 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
         else startInspecting();
       }
       if (event.code === KEYS.back && inspecting) stopInspecting();
+      // The map is out of sight in a close-up, so its key waits too.
+      if (event.code === KEYS.map && !event.repeat && !inspecting) toggleMap();
       // Walking away leaves the close-up.
       const inPanel = event.target instanceof Element && event.target.closest("[data-inspect-panel]");
       if (inspecting && WALK_KEYS.has(event.code) && !(inPanel && PANEL_KEYS.has(event.code))) stopInspecting();
@@ -305,6 +306,7 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
     step,
     stopInspecting,
     toggleHelp,
+    toggleMap,
   ]);
 
   const focused = layout.exhibits[target];
@@ -367,6 +369,17 @@ export function CabinetViewer({ layout, title, backHref, wins, slots }: Props) {
           </>
         )}
       </div>
+
+      {!intro && !inspecting && (
+        <Minimap
+          layout={layout}
+          open={mapOpen}
+          touch={isTouch}
+          onToggle={toggleMap}
+          position={position}
+          follow={follow}
+        />
+      )}
 
       {!intro && (
         <>
