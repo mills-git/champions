@@ -1,0 +1,24 @@
+# Inspired original: an open silver pyramid with a gold dart standing inside, on a stepped dark base.
+id: premier-league-darts-person
+method: lathe
+height: 0.52
+material: silver
+sections:
+  - material: enamel
+    points: [[0, 0], [0.2, 0], [0.2, 0.06], [0.17, 0.07], [0.17, 0.13], [0, 0.13]]
+  - material: gold
+    points: [[0, 0.13], [0.004, 0.17], [0.008, 0.2], [0.008, 0.23], [0.022, 0.25], [0.022, 0.36], [0.008, 0.38], [0.008, 0.47], [0, 0.475]]
+  - points: [[0, 0.57], [0.018, 0.575], [0, 0.62]]
+handles:
+  count: 4
+  radius: 0.008
+  angle: 0.785
+  path: [[0.2, 0.13], [0.004, 0.59]]
+plates:
+  - material: gold
+    forward: 0
+    outline: [[0, 0.39], [0.06, 0.45], [0.06, 0.52], [0, 0.475], [-0.06, 0.52], [-0.06, 0.45]]
+    thickness: 0.006
+  - forward: 0.172
+    outline: [[-0.09, 0.075], [0.09, 0.075], [0.09, 0.12], [-0.09, 0.12]]
+    thickness: 0.008

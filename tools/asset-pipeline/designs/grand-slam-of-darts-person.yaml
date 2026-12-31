@@ -1,0 +1,13 @@
+# Inspired original: a wide silver bowl with a gold rim on a short foot and a dark base.
+id: grand-slam-of-darts-person
+method: lathe
+height: 0.4
+material: silver
+sections:
+  - material: enamel
+    points: [[0, 0], [0.14, 0], [0.14, 0.09], [0.11, 0.1]]
+  - points: [[0.11, 0.1], [0.08, 0.13], [0.05, 0.17], [0.055, 0.2], [0.08, 0.21]]
+  - points: [[0.08, 0.21], [0.17, 0.25], [0.215, 0.32], [0.235, 0.4]]
+  - material: gold
+    points: [[0.235, 0.4], [0.25, 0.415], [0.235, 0.42], [0.222, 0.41]]
+  - points: [[0.222, 0.41], [0.2, 0.33], [0.15, 0.27], [0, 0.245]]

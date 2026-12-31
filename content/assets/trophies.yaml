@@ -34,6 +34,23 @@ assets:
       tool: Blender headless script
       licence: Original work
       commercialOk: true
+  - id: bdo-world-darts-championship-person-d2fbe3feccb2
+    design: bdo-world-darts-championship-person
+    sha256: d2fbe3feccb200ee9234d6082b8ec8545cbd2603e89ba385ea04c3b34d4a7dfe
+    status: draft
+    lod0:
+      key: trophies/bdo-world-darts-championship-person.d2fbe3feccb2.lod0.glb
+      triangles: 7024
+      bytes: 45272
+    lod1:
+      key: trophies/bdo-world-darts-championship-person.d2fbe3feccb2.lod1.glb
+      triangles: 1348
+      bytes: 13800
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
   - id: bundesliga-team-dcdcd7227e6b
     design: bundesliga-team
     sha256: dcdcd7227e6b0d93c4593ec0877f0ae5df59747610ca34d6d6bf83ea55eb2f55
@@ -216,6 +233,23 @@ assets:
       key: trophies/european-cup-team.2621060b44bc.lod1.glb
       triangles: 1132
       bytes: 12076
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: european-darts-championship-person-3713b6cf4b43
+    design: european-darts-championship-person
+    sha256: 3713b6cf4b43e795240abed5c8b099a85a969bd8b37f4e05e0de12459bff0288
+    status: draft
+    lod0:
+      key: trophies/european-darts-championship-person.3713b6cf4b43.lod0.glb
+      triangles: 6064
+      bytes: 38100
+    lod1:
+      key: trophies/european-darts-championship-person.3713b6cf4b43.lod1.glb
+      triangles: 1060
+      bytes: 10204
     rights:
       origin: procedural
       tool: Blender headless script
@@ -408,6 +442,23 @@ assets:
       tool: Blender headless script
       licence: Original work
       commercialOk: true
+  - id: grand-slam-of-darts-person-534033b15e8a
+    design: grand-slam-of-darts-person
+    sha256: 534033b15e8a12e0bf25989ed6ac887124f53ef0ffed79e7c0d553335006ac56
+    status: draft
+    lod0:
+      key: trophies/grand-slam-of-darts-person.534033b15e8a.lod0.glb
+      triangles: 3360
+      bytes: 24928
+    lod1:
+      key: trophies/grand-slam-of-darts-person.534033b15e8a.lod1.glb
+      triangles: 864
+      bytes: 10752
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
   - id: intertoto-cup-team-3d2c00d3e37b
     design: intertoto-cup-team
     sha256: 3d2c00d3e37bb64f005ea236d398abc40370f78eebdf3e0f4d788a9267712f24
@@ -578,6 +629,23 @@ assets:
       tool: Blender headless script
       licence: Original work
       commercialOk: true
+  - id: pdc-world-darts-championship-person-4464ab0c5fea
+    design: pdc-world-darts-championship-person
+    sha256: 4464ab0c5fea339105d468b6cd4ae17f4054f425a1b5571d7f103548e29c01ae
+    status: draft
+    lod0:
+      key: trophies/pdc-world-darts-championship-person.4464ab0c5fea.lod0.glb
+      triangles: 4728
+      bytes: 32860
+    lod1:
+      key: trophies/pdc-world-darts-championship-person.4464ab0c5fea.lod1.glb
+      triangles: 1308
+      bytes: 14268
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
   - id: pga-championship-person-921ad485e971
     design: pga-championship-person
     sha256: 921ad485e97101010095c53f04b473cbc4f532d65af95dceff167d56726d50ce
@@ -590,6 +658,23 @@ assets:
       key: trophies/pga-championship-person.921ad485e971.lod1.glb
       triangles: 1150
       bytes: 12428
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: premier-league-darts-person-105fc8e15f22
+    design: premier-league-darts-person
+    sha256: 105fc8e15f2296e18015c01e08b4017a09b13e930f45e913bdadb349ae5963e7
+    status: draft
+    lod0:
+      key: trophies/premier-league-darts-person.105fc8e15f22.lod0.glb
+      triangles: 2768
+      bytes: 20156
+    lod1:
+      key: trophies/premier-league-darts-person.105fc8e15f22.lod1.glb
+      triangles: 756
+      bytes: 9668
     rights:
       origin: procedural
       tool: Blender headless script
@@ -828,6 +913,23 @@ assets:
       key: trophies/world-chess-championship-person.6ada9ed7b7a6.lod1.glb
       triangles: 1332
       bytes: 12716
+    rights:
+      origin: procedural
+      tool: Blender headless script
+      licence: Original work
+      commercialOk: true
+  - id: world-matchplay-person-ce2558fa751b
+    design: world-matchplay-person
+    sha256: ce2558fa751b0a472c3f70becb7292d6333ca22147a12ec881bf33c23d660f85
+    status: draft
+    lod0:
+      key: trophies/world-matchplay-person.ce2558fa751b.lod0.glb
+      triangles: 7824
+      bytes: 51012
+    lod1:
+      key: trophies/world-matchplay-person.ce2558fa751b.lod1.glb
+      triangles: 1564
+      bytes: 15560
     rights:
       origin: procedural
       tool: Blender headless script
