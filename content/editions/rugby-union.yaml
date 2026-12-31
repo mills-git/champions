@@ -1,0 +1,21 @@
+# The day each title was decided: the final.
+editions:
+  - honour: rugby-world-cup
+    dates:
+      "2011": 2011-10-23
+      "2015": 2015-10-31
+    sources:
+      - { source: wikipedia-2011-rugby-world-cup-final, role: independent, locator: Infobox date }
+      - { source: wikipedia-2015-rugby-world-cup-final, role: independent, locator: Infobox date }
+
+  - honour: top-14
+    dates:
+      "2015-16": 2016-06-24
+    sources:
+      - { source: wikipedia-2015-16-top-14, role: independent, locator: Lead and final }
+
+  - honour: japan-top-league
+    dates:
+      "2018": 2018-12-15
+    sources:
+      - { source: wikipedia-2018-19-top-league, role: independent, locator: Final }

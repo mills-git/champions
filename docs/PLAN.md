@@ -155,7 +155,7 @@ This flags legal issues but isn't legal advice.
 The launch plan holds the work needed before opening. These are wanted or worth checking too, but aren't part of that work:
 
 - AI-generated models for figurative trophies
-- Champions in rugby, which has none yet, and more in darts
+- Champions in rugby league, which has none yet, and more in rugby union and darts
 - Match updates, which need a fixture feed and a check of its licence
 - An admin screen for editing content
 - A data protection impact assessment

@@ -1,0 +1,73 @@
+# Design names describe our own inspired originals, not the real trophies.
+honours:
+  - id: rugby-world-cup
+    sport: rugby-union
+    region: world
+    category: team
+    tier: 1
+    names: [{ name: Rugby World Cup }]
+    designs:
+      - { id: rugby-world-cup-team, name: Tall gold cup with handles, recipientKind: team, objectKind: cup }
+
+  - id: rugby-championship
+    sport: rugby-union
+    region: southern-hemisphere
+    category: team
+    tier: 1
+    names:
+      - { name: Tri Nations, toYear: 2011 }
+      - { name: The Rugby Championship, fromYear: 2012 }
+    designs:
+      - { id: rugby-championship-team, name: Silver cup on a plinth, recipientKind: team, objectKind: cup }
+
+  - id: super-rugby
+    sport: rugby-union
+    region: southern-hemisphere
+    category: team
+    tier: 1
+    names:
+      - { name: Super 12, toYear: 2005 }
+      - { name: Super 14, fromYear: 2006, toYear: 2010 }
+      - { name: Super Rugby, fromYear: 2011 }
+    designs:
+      - { id: super-rugby-team, name: Angular silver trophy, recipientKind: team, objectKind: cup }
+
+  - id: top-14
+    sport: rugby-union
+    region: france
+    category: team
+    tier: 1
+    names: [{ name: Top 14 }]
+    designs:
+      - { id: top-14-team, name: Rounded silver shield, recipientKind: team, objectKind: shield }
+
+  - id: new-zealand-npc
+    sport: rugby-union
+    region: new-zealand
+    category: team
+    tier: 2
+    # Played under sponsors' names since 2006, which aren't used here.
+    names: [{ name: National Provincial Championship }]
+    designs:
+      - { id: new-zealand-npc-team, name: Wooden-based silver cup, recipientKind: team, objectKind: cup }
+
+  - id: japan-top-league
+    sport: rugby-union
+    region: japan
+    category: team
+    tier: 2
+    names: [{ name: Top League }]
+    designs:
+      - { id: japan-top-league-team, name: Slim silver cup, recipientKind: team, objectKind: cup }
+
+  - id: world-rugby-player-of-the-year
+    sport: rugby-union
+    region: world
+    kind: award
+    category: individual
+    tier: 1
+    names:
+      - { name: IRB Player of the Year, toYear: 2013 }
+      - { name: World Rugby Player of the Year, fromYear: 2014 }
+    designs:
+      - { id: world-rugby-player-of-the-year-person, name: Gold rugby ball on a stand, recipientKind: person, objectKind: ball }

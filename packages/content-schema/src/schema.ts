@@ -46,6 +46,7 @@ export const REGIONS = [
   "europe",
   "south-america",
   "north-america",
+  "southern-hemisphere",
   "arab-world",
   "england",
   "spain",
@@ -55,6 +56,8 @@ export const REGIONS = [
   "portugal",
   "saudi-arabia",
   "united-states",
+  "new-zealand",
+  "japan",
 ] as const;
 
 /** An award or ranking goes to a player who was picked or placed, rather than to the winner of an event. */
