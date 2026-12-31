@@ -20,3 +20,22 @@ people:
     sources:
       - { source: wikipedia-dan-carter, role: independent, locator: Infobox and lead }
       - { source: sky-sports-dan-carter-retirement, role: independent, locator: Article text }
+
+  - id: jonny-wilkinson
+    displayName: Jonny Wilkinson
+    fullName: Jonathan Peter Wilkinson
+    sport: rugby-union
+    bornOn: 1979-05-25
+    nationality: English
+    represents: England
+    position: Fly-half
+    retired: true
+    featured: true
+    summary: His drop goal won the 2003 World Cup final in extra time.
+    memberships:
+      - { team: newcastle-falcons, fromYear: 1997, toYear: 2009 }
+      - { team: england-rugby, fromYear: 1998, toYear: 2011 }
+      - { team: toulon, fromYear: 2009, toYear: 2014 }
+    sources:
+      - { source: wikipedia-jonny-wilkinson, role: independent, locator: Infobox and lead }
+      - { source: sky-sports-jonny-wilkinson-career, role: independent, locator: Career timeline }
