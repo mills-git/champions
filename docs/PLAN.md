@@ -122,6 +122,8 @@ Set in `packages/cabinet-layout/src/budgets.ts`:
 
 A device without a touch screen counts as `desktop`. Add `?tier=low` or `?tier=mid` to a cabinet's address to try another tier. Check changes to the viewer or layout on `mid` as well as desktop, and test on a real phone: emulation doesn't show heat or memory limits.
 
+**Lighthouse.** The cabinet page is allowed to score under the 90 asked of other pages. On a local production build it scores about 70 on mobile: the text paints quickly, but starting a 3D scene keeps a throttled processor busy for over two seconds. Getting to 90 would mean asking visitors to tap before the hall loads, or making it plainer, and neither is worth it while it runs well on real phones.
+
 ## Trophy models
 
 Each trophy is a short design file, and `pnpm asset <design-id>` builds it with Blender running in the background. Cups and plates are turned from outlines, shared gold, silver and enamel materials make them look like one family, and a model is saved only if it passes the limits on triangles, file size, textures, size and origin. Finished models are committed, because the hosted site can't run Blender.
