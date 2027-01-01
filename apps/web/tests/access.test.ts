@@ -39,6 +39,8 @@ describe("safeNextPath", () => {
     expect(safeNextPath("//evil.example")).toBe("/");
     expect(safeNextPath("/\\evil.example")).toBe("/");
     expect(safeNextPath("relative/path")).toBe("/");
+    expect(safeNextPath("/\t/evil.example")).toBe("/");
+    expect(safeNextPath("/\n/evil.example")).toBe("/");
   });
 
   it("falls back for non-strings", () => {

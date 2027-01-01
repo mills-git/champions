@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { AgeNote } from "@/components/AgeNote";
 import { SignInButton } from "@/components/SignInButton";
-import { googleConfigured } from "@/lib/auth";
+import { currentUser, googleConfigured } from "@/lib/auth";
 import { TOO_MANY_TRIES } from "@/lib/rate-limit-message";
+import { returnPath } from "@/lib/sign-in";
 import { SITE_NAME } from "@/lib/site";
 import { SiteFooter } from "@/components/SiteFooter";
 import styles from "./sign-in.module.css";
@@ -17,8 +19,14 @@ const MESSAGES: Record<string, string> = {
   please_restart_the_process: "Sign-in took too long or was opened in another tab. Please try again.",
 };
 
-export default async function SignInPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  const { error } = await searchParams;
+export default async function SignInPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; next?: string }>;
+}) {
+  const { error, next } = await searchParams;
+  // Someone already signed in has nothing to do here, and any error in the address is out of date.
+  if (googleConfigured && (await currentUser())) redirect(returnPath(next));
   const message = error ? (MESSAGES[error.toLowerCase()] ?? `Sign-in didn't work (${error}). Please try again.`) : null;
 
   return (
