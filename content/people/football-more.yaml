@@ -8,7 +8,7 @@ people:
     represents: Portugal
     position: Forward
     featured: true
-    summary: Four Ballons d'Or and 35 senior trophies across England, Spain, Italy, Saudi Arabia and Portugal.
+    summary: Five Ballons d'Or and 35 senior trophies across England, Spain, Italy, Saudi Arabia and Portugal.
     memberships:
       - { team: sporting-cp, fromYear: 2002, toYear: 2003 }
       - { team: manchester-united, fromYear: 2003, toYear: 2009 }
