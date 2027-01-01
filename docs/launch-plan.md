@@ -259,10 +259,11 @@ Finish or close all other work before D3, because every commit hash changes.
 - **Done when:** performance is 90 or more, and everything else passes or has its own card.
 - **Needs:** D4.
 
-### E2: Rehearse with real contributors
+### E2: Rehearse contributing
 
-- **Do:** invite two or three trusted people as collaborators. One adds a win and one files a form.
-- **Done when:** they finish without help, and anything that tripped them up is fixed.
+- **Why:** there is nobody to invite yet, so a stand-in newcomer tests the instructions now, and real people do after opening.
+- **Do:** have an agent with no knowledge of the project add a win from a fresh clone, once following the written guide and once with the content skill. Break the content on purpose and read each error. The maintainer files a form, and it becomes a pull request using only what the form says.
+- **Done when:** the stand-in finishes without help, and anything that tripped it up is fixed or has a card.
 - **Needs:** D4.
 
 ### E3: Open the repo and the site
@@ -272,7 +273,7 @@ Finish or close all other work before D3, because every commit hash changes.
   2. Delete this file and the links to it.
   3. Make the repo public. Straight away, protect `main`, require approval for first-time contributors' workflows, and turn on secret scanning, push protection, Dependabot alerts and private vulnerability reporting.
   4. Set `SITE_PUBLIC=true` and redeploy.
-- **Done when:** a signed-out stranger can browse, and a test pull request from a fork can't reach secrets.
+- **Done when:** a signed-out stranger can browse, and a test pull request from a fork can't reach secrets. GitHub allows one free account each, so fork into a free organisation you own.
 - **Needs:** E1, E2.
 
 ### E4: Seed good first issues
@@ -283,7 +284,7 @@ Finish or close all other work before D3, because every commit hash changes.
 
 ### E5: Promote it
 
-- **Do:** after a quiet week, make a short cabinet video, then post to Show HN, the three.js community and sports data forums, checking each one's self-promotion rules. Watch database and hosting usage.
+- **Do:** first have at least one contribution from someone else, asking a person to try if none has arrived. Then, after a quiet week, make a short cabinet video, then post to Show HN, the three.js community and sports data forums, checking each one's self-promotion rules. Watch database and hosting usage.
 - **Done when:** the posts are live and usage is within the free plans.
 - **Needs:** E4.
 
