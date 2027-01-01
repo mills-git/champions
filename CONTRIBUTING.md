@@ -153,9 +153,70 @@ git clean -i content
 - **A total:** if the champion's wins file has `totals:`, update the figure to what its source now says. `content:check` compares it with the wins.
 - **A team's win:** name the players who took part under `participants`, and give each a `memberships` entry for that team and year.
 - **A shared, disputed or vacated title:** see [content/README.md](content/README.md#shared-disputed-and-vacated-titles).
-- **A photo:** only from Wikimedia Commons under a free licence, recorded in `content/portraits.yaml`. A profile works without one.
+- **A photo:** see [Add a portrait](#add-a-portrait). A profile works without one.
 
 The other files in the same folders are good models to copy from.
+
+### Add a portrait
+
+A player's profile can show one photo, and it must come from [Wikimedia Commons](https://commons.wikimedia.org/).
+
+**1. Choose the photo.** Search Commons for the player and open the file's own page. Check that:
+
+- the licence is CC0, public domain, CC BY or CC BY-SA, in version 2.0, 3.0 or 4.0. Nothing else is accepted
+- the page names the author, and nothing on it questions the licence or asks for the file to be deleted
+- it clearly shows the player as an adult, preferably playing or celebrating, and nobody else could be mistaken for them. Read the description to be sure who is who
+- it still works cropped to a landscape shape, four wide by three high
+
+**2. Download it.** Choose **Download** on the file's page and pick a size between 1,200 and 2,000 pixels wide. It must be a JPEG or WebP. Don't edit it.
+
+**3. Name it after its contents.** The checks use a fingerprint of the image, called a SHA-256 hash, to notice if it ever changes. In the folder you downloaded it to, print the hash with one of these, using your file's name.
+
+Windows PowerShell:
+
+```powershell
+(Get-FileHash photo.jpg).Hash.ToLower()
+```
+
+macOS:
+
+```bash
+shasum -a 256 photo.jpg
+```
+
+Linux:
+
+```bash
+sha256sum photo.jpg
+```
+
+Rename the file to the player's id, a dot and the first 12 characters of the hash, such as `alex-example.0123456789ab.jpg`. The id is the one in `content/people/`. Move it to `apps/web/public/portraits/`.
+
+**4. Record it.** Add an entry to the end of `content/portraits.yaml`, copying its details from the Commons page:
+
+```yaml
+  - person: alex-example
+    file: portraits/alex-example.0123456789ab.jpg
+    sha256: <all 64 characters of the hash>
+    alt: Alex Example lifting both arms after winning a match in 2019
+    author: Example Photographer
+    licence: CC BY-SA 4.0
+    licenceUrl: https://creativecommons.org/licenses/by-sa/4.0
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Alex_Example_2019.jpg
+    focus: "50% 20%"
+```
+
+Write `licence` as `CC BY-SA 4.0`, `CC BY 2.0` and so on, `CC0` or `Public domain`. `licenceUrl` is the page the Commons licence links to; for a public domain photo without one, use `https://creativecommons.org/publicdomain/mark/1.0`.
+
+`alt` describes the photo, in your own words, for someone who can't see it. `focus` is the part to keep when the photo is cropped: the first figure runs from left to right and the second from top to bottom, so `"50% 0%"` keeps the top.
+
+**5. Check it.** Run both content checks. To see the photo on the profile, [run the site](#3-run-the-whole-site). If you can't, say so in your pull request and a reviewer will check the crop.
+
+When you commit, add the image as well as the content:
+
+```bash
+git add content apps/web/public/portraits
+```
 
 ## 3. Run the whole site
 
