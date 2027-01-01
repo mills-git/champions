@@ -79,7 +79,7 @@ honours:
     tier: 1
     names: [{ name: Six Nations Championship }]
     designs:
-      - { id: six-nations-team, name: Lidded silver urn, recipientKind: team, objectKind: cup }
+      - { id: six-nations-team, name: Lidded silver cup with short handles, recipientKind: team, objectKind: cup }
 
   - id: european-rugby-champions-cup
     sport: rugby-union

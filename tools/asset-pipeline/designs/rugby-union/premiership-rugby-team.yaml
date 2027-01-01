@@ -1,0 +1,18 @@
+# Inspired original: a tall open silver cup with a flared rim and two long slim handles, on a domed foot.
+id: premiership-rugby-team
+method: lathe
+height: 0.68
+material: silver
+sections:
+  - material: enamel
+    points: [[0, 0], [0.13, 0], [0.13, 0.04]]
+  - points: [[0.13, 0.04], [0.09, 0.08], [0.032, 0.11], [0.027, 0.14]]
+  - material: gold
+    points: [[0.027, 0.14], [0.048, 0.158], [0.048, 0.172], [0.027, 0.19]]
+  - points: [[0.027, 0.19], [0.035, 0.215], [0.075, 0.255], [0.108, 0.33], [0.13, 0.43], [0.125, 0.47]]
+  - points: [[0.125, 0.47], [0.085, 0.505], [0.077, 0.55], [0.095, 0.6], [0.135, 0.64]]
+  - points: [[0.135, 0.64], [0.128, 0.652], [0.09, 0.61], [0.07, 0.55], [0, 0.52]]
+handles:
+  count: 2
+  radius: 0.011
+  path: [[0.125, 0.632], [0.185, 0.645], [0.215, 0.595], [0.205, 0.48], [0.16, 0.36], [0.095, 0.29]]
