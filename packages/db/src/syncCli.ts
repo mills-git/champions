@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { loadContent, validateContent } from "@champions/content-schema";
 import { createDb } from "./client";
 import { fanOutEvents } from "./notifications";
+import { requireDatabaseOrExit } from "./reachable";
 import { syncContent } from "./sync";
 
 // pnpm content:sync [content folder] [--quiet]
@@ -18,6 +19,7 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
+await requireDatabaseOrExit();
 const { db, sql } = createDb();
 const result = await syncContent(db, content, { quiet });
 const fanned = await fanOutEvents(db);

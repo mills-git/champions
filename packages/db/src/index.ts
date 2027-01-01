@@ -10,6 +10,7 @@ export * from "./notifications";
 export * from "./onThisDay";
 export * from "./queries";
 export * from "./rateLimit";
+export { requireDatabase } from "./reachable";
 export * from "./sessions";
 export * from "./sitemap";
 export * from "./unsubscribe";

@@ -4,6 +4,7 @@ import { register } from "../instrumentation";
 beforeEach(() => {
   vi.stubEnv("NODE_ENV", "production");
   vi.stubEnv("DATABASE_URL", "");
+  vi.stubEnv("NEXT_RUNTIME", "nodejs");
 });
 
 afterEach(() => {
@@ -15,7 +16,7 @@ describe("with no database address in production", () => {
     await expect(import("../lib/auth")).resolves.toBeDefined();
   });
 
-  it("refuses to start a server", () => {
-    expect(register).toThrow("DATABASE_URL must be set in production");
+  it("refuses to start a server", async () => {
+    await expect(register()).rejects.toThrow("DATABASE_URL must be set in production");
   });
 });

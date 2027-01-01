@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { and, asc, eq, isNull, like } from "drizzle-orm";
 import { createDb, type Db } from "./client";
 import { chooseIdol, getIdolRankings } from "./idols";
+import { requireDatabaseOrExit } from "./reachable";
 import * as t from "./schema";
 
 export const SEED_EMAIL_DOMAIN = "seed.champions.test";
@@ -63,6 +64,7 @@ export async function seedUsers(db: Db, now = new Date()) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  await requireDatabaseOrExit();
   const { db, sql } = createDb();
   try {
     if (process.argv.includes("--remove")) {

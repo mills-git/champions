@@ -1,4 +1,4 @@
-import { createDb, databaseUrl, tables } from "@champions/db";
+import { createDb, databaseUrl, requireDatabase, tables } from "@champions/db";
 import { sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { runMigrations } from "../../../packages/db/src/migrate";
@@ -33,6 +33,7 @@ const signIn = (address: string) =>
   );
 
 beforeAll(async () => {
+  await requireDatabase(adminUrl);
   const admin = createDb(adminUrl);
   await admin.db.execute(sql.raw(`drop database if exists ${TEST_DATABASE} with (force)`));
   await admin.db.execute(sql.raw(`create database ${TEST_DATABASE}`));

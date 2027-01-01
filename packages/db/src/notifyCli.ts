@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { createDb } from "./client";
 import { emailSettingsFromEnv, renderDigest, sendWithResend, toEml } from "./digestEmail";
 import { fanOutEvents, sendDailyDigests } from "./notifications";
+import { requireDatabaseOrExit } from "./reachable";
 import { unsubscribeUrl } from "./unsubscribe";
 
 const outbox = resolve(dirname(fileURLToPath(import.meta.url)), "../../../outbox");
@@ -23,6 +24,7 @@ const settings = emailSettingsFromEnv();
 // Links in the outbox only need to work against a local site, which has the same secret if one is set.
 const secret = settings?.unsubscribeSecret ?? process.env.BETTER_AUTH_SECRET ?? "local-outbox-only";
 
+await requireDatabaseOrExit();
 const { db, sql } = createDb();
 try {
   const fanned = await fanOutEvents(db, now);
