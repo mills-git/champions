@@ -176,7 +176,13 @@ export const winGroupSchema = z.strictObject({
       }),
     )
     .default([]),
-  editions: z.array(z.union([editionLabel, editionDetail])).min(1),
+  editions: z
+    .array(
+      z.union([editionLabel, editionDetail], {
+        error: 'expected a year or season in quotes, like "2009" or "2004-05", or an entry with a label',
+      }),
+    )
+    .min(1),
   sources: z.array(factSourceSchema).default([]),
 });
 

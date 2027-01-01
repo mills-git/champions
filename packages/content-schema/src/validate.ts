@@ -67,6 +67,8 @@ export function validateContent(content: Content): Issue[] {
     for (const id of duplicates([...ids])) error(id, `duplicate ${label} id`);
   }
 
+  for (const id of duplicates(content.wins.map((w) => w.id))) error(id, "win listed twice");
+
   const checkSources = (where: string, refs: { source: string }[]) => {
     for (const ref of refs) {
       if (!sources.has(ref.source)) error(where, `unknown source "${ref.source}"`);
@@ -163,6 +165,9 @@ export function validateContent(content: Content): Issue[] {
       error(win.id, `unknown honour "${win.honour}"`);
       continue;
     }
+
+    /** A mistyped year would otherwise pass. A season under way ends no later than next year. */
+    if (win.year > new Date().getFullYear() + 1) error(win.id, `${win.year} is in the future`);
 
     const recipientKind = people.has(win.recipient) ? "person" : teams.has(win.recipient) ? "team" : undefined;
     if (!recipientKind) {
