@@ -24,13 +24,21 @@ Someone else can then make the change.
 
 ## 2. Edit the content
 
-You need [Git](https://git-scm.com/), [Node.js](https://nodejs.org/) (the current LTS version) and [pnpm](https://pnpm.io/installation) 10. You don't need Docker or a database.
+You need [Git](https://git-scm.com/), [Node.js](https://nodejs.org/) (24 LTS; 22.12 or later also works) and [pnpm](https://pnpm.io/installation) 10. You don't need Docker or a database.
+
+Every commit records an email address, and anyone can read it. To keep yours private, turn on **Keep my email addresses private** in GitHub's [email settings](https://github.com/settings/emails), and give Git the `noreply` address shown there before you commit:
+
+```bash
+git config --global user.email "<your noreply address>"
+```
 
 Fork the repository on GitHub, clone your fork, and in its folder run:
 
 ```bash
 pnpm install
 ```
+
+It may say it ignored the build scripts of `esbuild`. That's fine.
 
 Everything on the site comes from the YAML files in `content/`:
 
@@ -42,7 +50,7 @@ Everything on the site comes from the YAML files in `content/`:
 | `editions/*.yaml` | The day each edition was decided |
 | `honours/<sport>.yaml` | Competitions and awards. The ids here are what wins refer to |
 
-After editing, run both checks:
+After editing, run both checks. They're all a content change needs, and GitHub runs the rest on your pull request:
 
 ```bash
 pnpm content:check
@@ -89,6 +97,8 @@ Next, the player. Add this to the end of `content/people/tennis.yaml`:
       - { source: example-alex-example, role: independent, locator: Biography }
 ```
 
+In a source, `retrievedOn` is the day you checked the page. Where a fact cites it, `role` is `primary` for the body that runs the competition or gives the award and `independent` for anyone else, and `locator` says where on the page to look.
+
 `featured: true` gives them a profile, and `represents` chooses its flag.
 
 Last, their first title. Create the file `content/wins/alex-example.yaml`:
@@ -104,7 +114,7 @@ wins:
       - { source: example-alex-example, role: independent, locator: Grand Slam titles }
 ```
 
-Run `pnpm content:check`. It should finish with `0 errors` and `(0 new)`. The warnings it lists as already allowed are fine.
+Run `pnpm content:check`. It should finish with `0 errors` and `(0 new)`. It also lists a few warnings: `(0 new)` means they were all there already and have been accepted.
 
 ### Worked example: add a win
 
@@ -126,7 +136,7 @@ Run both checks again. When you've finished with the example, this shows what it
 git status
 ```
 
-Undo the edits to the two existing files, and delete the new one. This also discards any other uncommitted changes in `content/`:
+Undo the edits to the two existing files, and delete the new one. This also discards any other uncommitted changes in `content/`. The second command lists the new files and asks first: choose `clean` to delete them.
 
 ```bash
 git restore content
@@ -149,7 +159,7 @@ The other files in the same folders are good models to copy from.
 
 ## 3. Run the whole site
 
-To see your change on the site, or to work on the code, you also need [Docker](https://www.docker.com/). Copy `apps/web/.env.example` to `apps/web/.env.local`, which tells the site where the database is. Then start the database, create its tables and load the content:
+To see your change on the site, or to work on the code, you also need [Docker](https://www.docker.com/). No settings file is needed: the site uses the local database unless you set another in `apps/web/.env.local`, which you can copy from `apps/web/.env.example`. Start the database, create its tables and load the content:
 
 ```bash
 pnpm db:up
@@ -183,7 +193,7 @@ Then set `DATABASE_URL` to `postgres://champions:champions_dev@localhost:5433/ch
 
 To try the Sporting Idol rankings with some data, `pnpm db:seed-users` adds test fans to your local database, and `pnpm db:seed-users --remove` takes them out.
 
-Every pull request is checked with these five commands, so run them first. The tests need the database (`pnpm db:up`).
+Every pull request is checked with these five commands. Run all five before opening one that changes code. The tests need the database (`pnpm db:up`).
 
 ```bash
 pnpm format:check
@@ -242,6 +252,32 @@ Two additions to a page's address help when testing 3D:
 - `?tier=low`, `?tier=mid` or `?tier=desktop` forces the settings for that class of device.
 
 ## Pull requests
+
+A pull request asks for your change to be added. Fork the repository on GitHub first. If you cloned this repository rather than your fork, point your copy at the fork:
+
+```bash
+git remote set-url origin https://github.com/<your username>/champions.git
+```
+
+Put your change on a branch of its own, commit it and push it. For a content change, with your own branch name and description:
+
+```bash
+git switch -c add-example-win
+```
+
+```bash
+git add content
+```
+
+```bash
+git commit -m "Add Alex Example's 2019 Wimbledon title"
+```
+
+```bash
+git push -u origin add-example-win
+```
+
+Then open your fork on GitHub and choose **Compare & pull request**. The description starts from a template: fill in the parts that apply.
 
 - Keep each one small: one champion, one correction or one feature.
 - For content, link the sources in the description so a reviewer can check them.

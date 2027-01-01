@@ -1,6 +1,6 @@
 # Champions
 
-Champions shows the trophies of famous players and teams, and lets you walk round a 3D trophy cabinet for each. It covers football, tennis, basketball, American football, golf and chess, and its content is plain YAML that anyone can add to or correct.
+Champions shows the trophies of famous players and teams, and lets you walk round a 3D trophy cabinet for each. It covers football, tennis, basketball, American football, golf, chess, darts and rugby union, and its content is plain YAML that anyone can add to or correct.
 
 It is an unofficial, non-commercial project, not endorsed by or connected with any player, team or competition. `Champions` is a working title.
 
