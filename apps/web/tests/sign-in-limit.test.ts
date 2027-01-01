@@ -5,6 +5,7 @@ import { runMigrations } from "../../../packages/db/src/migrate";
 import { getAuth } from "../lib/auth";
 import { getDb } from "../lib/db";
 import { LIMITS } from "../lib/rate-limit";
+import { signInTargets } from "../lib/sign-in";
 
 // Its own database, so this file can run alongside the other database tests.
 const TEST_DATABASE = "champions_sign_in_limit_test";
@@ -23,12 +24,12 @@ const adminUrl = await vi.hoisted(async () => {
 
 const ADDRESS = "203.0.113.7";
 
-const signIn = (address: string) =>
+const signIn = (address: string, targets: { callbackURL: string; errorCallbackURL?: string } = { callbackURL: "/" }) =>
   getAuth().handler(
     new Request("http://localhost:3100/api/auth/sign-in/social", {
       method: "POST",
       headers: { "Content-Type": "application/json", Origin: "http://localhost:3100", "x-forwarded-for": address },
-      body: JSON.stringify({ provider: "google", callbackURL: "/" }),
+      body: JSON.stringify({ provider: "google", ...targets }),
     }),
   );
 
@@ -47,6 +48,13 @@ afterAll(async () => {
 });
 
 describe("signing in", () => {
+  it("accepts the return addresses built for a page with a query string", async () => {
+    const targets = signInTargets("/following", "?tab=teams&q=tom+brady%27s");
+
+    expect((await signIn("203.0.113.9", targets)).status).toBe(200);
+    expect((await signIn("203.0.113.9", signInTargets("/sign-in", "?next=%2Fidols"))).status).toBe(200);
+  });
+
   it("is refused after too many tries from one address, which isn't stored", async () => {
     for (let i = 0; i < LIMITS.signIn.max; i++) expect((await signIn(ADDRESS)).status).toBe(200);
 

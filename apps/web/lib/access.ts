@@ -15,8 +15,9 @@ export function safeEqual(a: string, b: string): boolean {
   return difference === 0;
 }
 
-/** Only same-site paths are allowed, so the unlock link can't redirect elsewhere. */
+/** Only same-site paths are allowed, so a `next` in the address can't redirect elsewhere. */
 export function safeNextPath(next: unknown): string {
-  if (typeof next !== "string") return "/";
+  // Browsers drop tabs and newlines from an address, which can turn a path into another site's.
+  if (typeof next !== "string" || /[\u0000-\u001f]/.test(next)) return "/";
   return /^\/(?![/\\])/.test(next) ? next : "/";
 }
