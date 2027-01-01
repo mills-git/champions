@@ -1,11 +1,16 @@
 import {
+  type Db,
   deleteExpiredRateLimits,
   deleteExpiredSessions,
   deleteOldActiveDays,
   emailSettingsFromEnv,
+  type EmailSettings,
   fanOutEvents,
+  milestonesFromEnv,
   renderDigest,
+  renderMilestoneAlert,
   sendDailyDigests,
+  sendMilestoneAlert,
   sendWithResend,
   unsubscribeUrl,
 } from "@champions/db";
@@ -14,8 +19,22 @@ import { getDb } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
+/** A failure is logged and tried again tomorrow, rather than holding up the rest of the job. */
+async function alertMilestones(db: Db, settings: EmailSettings | null, now: Date) {
+  const milestones = milestonesFromEnv();
+  if (!milestones) return "off";
+  if (!settings) return "email not set up";
+  try {
+    const send = (accounts: number) => sendWithResend(renderMilestoneAlert(milestones.to, accounts), settings);
+    return await sendMilestoneAlert(db, send, milestones.thresholds, now);
+  } catch (error) {
+    console.error("[notifications] milestone alert failed:", error);
+    return "failed";
+  }
+}
+
 /**
- * The daily job (notifications, then clearing out expired sessions, rate limit counts and old active days), called by Vercel Cron (see vercel.json). It sits outside the site
+ * The daily job (notifications and any account milestone alert, then clearing out expired sessions, rate limit counts and old active days), called by Vercel Cron (see vercel.json). It sits outside the site
  * password, so it's protected by CRON_SECRET instead, which Vercel sends as a bearer token.
  * Every call writes one log line, so runs can be found in Vercel's runtime logs.
  */
@@ -44,6 +63,8 @@ export async function GET(request: Request) {
       /\/$/,
       "",
     );
+    // Before the digests, so it isn't left waiting on the daily email limit.
+    const milestones = await alertMilestones(db, settings, now);
     const digests = settings
       ? await sendDailyDigests(
           db,
@@ -68,6 +89,7 @@ export async function GET(request: Request) {
       digests: digests
         ? { sent: digests.sent, failed: digests.failed.length, deferred: digests.deferred }
         : "email not set up",
+      milestones,
       expiredSessions,
       expiredRateLimits,
       oldActiveDays,

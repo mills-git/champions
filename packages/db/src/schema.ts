@@ -532,3 +532,9 @@ export const activeDay = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.day] }), index("active_day_day_idx").on(t.day)],
 );
+
+/** Account counts the maintainer has already been emailed about, so each is sent once. */
+export const accountMilestone = pgTable("account_milestone", {
+  threshold: integer().primaryKey(),
+  sentAt: timestamp({ withTimezone: true }).notNull(),
+});
