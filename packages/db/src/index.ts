@@ -5,6 +5,7 @@ export * from "./client";
 export * from "./competitions";
 export * from "./idols";
 export * from "./latestWin";
+export * from "./milestones";
 export * from "./digestEmail";
 export * from "./notifications";
 export * from "./onThisDay";

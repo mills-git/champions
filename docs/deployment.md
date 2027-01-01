@@ -98,6 +98,17 @@ The job sends at most 100 digests a day, the free plan's limit. Anyone left over
    - Without your own domain, Resend's test sender (`onboarding@resend.dev`) should still reach your own account's email address. Resend's pricing pages don't spell this out, so check what its dashboard says when you sign up.
 3. Redeploy, so the new settings take effect.
 
+### Hearing when people sign up
+
+The daily job can also email you when the site reaches a number of accounts. The email holds the count and nothing about anyone.
+
+1. Set up email as above. Until then nothing is sent.
+2. In Vercel, add `ALERT_EMAIL`, the address to tell, for the **Production** environment. With Resend's test sender, use your Resend account's own address.
+3. It emails at 10 and 100 accounts. For other numbers, add `ALERT_MILESTONES`, such as `10,100,1000`.
+4. Redeploy.
+
+Each number is emailed once, up to a day after it's reached. If the site already has that many accounts, the next run sends it.
+
 ## A contact address
 
 The About page and the takedown form give an address for private requests. It needs no paid mailbox: many registrars forward mail for free to an inbox you already have. Keep that inbox's address out of the repository. If you run your own copy, change `CONTACT_EMAIL` in `apps/web/lib/site.ts` and the address in `.github/ISSUE_TEMPLATE/takedown.yml`.
@@ -124,7 +135,7 @@ The file stays in the git history. If it has to leave that too, the history must
    Invoke-RestMethod https://<your address>.vercel.app/api/cron/notifications -Headers @{ Authorization = "Bearer <CRON_SECRET>" }
    ```
 
-   It should answer with the events, notifications and digests it handled, and the number of expired sessions, rate limit counts and old active days it deleted. "Unauthorised" means the secret doesn't match the one in Vercel. A change to `CRON_SECRET` there only takes effect after a redeploy.
+   It should answer with the events, notifications and digests it handled, any account milestones it emailed, and the number of expired sessions, rate limit counts and old active days it deleted. "Unauthorised" means the secret doesn't match the one in Vercel. A change to `CRON_SECRET` there only takes effect after a redeploy.
 
 Vercel lists the job under **Observability → Schedules → Cron Jobs**, the new home of what used to be **Settings → Cron Jobs**. Its **View Logs** button opens the runtime logs filtered to the job's path. Every run writes one line starting `[notifications]`: who called, and either the result or why it was refused. Vercel only runs the job on the production deployment.
 

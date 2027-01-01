@@ -130,7 +130,7 @@ export async function sendWithResend(email: DigestEmail, settings: EmailSettings
   if (!response.ok) {
     const reply = await response.text();
     // Redacted before it's cut short, so half an address can't slip through.
-    const message = `Resend refused the digest: ${response.status} ${redactEmails(reply).slice(0, 300)}`;
+    const message = `Resend refused the email: ${response.status} ${redactEmails(reply).slice(0, 300)}`;
     if (/(daily|monthly)_quota_exceeded/.test(reply)) throw new QuotaExceededError(message);
     throw new Error(message);
   }
