@@ -2,7 +2,7 @@
 
 Champions shows the trophies and achievements of famous players and teams across sports, with a 3D trophy cabinet for each that you can walk around. This file explains what it is, the decisions behind it and how the parts fit together.
 
-The work to open it to the public is in [launch-plan.md](launch-plan.md). Hosting is in [deployment.md](deployment.md), and who and what belongs on the site is in [content/README.md](../content/README.md).
+Hosting is in [deployment.md](deployment.md), and who and what belongs on the site is in [content/README.md](../content/README.md).
 
 ## What a visitor gets
 
@@ -15,7 +15,7 @@ The work to open it to the public is in [launch-plan.md](launch-plan.md). Hostin
 
 | Area | Decision |
 |---|---|
-| Audience | The repo and the site open to the public together. Until then the hosted site sits behind a password and out of search engines |
+| Audience | The repo and the site are both public. Preview deployments stay behind a password and out of search engines |
 | Money | Non-commercial. Free hosting plans, with a domain as the only planned spend |
 | Profiles | Curated professional players and teams only |
 | Contributions | Pull requests, plus GitHub issue forms for people who don't use git |
@@ -152,7 +152,7 @@ This flags legal issues but isn't legal advice.
 
 ## Not built yet
 
-The launch plan holds the work needed before opening. These are wanted or worth checking too, but aren't part of that work:
+These are wanted or worth checking:
 
 - AI-generated models for figurative trophies
 - Champions in rugby league, which has none yet, and more in rugby union and darts
