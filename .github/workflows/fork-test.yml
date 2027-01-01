@@ -1,0 +1,24 @@
+# Temporary: checks what a pull request from a fork can reach. Never merged. Prints only true or false.
+name: Fork test
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  repository-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DATABASE_URL visible=$HAS_DATABASE_URL, REVALIDATE_SECRET visible=$HAS_REVALIDATE_SECRET"
+        env:
+          HAS_DATABASE_URL: ${{ secrets.DATABASE_URL != '' }}
+          HAS_REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET != '' }}
+
+  production-environment:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "DATABASE_URL visible=$HAS_DATABASE_URL, REVALIDATE_SECRET visible=$HAS_REVALIDATE_SECRET"
+        env:
+          HAS_DATABASE_URL: ${{ secrets.DATABASE_URL != '' }}
+          HAS_REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET != '' }}
