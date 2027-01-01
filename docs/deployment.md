@@ -59,8 +59,8 @@ One is the hosted site's `BETTER_AUTH_SECRET`; use a new one rather than your lo
    | `DATABASE_URL` | Neon's **pooled** connection string |
    | `BETTER_AUTH_SECRET` | The first generated secret |
    | `BETTER_AUTH_URL` | `https://<your address>.vercel.app`, with no slash at the end |
-   | `GOOGLE_CLIENT_ID` | Your Google client ID, from [Google sign-in setup](google-sign-in.md) |
-   | `GOOGLE_CLIENT_SECRET` | That client's secret |
+   | `GOOGLE_CLIENT_ID` | Leave out for now. [Step 5](#5-let-google-sign-people-in-there) makes the live site's client and adds it |
+   | `GOOGLE_CLIENT_SECRET` | The same: added in step 5 |
    | `CRON_SECRET` | The second generated secret |
    | `REVALIDATE_SECRET` | The third generated secret |
 
@@ -71,12 +71,17 @@ The daily job is set up automatically from `apps/web/vercel.json`. It sends noti
 
 ## 5. Let Google sign people in there
 
-In Google Cloud, open **Google Auth Platform → Clients**, then your `Champions local` client. Add the following, keeping the localhost entries so local sign-in still works:
+The live site gets its own Google Cloud project, apart from the one you use on your own computer. The local project stays as [Google sign-in setup](google-sign-in.md) describes it: in Testing mode, with only the `localhost` address. That way the live site never shares a client or its secret with anyone's computer.
 
-- **Authorized JavaScript origins:** `https://<your address>.vercel.app`
-- **Authorized redirect URIs:** `https://<your address>.vercel.app/api/auth/callback/google`
+1. In [Google Cloud](https://console.cloud.google.com), create a second project, named something like `Champions production`.
+2. Set up its consent screen as in [step 2 of the sign-in setup](google-sign-in.md#2-set-up-the-consent-screen), with one difference: **anyone signing in can see the user support email**, so use a project address rather than a personal one.
+3. Go to **Clients → Create client**. Choose **Web application** and name it something like `Champions web`. Add only the live site's address:
+   - **Authorized JavaScript origins:** `https://<your address>.vercel.app`
+   - **Authorized redirect URIs:** `https://<your address>.vercel.app/api/auth/callback/google`
+4. Copy the **Client ID** and **Client secret**. In Vercel, add them as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` for the **Production** environment, then redeploy. Don't put them in `.env.local`.
+5. Back in Google Cloud, go to **Audience** and choose **Publish app**, so the status is **In production**. Champions asks only for `openid`, `email` and `profile`, so there's no scope review.
 
-Save. While the Google app is in Testing mode, only the accounts on its test-user list can sign in.
+Once published, there's no test-user list: any Google account can sign in, though the site password still limits who reaches the site until you [open it to the public](#opening-the-site-to-the-public).
 
 ## 6. Optional: email the daily digest
 
@@ -143,12 +148,20 @@ Close the window afterwards. Without `DATABASE_URL`, the report reads your local
 
 ## Opening the site to the public
 
-The site stays behind its password until `SITE_PUBLIC` is exactly `true`. That skips the site password and stops telling search engines to stay away. Signing in still works as before, including Google's test-user list. The privacy notice at `/privacy` is readable either way, so Google's sign-in settings can link to it beforehand. It names this project's providers, so if you run your own copy, rewrite it (`apps/web/app/privacy/page.tsx`).
+The site stays behind its password until `SITE_PUBLIC` is exactly `true`. That skips the site password and stops telling search engines to stay away. Signing in still works as before. The privacy notice at `/privacy` is readable either way, so Google's sign-in settings can link to it beforehand. It names this project's providers, so if you run your own copy, rewrite it (`apps/web/app/privacy/page.tsx`).
 
 1. In Vercel, add `SITE_PUBLIC` with the value `true`, for the **Production** environment only.
 2. Redeploy. Pages and headers can be fixed when the site is built, so the change isn't complete until then.
 
 To close it again, remove the variable and redeploy.
+
+Once the site is public, you can ask Google to verify its brand, so the sign-in screen shows the app's name and logo rather than only its domain. In the production project:
+
+1. Use a domain you own. Google's guidance doesn't say whether a `vercel.app` address can pass.
+2. Verify the domain in [Google Search Console](https://search.google.com/search-console) by adding the DNS TXT record it gives you, signed in with an account that is an owner or editor of the Google Cloud project.
+3. In **Google Auth Platform → Branding**, enter the home page, the privacy policy (`https://<your domain>/privacy`) and the domain, then submit for verification. The home page must be readable without signing in and link to the privacy policy.
+
+If you move to your own domain, change the origin and redirect URI on the production client to match, as well as `BETTER_AUTH_URL`.
 
 The same switch decides what search engines see. Once it is on, `robots.txt` lets them in and `sitemap.xml` lists the profiles, competitions and editions; while it is off, `robots.txt` turns them away and the sitemap is empty. Share images are only reachable on a public site. Links in all of these start with `BETTER_AUTH_URL` (or `SITE_URL`, if set), so update it when the address changes, for instance to your own domain, and redeploy.
 

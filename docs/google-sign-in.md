@@ -1,8 +1,8 @@
 # Setting up Google sign-in
 
-Champions signs people in with Google through Better Auth. You need a Google Cloud project with an OAuth client. It's free, and it takes about 10 minutes.
+Champions signs people in with Google through Better Auth. This page sets it up for running the site on your own computer. A hosted site needs a second Google Cloud project of its own, as [Deploying Champions](deployment.md#5-let-google-sign-people-in-there) describes. You need a Google Cloud project with an OAuth client. It's free, and it takes about 10 minutes.
 
-While the app stays in Google's **Testing** mode, only the Google accounts you list as test users can sign in. While the site is behind its password, that list also works as a guest list.
+While the app stays in Google's **Testing** mode, only the Google accounts you list as test users can sign in.
 
 ## 1. Create a project
 
@@ -53,6 +53,6 @@ Open `http://localhost:3100`, choose **Sign in** and pick one of your test accou
 
 ## Known limits
 
-- **Phones over the Cloudflare tunnel can't sign in yet.** Google only returns people to addresses registered on the client, and each quick tunnel gets a new random address. Sign-in on a phone needs a fixed address first, such as a named tunnel on a domain you own, or a deployment.
+- **Phones over the Cloudflare tunnel can't sign in yet.** Google only returns people to addresses registered on the client, and each quick tunnel gets a new random address. Sign-in on a phone needs a fixed address first, such as a named tunnel on a domain you own (added to your local client), or a deployment.
 - **Signing in from another machine on your network** needs that address added to the client in the same way.
-- **Going public** means switching the app to **In production** in Google's console. That needs a privacy policy and may need Google's review.
+- **Don't publish this project.** Leave it in Testing mode. The live site uses a [separate project](deployment.md#5-let-google-sign-people-in-there), which is the one published to **In production**.
