@@ -7,6 +7,7 @@
  */
 import { getActiveUsers } from "./activity";
 import { createDb } from "./client";
+import { requireDatabaseOrExit } from "./reachable";
 
 // The site records each visit under the UK date.
 const [year, month, day] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" })
@@ -14,6 +15,7 @@ const [year, month, day] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/
   .split("-")
   .map(Number);
 
+await requireDatabaseOrExit();
 const { db, sql } = createDb();
 try {
   const users = await getActiveUsers(db, { year: year!, month: month!, day: day! });

@@ -1,4 +1,4 @@
-import { createDb, databaseUrl, tables } from "@champions/db";
+import { createDb, databaseUrl, requireDatabase, tables } from "@champions/db";
 import { makeSignature } from "better-auth/crypto";
 import { sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -28,6 +28,7 @@ const checkSession = (cookie?: string) =>
   getAuth().handler(new Request("http://localhost:3100/api/auth/get-session", { headers: cookie ? { cookie } : {} }));
 
 beforeAll(async () => {
+  await requireDatabase(adminUrl);
   const admin = createDb(adminUrl);
   await admin.db.execute(sql.raw(`drop database if exists ${TEST_DATABASE} with (force)`));
   await admin.db.execute(sql.raw(`create database ${TEST_DATABASE}`));
